@@ -1,0 +1,654 @@
+# Changelog
+
+This changelog is append-only. Entries record verified milestones. No dates are given where none could be verified; entries are numbered instead.
+
+---
+
+## Entry 1: Documentation baseline and source verification (Phase One, M0)
+
+**Status:** Completed for the documentation baseline. No application code exists.
+
+### Source verification
+
+- Two source workbooks were checked by SHA-256 and byte size. Both match the values recorded in the project contract:
+  - `Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx` (WB-IN): SHA-256 `7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F`, 1,192,717 bytes.
+  - `Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx` (WB-UP): SHA-256 `BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722`, 1,375,269 bytes.
+- Both workbooks were opened in openpyxl read-only mode. Neither was modified.
+- Sheet counts: WB-IN has 58 worksheets (57 data tables plus `Table Index`). WB-UP has 48 worksheets (47 data tables plus `Table Index`). Total: 106 worksheets, 104 data tables.
+- Numeric cells: WB-IN 90,924; WB-UP 111,336.
+- Formula cells: 27 in WB-IN (Tab-45a 14, Tab-45c 13); 0 in WB-UP. No error cells were found in either workbook.
+- Merged ranges: WB-IN 1,401; WB-UP 1,274.
+
+### Catalogues generated
+
+- `memory-bank/Data/table-inventory.csv`: 104 rows, one per data table. Source families: UDISE+ core 73 (WB-IN 37, WB-UP 36); PARAKH Rashtriya Sarvekshan 13 (WB-IN 8, WB-UP 5); Education finance 7 (WB-IN 4, WB-UP 3); CMS household survey 5 (WB-IN); District PGI 2 (one per workbook); CAMS background survey 2 (one per workbook); Government education expenditure (percentage) 2 (one per workbook).
+- `memory-bank/Data/indicator-registry.csv`: 3,847 source bindings and 2,082 unique indicator IDs. 3,751 bindings are resolved; 96 are unresolved because of a duplicate header path within a sheet.
+- `memory-bank/Data/coverage-matrix.csv`: 104 rows, one per table, with district, history and missing-marker support.
+- `memory-bank/Data/district-aliases.csv`: 81 rows. 75 are canonical districts from Tab-1 column B. Six are PARAKH spelling aliases (Tab-41 to Tab-44).
+
+### Checks and findings
+
+- The UP aggregate cross-workbook check covered 11 sheets (Tab-10, 25, 26, 27, 32, 33, 34, 37, 38, 39, 40). Paths were compared, with 0 differences beyond the 0.5 tolerance.
+- The district-sum additivity check tested 0 comparable columns. Additivity is **not established**. It is recorded as a limitation, not a pass ([RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md), RISK-008).
+- Lalitpur (Tab-15) has 50 rows against 60 for Agra, and no "Other schools" block. Verified by direct inspection (RISK-004).
+- Akanshi-1 appears in Tab-35 in two places: a district grade cell (D15, Balrampur, 2022-23) and a label in a summary block (C84, rows 79 to 84). The contract's "single occurrence" description does not match this (OQ-009).
+- Tab-37 (government education expenditure, percentage family) is classified as `currency` in the registry for all 42 bindings. The sheet is a percentage series. This classification conflict is recorded as OQ-010 and in [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md).
+- The alias CSV has 81 rows but only 75 unique `district_id` values. The six alias rows reuse canonical IDs, so uniqueness holds only on `district_id` plus `source_label` (see [DATA_DICTIONARY](./DATA_DICTIONARY.md)). This is a non-contract issue listed in [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md).
+- Tab-35 in WB-IN is titled as a PGI sheet with a "State/UT list" grain. It carries 28 `count` bindings and 481 numeric cells. The project contract does not describe this.
+- Python: `py -3.11` (3.11.9, openpyxl 3.1.5) works. The root `python` command resolves to a Windows Store alias and fails (RISK-011).
+- Docker is not available on PATH (RISK-009).
+
+### Documents written in this entry
+
+- [TRD](./TRD.md)
+- [DECISIONS](./DECISIONS.md)
+- [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md)
+- [OPEN_QUESTIONS](./OPEN_QUESTIONS.md)
+- [DATA_DICTIONARY](./DATA_DICTIONARY.md)
+- [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md)
+- [DATA_COVERAGE_MATRIX](./DATA_COVERAGE_MATRIX.md)
+- [ChangeLog](./ChangeLog.md) (this file)
+
+## Entry 2: Remaining Phase One documentation and QA (M0)
+
+**Status:** Completed for the documentation baseline. No application code, dependency, or workbook changes.
+
+- Written: the core Memory Bank documents, Architecture, Designs, Data, Testing, Deployment, and Modules (19 files). Root [AGENTS.md](../AGENTS.md) and [README.md](../README.md) were also written.
+- Task system: [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv) is the canonical source, with 213 rows (30 parents, 183 leaves). [render_tasks.py](../tasks/render_tasks.py) regenerates the rendered sheets. It is an extra file beyond the plan's 33-file list, and it is kept because [AGENTS.md](../AGENTS.md) depends on it.
+- QA checks run: 71 Memory Bank Markdown files, 32 task Markdown files, and 3 root Markdown files. Both workbook SHA-256 values match the contract. No relative link is broken. The task register has no duplicate IDs, no missing dependencies, no cycles, and no Done task with a non-Done dependency. No session-local paths appear in project docs.
+- Open: the copyright line and developer-profile URL from the original brief are not in the plan or the project folder. README carries marked placeholders. The official portal URL is also unverified and carries a placeholder.
+- Open: OQ-011 (42 Tab-37 bindings typed currency but holding percentages) and OQ-012 (Tab-40a period inconsistency) are recorded in [OPEN_QUESTIONS](./OPEN_QUESTIONS.md).
+
+## Entry 3: Task system repair (Phase Two Workstream A1, TASK-001 and TASK-002)
+
+**Status:** Validator and tests complete. Task statuses are unchanged and remain In Progress until M0 acceptance. No application code, dependency, or workbook changes.
+
+- [render_tasks.py](../tasks/render_tasks.py): removed the snapshot constraints on phase ≥2 and QA-001/QA-002 progress. Blocked is allowed for AI Agent and Developer tasks, with Notes stating the blocker, resolution owner and resolution action. External tasks must be Blocked. A Done task requires every dependency to be Done, including child rollups. Parent rollup edges no longer gate leaf readiness. Executable phase ≥2 implementation tasks must be reachable from FOUND-000. Product decisions are exempt from this gate through an explicit ID set. Added `--check`, which validates and reports stale views without writing.
+- [test_render_tasks.py](../tasks/test_render_tasks.py): 12 focused unit tests covering blocked internal work, External status, invalid Done dependencies and children, the authorisation gate, decision exemption, duplicate IDs, cycles, rollup readiness and stale-file detection.
+- [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv): added resolution actions to four Blocked rows (MAP-001.1, DOC-009, DEPLOY-001.2, DEPLOY-002.2). FOUND-004 now depends on FOUND-000 so the ADR does not start before the authorisation gate.
+- Checks: `py -3.11 tasks\render_tasks.py --check` passes (213 rows; 196 Not Started, 4 In Progress, 4 Blocked, 9 Done). The 32 rendered views were regenerated and report current. The unit tests pass.
+- Limitation: validation runs on the register snapshot only. It cannot check historical status transitions.
+
+## Entry 4: Tab-1 dashboard slice (partial Phase Two, first slice only)
+
+**Status:** Partial. This is not the full Phase Two plan. Only the Tab-1 school-distribution slice is implemented. Task statuses are unchanged; no leaf task was marked Done.
+
+- [build_up_tab1.py](../pipeline/build_up_tab1.py): reads Tab-1 of the UP workbook read-only, checks the source SHA-256 before and after, and reconciles district rows to the state row. Output: [up-tab1.json](../src/data/generated/up-tab1.json), 75 districts.
+- Next.js app (16.5.0, React 19.3.1): overview page [page.tsx](../src/app/page.tsx) and the original districts-table page (subsequently retired). The layout carries the disclaimer and attribution. The Google-font import was removed so the build does not need network access.
+- Explicitly omitted: enrolment, teacher, infrastructure and other topics; the boundary map (licence OQ-006 unresolved); PDF exports. These are not shown as zero.
+- Checks: `npm run build` passes. `localhost:3000` returned 200 for `/` and `/districts`. The districts page has 75 rows.
+
+## Entry 5: Phase Two continuation (foundation-first, interim)
+
+**Status:** Partial. The full Phase Two plan is not complete. The user did not answer the scope or boundary questions, so the run followed [DEC-012](./DECISIONS.md) (foundation first).
+
+- Recorded DEC-012 (interim scope) and DEC-013 (recommended A2 defaults, proposed, pending owner review) in [DECISIONS](./DECISIONS.md).
+- Corrected [PROJECT_STATUS](./PROJECT_STATUS.md): the implementation table and next actions now match what exists.
+- Not done: A2 catalogue corrections (indicator IDs, type/unit defects, table extents), the other 103 tables, the shell and ten topic pages, factsheets, comparisons, the district map (no verified boundary source, OQ-006) and the PDF spike and exports.
+- Task statuses are unchanged. No leaf task was marked Done.
+
+## Entry 6: Phase Two continuation requirements updated (2026-12-03)
+
+**Task_IDs:** DOC-006, TASK-001. **Status:** Documentation update complete; Phase Two implementation remains partial.
+
+### Documentation Changes
+
+- Updated [current status and verification policy](PROJECT_STATUS.md) to preserve the existing Tab-1 pipeline and root application, credit the passing A1 checks, and prioritise A2 catalogue corrections before additional analytical bindings are used.
+- Retained the complete local-dashboard target. Foundation-first sequencing does not remove the remaining topics, factsheets, comparisons, map or exports; deployment remains separate.
+- Added requirements to reconcile duplicate DEC-012/DEC-013 headings and distinguish proposed defaults from approved decisions. No decision or licence was approved by this edit.
+- Separated boundary verification, PDF feasibility and CSV delivery prerequisites so unresolved map/PDF work does not block independent data, pages or CSV work. Boundary-source research remains a resolution path; an owner-supplied file is not the only option.
+- Updated the [project status](./PROJECT_STATUS.md) continuation link and export sequencing. Canonical task statuses and generated views were not changed.
+
+### Verification
+
+- `py -3.11 tasks\render_tasks.py --check` passed: all 32 rendered views are current.
+- `py -3.11 -B -m unittest discover -s tasks -p test_render_tasks.py` passed: 12 tests.
+- Documentation checks passed: relative links resolve, plan Task_IDs exist in the canonical register, and no session paths appear in the three changed documents.
+- No application code, dependency manifest, generated dataset or source workbook was changed. Application builds and runtime checks were not repeated for this documentation-only update.
+
+## Entry 7: Indicator registry ID and type corrections (Phase Two A2, partial)
+
+**Task_IDs:** DATA-004.1 (In Progress). **Status:** Partial. The registry is not yet stable and DATA-004.1 is not Done.
+
+- Added [pipeline/migrate_indicator_ids.py](../pipeline/migrate_indicator_ids.py). It is idempotent and does three things:
+  - Retypes the 42 Tab-37 bindings from currency to percent. The source title is "Percentage of government expenditure on education" and the values are percentages (for example 15.2).
+  - Gives the 424 percent bindings a `-PCT` suffix, which removes the 16-ID collision between count and percent bindings (64 bindings).
+  - Merges the old-to-new mapping into [indicator-id-migration.csv](./Data/indicator-id-migration.csv) (466 rows).
+- Result: 3,847 bindings, 2,098 unique IDs (was 2,082), and zero IDs that span more than one value type.
+- Not done: the 578 IDs of 60+ characters (possible truncation, unverified), the Tab-10 body extent, and the DEC-003 versus plan §2 conflict on using WB-IN UP rows.
+- [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv): DATA-004.1 moved from Not Started to In Progress. Views regenerated.
+
+### Verification
+
+- The script was run twice; the second run changed nothing (`newly migrated 0`, `collisions 0`).
+- `py -3.11 tasks\render_tasks.py --check` passed. `py -3.11 tasks\test_render_tasks.py` passed: 12 tests.
+
+## Entry 8: Same-ID header-path disambiguation (Phase Two A2, partial)
+
+**Task_IDs:** DATA-004.1 (In Progress). **Status:** Partial. Not Done.
+
+- Read-only audit: 594 distinct IDs of 60+ characters cover 1,257 bindings. Length alone is not treated as a defect. 27 IDs covered more than one normalised header path, for example `Available` and `Not available` under one truncated PCs ID.
+- [migrate_indicator_ids.py](../pipeline/migrate_indicator_ids.py) now rebuilds only those colliding IDs from the full normalised header path (underscores and repeated spaces normalised, so `Digital_Projector` and `Digital Projector` keep one ID). It also keeps the original ID in the migration map on rerun, so lineage is preserved.
+- Result: 3,847 bindings, 2,142 distinct IDs, 554 migration rows, zero cross-type collisions, zero same-ID header-path collisions. Rerun changes nothing.
+- Risk: source spellings that differ (for example `astructure` against `Infrastructure` in WB-IN Tab-4) now get separate IDs and will not pair across workbooks until reviewed.
+- Register note: `TASK_REGISTER.csv` was edited outside this session during the run (DATA-004.1 text, and MAP-001.1 moved from Blocked to In Progress). Those edits were left as they are. Views are current.
+- Not done: the Tab-10 body extent, the DEC-003 versus plan §2 decision on verified WB-IN UP rows, unit and period audits, and all remaining tables.
+
+## Entry 8: Explicit local execution runbook and supplied map candidate (2026-12-03)
+
+**Task_IDs:** DOC-006, DOC-002, TASK-001, TASK-002, MAP-001.1.
+**Status:** Plan/contract update and requested map acquisition complete; full Phase Two remains partial. No implementation task was marked Done.
+
+### Owner confirmation
+
+- The owner approved full local execution without stopping after each routine task; verified UP observations from both workbooks; PGI state distributions/district histories; ten topic routes; four-district comparison plus optional UP; and the PDF spike with the plan's pass criteria.
+- Final endpoint approved: leave the verified production localhost server running, then stop the agent. No deployment.
+- The owner explicitly requested fetching the UP map from the local NFHS project.
+
+### Plan and task requirements
+
+- Expanded [current status and verification policy](PROJECT_STATUS.md) with 13 ordered execution groups, explicit existing Task_IDs/dotted subtasks, per-group evidence gates, required command interfaces and the final production localhost/persistence/stop procedure.
+- Preserved the partial A2 migration instead of reclassifying it as complete. Read-only counts confirm 3,847 bindings, 2,098 IDs, 466 migration rows and no cross-type IDs. The actual current long-ID population is 594 distinct IDs across 1,257 bindings, not the earlier reported 578; length itself is not proof of a defect.
+- Repaired duplicate continuation decision identities: original DEC-012/DEC-013 retain marker/hosting meanings; the later interim/default records become DEC-019/DEC-020. DEC-021 records current owner approval. Entry 5's old references and unanswered-scope wording are historical, superseded by this correction.
+- Corrected DEC-003 to allow verified UP rows from both workbooks without national/other-state UI. Updated related comparison/PDF question and requirement wording.
+- Updated existing task descriptions/acceptance rather than adding unregistered IDs. Removed the old DOC-007 routine stop, recorded existing approval/defaults, expanded A2 evidence, made PDF execution AI Agent work after approval, and required the final tracked localhost handoff.
+- Removed DOC-009 as a prerequisite to the local methodology route: it remains a public-redistribution gate, not permission to publish raw workbooks or skip map-licence checks.
+
+### Map acquisition
+
+- Copied the owner-selected NFHS `district-geometry.json` byte-for-byte to [up-districts.source.geojson](../data/boundaries/up-districts.source.geojson), outside the served application paths.
+- Source and destination SHA-256 both equal `95B1A375392C7E013598DC22676CDBB3E42647F353C6CCC597CE89976D81DC33`.
+- Recorded [boundary-source.md](./Data/boundary-source.md) and preserved fetched upstream [MIT licence text](../data/boundaries/LICENSE). Basic checks find 75 features (74 Polygon, 1 MultiPolygon), 79 closed rings and one exact name mismatch: Faizabad/Ayodhya.
+- NFHS says copyright 2021 Datta Kumawat; the live upstream licence says copyright 2022. Rights/notice lineage, vintage, topology/CRS and the reviewed crosswalk remain open. No verified map or legal sign-off is claimed.
+- MAP-001.1 is now AI Agent-owned In Progress, not Blocked solely on an absent owner-supplied file and not Done. Its remaining execution is gated on FOUND-000.
+
+### Scope of this run
+
+- No application code, dependency manifest, generated analytical dataset or source workbook was changed. No application server was started; the owner-facing localhost handoff is a requirement for the next implementation run.
+- Regenerated all 32 task views; `py -3.11 -B tasks\render_tasks.py --check` passes. Canonical totals remain 213 rows: 195 Not Started, 6 In Progress, 3 Blocked, 9 Done.
+- `py -3.11 -B -m unittest discover -s tasks -p test_render_tasks.py` passes: 12 tests.
+- Documentation validation passes: relative links resolve, referenced Task_IDs are registered, all 201 local-scope task rows are covered by the runbook, 21 decision headings are unique, and no machine/session paths appear in the changed documents.
+- Both source workbooks still match their contract SHA-256 values; the source and staged map hashes match exactly. Application build/runtime checks were not repeated because no application code changed.
+
+## Entry 10: Source coverage and status documentation reconciliation (2026-12-03)
+
+**Task_IDs:** QA-002, DATA-004.1. **Status:** Partial source-accuracy correction; QA-002 and DATA-004.1 remain In Progress.
+
+- Reconciled the 57 WB-IN coverage rows with DEC-003 and DEC-021: these tables are state/UT grain, have no district support, and UP rows are only state-level candidates pending binding verification. Updated the coverage summary, dictionary, risks, validation notes and architecture accordingly.
+- Updated current registry documentation from the verified CSV: 3,847 bindings, 2,142 IDs, 3,751 resolved, 96 unresolved; 466 percent, 231 currency and 293 remaining currency/rate scale checks. Tab-37's 42 percentage types are verified from the source title; this does not verify other units or scales.
+- Verified the six PARAKH alias source labels against workbook cells and recorded their approved status in `district-aliases.csv` and DEC-010. Both source workbook hashes remained unchanged around the metadata edit.
+- Updated the current architecture and TRD to distinguish the implemented Tab-1 overview/table and narrow pipeline from the unimplemented full-table extraction, topic routes, factsheets, map, comparison and exports.
+- Updated canonical task notes and regenerated task views. No additional application behavior was implemented; complete source accuracy, M0 handoff and Phase Two acceptance remain outstanding.
+
+## Entry 11: M0 source-accuracy acceptance and Phase Two handoff (2026-12-03)
+
+**Task_IDs:** QA-002, DOC-007, FOUND-000. **Status:** M0 acceptance complete; Phase Two continues.
+
+- Read-only source review reconciled all 106 workbook sheets to the 104-row table inventory, confirmed all 75 canonical Tab-1 district labels and six approved aliases, and verified that all 57 WB-IN tables are state/UT grain.
+- Both workbook SHA-256 values matched the recorded values before and after the review. No source workbook was modified.
+- Updated [PROJECT_STATUS](./PROJECT_STATUS.md) with the M0 evidence, current unresolved-source limits, task totals, and next gate. DEC-021's existing owner approval is linked; no retrospective feature acceptance is claimed.
+- QA-002 and DOC-007 are Done; FOUND-000 is In Progress. The task renderer reports 213 rows: 16 Done, 3 In Progress, 3 Blocked, 191 Not Started; all 32 generated task views are current.
+- M0 acceptance does not complete Phase Two. Additional analytics remain blocked until their bindings, periods, units and meanings are verified; the final local dashboard and production localhost handoff are still outstanding.
+
+## Entry 12: DEC-021 authorization handoff completed (2026-12-03)
+
+**Task_IDs:** FOUND-000. **Status:** Done; implementation work is authorized and continues.
+
+- M0 prerequisites passed and the existing owner approval in DEC-021 is linked from the status, task register and Phase Two runbook.
+- FOUND-000 is Done. Current task totals are 213 registered: 17 Done, 2 In Progress, 3 Blocked and 191 Not Started. All 32 generated task views pass the renderer check.
+- This gate records authorization only; it does not certify unresolved mappings or indicate that the dashboard is complete.
+
+## Entry 13: Enforce both source hashes in the Tab-1 pipeline (2026-12-03)
+
+**Task_ID:** DATA-001.1. **Status:** Done for the current pipeline entry point; the complete loader/pipeline remains incomplete.
+
+- Updated [build_up_tab1.py](../pipeline/build_up_tab1.py) to verify WB-IN and WB-UP against their recorded SHA-256 values before processing and in a `finally` check after processing, including failed processing. Output is written only after the post-check succeeds.
+- Added four focused standard-library tests covering matching hashes, mismatches, missing files and a source changed during processing.
+- Verification passed: `py -3.11 -m unittest pipeline.test_source_integrity` and `py -3.11 pipeline\build_up_tab1.py`. The pipeline wrote 75 districts, reconciled counts and percentages, and reported both workbooks unchanged.
+- Updated the data-processing workflow, validation rules and project status. This secures only the existing Tab-1 slice; extracting and validating the other source tables remains outstanding.
+
+## Entry 9: Phase Two status and runtime baseline reconciliation (2026-12-03)
+
+**Task_IDs:** DOC-006, QA-001, QA-002. **Status:** Baseline checks and directly related status corrections recorded; M0 acceptance and Phase Two remain incomplete.
+
+- Corrected [README.md](../README.md), [PROJECT_STATUS.md](./PROJECT_STATUS.md), and the PRD attribution paragraph so they describe the existing Tab-1 app, distinguish the staged map candidate from a working map, provide the current local run commands, and use the recorded copyright/profile attribution. Historical discovery notes remain dated snapshots.
+- Current inventory check found 72 Memory Bank Markdown files, including 19 module documents, 11 design documents, 6 testing documents, and 4 deployment documents. DOC-004, TASK-001/002, DOC-006 and DOC-007/QA acceptance remain in their existing evidence-based statuses.
+- Re-ran the Tab-1 pipeline. It completed with 75 districts and passed its district-to-state count/total and percentage checks. Both source workbook hashes matched the recorded values before and after the run.
+- `py -3.11 tasks\render_tasks.py --check` passed: all 32 generated task views are current. `py -3.11 -B -m unittest discover -s tasks -p test_render_tasks.py` passed: 12 tests.
+- `npm run lint` and `npm run build` passed. The build currently exposes only `/`, `/_not-found`, and `/districts`.
+- No task was marked Done from file existence or these limited checks. Full source extraction, catalogue verification, application routes, map, comparison, exports and complete local acceptance remain outstanding.
+
+## Entry 14: Complete read-only source loader (Phase Two M1)
+
+**Task_ID:** DATA-001.2. **Status:** Done; full analytical extraction remains outstanding.
+
+- Implemented the inventory-backed read-only loader for both workbooks. It opens formula and cached-value views, records merged-range metadata from XLSX XML, and writes a failure report rather than silently accepting unclassified sheets.
+- Verification passed: `py -3.11 -m unittest pipeline.test_source_integrity pipeline.test_source_loader` (6 tests); `py -3.11 pipeline\source_loader.py` (106 worksheets). The report records 27 WB-IN formula cells with cached values, 0 WB-UP formulas, and 1,401/1,274 merged ranges across WB-IN/WB-UP data sheets.
+- Re-ran `py -3.11 pipeline\build_up_tab1.py`; the existing 75-district output reconciled successfully and both source workbook hashes remained unchanged.
+- Updated the pipeline, validation, testing and status documentation. The loader audits source structure; it does not parse the remaining 103 tables or verify their semantics, units or periods.
+
+## Entry 15: Parse UDISE+ core table grids (Phase Two M1)
+
+**Task_ID:** DATA-002.1. **Status:** Done for raw structural parsing; analytical validation and publication remain outstanding.
+
+- Added a streaming, read-only structural parser for the 37 WB-IN and 36 WB-UP UDISE+ core tables. It captures source row/cell coordinates, raw values, explicit blank/marker status, formula expressions and cached values, and header paths expanded only across XLSX-declared merged cells.
+- Source review found omitted final geographic rows in every WB-IN core table and WB-UP Tab-10. Corrected only the affected `data_end_row` descriptors in [table-inventory.csv](./Data/table-inventory.csv), based on the last source geography row; all other inventory fields were preserved.
+- Verification passed: `py -3.11 -m unittest pipeline.test_core_table_parser pipeline.test_source_integrity pipeline.test_source_loader` (10 tests); `py -3.11 pipeline\core_table_parser.py` parsed all 73 tables, matched every registered end row, and audited 783 repeated header-path groups. Staging includes 3,625 WB-IN rows and 7,179 WB-UP rows; it is not served as analytics.
+- Both source hashes were checked by the pipeline integrity guard. No source workbook was modified.
+- Remaining: parse 31 other tables, verify indicator semantics/units/periods, build validated observations and reconcile them before publication.
+
+## Entry 16: Parse supplementary and repeated table grids (Phase Two M1)
+
+**Task_ID:** DATA-002.2. **Status:** Done for raw structural parsing; analytical validation and publication remain outstanding.
+
+- Added raw structural staging for the remaining 31 source tables, including repeated/supplementary finance, CMS/CAMS, PGI and PARAKH layouts. The output retains source row/column coordinates, merged header paths, raw markers, formula expressions and cached values.
+- Corrected the 20 remaining WB-IN `data_end_row` descriptors from the final source geography rows. Together with DATA-002.1, all 57 WB-IN table ends and WB-UP Tab-10 are source-verified; the parser reports no extent mismatches across all 104 tables.
+- Validated six WB-UP PGI/PARAKH district tables against the reviewed crosswalk: each covers exactly 75 unique internal district IDs. All 27 WB-IN formula cells have cached values; this does not verify their meaning.
+- Verification passed: `py -3.11 -m unittest pipeline.test_core_table_parser pipeline.test_source_integrity pipeline.test_source_loader pipeline.test_supplementary_table_parser` (13 tests), `py -3.11 pipeline\core_table_parser.py`, and `py -3.11 pipeline\parse_supplementary_tables.py`. The combined header audit records 1,093 repeated groups across all tables.
+- Staged data remains local and unpublished. Indicator semantics, units, periods, state/district precedence, valid dimensions and reconciliation remain open.
+
+## Entry 17: Preserve raw values across all table stages (Phase Two M1)
+
+**Task_ID:** DATA-002.3 and DATA-002. **Status:** Done for marker preservation and raw structural parsing; analytical validation remains outstanding.
+
+- Verified the shared cell serializer across both staging files. The five source tokens (`-`, `NA`, `na`, `Not available`, `*`) retain their original text and `source_marker` status; blank cells remain distinct; zero and negative numbers remain numeric.
+- Rebuilt both stages and checked all 104 unique table IDs, 12,746 rows, and each row's registered grid width. Full-stage scan found 1,589 marker cells, 66,091 blanks, 5,523 zeros and 2,016 negative numeric values.
+- Verification passed: all 13 source/parser unit tests; both raw table parsers; full-stage marker and grid assertions. Source-integrity checks run as part of both parsers.
+- DATA-002 is complete as a raw structural extraction parent. This does not verify semantics, units, periods, coverage, reconciliation or suitability for application publication.
+
+## Entry 18: Generate canonical district registry (Phase Two M1)
+
+**Task_ID:** DATA-003.1. **Status:** Done.
+
+- Added a deterministic generator for the 75 canonical district IDs and labels from the source-backed WB-UP Tab-1 district records. It verifies workbook provenance, checks IDs against the canonical alias rows, excludes the UP aggregate, and fails on duplicate labels or slug collisions.
+- Generated [district-registry.json](../src/data/generated/district-registry.json) with internal `dist-<slug>` IDs and source provenance; no LGD or UDISE code fields are assigned.
+- Verification passed: three focused registry tests; Tab-1 extraction/reconciliation; both source hashes before and after registry generation; exactly 75 unique labels/IDs matching the canonical alias entries.
+- This registry does not establish semantic validity of other indicators or provide external official-code joins.
+
+## Entry 19: Validate reviewed PARAKH district aliases (Phase Two M1)
+
+**Task_ID:** DATA-003.2. **Status:** Done.
+
+- Hardened crosswalk construction to require exactly 75 unique canonical IDs, six PARAKH spelling aliases with the approved DEC-010 review status, and alias targets that match the canonical district catalogue.
+- Duplicate source labels, unapproved review status, wrong canonical targets, unknown table labels, duplicate district rows and missing districts fail validation rather than being silently accepted.
+- Tests verify the six explicit mappings and reject altered review/target data. The real supplementary parser passed and verified 75 unique district IDs for PGI Tab-35 and PARAKH Tabs 41-45.
+
+## Entry 20: Record the Lalitpur Tab-15 coverage exception (Phase Two M1)
+
+**Task_ID:** DATA-003.3 and DATA-003. **Status:** Done.
+
+- Corrected the structural parser to derive district geography columns from each table's registered header path. This identifies WB-UP Tab-15 district names in column C rather than treating its repeated state column B as district geography; all district tables now require one exact district header within their dimension columns.
+- Added a source-hash-guarded coverage validator and tests. The real Tab-15 stage confirms Agra has 60 source rows and Lalitpur has 50; Lalitpur has no "Other schools" source rows.
+- Generated [tab15-lalitpur-coverage-validation.json](../data/reports/tab15-lalitpur-coverage-validation.json), recording `unsupported_source_absent`, zero source rows and zero generated observations. Updated the coverage matrix without inventing a zero-valued observation.
+- Verification passed: all 20 pipeline tests, both structural parsers and the real exception validator; both source workbook hashes remained unchanged.
+
+## Entry 21: Audit the applied indicator ID migration (Phase Two M1)
+
+**Task_ID:** DATA-004.1. **Status:** Partial; remains In Progress.
+
+- Added [validate_indicator_registry.py](../pipeline/validate_indicator_registry.py), a read-only, source-hash-guarded audit of registry binding uniqueness, full header-path IDs, path/type collisions, lineage targets and live migration idempotence. It writes [indicator-id-migration-validation.json](../data/reports/indicator-id-migration-validation.json).
+- The audit passed for 3,847 bindings, 2,142 distinct IDs and 596 migration rows. It found no ID spanning multiple normalized header paths or value types, no full-slug mismatches, no stale lineage rows, and no change on a live migration rerun. The map contains 22 original IDs with multiple final binding targets.
+- The verified long-ID snapshot is 638 distinct IDs of at least 60 characters across 1,257 bindings; length alone is not treated as a defect. No indicator references were found in the checked TypeScript/JavaScript source tree.
+- Verification passed: `py -3.11 -m unittest pipeline.test_indicator_id_migration pipeline.test_indicator_registry_audit` (10 tests) and `py -3.11 pipeline\validate_indicator_registry.py`. Both immutable workbook hashes matched before and after.
+- This establishes ID structure and lineage, not source-level semantic correctness. Available/unavailable, PTR/count/share, definitions, periods, units and remaining bindings still need review before DATA-004.1 can be marked Done.
+
+## Entry 22: Complete DATA-004.1 indicator identity validation (Phase Two M1)
+
+**Task_ID:** DATA-004.1. **Status:** Done for registered ID/type identity and migration lineage; broader binding/unit verification remains open.
+
+- Extended the read-only registry audit to check availability pairs, repeated IDs within one workbook, same-header type variants and separation of the Tab-13/Tab-14 PTR ID families.
+- The live catalogue has 108 paired `Available` / `Not available` groups with no unpaired labels, no same-workbook repeated IDs, no same-header multi-type variants and no Tab-13/Tab-14 shared IDs. The source inventory records the PTR coverage distinction.
+- Confirmed 3,847 unique bindings, 2,142 IDs, 596 binding-level lineage rows, 22 original IDs split into distinct targets, no path/type collision, no full-slug mismatch, no stale lineage and idempotent fixture/live reruns. No literal indicator-ID strings were found in the checked TypeScript/JavaScript tree.
+- Verification passed: all 32 pipeline tests, all 12 task-renderer tests, the live [registry validation report](../data/reports/indicator-id-migration-validation.json), and regenerated task views. Both workbook hashes remained unchanged.
+- DATA-004.1 is Done. DATA-004.2 and related tasks still must verify unresolved bindings, definitions, units, scales, denominators and periods before further data is published.
+
+## Entry 23: Reconcile source-aware period metadata (Phase Two M1)
+
+**Task_ID:** DATA-005. **Status:** Done for period metadata; source definitions and unit/scale checks remain open.
+
+- Added [validate_indicator_periods.py](../pipeline/validate_indicator_periods.py) and a machine-readable [period validation report](../data/reports/indicator-period-validation.json). The source-hash-guarded audit checks all 3,847 registry bindings against all 104 inventory and coverage rows, and verifies that each indicator ID has one period.
+- Read-only inspection of WB-IN Tab-40a confirmed its title and year-bearing table headers describe 2022-23 only. Its source note cites an analysis covering 2020-21 to 2022-23, but that does not make the table a multi-year series. Both workbook hashes matched before and after inspection.
+- Corrected the 11 Tab-40a registry periods, the inventory and the coverage matrix to `2022-23`; history support is now single-period. Budget Estimate remains in the relevant header paths. Resolved OQ-012 and updated the historical-period, PRD and acceptance documents.
+- Verified 486 PARAKH bindings remain labelled Assessment 2024; Tab-37 retains its 2005-06 to 2025-26 range and RE/BE qualifiers; all 7 reference-period labels reconcile. Coverage history counts are now 73 core single-period tables, 1 Tab-40a single-period table, 20 single-reference-period tables, 8 multi-year finance tables and 2 categorical PGI tables.
+- DATA-005 is Done. Unit scale, denominator and remaining source-semantic checks continue under DATA-004.2 and related tasks.
+
+## Entry 24: Generate table-level coverage support flags (Phase Two M1)
+
+**Task_ID:** DATA-006. **Status:** Done for table-level coverage metadata; binding eligibility and indicator dimensions remain unverified.
+
+- Added [build_coverage_support.py](../pipeline/build_coverage_support.py), focused tests in [test_coverage_support.py](../pipeline/test_coverage_support.py), and the generated [coverage-support.json](../data/generated/coverage-support.json).
+- The source-hash-guarded build confirms the coverage matrix and table inventory contain the same 104 workbook/sheet keys and matching source-family, period and geography metadata. It carries source hashes and the coverage catalogue hash in the output.
+- Generated 104 records: 35 tables support district observations at source grain and 69 do not. UP state-row presence remains a candidate pending binding verification; no row is declared UI-eligible from table metadata alone. History classes are explicit, filter metadata retains the exact source-family/period/grain tuple, and unlisted combinations must be rejected.
+- Six focused tests and the live generator passed; both source workbook hashes matched before and after generation. Updated the coverage matrix, dictionary, architecture, workflow, testing and project-status documentation.
+- DATA-006 is Done. Indicator-level dimensions, semantic eligibility and analytical observations remain gated on the later Phase Two binding/extraction tasks.
+
+## Entry 25: Define and validate the observation schema (Phase Two M1)
+
+**Task_ID:** DATA-007.1. **Status:** Done for the data contract; full observation extraction remains planned.
+
+- Added the Draft-07 [observation schema](../data/schemas/observation.schema.json) and direct Ajv development dependency. The contract requires indicator ID, state/district geography, source period, nullable estimate qualifier, dimensions, value/status, unit/unit status and cell-level binding provenance.
+- The evidence-safe `value_status` values are `observed` (numeric), `unresolved_marker` (raw marker string or blank/null) and `categorical_grade` (string). No unsupported missingness meaning is inferred; PGI grades remain categorical strings.
+- Added a source-backed [validator](../pipeline/validate_observation_schema.py), Ajv ES-module runner, and focused tests. The live audit validates 100 observations of each registry value type (500 total) from hash-verified staging, and writes [observation-schema-validation.json](../data/reports/observation-schema-validation.json). Samples are validation-only and are not written as production observations.
+- Both workbook hashes matched before and after the audit. Two focused schema tests passed; the report records the schema and source hashes.
+- DATA-007.1 is Done. Semantic correctness, binding eligibility, unit scales and complete analytical extraction remain open under their owning tasks.
+
+## Entry 26: Partition the verified Tab-1 payload (Phase Two M1)
+
+**Task_ID:** DATA-007.2. **Status:** In Progress; the current verified school-profile 2025-26 pair is implemented, but the all-domain/all-period acceptance criterion remains open.
+
+- Added [build_tab1_partitions.py](../pipeline/build_tab1_partitions.py) to split the reconciled WB-UP Tab-1 data by domain (`school-profile`), grain (`state` and `district`) and source period (`2025-26`). The source guard verifies both immutable workbook hashes, and the builder confirms the district set against the canonical 75-district registry.
+- Generated [state](../src/data/generated/partitions/school-profile/state/2025-26.json) and [district](../src/data/generated/partitions/school-profile/district/2025-26.json) payloads. Only the verified Uttar Pradesh state row and 75 canonical UP district rows are included; no India or other-state observations are copied.
+- Migrated [tab1.ts](../src/lib/tab1.ts), used by both current routes, to consume the two partitions. Five regression tests verify source provenance, state/district separation, canonical roster matching and exact value preservation.
+- DATA-007.2 remains In Progress: only one domain-period pair has verified analytical output. Other domains and periods are not represented by invented zero/empty partitions; finish them only after their source data is verified.
+
+## Entry 27: Verify source units and record binding omissions (Phase Two M1)
+
+**Task_ID:** DATA-004.2. **Status:** In Progress; the original unit-scale audit is complete, but 194 bindings remain blocked or unresolved.
+
+- Added [validate_indicator_units.py](../pipeline/validate_indicator_units.py) and a source-backed integration test. The audit checks source hashes, unit scales, percentage denominators, Tab-4–6 digital infrastructure values, cross-workbook aggregates and district count sums; it writes [indicator-unit-validation.json](../data/reports/indicator-unit-validation.json).
+- The 293 original unit flags now have outcomes: 27 were corrected to counts, 38 percentage units were verified and 228 currency bindings were verified. The unit/scale question OQ-010 is resolved.
+- Source checks verified 111 Tab-40a per-child denominator calculations, 456 Tab-33 rate values, 4,068 Tab-4–6 proportion cells and 678 digital-infrastructure rate cells. WB-UP district sums match the UP aggregate for 72 count columns.
+- Explicit omissions remain: 96 duplicate-header bindings, 72 Tab-4–6 proportion header/value conflicts, 24 WB-IN/WB-UP aggregate conflicts and two Tab-40a percentage denominators. These 194 bindings remain blocked or unresolved; no values were relabelled, substituted or coerced.
+- Updated the registry, data-validation and indicator-classification documents, risk/open-question registers, processing documentation, integration-test plan and project status. DATA-004.2 remains In Progress; no task was marked Done.
+- Verification passed: `py -3.11 -m unittest pipeline.test_indicator_unit_validation pipeline.test_indicator_id_migration pipeline.test_indicator_registry_audit` (17 tests), `py -3.11 pipeline\migrate_indicator_ids.py`, and `py -3.11 pipeline\validate_indicator_units.py`. Both immutable workbook hashes match the recorded values.
+
+## Entry 28: Resolve duplicate header paths and reconcile audit records (Phase Two M1)
+
+**Task_ID:** DATA-004.2. **Status:** In Progress; all duplicate header paths are resolved, while 98 source mapping and denominator blocks remain.
+
+- Used workbook header structure to resolve all 96 duplicate paths: Tab-46/47 category subheaders and Tab-39/40 year/estimate context. Corrected Tab-46/47 inventory header and body extents; no source values were relabelled or substituted.
+- The source-guarded registry now has 3,847 bindings, 2,142 IDs and 630 lineage rows with no duplicate header paths. The unit audit retains explicit blocks for 72 header/value conflicts, 24 cross-workbook aggregate conflicts and two unresolved Tab-40a denominators.
+- Reconciled current counts in the architecture, validation, status, deployment and task records; regenerated all 32 rendered task views. Updated the unit-scale question to distinguish the resolved unit audit from the remaining mapping and denominator blocks.
+- Verification passed: 27 focused parser/migration/registry/unit tests; core and supplementary parsing of 73 and 31 tables; registry audit (including unchanged source workbooks); unit validation (293 original flags audited, 98 explicit blocks); and `py -3.11 tasks\render_tasks.py --check`.
+- DATA-004.2 remains In Progress. Do not publish the 98 blocked bindings; broader Phase Two extraction, pages, maps, comparisons and exports remain incomplete.
+
+## Entry 29: Verify the Next.js foundation (Phase Two M2)
+
+**Task_ID:** FOUND-001.1. **Status:** Done.
+
+- Verified the strict TypeScript Next.js foundation: `npx tsc --noEmit`, `npm run lint` and `npm run build` passed.
+- Started the development server and confirmed `/` returned HTTP 200. Started the production server and confirmed `/` and `/districts` returned HTTP 200; both temporary servers were stopped.
+- Updated the frontend architecture and TRD to distinguish the implemented Next.js/React/TypeScript/Tailwind slice from unconfigured shadcn/ui, Lucide, Recharts and unfinished routes.
+
+## Entry 30: Configure Tailwind and shadcn base UI (Phase Two M2)
+
+**Task_ID:** FOUND-001.2. **Status:** Done.
+
+- Initialized the shadcn base-nova configuration, CSS theme variables and generated Button component using the project’s existing Tailwind CSS v4/Turbopack setup.
+- Rendered the generated Button as the `/districts` navigation link on the overview. Kept the shadcn CLI out of runtime dependencies; the component’s required runtime packages remain declared.
+- Verified `npm run build`, `npm run lint`, `npx tsc --noEmit`, and the generated link in production HTML (HTTP 200). The unrelated shadcn CSS import was omitted because it could not be resolved by the project’s Turbopack build; the generated component works without it.
+
+## Entry 31: Add the pinned charting foundation (Phase Two M2)
+
+**Task_ID:** FOUND-001.3. **Status:** Done.
+
+- Pinned `lucide-react` 1.87.0 and `recharts` 3.11.3 in the manifest and lockfile.
+- Added a Recharts school-level bar chart using the verified Tab-1 state counts. The page labels its source/period and keeps the exact counts and shares in the adjacent table; chart animation is disabled.
+- Wrapped the chart in a stable Suspense fallback because Next.js 16 rejects Recharts' unstable render-time values during prerender. The production build, lint and strict type-check pass.
+
+## Entry 32: Implement and verify light-theme color tokens (Phase Two M2)
+
+**Task_ID:** UI-001.1. **Status:** Done.
+
+- Added semantic light-theme color tokens and applied them across the current shell, overview, districts table, button and chart. Kept chart values available through the adjacent table and retained non-color labels for supported content.
+- Added an automated contrast validator and focused tests. The generated report checks 36 configured text, action, focus, control, status and chart pairs; all pass. Updated the focus color to `#D26900` after the proposed value failed the 3:1 navy-background check.
+- Updated the palette/design-system documentation, project status and task notes. Map-ramp contrast and components not yet implemented remain unverified.
+- Verified `npm run build`, `npm run lint`, `npx tsc --noEmit`, three focused contrast tests and `py -3.11 pipeline\validate_color_contrast.py` (36 pairs, zero failures). Regenerated all 32 task views.
+
+## Entry 33: Implement typography, spacing, surfaces and focus tokens (Phase Two M2)
+
+**Task_ID:** UI-001.2. **Status:** Done.
+
+- Added Tailwind theme tokens for the documented type scale, page gutter/section spacing, panel/control radii and a restrained level-1 clay surface. Applied semantic typography and spacing on current routes, tabular numerals in data tables, and tokenized the generated Button radius.
+- Styled only the overview coverage callout as a blue-tinted, bordered panel; added a forced-colors fallback that removes its shadow and tint. Broader layout, reduced-motion and browser visual checks remain open.
+- Expanded contrast verification to include focus-ring contrast against both surface tints. All 38 configured pairs pass, including the 3:1 focus threshold on canvas, white, blue tint, teal tint and navy.
+- Verified `npm run build`, `npm run lint`, `npx tsc --noEmit`, three focused contrast tests and `py -3.11 pipeline\validate_color_contrast.py` (38 pairs, zero failures).
+
+## Entry 34: Add reduced-motion overrides (Phase Two M2)
+
+**Task_ID:** UI-001.3. **Status:** In Review.
+
+- Added reduced-motion duration tokens and a `prefers-reduced-motion` override that disables CSS animations, transition timing and smooth scrolling. Removed the generated Button's active-state translate so it cannot produce a movement effect.
+- Updated the design/component guidance and project status. The code builds, but acceptance requires a browser check with reduced motion enabled; no browser automation dependency or connected browser tool is available in this workspace, so the task remains In Review.
+
+## Entry 35: Trace the staged map candidate provenance (Phase Two M3)
+
+**Task_ID:** MAP-001.1. **Status:** In Progress.
+
+- Verified the staged candidate's SHA-256 matches the geometry in the owner-selected NFHS repository commit `1c3eaf96acfdf02da6e1c5e9215953ddf2b96d0a`; that commit includes its third-party notice.
+- GitHub history traces the upstream GeoJSON and MIT licence to commit `7b003e3e8c35491fadf71ced7f168f18a7423bf3` (2022-02-21). The upstream licence at that revision says 2022; the NFHS derivative notice says 2021. The upstream README gives only a general 2019-vintage caveat, not a file-specific vintage.
+- Updated boundary, map architecture, risk, question, source catalogue and project-status documents. Kept the geometry unserved: the notice discrepancy, exact boundary vintage, CRS/topology and Faizabad/Ayodhya crosswalk remain unresolved.
+
+## Entry 36: Reconcile the approved comparison limit (Phase Two M6)
+
+**Task_ID:** COMP-001. **Status:** Done.
+
+- Reconciled the owner-approved maximum of four selected districts plus optional UP reference (DEC-021) across the PRD, Phase Two plan, acceptance criteria, comparison module and the dependent picker task.
+- Marked the decision task Done only; the comparison picker, responsive retention, engine and tests remain unimplemented.
+
+## Entry 37: Expanded source-safe local dashboard and acceptance evidence
+
+**Task_IDs:** DATA-004.1, DATA-004.2, DATA-007.2, DATA-007.3, DATA-008.1, DATA-008.2, DATA-009; FOUND-002, FOUND-003, FOUND-004; UI-001.3, UI-002, UI-003, UI-004; LAYOUT-001, LAYOUT-002; HOME-001 to HOME-004; STATE-001 to STATE-003; DIST-001 to DIST-006; SCHOOL-001, INFRA-001, DIGITAL-001, TEACH-001, ENROL-001, INCL-001, PROG-001, PGI-001, PARAKH-001, FIN-001; FILTER-001, FILTER-002; COMP-002, COMP-003; EXPORT-001 to EXPORT-006; DOC-008, DOC-010; TEST-001 to TEST-009; TASK-002.
+
+**Status:** Implemented and tested local preview; full Phase Two acceptance remains open. See individual canonical statuses and [current status and verification policy](PROJECT_STATUS.md).
+
+- Corrected source-title percentage typing and population unit metadata with migration lineage; registry now has 3,847 bindings, 2,142 IDs and 1,898 lineage rows. Related module references follow only unambiguous original-to-final mappings. Official NCERT report evidence certifies average performance percentages, not proficiency thresholds.
+- Added a source-guarded publisher: 124,755 UP-only observations, full observation-schema/coverage/provenance checks, 104 hashed table partitions, dictionary/highlights, exact comparable cross-workbook checks, ten Tab-1 additive checks and 28 PGI distribution checks. Two extractions must be byte-identical before manifest promotion. Both workbook hashes remain unchanged.
+- Withheld 274 bindings: original 98 source conflicts/denominators, 72 Tab-45 proficiency-distribution bindings and 104 Tab-45a/45c formula-table bindings. Inferred units, source blanks and original Excel numeric precision remain explicit.
+- Implemented responsive navigation, ten source-series analytics routes, state and 75 district factsheets, matching UP references, categorical PGI history/distributions, four-district comparison plus optional UP, reports and methodology. Unknown entities show not-found; invalid filters are explained and canonical URLs replace invalid state.
+- Added keyboard-operated tabs/dialog/tooltips, sortable semantic observation tables, source precision help, no-data/omission states and browser-side PDF/CSV/dictionary downloads. PDF errors are logged and announced; no print-dialog fallback exists. CSV formula-like text is neutralised without changing numeric negatives.
+- Added unit/browser tooling and actual PDF inspection. The data suite has 70 tests, Vitest has 16 tests, and scoped browser acceptance covers all district/topic routes, interactions, real downloads, six widths, axe and keyboard behavior. Exact outcomes and PDF measurements are recorded in the linked report.
+- Fixed responsive grid min-width overflow, source-help accessible naming/tooltip semantics and fixed PDF page numbering found by the browser tests. Made the contrast regression independent of CSS hex-letter casing.
+- Reconciled README/status, modules, architecture, questions/risks, testing records and the canonical task views. DEC-022 records implementation choices and retained acceptance gates.
+- The candidate map is still withheld: notice/vintage approval, topology/CRS and the Faizabad/Ayodhya crosswalk are unresolved. Full data semantics, bespoke visualization/content depth, exhaustive component/manual/cross-browser acceptance and public deployment are not falsely marked complete.
+
+## Entry 38: Indicator-first interface and fuller source-backed factsheets
+
+**Task_IDs:** FOUND-004, UI-002, UI-003.2, FILTER-001.3, FILTER-001.4, FILTER-002, STATE-003, DIST-002, DIST-003, DIST-004, DIST-006, MAP-001.1 to MAP-001.6, DATA-004.2, DATA-011, TEST-005 to TEST-008, DOC-008, DOC-010, TASK-002.
+
+**Status:** Implemented local changes; owner manual UI review and external source/map approvals remain open. No automated test suite or deployment was run.
+
+- Replaced visible table codes and header `>` paths with plain-language indicator and breakdown labels. Added separate observed-category controls, concise actions, relevant Lucide navigation/filter/chart icons and expandable provenance.
+- Replaced magnitude-only collapsed bars with signed-axis Recharts views; added matching single-location historical line charts with missing-value gaps and table equivalents. PGI grades remain text.
+- Factsheets now show school-level counts, categorical PGI history strips, matching UP references and expandable topic tables containing every published observation for that area. Exports include that same full published set, preserving source-specific categories/periods and unavailable values.
+- Removed the browser suite, Playwright configuration/runner and Playwright/axe/pdfjs dev dependencies at the owner's request. Existing data and selector/export-safety suites remain for later use.
+- Added immutable boundary diagnostics: 75 valid geometries, 79 structurally valid rings, no positive-area overlaps, no missing/duplicate canonical IDs after a proposed Faizabad/Ayodhya name crosswalk. Both workbook and candidate hashes remain unchanged.
+- Implemented native SVG map paths/search/legend/focus/district links/list fallback behind explicit false approval flags. No geometry is served until notice/vintage/CRS/crosswalk/renderer decisions are recorded. No production map bundle measurement or manual map acceptance is claimed.
+- Retained all 274 withheld bindings and 1,780 header-inferred unit classifications rather than fabricating source definitions. [Source-definition status](../data/reports/source-definition-status.json) records the exact outstanding groups.
+- `npm run typecheck` passed and the existing `npm run dev` endpoint responded HTTP 200. No UI test run, production build or deployment was performed for this redesign. Updated directly related documentation, DEC-023 and canonical task notes; no pending acceptance task was falsely marked Done.
+
+## Entry 39: Phase Three UI discussion setup (2026-12-04)
+
+**Task_ID:** DOC-006.
+
+**Status:** Discussion workflow and baseline recorded; UI decisions and final implementation plan remain pending.
+
+- Created [current status and verification policy](PROJECT_STATUS.md) at the owner's request to retain UI issues, three-option recommendations, explicit owner decisions and exact implementation-file references.
+- Recorded canonical leaf counts and the discrepancy between DEC-024/local map approval flags and older map status records, without changing acceptance statuses.
+- The eventual plan will contain explicit tasks/subtasks for a non-thinking model and exclude UI testing tasks. Owner manual review remains separate.
+- No application code, dependency manifests, source workbooks or task-register statuses were changed.
+
+## Entry 40: Record Home consolidation and page-removal requirements (2026-12-04)
+
+**Task_ID:** DOC-006.
+
+**Status:** Requirements captured; Home layout selection and implementation remain pending.
+
+- Added the owner's requested Home consolidation, standalone About the data/Methodology removal and Downloads-page removal to [current status and verification policy](PROJECT_STATUS.md).
+- Recorded three Home layout options, verified affected source files, shared-export preservation and dependent source/attribution-link migration.
+- No UI code or task statuses changed; no UI testing tasks were added.
+
+## Entry 41: Record indicator entry points, source disclosure and cleanup scope (2026-12-04)
+
+**Task_ID:** DOC-006.
+
+**Status:** Requirements and three presentation options recorded; implementation and option selection remain pending.
+
+- Added first-section Home indicator buttons, removal of indicator menu links, button/page-heading icons and Home data-source disclosure to [current status and verification policy](PROJECT_STATUS.md).
+- Specified dependency-aware code cleanup, current memory-bank reconciliation, explicit file deletion lists and targeted removal of unnecessary empty folders. Shared exports, immutable sources, source evidence and historical records remain protected.
+- Linked the discussion notes from the memory-bank index. No application code, workbook, dependency or task-status changes were made, and no UI tests were added or run.
+
+## Entry 42: Record source labels and shared card/control presentation (2026-12-04)
+
+**Task_ID:** DOC-006.
+
+**Status:** Requirements captured; colour selection and implementation remain pending.
+
+- Added human-readable UI Source columns, top-right source-period pills, button-styled action links and coloured fills for all cards to [current status and verification policy](PROJECT_STATUS.md).
+- Recorded three fill options and exact source references, with preservation of export provenance, truthful source-specific/multiple periods, semantic navigation links and readable status-independent colours.
+- No application files, source data or task statuses changed. No UI testing tasks were added.
+
+## Entry 43: Repair development prerender diagnostics and verify engineering gates (2026-12-04)
+
+**Task_IDs:** TEST-002, DATA-007.2, DIST-001, DOC-006.
+
+**Status:** Scoped repair implemented and verified; complete UI/project acceptance remains open.
+
+- Traced the reported `Date.now()` violation to `graceful-fs` queue timing invoked through binary file-close hooks, rather than a dashboard timestamp. Explicit UTF-8 reads in dashboard/map loaders avoid the hook and preserve hash validation, data contracts and static rendering.
+- Moved the district route's params-dependent content below Suspense after development diagnostics exposed the related partial-prefetch URL-data issue. Preserved all static district params and unknown-ID validation.
+- Added nine non-UI loader regressions for clock-free reads and tamper rejection; all pass. Final lint, TypeScript, changed-file formatting and the production build pass with 97 generated entries.
+- An earlier concurrent build timed out during district prerendering; the final isolated build passed. Its existing prebuild verified 124,755 observations, 104 partitions, two byte-identical extractions and 274 explicit omissions.
+- Restarted the loopback preview and requested all seven affected route families; every request returned HTTP 200 and fresh development logs contained zero ERROR entries. This is engineering diagnostics, not UI acceptance.
+- [current status and verification policy](PROJECT_STATUS.md) records the scope and current preview. Reconciled directly related current status/README map wording with DEC-024; no public rights, source definitions or manual acceptance are inferred.
+
+## Entry 44: Publish the owner-review Phase Three implementation plan (2026-12-04)
+
+**Task_ID:** DOC-006.
+
+**Status:** Planning deliverable complete; UI execution remains pending.
+
+- Created [current status and verification policy](PROJECT_STATUS.md) with ordered packages/subtasks, exact file/symbol references, existing Task_ID mappings, dependencies, completion conditions and explicit keep/move/delete instructions.
+- Included the latest direction to move navigation from the sidebar to the top bar, alongside unified Home, first-section indicator buttons, source labels, period pills, icon/button treatments, card fills and memory-bank/empty-folder cleanup.
+- Unselected layout/colour alternatives are identified as working defaults for owner review, not falsely recorded as selected options.
+- Included the latest direction to move navigation from the sidebar to the top bar, alongside unified Home, first-section indicator buttons, source labels, period pills, icon/button treatments, card fills and memory-bank/empty-folder cleanup.
+- Unselected layout/colour alternatives are identified as working defaults for owner review, not falsely recorded as selected options.
+- The plan excludes UI testing tasks, browser automation and deployment. Shared exporters, data provenance, source files and historical evidence are protected. No canonical task status was changed.
+
+## Entry 45: Execute Phase Three changes and reconcile current-state documentation (2026-12-04)
+
+**Task_IDs:** TEST-002, DATA-007.2, DIST-001, UI-001.1, UI-002.1, UI-003.1, LAYOUT-001.1, LAYOUT-001.2, LAYOUT-002, HOME-001, HOME-002, HOME-003, STATE-001.1, STATE-001.2, DOC-008, DOC-010, DOC-006, UI-002.3, DIST-002, STATE-002, UI-003.2, DIST-004, TASK-001, TASK-002.
+
+**Status:** Implementation complete locally; owner manual review pending. No UI testing was run, per the plan.
+
+- Merged Overview, District and State factsheet into one tabbed Home at `/` (`?view=overview|districts|state`, invalid values show a notice). Methodology content moved to contextual data notes on Home.
+- Moved navigation from the sidebar to the top bar (Home, Comparison), with a mobile dialog.
+- Removed the `/methodology`, `/districts`, `/state-factsheet`, `/state-overview` and `/reports` pages and their empty folders. Added temporary (307) redirects in `next.config.ts`. Removed the unused starter SVGs.
+- Added a shared topic icon map, icons on headings and the first-section indicator buttons, period pills, soft tone fills, and public source labels (`sourceLabel()` in `src/lib/catalogue.ts`; raw family string is kept for unmapped values).
+- Fixed the development prerender `Date.now()` diagnostic by reading generated JSON/GeoJSON as explicit UTF-8, and by reading district params below Suspense.
+- Gates: Prettier on edited files, `npm run lint`, `npm run typecheck`, `npx vitest run tests\dashboard-data.test.ts` (9/9), `npm run build` (prebuild validated 124,755 observations, 104 partitions, 274 omissions; 92 static pages), and a stale-link grep in `src` (no references remain).
+- Documentation reconciled: routing architecture, TRD route table, navigation design, PROJECT_STATUS and README now describe the Phase Three structure. Historical entries above are unchanged.
+- Layout defaults (tabs, icon grid, tone fills, pill position) are working defaults for owner review, not owner-selected options.
+
+## Entry 46: Simplify the static dashboard and consolidate phase records (2026-12-04)
+
+**Task_IDs:** HOME-001, HOME-002, HOME-003, STATE-001.2, STATE-002, DIST-002, DIST-004, UI-002.1, UI-003.1, DOC-005, DOC-006, DOC-008, DOC-010, TASK-001, TASK-002, FOUND-002.2, TEST-002.
+
+**Status:** Requested implementation and engineering checks complete; owner manual UI review and inherited data/map/export acceptance remain open. DEC-026 supersedes the earlier disclosure layout.
+
+- Audited the Phase Three plan against the application and consolidated completed/pending work in [PROJECT_STATUS](./PROJECT_STATUS.md). Removed all three phase plans and supplementary discussion notes after retaining their decisions and remaining gates.
+- Added a separate Data Sources card above Explore indicators with seven source-family/year pills derived from existing dictionary metadata. Replaced the overview chart/table with two graph cards using the verified all-management and state-government Tab-1 counts. They stack below 768 px; no values or years were invented.
+- Removed the duplicate district-search panel, Home technical source/boundary/dataset-identity/indicator-definition sections, availability/omission/source-coverage disclosures, card Source/definition actions and duplicate disclaimer section. Removed the unused components/helper/styles and obsolete anchors. District map dropdowns/value links, 75 factsheets, analytics, comparison and shared exports remain.
+- Moved factsheet/analytics/comparison downloads and factsheet explore actions inline with headings, with wrapping. Styled the footer with a navy theme fill and centered disclaimer/attribution.
+- Preserved dictionary/registry metadata, withheld-binding rules, raw markers, inferred-unit labels, source periods and export omission reasons. Map limitations remain beside the map and both licence texts are copied unchanged into the [public notice asset](../public/boundary-notices.txt).
+- Removed the application test suite, Vitest dependency/configuration, browser test-results directory, historical UI/preparation reports and Memory Bank Testing folder. Updated the lockfile and format command; pipeline/task integrity checks and their regressions remain. Retired the corresponding app-test deliverable in the existing task ID rather than inventing completion of manual UI acceptance.
+- Reconciled documentation links, requirements/design overrides and the canonical task register, then regenerated all 32 task views. Existing source/manual acceptance statuses were not promoted.
+- Verification passed: `npm run lint` (no warnings/errors), `npm run typecheck`, `npm run format:check`, `npm run build` (92 generated entries), and `py -3.11 tasks\render_tasks.py --check`. Prebuild verified 124,755 observations across 104 partitions, two byte-identical extractions and 274 explicit omissions; the dataset remains partial.
+- Read-only checks of production HTML verified source-card ordering, seven source/year pills, both management chart cards, no overview table, requested section removals and no obsolete anchors. Filesystem/lockfile checks verified retired files and Vitest removal; both public licence notices match their originals. These are structural checks, not browser/manual UI acceptance.
+- No browser automation, dependency upgrades, deployment or source-workbook edits were performed. Lockfile synchronization emitted existing ESLint-plugin peer-range warnings; lint and the build nevertheless passed.
+
+## Entry 47: Apply the owner's compact UI review changes
+
+**Task_IDs:** HOME-001, HOME-002, HOME-003, STATE-001.2, STATE-002, UI-002.1, UI-003.1, UI-003.2, LAYOUT-002, DOC-006.
+
+**Status:** Requested presentation changes implemented locally under DEC-027; owner manual UI acceptance and inherited source/map/export/release gates remain open.
+
+- Removed the preview badge, Home introduction and Home breadcrumbs. Non-Home pages now show a Back-to-Home action and pill navigation. Source/year pills are compact, colourful and placed beneath the hero heading, retaining dictionary-derived periods.
+- Filled controls with the theme colour and white text, retaining distinct selected-tab styling. Explore indicators includes "click to open". Removed repeated card source/inferred-unit notes and separate Number labels; non-count KPI units, including `%`, sit beside values. Canonical statuses, raw markers, source periods and complete exports are unchanged.
+- Removed graph gridlines and repeated subtitles. School and analytics bars use the shared six-colour palette and numeric labels; signed analytics axes, missing-value explanations and history gaps remain.
+- Expanded the district SVG to fill its card without the old width/height cap. Removed map indicator/district selectors, legend, value list, district count and explanatory paragraph. All 75 canonical map links, accessible labels and focus/hover values remain. Unchanged licence notices are linked in the footer; canonical boundary documentation/approval records retain limitations.
+- Embedded state highlights use six columns from 1200 px, three from 768 px, two from 480 px and one below, with responsive text and in-flow wrapping period pills. Removed only the embedded standalone school-level and PGI summary panels; district school/PGI content, published topic tables and full exports remain.
+- Updated current status, requirements/acceptance overlays, related design/map documentation and four existing task descriptions/criteria; regenerated all 32 task views. No task acceptance statuses were promoted.
+- Engineering gates passed: lint, type checking, formatting, production build (92 generated entries), task renderer consistency and all 12 task-renderer regressions. Build precheck verified 124,755 observations across 104 partitions and two byte-identical extractions, with 274 explicit omissions.
+- Read-only production HTML checks verified seven hero source pills, requested removals, ten topic links, two graph containers, all 75 canonical map destinations, compact state cards with inline percentages, retained district school/PGI content and footer licence notices. These structural checks are not rendered-chart, responsive, keyboard or manual UI acceptance.
+- The final build automatically retried several district prerenders after the 60-second threshold, then successfully generated all 92 entries. No timeout settings or unrelated rendering/data behavior were changed.
+- No dependencies, workbook/generated-data edits, browser automation, deployment or unrelated processes were involved.
+
+## Entry 48: Apply the additional card, indicator-dialog and analytics UI review
+
+**Task_IDs:** HOME-001, UI-002.2, UI-002.3, UI-003.1, UI-003.2, STATE-002, DIST-002, FILTER-001.3, FILTER-001.4, FILTER-002, EXPORT-005, EXPORT-006, LAYOUT-002, DOC-006.
+
+**Status:** Requested implementation and engineering validation complete under DEC-028. Owner manual UI/keyboard/responsive review and inherited source/map/export/release acceptance remain open.
+
+- Kept UDISE+ 2025-26 first in the hero source pills and added State/District/both availability from integrity-checked dictionary bindings and published table counts. No availability or period was inferred from source names.
+- Aligned card headings/icons and period pills in wrapping rows across overview, map, factsheets, analytics charts, history and comparison. Factsheet highlights now use one/two/four columns at base/480/1200 px. Numeric chart Y-axis labels are hidden; category labels and bar values are bold. Existing colourful bars, signed analytics axes and history gaps remain.
+- Replaced expandable topic sections with one/two/three-column topic cards at base/768/1200 px. Used-source pills accompany Explore Indicators buttons opening installed Base UI modal dialogs with full topic/source tables, labelled close controls and viewport-constrained scrolling. Dialog keyboard/focus behavior still requires owner review.
+- Combined non-Home breadcrumb context into one Uttar Pradesh-to-current-page arrow pill beside Back-to-Home. Home breadcrumbs remain absent.
+- Replaced analytics Indicator/Breakdown/category-tuple controls with Category, geographic State/District Report Type, source-specific Report Year and District-only Select District. Dependent options use actual published observations. Category keeps workbook provenance distinct; WB-IN data is never offered as district data. Existing valid indicator/dimension links show all breakdowns; linked indicator periods are retained unless a year is explicitly selected.
+- Tables and three-column desktop chart grids now include all published breakdowns and observed dimension tuples for the selected table/year/geography. Counts omit Number labels; percentage values carry `%`, other non-count units remain, and missing markers are explicit. Location cells are plain text; compact sorting remains. Only District reports have a final Actions column with Open Factsheet links. The analytics map retains an explicitly titled single source breakdown rather than overwriting district values with multiple measures.
+- Removed the analytics heading/export panel, retaining only standalone Download PDF and Download CSV controls. Removed dictionary download actions and the dictionary CSV helper globally. The internal dictionary, registry, raw values/markers, source hashes, inferred-unit metadata, withholding rules, disclaimer and export omission reasons remain. Analytics exports match all filtered observations; factsheet and comparison data scope is unchanged.
+- Updated current status, requirement/acceptance overlays, related design/module/export documentation and six existing task records; regenerated all 32 task views. No task acceptance statuses were promoted.
+- Passed lint, type checking, source formatting, production build (92 generated entries), task-renderer consistency and all 12 renderer regressions. Build precheck verified 124,755 observations across 104 partitions and two byte-identical extractions, with 274 explicit omissions.
+- Read-only result-shape/static-markup assertions verified 18 State school-profile observations, 1,350 all-district observations across 18 charts, 18 single-district observations, matching export row counts, all published Lalitpur enrolment categories without inventing its absent block, legacy 2022-23 PGI links, invalid URL feedback, PARAKH/finance periods, inline units/raw markers, plain locations, District-only actions and source-pill order/availability.
+- Production HTTP checks returned 200 for Home, Lucknow, State/all-district analytics, historical PGI and invalid-filter routes. Structural checks verified dialog triggers, revised grid classes/filters, conditional district selection, retained district school content, all 75 Home map links and removed dictionary controls. These checks do not certify rendered charts, modal keyboard operation or responsive/manual UI acceptance.
+- The build retried district prerenders after the existing 60-second threshold, then successfully generated all 92 entries. No timeout settings were changed.
+- Stopped only the temporary production-verification server; the existing localhost service was left untouched. No dependencies, source workbooks, generated data, browser automation or deployment were changed.
+
+## Entry 49: Group analytics breakdowns into columns and simplify indicator controls
+
+**Tasks:** UI-003.1, UI-003.2, STATE-002, DIST-002, FILTER-001.3, FILTER-001.4, FILTER-002, EXPORT-005, EXPORT-006, DOC-006.
+
+**Status:** Requested implementation and engineering validation complete under DEC-029. Existing task acceptance statuses remain unchanged; owner manual UI/keyboard/responsive review and inherited source/map/export/release gates remain open.
+
+- Removed Explore indicator links from every state/district highlight card. Topic-card Explore Indicators dialogs and their navigation remain.
+- Analytics now opens Table by default. Table/Chart and PDF/CSV share a wrapping toolbar. The active view is theme-filled and bold; inactive tabs are outlined. Comparison retains its Chart default.
+- Renamed Category to Indicators and removed duplicate sheet choices and workbook suffixes. State prefers an eligible WB-IN source and District WB-UP; explicit valid source-table links retain their source. Report-type changes prefer the corresponding source for the same indicator. Dependent year/district options, legacy indicator periods and invalid-URL feedback remain.
+- Pivoted published breakdowns into source-ordered columns with hierarchical shared headers. Rows preserve distinct location, period, observed dimension tuple and estimate qualifier. Removed the Categories column, rounding caption and source checkbox. Every value shows source/status/workbook/sheet/cell/unit metadata by default; missing intersections explicitly say not reported. Location sorting and District-only factsheet actions remain.
+- Shared layout helpers group sibling breakdown charts only within the same source, parent header, unit, value type, period and observed dimensions. Category labels distinguish breakdowns and locations, with additional height for long labels. Signed numeric axes, categorical labels, same-definition histories and explicit missing markers remain.
+- Analytics PDF charts use the same compatible groups rather than passing mixed-unit rows to a single chart. Multi-breakdown PDF labels identify both geography and breakdown where needed. CSV remains long-form at original precision; source values, omitted bindings, disclaimer and provenance are unchanged.
+- Updated current status, decision, requirements/acceptance overlays, component guidelines, filter/export docs and the Memory Bank index. No canonical task-register statuses were promoted; all 32 generated task views remain current.
+- Final validation passed: lint, type checking, source formatting, production build with 92 generated entries, and task-renderer consistency. The source-guarded build verified 124,755 observations across 104 partitions and two byte-identical extractions, retaining 274 explicit omissions.
+- Read-only data/result-shape checks verified unique pivot cells and homogeneous chart groups for all 124,755 observations. Static markup checks verified Tab-8's 27 values in one row with grouped headers and six charts; deduplicated indicator choices; default Table/inline actions; removed caption/checkbox/Categories; visible source details; 1,350 all-district Tab-1 values across four charts and 75 factsheet action rows; legacy PGI periods, invalid filters, raw markers and highlight cleanup.
+- Generated real PDFs for WB-IN-T8 (27 export rows, six chart groups, 21,702 bytes) and Lucknow WB-UP-T1 (18 rows, four chart groups, 15,663 bytes). CSV outputs retained indicator IDs and the disclaimer. These checks do not certify rendered chart layout, responsive behavior, keyboard operation or exhaustive PDF fidelity.
+- No dependencies, source workbooks, generated datasets, services or deployment settings were changed. No browser automation was run.
+
+## Entry 50: Apply final chart, map, factsheet and table cleanup
+
+**Task_IDs:** HOME-002, HOME-003, STATE-002, DIST-002, UI-003.1, UI-003.2, EXPORT-005, EXPORT-006, DOC-006.
+
+**Status:** Requested implementation and engineering validation complete under DEC-030. The tasks remain In Review for owner manual UI, clipboard, keyboard and responsive acceptance; inherited source/map/export/release gates remain open.
+
+- Removed the Home district-map heading and period pill, while retaining the full illustrative map and 75 keyboard-focusable district links.
+- Removed factsheet summary cards and the “All available indicators” heading. Removed indicator value counts and repeated table observation/source/cell/unit annotations while retaining inline units, estimate qualifiers and raw missing markers.
+- Added icon-only PNG-copy controls after chart-card year pills, for overview, analytics, history and comparison chart cards. Copy rendering uses an off-screen full-card clone, removes copy controls, adds the exact disclaimer/attribution and reports clipboard success or browser/rendering failure.
+- Used light-blue All schools surfaces/bars and light-green State Government Schools surfaces/bars; chart-grid titles omit Uttar Pradesh, hide X-axis labels and use the exact State Government Schools heading. Unrelated chart series retain existing palette grouping.
+- Replaced standalone Data notes panels with a conditional information-dialog control immediately before Download PDF. Topics with no notes show no icon.
+- Updated DEC-030 and directly related project status, PRD, acceptance, component/export documentation and README text.
+- Engineering validation passed: lint, strict TypeScript, Prettier, task-renderer consistency and production build. The build regenerated all 92 entries and passed the prebuild source-integrity check for 124,755 observations, 104 partitions and 274 explicit omissions.
+- Targeted static assertions passed for 180 topic chart groups, default Table behavior, cleaned tables, factsheets, overview cards, 75 map links and conditional notes. Targeted clipboard assertions passed for PNG clipboard write, complete-card clone, legal footer, cleanup and explicit unsupported-access failure.
+
+## Entry 51: Relocate Excel sources and compact indicator/dialog tables
+
+**Task_IDs:** DATA-001.1, DATA-001.2, UI-003.1, UI-003.2, HOME-001, STATE-002, DIST-002, DOC-006.
+
+**Status:** Requested implementation and engineering validation complete under DEC-031. Existing owner manual UI and inherited source/map/export/release acceptance gates remain open; task statuses are unchanged.
+
+- Moved both root Excel sources directly into `memory-bank`. Verified both original SHA-256 values before and after the move; neither filename nor workbook bytes changed. The central source-integrity paths now feed the loader and Tab-1 extraction entry point. Updated workbook links, source-location documentation and the historical discovery path note. No Excel files remain at the root.
+- Indicator pages and every state/district category dialog reuse the same hierarchical management-split tables. All Schools and State Government Schools are separate where reported, with redundant management headers removed. Other management records remain available; absent splits are explicitly named. Dialogs have no Categories column; source dimensions remain beside location labels.
+- Source-matching count/percentage bindings share a cell as `count (percentage%)`, without deriving values. Unmatched percentage-only measures remain visible in parentheses. Matching preserves workbook, sheet, source reference period, location, observation period, estimate and dimensions; ambiguous matches remain separate. Raw markers and all PDF/CSV observations remain intact.
+- Added black outlines to source/year pills, Explore indicators buttons, topic-card actions and breadcrumb pills. All indicator pages link the existing UDISE+ portal below the heading, identifying the supplied workbooks and supplementary tables. Replaced the Home heading with the exact requested text and removed its former eyebrow.
+- Passed lint, strict TypeScript, Prettier, the task-renderer consistency check and six source-integrity/loader regressions. Production build generated all 92 entries. Prebuild verified immutable sources and two byte-identical extraction runs for 124,755 observations across 104 partitions, with the same 274 explicit omissions.
+- Targeted static checks verified all 104 tables and 157 management/source sections retain every observation and binding, with 190 source-backed count/percentage column pairs. Rendered checks verified two Tab-1 tables with five value cells each, exact `12 (34%)` same-cell output, missing markers, percentage-only values, ambiguous matches and the built Home heading/eyebrow. No application test tooling or browser automation was added; owner manual UI review remains pending.
+
+## Entry 52: Align overview, dialogs, district factsheets and Comparison
+
+**Task_IDs:** HOME-002, UI-003.1, UI-003.2, STATE-002, DIST-002, COMP-002.2, COMP-002.3, COMP-003, EXPORT-006, DATA-007.2, DOC-006.
+
+**Status:** Requested implementation and engineering validation complete under DEC-032. Existing In Review tasks and owner manual UI/source/map/export acceptance remain open.
+
+- Removed Indicator topics and aligned the three remaining overview cards with responsive headings/counts. Renamed the first chart All Schools in Uttar Pradesh; copy icons are black without fill/border, and every dialog close control is white on red.
+- Removed standalone district school-level, PGI-history and district/UP-reference panels. Published observations remain in topic dialogs/CSV; Comparison retains matching UP references.
+- Shared management tables now use blue All Schools and green State Government Schools fills. Comparison reuses these hierarchical tables and source-matched count/percentage cells, defaults to Table, shows all breakdowns for the selected source year, groups charts compatibly and aligns downloads with the tabs.
+- Disabled every PDF download button with an explicit design-pending explanation and no generation handler; CSV remains available. PDF templates and export provenance are retained.
+- Passed lint, strict TypeScript, Prettier, task-renderer consistency and production build (92 entries). Prebuild verified immutable source hashes and two byte-identical extraction runs for 124,755 observations across 104 partitions, with 274 explicit omissions.
+- Targeted production HTTP/server-rendered checks passed for Home's exact title/three-card count, absent district panels, Lalitpur's omission notice, management tables/source percentages/CSV enablement, categorical PGI/source-year selection and blocking duplicate/excess/invalid-period comparisons. All sampled Home/district/analytics/comparison PDF buttons were disabled. No browser automation or application test tooling was added.
+- Initialized Git for the owner's requested main-branch publication; source workbooks, raw staging, dependencies, build outputs and machine-local handoff records are excluded. Git attributes prevent line-ending conversion of byte-verified generated data and boundary GeoJSON. No deployment or source-workbook publication is included.

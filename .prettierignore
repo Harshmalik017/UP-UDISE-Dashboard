@@ -1,0 +1,7 @@
+node_modules
+.next
+src/data/generated
+data
+memory-bank
+tasks
+package-lock.json

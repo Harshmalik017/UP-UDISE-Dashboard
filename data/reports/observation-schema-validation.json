@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "schema_sha256": "7E9FAA484391668EBD983CC355BFF7C4D6BB0ECCE23F5254BB27E158BA23F1D4",
+  "source_hashes": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "validated_observations": 500,
+  "samples_per_value_type": {
+    "count": 100,
+    "percent": 100,
+    "ratio/index": 100,
+    "currency": 100,
+    "categorical": 100
+  },
+  "pgi_grade_values_are_strings": true
+}

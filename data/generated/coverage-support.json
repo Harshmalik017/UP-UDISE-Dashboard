@@ -1,0 +1,3132 @@
+{
+  "status": "passed",
+  "schema_version": 1,
+  "source_hashes": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "coverage_matrix_sha256": "D000CB3C18F5B0DFDC2CAD14F6B503F250BB0D86E7BFA17AD1B3ED6E80E631C9",
+  "coverage_count": 104,
+  "coverage": [
+    {
+      "coverage_id": "COV-WB-IN-T1",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-1",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=2",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T2",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-2",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T3",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-3",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=18",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T4",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-4",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T5",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-5",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T6",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-6",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T7",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-7",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T8",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-8",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T9",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-9",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T9A",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-9a",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T10",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-10",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Title says district-wise, but the body contains India, state and UT rows; not district observations (district workbook).; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T10A",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-10a",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CMS household survey",
+          "reference_period": "Survey 2025 (CMS; state-level)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=191",
+      "limitations": "Index title differs from sheet title; CMS 2025 household survey.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T10B",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-10b",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CMS household survey",
+          "reference_period": "Survey 2025 (CMS; state-level)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=192",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T11",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-11",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=3",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T12",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-12",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=25",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T13",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-13",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "PTR variant; header/title stated as excluding pre-primary enrolment (verify in limitations column). Not to be deduplicated with Tab-14 by title.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T14",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-14",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "PTR variant with different definition/coverage from Tab-13; keep as separate indicator family.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T15",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-15",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Long format: one row per geography x management x level. Lalitpur lacks the 'Other schools' block (50 rows vs 60 for Agra).; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T16",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-16",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T17",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-17",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T18",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-18",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T19",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-19",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T20",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-20",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T21",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-21",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T22",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-22",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T23",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-23",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T24",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-24",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T25",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-25",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=135",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T26",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-26",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T27",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-27",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T28",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-28",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=3",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T29",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-29",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T30",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-30",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T31",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-31",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=3",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T32",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-32",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=51",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T33",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-33",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T34",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-34",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=324",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T35",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-35",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year categorical grades (2022-23 to 2025-26)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "District PGI",
+          "reference_period": "Grades for 2022-23, 2023-24, 2024-25, 2025-26 (categorical)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Grade labels (Prachesta/Akanshi/Uttam) rather than numeric PGI scores; first data row 4.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T36",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-36",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CAMS background survey",
+          "reference_period": "2022-23",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "*=17; -=70",
+      "limitations": "CAMS 2022-23 background survey; state-level in state workbook, not district observations in district workbook.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T37",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-37",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Government education expenditure (percentage)",
+          "reference_period": "2005-06 to 2025-26 (percentage series; RE/BE qualifiers)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Index title differs from sheet title; percentage series, not currency.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T38",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-38",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=63; NA=6",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T39",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-39",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=19",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T40",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-40",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=20",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T40A",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-40a",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2022-23",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Index title differs from sheet title; data values cover 2022-23 only; source note cites 2020-21 to 2022-23.; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T40B",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-40b",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CMS household survey",
+          "reference_period": "Survey 2025 (CMS; state-level)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=22",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T40C",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-40c",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CMS household survey",
+          "reference_period": "Survey 2025 (CMS; state-level)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=122",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T40D",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-40d",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CMS household survey",
+          "reference_period": "Survey 2025 (CMS; state-level)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=6",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T41",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-41",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T42",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-42",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T43",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-43",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T44",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-44",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Index title differs from sheet title (uses a different dash/title form).; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T45",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-45",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T45A",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-45a",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Contains 14 cached formula cells (cached values not verified for semantics).; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T45B",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-45b",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T45C",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-45c",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Contains 13 cached formula cells (cached values not verified for semantics).; WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T46",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-46",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-IN-T47",
+      "workbook_code": "WB-IN",
+      "sheet": "Tab-47",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: state/UT grain; assess the UP state row separately for verified UI use"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "State/UT list (India workbook; includes UP rows)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "WB-IN UP state candidate only; verify binding semantics, period, and unit before UI use (DEC-021)."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T1",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-1",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T2",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-2",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T3",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-3",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=18",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T4",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-4",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T5",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-5",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T6",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-6",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "Not available=12",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T7",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-7",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T8",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-8",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T9",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-9",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T10",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-10",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: body is India/state/UT rows"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "India/state/UT rows (not district data)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Title says district-wise, but the body contains India, state and UT rows; not district observations (district workbook)."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T11",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-11",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T12",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-12",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "na=66",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T13",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-13",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "PTR variant; header/title stated as excluding pre-primary enrolment (verify in limitations column). Not to be deduplicated with Tab-14 by title."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T14",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-14",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=57",
+      "limitations": "PTR variant with different definition/coverage from Tab-13; keep as separate indicator family."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T15",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-15",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Long format: one row per geography x management x level. Lalitpur Other schools is unsupported_source_absent: 0 source rows and 0 generated observations; see tab15-lalitpur-coverage-validation.json (50 total rows vs 60 for Agra)."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T16",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-16",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T17",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-17",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T18",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-18",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T19",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-19",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T20",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-20",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T21",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-21",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T22",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-22",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T23",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-23",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "-=192",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T24",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-24",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T25",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-25",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T26",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-26",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T27",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-27",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T28",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-28",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T29",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-29",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T30",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-30",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T31",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-31",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T32",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-32",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T33",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-33",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T34",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-34",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T35",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-35",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year categorical grades (2022-23 to 2025-26)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "District PGI",
+          "reference_period": "Grades for 2022-23, 2023-24, 2024-25, 2025-26 (categorical)",
+          "geographic_grain": "District PGI grade labels (75 districts; state row)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Grade labels (Prachesta/Akanshi/Uttam) rather than numeric PGI scores; first data row 4."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T36",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-36",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "CAMS background survey",
+          "reference_period": "2022-23",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "CAMS 2022-23 background survey; state-level in state workbook, not district observations in district workbook."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T37",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-37",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Government education expenditure (percentage)",
+          "reference_period": "2005-06 to 2025-26 (percentage series; RE/BE qualifiers)",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Index title differs from sheet title; percentage series, not currency."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T38",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-38",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T39",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-39",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T40",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-40",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": false,
+        "status": "unsupported",
+        "reason": "No: UP state aggregate only"
+      },
+      "history": {
+        "supports_multiple_periods": true,
+        "status": "multi_period",
+        "classification": "Multi-year finance series; qualifiers per table"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "Education finance",
+          "reference_period": "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)",
+          "geographic_grain": "Uttar Pradesh state aggregate only"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T41",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-41",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T42",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-42",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T43",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-43",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T44",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-44",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "Index title differs from sheet title (uses a different dash/title form)."
+    },
+    {
+      "coverage_id": "COV-WB-UP-T45",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-45",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single reference period (see reference_period)"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "PARAKH Rashtriya Sarvekshan",
+          "reference_period": "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T46",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-46",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    },
+    {
+      "coverage_id": "COV-WB-UP-T47",
+      "workbook_code": "WB-UP",
+      "sheet": "Tab-47",
+      "state": {
+        "source_row_present": true,
+        "status": "candidate_requires_binding_verification"
+      },
+      "district": {
+        "supported_at_source_grain": true,
+        "status": "supported",
+        "reason": "Yes: district observations (75 canonical districts matched)"
+      },
+      "history": {
+        "supports_multiple_periods": false,
+        "status": "single_period_only",
+        "classification": "Single period (2025-26); no invented history"
+      },
+      "filters": {
+        "table_metadata": {
+          "source_family": "UDISE+ core",
+          "reference_period": "2025-26",
+          "geographic_grain": "District (75 canonical districts; name-verified)"
+        },
+        "dimension_combinations": "not_certified_by_coverage_matrix",
+        "reject_unlisted_combinations": true
+      },
+      "missing_marker_tokens": "None observed",
+      "limitations": "None recorded in this pass"
+    }
+  ]
+}

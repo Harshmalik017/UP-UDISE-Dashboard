@@ -1,0 +1,59 @@
+{
+  "domain": "school-profile",
+  "source_period": "2025-26",
+  "source": {
+    "file": "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx",
+    "sha256": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722",
+    "sheet": "Tab-1",
+    "title": "Table 1: Distribution of schools by level of school education, according to districts and management, state Uttar Pradesh, UDISE+, 2025-26"
+  },
+  "source_hashes": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "levels": [
+    "Primary",
+    "Upper Primary",
+    "Secondary",
+    "Higher Secondary"
+  ],
+  "reconciliation": "All district counts and totals sum to the workbook state row; percentages match count/total.",
+  "grain": "state",
+  "observations": [
+    {
+      "state": "Uttar Pradesh",
+      "district": "Uttar Pradesh",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 136333,
+          "Upper Primary": 91898,
+          "Secondary": 11847,
+          "Higher Secondary": 25200
+        },
+        "total": 265278,
+        "percentages": {
+          "Primary": 51.39250145130768,
+          "Upper Primary": 34.642148990869956,
+          "Secondary": 4.465881075701716,
+          "Higher Secondary": 9.499468482120644
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 87549,
+          "Upper Primary": 46395,
+          "Secondary": 1567,
+          "Higher Secondary": 1374
+        },
+        "total": 136885,
+        "percentages": {
+          "Primary": 63.95806699053951,
+          "Upper Primary": 33.89341417978595,
+          "Secondary": 1.1447565474668517,
+          "Higher Secondary": 1.0037622822076926
+        }
+      }
+    }
+  ]
+}

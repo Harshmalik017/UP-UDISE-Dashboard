@@ -1,0 +1,4 @@
+# Preserve byte-verified data across Windows and Unix checkouts.
+/data/generated/** -text
+/src/data/generated/** -text
+/data/boundaries/*.geojson -text

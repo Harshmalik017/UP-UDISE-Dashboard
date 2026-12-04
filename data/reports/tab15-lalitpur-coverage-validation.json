@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "source_hashes": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "table_inventory_id": "WB-UP-T15",
+  "district_row_counts": {
+    "Agra": 60,
+    "Lalitpur": 50
+  },
+  "coverage_exceptions": [
+    {
+      "district_id": "dist-lalitpur",
+      "district_label": "Lalitpur",
+      "management": "Other schools",
+      "coverage_status": "unsupported_source_absent",
+      "source_row_count": 0,
+      "generated_observation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,884 @@
+{
+  "task_ids": [
+    "MAP-001.1",
+    "MAP-001.2",
+    "MAP-001.3"
+  ],
+  "status": "blocked_not_approved_for_serving",
+  "candidate_sha256": "95B1A375392C7E013598DC22676CDBB3E42647F353C6CCC597CE89976D81DC33",
+  "shapely_version": "2.2.0",
+  "feature_count": 75,
+  "distinct_source_names": 75,
+  "exact_name_matches": 74,
+  "proposed_name_matches": 1,
+  "missing_canonical_ids": [],
+  "duplicate_canonical_ids": [],
+  "joins": [
+    {
+      "source_label": "Amroha",
+      "district_id": "dist-amroha",
+      "match": "exact"
+    },
+    {
+      "source_label": "Hapur",
+      "district_id": "dist-hapur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bareilly",
+      "district_id": "dist-bareilly",
+      "match": "exact"
+    },
+    {
+      "source_label": "Pilibhit",
+      "district_id": "dist-pilibhit",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bulandshahr",
+      "district_id": "dist-bulandshahr",
+      "match": "exact"
+    },
+    {
+      "source_label": "Gautam Buddha Nagar",
+      "district_id": "dist-gautam-buddha-nagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kheri",
+      "district_id": "dist-kheri",
+      "match": "exact"
+    },
+    {
+      "source_label": "Budaun",
+      "district_id": "dist-budaun",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bahraich",
+      "district_id": "dist-bahraich",
+      "match": "exact"
+    },
+    {
+      "source_label": "Shahjahanpur",
+      "district_id": "dist-shahjahanpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Aligarh",
+      "district_id": "dist-aligarh",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kasganj",
+      "district_id": "dist-kasganj",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mathura",
+      "district_id": "dist-mathura",
+      "match": "exact"
+    },
+    {
+      "source_label": "Shrawasti",
+      "district_id": "dist-shrawasti",
+      "match": "exact"
+    },
+    {
+      "source_label": "Sitapur",
+      "district_id": "dist-sitapur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Hathras",
+      "district_id": "dist-hathras",
+      "match": "exact"
+    },
+    {
+      "source_label": "Etah",
+      "district_id": "dist-etah",
+      "match": "exact"
+    },
+    {
+      "source_label": "Hardoi",
+      "district_id": "dist-hardoi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Farrukhabad",
+      "district_id": "dist-farrukhabad",
+      "match": "exact"
+    },
+    {
+      "source_label": "Firozabad",
+      "district_id": "dist-firozabad",
+      "match": "exact"
+    },
+    {
+      "source_label": "Siddharthnagar",
+      "district_id": "dist-siddharthnagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mainpuri",
+      "district_id": "dist-mainpuri",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mahrajganj",
+      "district_id": "dist-mahrajganj",
+      "match": "exact"
+    },
+    {
+      "source_label": "Agra",
+      "district_id": "dist-agra",
+      "match": "exact"
+    },
+    {
+      "source_label": "Gonda",
+      "district_id": "dist-gonda",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bara Banki",
+      "district_id": "dist-bara-banki",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kushinagar",
+      "district_id": "dist-kushinagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kannauj",
+      "district_id": "dist-kannauj",
+      "match": "exact"
+    },
+    {
+      "source_label": "Lucknow",
+      "district_id": "dist-lucknow",
+      "match": "exact"
+    },
+    {
+      "source_label": "Basti",
+      "district_id": "dist-basti",
+      "match": "exact"
+    },
+    {
+      "source_label": "Gorakhpur",
+      "district_id": "dist-gorakhpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Sant Kabir Nagar",
+      "district_id": "dist-sant-kabir-nagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Unnao",
+      "district_id": "dist-unnao",
+      "match": "exact"
+    },
+    {
+      "source_label": "Etawah",
+      "district_id": "dist-etawah",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kanpur Nagar",
+      "district_id": "dist-kanpur-nagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Auraiya",
+      "district_id": "dist-auraiya",
+      "match": "exact"
+    },
+    {
+      "source_label": "Faizabad",
+      "district_id": "dist-ayodhya",
+      "match": "proposed crosswalk"
+    },
+    {
+      "source_label": "Kanpur Dehat",
+      "district_id": "dist-kanpur-dehat",
+      "match": "exact"
+    },
+    {
+      "source_label": "Deoria",
+      "district_id": "dist-deoria",
+      "match": "exact"
+    },
+    {
+      "source_label": "Sultanpur",
+      "district_id": "dist-sultanpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Ambedkar Nagar",
+      "district_id": "dist-ambedkar-nagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Rae Bareli",
+      "district_id": "dist-rae-bareli",
+      "match": "exact"
+    },
+    {
+      "source_label": "Jalaun",
+      "district_id": "dist-jalaun",
+      "match": "exact"
+    },
+    {
+      "source_label": "Azamgarh",
+      "district_id": "dist-azamgarh",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mau",
+      "district_id": "dist-mau",
+      "match": "exact"
+    },
+    {
+      "source_label": "Fatehpur",
+      "district_id": "dist-fatehpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Ballia",
+      "district_id": "dist-ballia",
+      "match": "exact"
+    },
+    {
+      "source_label": "Jaunpur",
+      "district_id": "dist-jaunpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Jhansi",
+      "district_id": "dist-jhansi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Banda",
+      "district_id": "dist-banda",
+      "match": "exact"
+    },
+    {
+      "source_label": "Ghazipur",
+      "district_id": "dist-ghazipur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Kaushambi",
+      "district_id": "dist-kaushambi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Prayagraj",
+      "district_id": "dist-prayagraj",
+      "match": "exact"
+    },
+    {
+      "source_label": "Varanasi",
+      "district_id": "dist-varanasi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Chitrakoot",
+      "district_id": "dist-chitrakoot",
+      "match": "exact"
+    },
+    {
+      "source_label": "Chandauli",
+      "district_id": "dist-chandauli",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bhadohi",
+      "district_id": "dist-bhadohi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mirzapur",
+      "district_id": "dist-mirzapur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Lalitpur",
+      "district_id": "dist-lalitpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Sonbhadra",
+      "district_id": "dist-sonbhadra",
+      "match": "exact"
+    },
+    {
+      "source_label": "Amethi",
+      "district_id": "dist-amethi",
+      "match": "exact"
+    },
+    {
+      "source_label": "Ghaziabad",
+      "district_id": "dist-ghaziabad",
+      "match": "exact"
+    },
+    {
+      "source_label": "Sambhal",
+      "district_id": "dist-sambhal",
+      "match": "exact"
+    },
+    {
+      "source_label": "Mahoba",
+      "district_id": "dist-mahoba",
+      "match": "exact"
+    },
+    {
+      "source_label": "Saharanpur",
+      "district_id": "dist-saharanpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Bijnor",
+      "district_id": "dist-bijnor",
+      "match": "exact"
+    },
+    {
+      "source_label": "Muzaffarnagar",
+      "district_id": "dist-muzaffarnagar",
+      "match": "exact"
+    },
+    {
+      "source_label": "Baghpat",
+      "district_id": "dist-baghpat",
+      "match": "exact"
+    },
+    {
+      "source_label": "Meerut",
+      "district_id": "dist-meerut",
+      "match": "exact"
+    },
+    {
+      "source_label": "Moradabad",
+      "district_id": "dist-moradabad",
+      "match": "exact"
+    },
+    {
+      "source_label": "Rampur",
+      "district_id": "dist-rampur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Shamli",
+      "district_id": "dist-shamli",
+      "match": "exact"
+    },
+    {
+      "source_label": "Balrampur",
+      "district_id": "dist-balrampur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Hamirpur",
+      "district_id": "dist-hamirpur",
+      "match": "exact"
+    },
+    {
+      "source_label": "Pratapgarh",
+      "district_id": "dist-pratapgarh",
+      "match": "exact"
+    }
+  ],
+  "rings": [
+    {
+      "district": "Amroha",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Hapur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bareilly",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Pilibhit",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bulandshahr",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Gautam Buddha Nagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kheri",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Budaun",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bahraich",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Shahjahanpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Aligarh",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kasganj",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mathura",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Shrawasti",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Sitapur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Hathras",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Etah",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Hardoi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Farrukhabad",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Firozabad",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Siddharthnagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mainpuri",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahrajganj",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Agra",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Gonda",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bara Banki",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kushinagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kannauj",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Lucknow",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Basti",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Gorakhpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Sant Kabir Nagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Unnao",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Etawah",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kanpur Nagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Auraiya",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Faizabad",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kanpur Dehat",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Deoria",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Sultanpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Ambedkar Nagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Rae Bareli",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Jalaun",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Azamgarh",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mau",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Fatehpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Ballia",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Jaunpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Jhansi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Banda",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Ghazipur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Kaushambi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Prayagraj",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Varanasi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Chitrakoot",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Chandauli",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bhadohi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mirzapur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Lalitpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Sonbhadra",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Amethi",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Ghaziabad",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Sambhal",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahoba",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahoba",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahoba",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahoba",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Mahoba",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Saharanpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Bijnor",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Muzaffarnagar",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Baghpat",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Meerut",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Moradabad",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Rampur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Shamli",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Balrampur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Hamirpur",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    },
+    {
+      "district": "Pratapgarh",
+      "closed": true,
+      "minimum_positions": true,
+      "longitude_latitude_range": true
+    }
+  ],
+  "invalid_geometries": [],
+  "overlap_analysis": "completed; all positive planar intersection areas listed without tolerance",
+  "overlaps": [],
+  "crs": {
+    "explicit_member": null,
+    "interpretation": "Coordinates are consistent with longitude/latitude; source CRS provenance is not certified."
+  },
+  "remaining_gates": [
+    "Developer review of derivative 2021/2022 notices.",
+    "Developer approval of unknown file-specific administrative vintage.",
+    "Approval of proposed Faizabad/Ayodhya name crosswalk, not geometry equivalence.",
+    "Source CRS confirmation and geometry/topology acceptance.",
+    "Renderer and manual accessibility acceptance."
+  ],
+  "source_changed": false
+}

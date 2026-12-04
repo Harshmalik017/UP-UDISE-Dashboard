@@ -1,0 +1,536 @@
+{
+  "source": {
+    "file": "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx",
+    "sha256": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722",
+    "sheet": "Tab-1",
+    "district_name_column": "B"
+  },
+  "district_count": 75,
+  "districts": [
+    {
+      "district_id": "dist-agra",
+      "canonical_label": "Agra",
+      "source_label": "Agra",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-aligarh",
+      "canonical_label": "Aligarh",
+      "source_label": "Aligarh",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-ambedkar-nagar",
+      "canonical_label": "Ambedkar Nagar",
+      "source_label": "Ambedkar Nagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-amethi",
+      "canonical_label": "Amethi",
+      "source_label": "Amethi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-amroha",
+      "canonical_label": "Amroha",
+      "source_label": "Amroha",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-auraiya",
+      "canonical_label": "Auraiya",
+      "source_label": "Auraiya",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-ayodhya",
+      "canonical_label": "Ayodhya",
+      "source_label": "Ayodhya",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-azamgarh",
+      "canonical_label": "Azamgarh",
+      "source_label": "Azamgarh",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-baghpat",
+      "canonical_label": "Baghpat",
+      "source_label": "Baghpat",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bahraich",
+      "canonical_label": "Bahraich",
+      "source_label": "Bahraich",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-ballia",
+      "canonical_label": "Ballia",
+      "source_label": "Ballia",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-balrampur",
+      "canonical_label": "Balrampur",
+      "source_label": "Balrampur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-banda",
+      "canonical_label": "Banda",
+      "source_label": "Banda",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bara-banki",
+      "canonical_label": "Bara Banki",
+      "source_label": "Bara Banki",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bareilly",
+      "canonical_label": "Bareilly",
+      "source_label": "Bareilly",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-basti",
+      "canonical_label": "Basti",
+      "source_label": "Basti",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bhadohi",
+      "canonical_label": "Bhadohi",
+      "source_label": "Bhadohi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bijnor",
+      "canonical_label": "Bijnor",
+      "source_label": "Bijnor",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-budaun",
+      "canonical_label": "Budaun",
+      "source_label": "Budaun",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-bulandshahr",
+      "canonical_label": "Bulandshahr",
+      "source_label": "Bulandshahr",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-chandauli",
+      "canonical_label": "Chandauli",
+      "source_label": "Chandauli",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-chitrakoot",
+      "canonical_label": "Chitrakoot",
+      "source_label": "Chitrakoot",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-deoria",
+      "canonical_label": "Deoria",
+      "source_label": "Deoria",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-etah",
+      "canonical_label": "Etah",
+      "source_label": "Etah",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-etawah",
+      "canonical_label": "Etawah",
+      "source_label": "Etawah",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-farrukhabad",
+      "canonical_label": "Farrukhabad",
+      "source_label": "Farrukhabad",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-fatehpur",
+      "canonical_label": "Fatehpur",
+      "source_label": "Fatehpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-firozabad",
+      "canonical_label": "Firozabad",
+      "source_label": "Firozabad",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-gautam-buddha-nagar",
+      "canonical_label": "Gautam Buddha Nagar",
+      "source_label": "Gautam Buddha Nagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-ghaziabad",
+      "canonical_label": "Ghaziabad",
+      "source_label": "Ghaziabad",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-ghazipur",
+      "canonical_label": "Ghazipur",
+      "source_label": "Ghazipur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-gonda",
+      "canonical_label": "Gonda",
+      "source_label": "Gonda",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-gorakhpur",
+      "canonical_label": "Gorakhpur",
+      "source_label": "Gorakhpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-hamirpur",
+      "canonical_label": "Hamirpur",
+      "source_label": "Hamirpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-hapur",
+      "canonical_label": "Hapur",
+      "source_label": "Hapur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-hardoi",
+      "canonical_label": "Hardoi",
+      "source_label": "Hardoi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-hathras",
+      "canonical_label": "Hathras",
+      "source_label": "Hathras",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-jalaun",
+      "canonical_label": "Jalaun",
+      "source_label": "Jalaun",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-jaunpur",
+      "canonical_label": "Jaunpur",
+      "source_label": "Jaunpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-jhansi",
+      "canonical_label": "Jhansi",
+      "source_label": "Jhansi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kannauj",
+      "canonical_label": "Kannauj",
+      "source_label": "Kannauj",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kanpur-dehat",
+      "canonical_label": "Kanpur Dehat",
+      "source_label": "Kanpur Dehat",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kanpur-nagar",
+      "canonical_label": "Kanpur Nagar",
+      "source_label": "Kanpur Nagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kasganj",
+      "canonical_label": "Kasganj",
+      "source_label": "Kasganj",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kaushambi",
+      "canonical_label": "Kaushambi",
+      "source_label": "Kaushambi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kheri",
+      "canonical_label": "Kheri",
+      "source_label": "Kheri",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-kushinagar",
+      "canonical_label": "Kushinagar",
+      "source_label": "Kushinagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-lalitpur",
+      "canonical_label": "Lalitpur",
+      "source_label": "Lalitpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-lucknow",
+      "canonical_label": "Lucknow",
+      "source_label": "Lucknow",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mahoba",
+      "canonical_label": "Mahoba",
+      "source_label": "Mahoba",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mahrajganj",
+      "canonical_label": "Mahrajganj",
+      "source_label": "Mahrajganj",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mainpuri",
+      "canonical_label": "Mainpuri",
+      "source_label": "Mainpuri",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mathura",
+      "canonical_label": "Mathura",
+      "source_label": "Mathura",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mau",
+      "canonical_label": "Mau",
+      "source_label": "Mau",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-meerut",
+      "canonical_label": "Meerut",
+      "source_label": "Meerut",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-mirzapur",
+      "canonical_label": "Mirzapur",
+      "source_label": "Mirzapur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-moradabad",
+      "canonical_label": "Moradabad",
+      "source_label": "Moradabad",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-muzaffarnagar",
+      "canonical_label": "Muzaffarnagar",
+      "source_label": "Muzaffarnagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-pilibhit",
+      "canonical_label": "Pilibhit",
+      "source_label": "Pilibhit",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-pratapgarh",
+      "canonical_label": "Pratapgarh",
+      "source_label": "Pratapgarh",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-prayagraj",
+      "canonical_label": "Prayagraj",
+      "source_label": "Prayagraj",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-rae-bareli",
+      "canonical_label": "Rae Bareli",
+      "source_label": "Rae Bareli",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-rampur",
+      "canonical_label": "Rampur",
+      "source_label": "Rampur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-saharanpur",
+      "canonical_label": "Saharanpur",
+      "source_label": "Saharanpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-sambhal",
+      "canonical_label": "Sambhal",
+      "source_label": "Sambhal",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-sant-kabir-nagar",
+      "canonical_label": "Sant Kabir Nagar",
+      "source_label": "Sant Kabir Nagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-shahjahanpur",
+      "canonical_label": "Shahjahanpur",
+      "source_label": "Shahjahanpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-shamli",
+      "canonical_label": "Shamli",
+      "source_label": "Shamli",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-shrawasti",
+      "canonical_label": "Shrawasti",
+      "source_label": "Shrawasti",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-siddharthnagar",
+      "canonical_label": "Siddharthnagar",
+      "source_label": "Siddharthnagar",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-sitapur",
+      "canonical_label": "Sitapur",
+      "source_label": "Sitapur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-sonbhadra",
+      "canonical_label": "Sonbhadra",
+      "source_label": "Sonbhadra",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-sultanpur",
+      "canonical_label": "Sultanpur",
+      "source_label": "Sultanpur",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-unnao",
+      "canonical_label": "Unnao",
+      "source_label": "Unnao",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    },
+    {
+      "district_id": "dist-varanasi",
+      "canonical_label": "Varanasi",
+      "source_label": "Varanasi",
+      "source_workbook": "WB-UP",
+      "source_sheet": "Tab-1"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# Project Status: UP Education Dashboard
+
+## Current outcome
+
+The local dashboard is implemented with partial data acceptance. Phase One documentation is accepted; Phase Two's full source, map and export acceptance is not complete. Phase Three's layout and the subsequent owner-requested simplification are implemented locally. Owner manual UI review remains pending. Git is initialized for the owner's requested publication to the supplied repository's main branch. No deployment or source-workbook publication is included.
+
+**DEC-032 follow-up:** Home has three responsive, aligned school/district cards without Indicator topics, and the first overview chart is titled All Schools in Uttar Pradesh. Copy buttons are black icons without fill/border; all dialog close buttons are white on red. District school-level, PGI-history and district/UP-reference panels are removed, not their topic-dialog/CSV observations. Shared management tables have blue All Schools and green State Government Schools fills. Comparison now uses these same tables, paired source counts/percentages, all published breakdowns, source-year selection, grouped charts and Table-first inline downloads. Every Download PDF button is disabled with an explicit design-pending explanation; CSV remains available. This supersedes older current-scope statements below about standalone district panels and enabled PDF downloads.
+
+The [task register](../tasks/TASK_REGISTER.csv) is canonical. In Review and Blocked tasks are not completed progress points. Historical task evidence and decisions remain historical, not certification of the current UI.
+
+## Phase Three audit and completed follow-up
+
+| Area | Implemented |
+|---|---|
+| Navigation | Home and Comparison in the top bar and mobile dialog. Home has no breadcrumb; other pages have Back-to-Home and one combined Uttar Pradesh-to-current-page arrow pill. Ten solid theme-colour topic buttons follow Explore indicators (click to open). |
+| Overview | Seven source/year pills beneath the hero heading, with UDISE+ 2025-26 first and published State/District/both availability. School-count cards have distinct light-blue/light-green surfaces and bars for All schools/State Government Schools, bold category/value labels and image-copy icons after the year. No numeric Y-axis labels, gridlines or subtitles. |
+| District discovery | Full-card-width illustrative SVG, with 75 keyboard-focusable district factsheet links and hover/focus values. The map heading/year, selectors, legend, value list, district count and explanatory paragraph are removed; accessible map labels and observation periods remain. |
+| Factsheets | Summary highlight cards and the All available indicators heading are removed. Three-column desktop topic cards have count-free titles, used-source pills and Explore Indicators dialogs with every published topic/source table. Embedded school-level/PGI summaries remain removed; district-specific school/PGI content, matching reference tables and full PDF/CSV downloads remain. |
+| Analytics | Deduplicated Indicators without workbook suffixes; geographic Report Type selects a supported source (State prefers WB-IN, District WB-UP; valid explicit source links remain). Source-specific Report Year precedes District-only Select District. Table is default; selected tabs are filled, downloads inline. Hierarchical breakdown columns preserve location/period/dimension/estimate tuples; repeated source/status/cell/inferred-unit annotations are removed, not inline units, missing markers or export provenance. Grouped charts omit UP from titles and X-axis labels, retain value/category labels and use light blue for All schools/light green for State Government Schools. All chart cards, including histories and comparison, have PNG-copy icons after their year pills. Nonempty Data notes open from an information icon before PDF; no standalone/empty notes panel remains. Location sorting and District-only factsheet Actions remain. |
+| Home cleanup | Technical source/transformation, boundary, dataset-identity, omission-ledger and indicator-definition sections, plus the duplicate disclaimer section, are removed. The footer has a theme-filled background, centered content and the required disclaimer/attribution. |
+| Provenance | Source metadata, raw markers, inferred-unit statuses, withholding rules and export omission reasons remain. Boundary limitations remain in canonical documentation/approval records; both licence notices are available in the [public notice asset](../public/boundary-notices.txt), linked from the footer. |
+| Files and documentation | The three phase plans and supplementary discussion notes are retired. Application tests, Vitest configuration/dependency, browser test results and Memory Bank Testing documents are removed at the owner's request. Pipeline integrity checks and their source-validation evidence are retained. |
+
+These changes supersede earlier presentation requirements under [DEC-030](./DECISIONS.md#dec-030-chart-image-copy-and-compact-map-factsheet-and-table-presentation), with earlier decisions retained in the register.
+
+## Implemented data and export scope
+
+- DEC-031 follow-up: source workbooks live directly in `memory-bank`, with unchanged filenames and hashes. Indicator pages and category dialogs share management-split tables (All Schools / State Government Schools where reported), with matching source percentages in parentheses beside counts. Other management records and tables without management splits remain available; absent splits are explicit. Dialogs have no Categories column. Source/year/action pills have black outlines. Every indicator page links the UDISE+ portal below its heading; Home uses "A Closer view of Uttar Pradesh School Education" without the old eyebrow.
+- The [publisher](../pipeline/build_dashboard_data.py) produces 124,755 UP-only observations across 104 source-table partitions, with schema, source-integrity and reproducibility guards. Both workbooks remain immutable.
+- The registry contains 3,847 bindings and 2,142 source-defined indicator IDs. 274 withheld bindings remain excluded, not replaced with zeros.
+- Ten analytics topics show all published breakdowns/categories for the selected table, geographic report type and source period, retaining signed numeric charts, categorical PGI labels and matching history with missing gaps. Workbook series remain separate; Report Type denotes geography, not workbook provenance.
+- Comparison supports up to four districts and an optional matching UP reference, showing all published breakdowns for one source table/year with separate management tables and homogeneous chart groups. Invalid/incompatible selections produce visible feedback.
+- Shared CSV exports preserve source cells, units/statuses, periods, omissions and the disclaimer. PDF templates remain, but all PDF download controls are temporarily disabled pending owner design finalisation (DEC-032). Dictionary download functionality is removed; the internal integrity-checked dictionary remains. Full bespoke PDF/chart fidelity is not accepted.
+- The map is illustrative local use under DEC-024. Its 75 joins include 74 exact names and a name-only Faizabad/Ayodhya crosswalk; this is not official-boundary certification.
+
+## Remaining work within and after Phase Three
+
+| Pending gate | Required action |
+|---|---|
+| Owner UI review | Review the simplified layout, responsive behavior, keyboard operation and exports manually. Lint/build are not UI acceptance. |
+| DATA-004.2 source conflicts | Resolve 72 Tab-4-6 header/value conflicts, 24 digital-infrastructure workbook aggregate conflicts and two Tab-40a denominators with the source owner. |
+| PARAKH definitions | Obtain authoritative scale/formula interpretations for 72 Tab-45 and 104 Tab-45a/45c bindings. They remain withheld. |
+| Units and category meanings | Header-inferred units remain labelled inferred. Other/unspecified and PGI label meanings remain source-specific; see [open questions](./OPEN_QUESTIONS.md). |
+| DATA-007.2 and reconciliation | Full partition acceptance, payload assessment and reconciliation beyond the certified subsets remain In Review. Source-table partitions are a recorded deviation from the original directory hierarchy. |
+| Map certification/public rights | Original CRS provenance, administrative vintage, official equivalence and public-release rights remain unverified. Local approval does not close these gates. |
+| PDF acceptance | Complete content/pagination/chart-fidelity review. Existing table-oriented exports do not establish exhaustive report acceptance. |
+| Deployment | Rights approval, Docker tooling, hosting access and release approval remain deferred. No deployment works by implication. |
+
+No separate new implementation phase is authorized by retiring the plans. Continue only the relevant existing task IDs, preserve blocked gates, and do not invent source interpretations.
+
+## Verification policy
+
+The owner performs manual UI testing. There is no application test suite or UI-testing documentation. Existing pipeline and task-register integrity checks remain because static source data still requires validation.
+
+Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build` and `py -3.11 tasks\render_tasks.py --check` as engineering gates. The build's prebuild checks immutable source hashes and reproducible generated data; it is not a browser test.
+
+Current results are recorded in the [changelog](./ChangeLog.md). Retained [publication](../data/reports/dashboard-publication.json), [boundary](../data/reports/boundary-readiness.json), registry, period and unit reports describe data evidence, not UI acceptance. Historical UI/preparation reports and browser output files have been removed.

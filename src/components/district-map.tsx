@@ -1,0 +1,164 @@
+"use client";
+
+import { useId, useState } from "react";
+import { formatValue, unitLabel } from "@/lib/catalogue";
+import type { MapDistrict, Observation } from "@/lib/dashboard-types";
+
+const colours = ["#ede9f9", "#d3c9ef", "#af95e0", "#7c57c9", "#4a2f9e"];
+
+export function DistrictMap({
+  districts,
+  rows,
+  title = "District map",
+}: {
+  districts: MapDistrict[];
+  rows: Observation[];
+  title?: string;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
+  const patternId = useId();
+  const values = new Map(
+    rows
+      .filter(
+        (row) =>
+          row.geography.type === "district" &&
+          districts.some((district) => district.id === row.geography.id),
+      )
+      .map((row) => [row.geography.id, row]),
+  );
+  const numeric = [...values.values()]
+    .filter(
+      (row): row is Observation & { value: number } =>
+        row.value_status === "observed" && typeof row.value === "number",
+    )
+    .map((row) => row.value);
+  const minimum = numeric.length ? Math.min(...numeric) : 0;
+  const maximum = numeric.length ? Math.max(...numeric) : 0;
+  const step = (maximum - minimum) / colours.length;
+  function fill(row: Observation | undefined) {
+    if (row?.value_status === "observed" && typeof row.value === "number") {
+      const bin = step
+        ? Math.min(colours.length - 1, Math.floor((row.value - minimum) / step))
+        : 2;
+      return colours[bin];
+    }
+    return row?.value_status === "categorical_grade"
+      ? "#ddf3f0"
+      : `url(#${patternId})`;
+  }
+  function valueLabel(row: Observation | undefined) {
+    if (!row) return "No data";
+    if (row.value_status === "unresolved_marker")
+      return `No data (${row.value ?? "blank"})`;
+    return `${formatValue(row.value)} ${unitLabel(row.unit)} (${row.source_period})`;
+  }
+  const current = districts.find((district) => district.id === selected);
+  return (
+    <section className="panel stack" aria-label="District indicator map">
+      <div className="district-map-frame">
+        <svg
+          viewBox="0 0 510 490"
+          className="district-map"
+          role="group"
+          aria-label={`${title}: ${districts.length} districts of Uttar Pradesh. Select a district to open its factsheet.`}
+        >
+          <defs>
+            <pattern
+              id={patternId}
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="6" height="6" fill="#e2e2e6" />
+              <path d="M0 6L6 0" stroke="#6b7280" />
+            </pattern>
+          </defs>
+          {districts.map((district) => {
+            const label = `${district.name}: ${valueLabel(values.get(district.id))}`;
+            return (
+              <g key={district.id}>
+                <a
+                  href={`/districts/${district.id}`}
+                  aria-label={label}
+                  onFocus={() => {
+                    setSelected(district.id);
+                    setTooltip({ x: 2, y: 2 });
+                  }}
+                  onBlur={() => {
+                    setSelected(null);
+                    setTooltip(null);
+                  }}
+                  onMouseMove={(event) => {
+                    const rect = event.currentTarget
+                      .closest("svg")!
+                      .getBoundingClientRect();
+                    setSelected(district.id);
+                    setTooltip({
+                      x: Math.max(
+                        0,
+                        Math.min(
+                          100 - (240 / rect.width) * 100,
+                          ((event.clientX - rect.left + 12) / rect.width) * 100,
+                        ),
+                      ),
+                      y: Math.min(
+                        75,
+                        ((event.clientY - rect.top + 12) / rect.height) * 100,
+                      ),
+                    });
+                  }}
+                  onMouseLeave={() => {
+                    setSelected(null);
+                    setTooltip(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setSelected(null);
+                      setTooltip(null);
+                    }
+                  }}
+                >
+                  <path
+                    d={district.path}
+                    fill={fill(values.get(district.id))}
+                    fillRule="evenodd"
+                    stroke={selected === district.id ? "#0f1e33" : "#ffffff"}
+                    strokeWidth={selected === district.id ? 2 : 1}
+                  >
+                    <title>{label}</title>
+                  </path>
+                </a>
+                <text
+                  x={district.label.x}
+                  y={district.label.y}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  className="district-map-label"
+                  aria-hidden="true"
+                >
+                  {district.name}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        {current && tooltip && (
+          <div
+            className="district-map-tooltip"
+            style={{ left: `${tooltip.x}%`, top: `${tooltip.y}%` }}
+            aria-hidden="true"
+          >
+            <strong>{current.name}</strong>:{" "}
+            {valueLabel(values.get(current.id))}
+          </div>
+        )}
+      </div>
+      <p role="status" className="sr-only">
+        {current
+          ? `${current.name}: ${valueLabel(values.get(current.id))}`
+          : ""}
+      </p>
+    </section>
+  );
+}
