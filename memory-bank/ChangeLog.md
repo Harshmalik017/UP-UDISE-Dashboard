@@ -652,3 +652,36 @@ This changelog is append-only. Entries record verified milestones. No dates are 
 - Passed lint, strict TypeScript, Prettier, task-renderer consistency and production build (92 entries). Prebuild verified immutable source hashes and two byte-identical extraction runs for 124,755 observations across 104 partitions, with 274 explicit omissions.
 - Targeted production HTTP/server-rendered checks passed for Home's exact title/three-card count, absent district panels, Lalitpur's omission notice, management tables/source percentages/CSV enablement, categorical PGI/source-year selection and blocking duplicate/excess/invalid-period comparisons. All sampled Home/district/analytics/comparison PDF buttons were disabled. No browser automation or application test tooling was added.
 - Initialized Git for the owner's requested main-branch publication; source workbooks, raw staging, dependencies, build outputs and machine-local handoff records are excluded. Git attributes prevent line-ending conversion of byte-verified generated data and boundary GeoJSON. No deployment or source-workbook publication is included.
+
+## Entry 53: Repair Vercel's Windows-only prebuild failure
+
+**Task_IDs:** DEPLOY-002.1, FOUND-003, DOC-006.
+
+**Status:** Build repair and local engineering validation complete under DEC-033.
+Hosted deployment, prerequisite acceptance and public-release rights remain
+unverified; DEPLOY-002.1 remains In Review.
+
+- Added Vercel configuration for `npm ci` and `npm run build:vercel`. The hosted
+  build verifies committed publication files with Node before Next.js compilation,
+  rather than invoking Windows `py` or requiring excluded workbooks/raw staging.
+- The deployment gate checks all 104 unique table entries, content-addressed
+  filenames, SHA-256 hashes, byte sizes, partition identities/counts and the
+  factsheet/dictionary hashes. Missing or corrupt data stops the build.
+- Kept the original local Python prebuild source-hash and two-run reproducibility
+  gate unchanged. No source workbook, observation, marker, boundary or generated
+  analytical payload was changed.
+- Aligned ESLint to 9.39.5 and regenerated the npm lockfile. `npm ls eslint`
+  reports a valid deduplicated peer tree without the ESLint 10 conflicts.
+  npm still reports ESLint 9's upstream support/deprecation notice; no peer checks
+  are bypassed. The supplied `cache-dir` warning is environment-injected, not a
+  repository npm setting.
+- Passed lint, TypeScript, application formatting, four deployment-integrity
+  regressions, six source-integrity/loader regressions and 12 task-renderer tests.
+  Regenerated task views and passed their consistency check.
+- Passed a clean `npm ci` and `npm run build:vercel` using only tracked files,
+  without source workbooks or raw staging: 124,755 observations verified and all
+  92 route entries generated. The unchanged local `npm run build` also passed,
+  including original source hashes and two byte-identical extraction runs with
+  274 explicit omissions.
+- Updated deployment settings, architecture, technical requirements, current
+  status and README. No hosting credentials or private inputs were added.

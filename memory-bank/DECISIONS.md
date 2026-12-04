@@ -284,3 +284,13 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **PDF pause:** Disable every Download PDF button and remove its generation handler from shared controls until the owner finalises the PDF UI. Show the reason beside the controls; keep CSV enabled for nonempty valid data and preserve PDF templates for later work.
 - **Publication:** The owner explicitly requested committing and pushing to main at the supplied GitHub repository. Initialize the previously unversioned workspace, keep source workbooks/raw staging/machine-local handoff records excluded, and preserve byte-verified generated data/GeoJSON through Git attributes (no line-ending conversion). Do not imply deployment, source redistribution rights or closure of inherited acceptance gates.
 - **Verification:** Lint, types, formatting, source-verified build, task-register checks and targeted server-rendered assertions; no new application test tooling or browser automation. Owner manual UI/keyboard/responsive acceptance remains open.
+
+## DEC-033: Verify committed publication on Vercel without Python inputs
+
+- **Date / owner:** 2026-12-04; project owner.
+- **Related tasks:** DEPLOY-002.1, FOUND-003, DOC-006.
+- **Approval:** The owner supplied Vercel's failed build log and requested fixing deployment issues, then committing and pushing to main.
+- **Decision:** Configure Vercel to install with `npm ci` and run `npm run build:vercel`. A Node-only check verifies all 104 committed content-addressed partitions, factsheets and dictionary before Next.js compilation. The normal local build keeps its full Python source-hash and two-run reproducibility checks.
+- **Alternatives:** Replacing `py` with `python3` alone cannot work because the source workbooks and raw staging are excluded from Git. Uploading private inputs, installing Python on Vercel, or silently skipping all validation is unnecessary and rejected.
+- **Dependencies:** Use ESLint 9.x, the common supported peer range of the installed Next.js plugins, rather than suppressing ESLint 10 conflicts with install flags. Its upstream support notice is a separate tooling lifecycle limitation.
+- **Boundary:** Commit regenerated outputs only after local source validation. Hosted payload integrity is not full source/semantic acceptance. No source inputs are published and no redistribution rights, account access or successful hosted deployment are implied.

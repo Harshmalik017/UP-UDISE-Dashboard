@@ -8,6 +8,13 @@ The local dashboard is implemented with partial data acceptance. Phase One docum
 
 The [task register](../tasks/TASK_REGISTER.csv) is canonical. In Review and Blocked tasks are not completed progress points. Historical task evidence and decisions remain historical, not certification of the current UI.
 
+**Vercel build repair (DEC-033 / DEPLOY-002.1):** The owner supplied a failed
+Vercel build and authorised the repair and main-branch push. The checked-in
+configuration uses `npm ci` and a Node-only `npm run build:vercel` to verify
+committed publication hashes before Next.js compilation. The normal local build
+retains immutable-source and reproducibility checks. This is build configuration,
+not evidence of a successful hosted deployment or closure of release/rights gates.
+
 ## Phase Three audit and completed follow-up
 
 | Area | Implemented |
@@ -52,6 +59,6 @@ No separate new implementation phase is authorized by retiring the plans. Contin
 
 The owner performs manual UI testing. There is no application test suite or UI-testing documentation. Existing pipeline and task-register integrity checks remain because static source data still requires validation.
 
-Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build` and `py -3.11 tasks\render_tasks.py --check` as engineering gates. The build's prebuild checks immutable source hashes and reproducible generated data; it is not a browser test.
+Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build` and `py -3.11 tasks\render_tasks.py --check` as engineering gates. The local build's prebuild checks immutable source hashes and reproducible generated data; it is not a browser test. Vercel separately uses `npm run build:vercel`, which verifies committed content-addressed payloads without Python or private inputs; `node --test pipeline/test_dashboard_deployment.mjs` covers that deployment gate.
 
 Current results are recorded in the [changelog](./ChangeLog.md). Retained [publication](../data/reports/dashboard-publication.json), [boundary](../data/reports/boundary-readiness.json), registry, period and unit reports describe data evidence, not UI acceptance. Historical UI/preparation reports and browser output files have been removed.

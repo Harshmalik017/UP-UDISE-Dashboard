@@ -2,7 +2,7 @@
 
 Tasks in this sheet: 9. Canonical register: [TASK_REGISTER.csv](TASK_REGISTER.csv). Overview: [MASTER_TASKS.md](MASTER_TASKS.md). Progress: [TASK_PROGRESS.md](TASK_PROGRESS.md).
 
-Status: Not Started 7, In Progress 0, Blocked 2, In Review 0, Done 0.
+Status: Not Started 6, In Progress 0, Blocked 2, In Review 1, Done 0.
 
 ## Tasks
 
@@ -126,7 +126,7 @@ Canonical record: [TASK_REGISTER.csv](TASK_REGISTER.csv), line 204.
 | Task_Title | Write Vercel configuration and environment notes |
 | Description | Write the Vercel project configuration and document the environment variables, build command and output directory. |
 | Priority | High |
-| Status | Not Started |
+| Status | In Review |
 | Dependencies | TEST-002;FOUND-003 |
 | Deliverable | Vercel configuration and notes |
 | Acceptance_Criteria | Local production build uses the documented command; no secret values appear in the repository. |
@@ -134,7 +134,7 @@ Canonical record: [TASK_REGISTER.csv](TASK_REGISTER.csv), line 204.
 | Related_Requirement | NFR-011;NFR-013 |
 | Related_Document | memory-bank/Deployment/vercel-deployment.md;memory-bank/Deployment/environment-variables.md |
 | Owner | AI Agent |
-| Notes | M8. Leaf of DEPLOY-002. |
+| Notes | M8. DEC-033: vercel.json uses npm ci and npm run build:vercel; Node verifies committed publication hashes without private source inputs. Normal local build retains source and reproducibility checks. Settings and validation evidence: memory-bank/Deployment/vercel-deployment.md; memory-bank/ChangeLog.md. Hosted deployment and prerequisite acceptance remain open. |
 
 Canonical record: [TASK_REGISTER.csv](TASK_REGISTER.csv), line 205.
 

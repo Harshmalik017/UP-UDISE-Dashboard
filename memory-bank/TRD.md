@@ -36,6 +36,14 @@ Both files are directly in [memory-bank](./), following the owner-authorized rel
 
 **Requirement.** A build-time Python extraction using openpyxl produces static JSON. The JSON holds the indicator registry, the source bindings, and the analytical observations. There is no database server, no authentication, no live ingestion, and no external API (DEC-008).
 
+**Deployment boundary (DEC-033 / DEPLOY-002.1).** Generate and source-verify data
+locally before committing it. Vercel uses `npm ci` and `npm run build:vercel`:
+a Node-only manifest/payload integrity check followed by `next build`.
+The original local `npm run build` retains Python prebuild checks of immutable
+sources and reproducibility. Vercel does not receive private workbooks or raw
+staging; payload hashes alone do not certify source semantics or reproduction.
+See [deployment settings](./Deployment/vercel-deployment.md).
+
 | Item | Status | Detail |
 |---|---|---|
 | Catalogue generation (four core CSVs) | Implemented | 104 table rows, 3,847 bindings, 2,142 unique indicator IDs, 81 alias rows, 104 coverage rows. The migration map is a separate catalogue. |

@@ -64,6 +64,23 @@ npm run start -- --hostname 127.0.0.1 --port 3000
 
 `prebuild` checks source integrity and byte-for-byte data reproducibility. Regenerate data before building when catalogues or extraction logic change. The latest local handoff, when available, is recorded in [local-handoff.json](data/reports/local-handoff.json); its process identity applies only to that recorded run.
 
+### Vercel builds
+
+[vercel.json](vercel.json) uses `npm ci` and `npm run build:vercel`.
+This Node-only command verifies all 104 committed dashboard partitions, factsheets
+and dictionary against their manifest hashes before running `next build`.
+It does not require Python, source workbooks or raw staging on Vercel, and it
+fails if a published file is missing, changed or inconsistent with the manifest.
+Keep Vercel's output directory at the Next.js default.
+
+The normal local `npm run build` still runs the full source-hash and reproducibility
+checks. After changing sources, catalogues or extraction code, regenerate and
+validate locally, then commit the generated publication with the change.
+Deployment hash checks do not replace source validation or certify redistribution
+rights. See [Vercel deployment](memory-bank/Deployment/vercel-deployment.md).
+Run the deployment integrity regressions with
+`node --test pipeline/test_dashboard_deployment.mjs`.
+
 The owner tests the UI manually. Application tests, Vitest, browser outputs and
 testing documentation have been removed. Pipeline integrity validators are
 retained; static data does not remove the need for source validation.

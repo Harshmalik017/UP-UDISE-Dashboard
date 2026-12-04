@@ -283,7 +283,7 @@ Tasks: 7.
 | DEPLOY-001.1 | 16 Docker and Vercel | Write multi-stage Dockerfile and dockerignore | Not Started |
 | DEPLOY-001.3 | 16 Docker and Vercel | Write compose file and environment template | Not Started |
 | DEPLOY-002 | 16 Docker and Vercel | Vercel hosting delivery | Not Started |
-| DEPLOY-002.1 | 16 Docker and Vercel | Write Vercel configuration and environment notes | Not Started |
+| DEPLOY-002.1 | 16 Docker and Vercel | Write Vercel configuration and environment notes | In Review |
 | DEPLOY-002.3 | 16 Docker and Vercel | Production deployment and smoke test | Not Started |
 | DEPLOY-003 | 16 Docker and Vercel | Complete production checklist with evidence | Not Started |
 

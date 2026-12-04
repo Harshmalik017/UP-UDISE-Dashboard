@@ -1,6 +1,9 @@
 # Deployment architecture
 
-**Status: Planned.** No deployment exists. Hosting access is unverified (RISK-012), and Docker is not available on PATH in the current environment (RISK-009).
+**Status: Vercel build configured; hosted success unverified.** DEC-033 records
+the owner's failed Vercel build and authorised repair. Hosting access and
+production smoke checks remain unverified (RISK-012); Docker remains unavailable
+in the recorded environment (RISK-009).
 
 Related: [vercel-deployment](../Deployment/vercel-deployment.md), [docker-deployment](../Deployment/docker-deployment.md), [environment-variables](../Deployment/environment-variables.md), [production-checklist](../Deployment/production-checklist.md), [TRD](../TRD.md).
 
@@ -8,7 +11,7 @@ Related: [vercel-deployment](../Deployment/vercel-deployment.md), [docker-deploy
 
 | Target | Role | Requirement | Status |
 |---|---|---|---|
-| Vercel | Primary hosting; normal Next.js deployment | DEC-013, NFR-011 | Planned; account unverified (RISK-012) |
+| Vercel | Primary hosting; normal Next.js deployment | DEC-013, NFR-011 | Build configuration implemented; hosted success unverified (RISK-012) |
 | Docker | Standalone Next.js output in a multi-stage, non-root image | DEC-013, NFR-010 | Planned; Docker unavailable (RISK-009) |
 
 Vercel is primary. The Docker image is a secondary target for portable runs and must not diverge from the Vercel build output.
@@ -22,7 +25,13 @@ Vercel is primary. The Docker image is a secondary target for portable runs and 
 ## Data at deploy time
 
 - Data is static JSON (DEC-008). The application runtime does not need the source XLSX files.
-- Whether the build runs the Python/openpyxl pipeline or consumes committed generated JSON is **not yet decided**. The Vercel build image's Python availability is unverified. This decision must be recorded in the TRD before the first deployment task.
+- Vercel consumes committed generated JSON (DEC-033). `npm run build:vercel`
+  verifies all content-addressed publication files using Node before compiling
+  Next.js; Python, private workbooks and raw staging are not required.
+- Local `npm run build` retains the full Python source-integrity and
+  reproducibility prebuild gate. Data changes must pass that gate before the
+  regenerated publication is committed. Hosted hash checks are not a replacement
+  for source validation.
 - The source workbooks are not part of any runtime image or public path.
 
 ## Environments
