@@ -1066,11 +1066,6 @@ td {
   gap: 1.25rem;
   align-items: stretch;
 }
-@media (min-width: 1024px) {
-  .hero-band {
-    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
-  }
-}
 .map-discovery-card {
   border: 1px solid var(--palette-border-decorative);
   border-radius: var(--radius-panel);
@@ -1089,15 +1084,11 @@ td {
   padding: 0.35rem;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 .map-discovery-card .district-map {
-  min-height: 340px;
-}
-@media (min-width: 1024px) {
-  .map-discovery-card .district-map {
-    min-height: 460px;
-    max-height: 580px;
-  }
+  min-height: 360px;
+  max-height: 620px;
 }
 .district-jump-form {
   display: flex;

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-05T19:03:39.243577+00:00",
+  "generated_at": "2026-12-05T19:18:09.186324+00:00",
   "source": "src/app/globals.css",
   "standard": "WCAG 2.2 AA contrast minimums",
   "checks": [

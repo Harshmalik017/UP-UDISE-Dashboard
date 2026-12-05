@@ -135,7 +135,6 @@ export function ComparisonPanel({ query }: { query: Query }) {
     ],
   };
   const corrected = new URLSearchParams({
-    view: "comparison",
     table: tableId,
     period,
   });
@@ -148,12 +147,8 @@ export function ComparisonPanel({ query }: { query: Query }) {
   );
   return (
     <div className="stack">
-      <ValidationMessages
-        messages={messages}
-        correctedUrl={`/?${corrected}#comparison`}
-      />
-      <form action="/#comparison" method="get" className="panel filter-grid">
-        <input type="hidden" name="view" value="comparison" />
+      <ValidationMessages messages={messages} correctedUrl={`?${corrected}`} />
+      <form action="/comparison" method="get" className="panel filter-grid">
         <label>
           Indicators
           <select name="table" defaultValue={tableId}>
@@ -180,12 +175,11 @@ export function ComparisonPanel({ query }: { query: Query }) {
         </button>
       </form>
       <form
-        action="/#comparison"
+        action="/comparison"
         method="get"
         className="panel stack"
         key={`${tableId}-${period}`}
       >
-        <input type="hidden" name="view" value="comparison" />
         <input type="hidden" name="table" value={tableId} />
         <label>
           Report Year
@@ -228,7 +222,7 @@ export function ComparisonPanel({ query }: { query: Query }) {
           <button className="control primary" type="submit">
             <ArrowLeftRight size={16} aria-hidden="true" /> Compare
           </button>
-          <Link href="/?view=comparison#comparison" className="control">
+          <Link href="/comparison" className="control">
             <RotateCcw size={16} aria-hidden="true" /> Reset
           </Link>
         </div>

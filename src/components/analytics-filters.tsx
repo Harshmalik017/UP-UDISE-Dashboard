@@ -77,12 +77,16 @@ export function AnalyticsFilters({
 
   return (
     <form
-      action={`${actionPath}#indicators`}
+      action={lockedArea ? `${actionPath}#indicators` : actionPath}
       method="get"
       className="panel filter-grid"
     >
-      <input type="hidden" name="view" value="indicators" />
-      <input type="hidden" name="topic" value={domain} />
+      {lockedArea && (
+        <>
+          <input type="hidden" name="view" value="indicators" />
+          <input type="hidden" name="topic" value={domain} />
+        </>
+      )}
       <label>
         Indicators
         <select
@@ -187,7 +191,9 @@ export function AnalyticsFilters({
       <Link
         href={
           resetHref ??
-          `${actionPath}?view=indicators&topic=${domain}#indicators`
+          (lockedArea
+            ? `${actionPath}?view=indicators&topic=${domain}#indicators`
+            : actionPath)
         }
         className="control"
       >

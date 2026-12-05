@@ -32,7 +32,7 @@ import {
 export function AnalyticsPanel({
   domain,
   query,
-  actionPath = "/",
+  actionPath,
   lockedArea,
 }: {
   domain: string;
@@ -257,9 +257,9 @@ export function AnalyticsPanel({
         .map((omission) => `${omission.binding_key}: ${omission.reason}`),
     ],
   };
+  const resolvedActionPath = actionPath ?? `/analytics/${domain}`;
   const corrected = new URLSearchParams({
-    view: "indicators",
-    topic: domain,
+    ...(lockedArea ? { view: "indicators", topic: domain } : {}),
     table: tableId,
     report: reportType,
     period,
@@ -284,7 +284,11 @@ export function AnalyticsPanel({
     <div className="stack">
       <ValidationMessages
         messages={messages}
-        correctedUrl={`${actionPath}?${corrected}#indicators`}
+        correctedUrl={
+          lockedArea
+            ? `${resolvedActionPath}?${corrected}#indicators`
+            : `?${corrected}`
+        }
       />
       <AnalyticsFilters
         key={corrected.toString()}
@@ -295,8 +299,12 @@ export function AnalyticsPanel({
         initialPeriod={period}
         initialArea={area}
         names={areaNames}
-        actionPath={actionPath}
-        resetHref={`${actionPath}?view=indicators&topic=${domain}#indicators`}
+        actionPath={resolvedActionPath}
+        resetHref={
+          lockedArea
+            ? `${resolvedActionPath}?view=indicators&topic=${domain}#indicators`
+            : resolvedActionPath
+        }
         lockedArea={lockedArea}
       />
       {!rows.length ? (

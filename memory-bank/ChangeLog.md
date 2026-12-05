@@ -686,7 +686,7 @@ unverified; DEPLOY-002.1 remains In Review.
 - Updated deployment settings, architecture, technical requirements, current
   status and README. No hosting credentials or private inputs were added.
 
-## Entry 54: Two-page official-inspired UP dashboard adaptation
+## Entry 54: Official-inspired UP dashboard adaptation
 
 **Task_IDs:** DOC-003, UI-001.1, LAYOUT-002, HOME-001, HOME-003, STATE-002, DIST-002, COMP-002.3, TEST-002, DOC-006.
 
@@ -694,8 +694,8 @@ unverified; DEPLOY-002.1 remains In Review.
 
 - Updated theme tokens in `src/app/globals.css` (`#113689` navy summary band, `#082C7C` inner stat cards, `#FCF7EF` indicator cards, `#C2410C` featured card, `#D26900` focus ring) and verified all 44 WCAG 2.2 AA contrast pairs via `py -3.11 pipeline\validate_color_contrast.py`.
 - Replaced the dark top header with a white masthead and pill navigation (`Home`, `Indicators`, `Compare districts`) in `src/app/layout.tsx` and `src/components/app-navigation.tsx`.
-- Redesigned Home (`src/app/page.tsx`, `src/components/home-sections.tsx`, `src/components/summary-band.tsx`, `src/components/district-jump.tsx`) with an enlarged district map and canonical district selector beside the navy summary band and 6 key indicator cards, preserved school-count charts, inline 10-topic indicator tabs (`src/components/inline-indicators.tsx`), inline comparison, and bottom source/year pills.
-- Redesigned District pages (`src/app/districts/[district_id]/page.tsx`, `src/components/factsheet.tsx`) with a district switcher, verified district summary band, explicit state-only GER notice, inline district-locked topic tabs, and complete CSV export; removed unused `src/components/indicator-dialog.tsx`.
-- Converted `/analytics/[topic]` and `/comparison` to temporary redirects preserving valid query parameters to `/#indicators`, `/districts/[district_id]#indicators`, and `/#comparison`.
+- Redesigned Home (`src/app/page.tsx`, `src/components/home-sections.tsx`, `src/components/summary-band.tsx`, `src/components/district-jump.tsx`) with the full-width district map and canonical district selector stacked above the navy summary band and 6 key indicator cards, preserved school-count charts, and bottom source/year pills.
+- Kept Indicators (`/analytics/[topic]`) and Compare districts (`/comparison`) as separate routes with topic pill tabs and full filter/export controls.
+- Redesigned District pages (`src/app/districts/[district_id]/page.tsx`, `src/components/factsheet.tsx`) with a district switcher, verified district summary band, explicit state-only GER notice, inline district-locked topic tabs (`src/components/inline-indicators.tsx`), and complete CSV export; removed unused `src/components/indicator-dialog.tsx`.
 - Passed `npm run lint`, `npm run typecheck`, `npm run format:check`, `py -3.11 pipeline\validate_color_contrast.py`, `npm run build`, and `py -3.11 tasks\render_tasks.py --check`.
 

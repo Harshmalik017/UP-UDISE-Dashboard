@@ -13,31 +13,37 @@ import {
   ArrowLeftRight,
   BookOpen,
 } from "lucide-react";
+import { TOPICS } from "@/lib/catalogue";
 import districtRegistry from "@/data/generated/district-registry.json";
 
 const primaryLinks = [
-  { href: "/", label: "Home", Icon: House, section: null },
+  { href: "/", label: "Home", Icon: House, matchPrefix: null },
   {
-    href: "/?view=indicators#indicators",
+    href: "/analytics/school-profile",
     label: "Indicators",
     Icon: BookOpen,
-    section: "indicators",
+    matchPrefix: "/analytics/",
   },
   {
-    href: "/?view=comparison#comparison",
+    href: "/comparison",
     label: "Compare districts",
     Icon: ArrowLeftRight,
-    section: "comparison",
+    matchPrefix: "/comparison",
   },
 ];
 
 export function AppBreadcrumbs() {
   const pathname = usePathname();
   if (pathname === "/") return null;
+  const topic = TOPICS.find(([slug]) => pathname === `/analytics/${slug}`);
   const district = districtRegistry.districts.find(
     (entry) => pathname === `/districts/${entry.district_id}`,
   );
-  const label = district?.canonical_label ?? "Page not found";
+  const label =
+    topic?.[1] ??
+    district?.canonical_label ??
+    primaryLinks.find(({ href }) => href === pathname)?.label ??
+    "Page not found";
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs">
       <Link href="/" className="control" aria-label="Back to Home">
@@ -58,8 +64,10 @@ export function AppNavigation() {
   const trigger = useRef<HTMLButtonElement>(null);
   const links = (
     <nav aria-label="Main navigation" className="top-nav-links">
-      {primaryLinks.map(({ href, label, Icon, section }) => {
-        const isCurrent = pathname === "/" && section === null;
+      {primaryLinks.map(({ href, label, Icon, matchPrefix }) => {
+        const isCurrent = matchPrefix
+          ? pathname.startsWith(matchPrefix)
+          : pathname === href;
         return (
           <Link
             key={href}
