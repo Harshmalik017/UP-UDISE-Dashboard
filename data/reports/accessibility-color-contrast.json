@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-04T05:05:43.141451+00:00",
+  "generated_at": "2026-12-05T19:03:39.243577+00:00",
   "source": "src/app/globals.css",
   "standard": "WCAG 2.2 AA contrast minimums",
   "checks": [
     {
       "foreground": "text-primary",
       "background": "canvas",
-      "ratio": 15.59,
+      "ratio": 15.62,
       "minimum": 4.5,
       "passed": true
     },
@@ -15,6 +15,13 @@
       "foreground": "text-primary",
       "background": "surface",
       "ratio": 16.75,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-primary",
+      "background": "surface-cream",
+      "ratio": 15.7,
       "minimum": 4.5,
       "passed": true
     },
@@ -35,7 +42,7 @@
     {
       "foreground": "text-secondary",
       "background": "canvas",
-      "ratio": 6.54,
+      "ratio": 6.55,
       "minimum": 4.5,
       "passed": true
     },
@@ -43,6 +50,13 @@
       "foreground": "text-secondary",
       "background": "surface",
       "ratio": 7.03,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "surface-cream",
+      "ratio": 6.59,
       "minimum": 4.5,
       "passed": true
     },
@@ -63,42 +77,56 @@
     {
       "foreground": "text-on-navy",
       "background": "navy",
-      "ratio": 14.64,
+      "ratio": 10.98,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-navy",
+      "background": "navy-deep",
+      "ratio": 12.64,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "text-on-action",
       "background": "action-primary",
-      "ratio": 8.32,
+      "ratio": 10.98,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "text-on-action",
       "background": "action-primary-hover",
-      "ratio": 10.9,
+      "ratio": 12.64,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-action",
+      "background": "accent-orange",
+      "ratio": 5.18,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "action-primary",
       "background": "canvas",
-      "ratio": 7.74,
+      "ratio": 10.24,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "action-primary",
       "background": "surface",
-      "ratio": 8.32,
+      "ratio": 10.98,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "accent-teal",
       "background": "canvas",
-      "ratio": 5.09,
+      "ratio": 5.1,
       "minimum": 4.5,
       "passed": true
     },
@@ -112,7 +140,7 @@
     {
       "foreground": "border-control",
       "background": "canvas",
-      "ratio": 4.06,
+      "ratio": 4.07,
       "minimum": 3.0,
       "passed": true
     },
@@ -126,7 +154,7 @@
     {
       "foreground": "focus-ring",
       "background": "canvas",
-      "ratio": 3.39,
+      "ratio": 3.4,
       "minimum": 3.0,
       "passed": true
     },
@@ -134,6 +162,13 @@
       "foreground": "focus-ring",
       "background": "surface",
       "ratio": 3.65,
+      "minimum": 3.0,
+      "passed": true
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "surface-cream",
+      "ratio": 3.42,
       "minimum": 3.0,
       "passed": true
     },
@@ -154,14 +189,21 @@
     {
       "foreground": "focus-ring",
       "background": "navy",
-      "ratio": 4.01,
+      "ratio": 3.01,
+      "minimum": 3.0,
+      "passed": true
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "navy-deep",
+      "ratio": 3.47,
       "minimum": 3.0,
       "passed": true
     },
     {
       "foreground": "status-success",
       "background": "canvas",
-      "ratio": 6.64,
+      "ratio": 6.65,
       "minimum": 4.5,
       "passed": true
     },
@@ -175,7 +217,7 @@
     {
       "foreground": "status-warning",
       "background": "canvas",
-      "ratio": 6.6,
+      "ratio": 6.61,
       "minimum": 4.5,
       "passed": true
     },
@@ -189,7 +231,7 @@
     {
       "foreground": "status-error",
       "background": "canvas",
-      "ratio": 6.02,
+      "ratio": 6.03,
       "minimum": 4.5,
       "passed": true
     },
@@ -203,7 +245,7 @@
     {
       "foreground": "state-no-data",
       "background": "canvas",
-      "ratio": 7.15,
+      "ratio": 7.17,
       "minimum": 4.5,
       "passed": true
     },
@@ -217,7 +259,7 @@
     {
       "foreground": "state-unsupported",
       "background": "canvas",
-      "ratio": 9.74,
+      "ratio": 9.75,
       "minimum": 4.5,
       "passed": true
     },
@@ -231,7 +273,7 @@
     {
       "foreground": "chart-1",
       "background": "surface",
-      "ratio": 8.32,
+      "ratio": 10.98,
       "minimum": 3.0,
       "passed": true
     },

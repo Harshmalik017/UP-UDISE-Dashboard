@@ -1,19 +1,21 @@
-import Link from "next/link";
-import { School, MapPinned, BookOpen } from "lucide-react";
-import { tab1, LEVELS, formatCount } from "@/lib/tab1";
+import { School, MapPinned } from "lucide-react";
+import { tab1, LEVELS } from "@/lib/tab1";
 import {
   districts,
   loadDictionary,
+  loadHighlights,
   loadManifest,
   loadPartition,
+  reportRows,
 } from "@/lib/dashboard-data";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
-import { sourceLabel, TOPICS } from "@/lib/catalogue";
-import { TOPIC_ICONS } from "./topic-icons";
+import { omissionStatements, sourceLabel, TOPICS } from "@/lib/catalogue";
 import { SchoolLevelChart } from "./school-level-chart";
 import { DistrictMap } from "./district-map";
-import { Factsheet } from "./factsheet";
 import { CopyChartButton } from "./copy-chart-button";
+import { SummaryBand } from "./summary-band";
+import { DistrictJump } from "./district-jump";
+import { ExportControls } from "./export-controls";
 
 const SCHOOL_PERIOD = "2025-26";
 
@@ -62,72 +64,99 @@ export function DataSources() {
   );
 }
 
-export function OverviewSection() {
-  const schoolCards = [
-    {
-      label: "All schools",
-      count: tab1.state.allManagement.total,
-      id: "IND-T1-ALL-MANAGEMENT-TOTAL",
-      tone: "tone-teal",
-    },
-    {
-      label: "State Government Schools",
-      count: tab1.state.stateGovernment.total,
-      id: "IND-T1-STATE-GOVERNMENT-TOTAL",
-      tone: "tone-amber",
-    },
-  ];
+export function HeroBandSection() {
+  const map = loadApprovedDistrictMap();
+  const partition = map ? loadPartition("WB-UP-T1") : null;
+  const rows = partition
+    ? partition.observations.filter(
+        (row) =>
+          row.indicator_id === "IND-T1-ALL-MANAGEMENT-TOTAL" &&
+          row.geography.type === "district",
+      )
+    : [];
+
   return (
-    <section id="overview" className="stack" aria-label="Overview">
-      <section className="panel stack" aria-labelledby="explore-heading">
-        <h2 id="explore-heading">
-          <BookOpen size={20} aria-hidden="true" /> Explore indicators
-          <span className="heading-hint"> - click to open</span>
+    <section className="hero-band" aria-label="Uttar Pradesh overview and map">
+      <div className="map-discovery-card" id="districts">
+        <h2>
+          <MapPinned size={20} aria-hidden="true" /> Explore your district
         </h2>
-        <div className="topic-grid">
-          {TOPICS.map(([slug, label]) => {
-            const Icon = TOPIC_ICONS[slug];
-            return (
-              <Link
-                className="control icon-button"
-                key={slug}
-                href={`/analytics/${slug}`}
-              >
-                <Icon size={18} aria-hidden="true" /> {label}
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-      <section
-        aria-label="State school statistics"
-        className="cards school-statistics"
-      >
-        {schoolCards.map(({ label, count, id, tone }) => (
-          <article className={`panel card ${tone}`} key={id}>
-            <div className="card-heading">
-              <h3>
-                <School size={22} aria-hidden="true" /> {label}
-              </h3>
-              <span className="period-pill">{SCHOOL_PERIOD}</span>
-            </div>
-            <p className="kpi-value">{formatCount(Number(count))}</p>
-          </article>
-        ))}
-        <article className="panel card tone-violet">
-          <div className="card-heading">
-            <h3>
-              <MapPinned size={22} aria-hidden="true" /> Districts
-            </h3>
-            <span className="period-pill">{SCHOOL_PERIOD}</span>
-          </div>
-          <p className="kpi-value">{districts.length}</p>
-        </article>
-      </section>
-      <section
-        className="school-charts"
-        aria-label="School counts by management"
-      >
+        {map ? (
+          <DistrictMap
+            districts={map}
+            rows={rows}
+            title="Uttar Pradesh district map"
+          />
+        ) : (
+          <section className="notice">
+            <h3>District map not yet available</h3>
+            <p>
+              Boundary approval is still pending. Use the district selector
+              below to open a district page.
+            </p>
+          </section>
+        )}
+        <DistrictJump
+          districts={districts}
+          label="Select a district"
+          buttonLabel="Open district"
+        />
+      </div>
+
+      <SummaryBand
+        areaId="up"
+        areaLabel="Uttar Pradesh"
+        districtCount={districts.length}
+      />
+    </section>
+  );
+}
+
+export function OverviewChartsSection() {
+  const manifest = loadManifest();
+  const highlights = loadHighlights().areas.up ?? [];
+  const highlightedDomains = new Set(
+    highlights.map((highlight) => highlight.domain),
+  );
+  const pgi = loadPartition("WB-IN-T35");
+  if (pgi.observations.some((row) => row.geography.id === "up"))
+    highlightedDomains.add("pgi");
+  const missing = TOPICS.filter(([slug]) => !highlightedDomains.has(slug)).map(
+    ([slug, label]) =>
+      `${label}: no comparable source observation at state grain for the documented default indicator (${manifest.default_tables[slug]}).`,
+  );
+  const stateSections = manifest.tables
+    .filter((table) => table.binding_count > 0 && table.state_count > 0)
+    .map((table) => {
+      const partition = loadPartition(table.table_id);
+      return reportRows(
+        partition.observations.filter((row) => row.geography.id === "up"),
+        partition,
+      );
+    });
+  const stateReport = {
+    title: "Uttar Pradesh education factsheet",
+    filters:
+      "Uttar Pradesh; all published observations and categories; source-specific periods; UP and national report series kept separate",
+    rows: stateSections.flat(),
+    omissions: [
+      ...manifest.limitations,
+      ...missing,
+      ...omissionStatements(manifest.omissions),
+    ],
+  };
+
+  return (
+    <section
+      id="overview"
+      className="stack"
+      aria-label="School counts overview"
+    >
+      <div className="heading-actions">
+        <h2>School counts by management and level</h2>
+        <ExportControls report={stateReport} filename="up-factsheet" />
+      </div>
+      <div className="school-charts" aria-label="School counts by management">
         {(
           [
             ["All Schools in Uttar Pradesh", tab1.state.allManagement, "all"],
@@ -144,9 +173,9 @@ export function OverviewSection() {
             key={label}
           >
             <div className="card-heading">
-              <h2>
+              <h3>
                 <School size={20} aria-hidden="true" /> {label}
-              </h2>
+              </h3>
               <span className="period-pill">{SCHOOL_PERIOD}</span>
               <CopyChartButton />
             </div>
@@ -160,53 +189,7 @@ export function OverviewSection() {
             />
           </section>
         ))}
-      </section>
-    </section>
-  );
-}
-
-export function DistrictsSection() {
-  const map = loadApprovedDistrictMap();
-  const partition = map ? loadPartition("WB-UP-T1") : null;
-  const rows = partition
-    ? partition.observations.filter(
-        (row) =>
-          row.indicator_id === "IND-T1-ALL-MANAGEMENT-TOTAL" &&
-          row.geography.type === "district",
-      )
-    : [];
-  return (
-    <section
-      id="districts"
-      className="stack"
-      aria-labelledby="districts-heading"
-    >
-      <h2 id="districts-heading">
-        <MapPinned size={20} aria-hidden="true" /> Explore your district
-      </h2>
-      {map ? (
-        <DistrictMap
-          districts={map}
-          rows={rows}
-          title="Uttar Pradesh district map"
-        />
-      ) : (
-        <section className="notice">
-          <h2>District map not yet available</h2>
-          <p>
-            Boundary approval is still pending. District factsheets remain
-            available through Comparison.
-          </p>
-        </section>
-      )}
-    </section>
-  );
-}
-
-export function StateSection() {
-  return (
-    <section id="state-factsheet" aria-label="State factsheet">
-      <Factsheet area="up" embedded />
+      </div>
     </section>
   );
 }

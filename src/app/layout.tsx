@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -33,11 +34,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Education insights<small>Uttar Pradesh · UDISE+</small>
             </span>
           </Link>
-          <AppNavigation />
+          <Suspense fallback={null}>
+            <AppNavigation />
+          </Suspense>
         </header>
         <div className="app-frame">
           <div className="content-column">
-            <AppBreadcrumbs />
+            <Suspense fallback={null}>
+              <AppBreadcrumbs />
+            </Suspense>
             <main id="main-content" className="app-content" tabIndex={-1}>
               {children}
             </main>

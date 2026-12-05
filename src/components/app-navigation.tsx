@@ -11,27 +11,33 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowLeftRight,
+  BookOpen,
 } from "lucide-react";
-import { TOPICS } from "@/lib/catalogue";
 import districtRegistry from "@/data/generated/district-registry.json";
 
 const primaryLinks = [
-  { href: "/", label: "Home", Icon: House },
-  { href: "/comparison", label: "Comparison", Icon: ArrowLeftRight },
+  { href: "/", label: "Home", Icon: House, section: null },
+  {
+    href: "/?view=indicators#indicators",
+    label: "Indicators",
+    Icon: BookOpen,
+    section: "indicators",
+  },
+  {
+    href: "/?view=comparison#comparison",
+    label: "Compare districts",
+    Icon: ArrowLeftRight,
+    section: "comparison",
+  },
 ];
 
 export function AppBreadcrumbs() {
   const pathname = usePathname();
-  const topic = TOPICS.find(([slug]) => pathname === `/analytics/${slug}`);
+  if (pathname === "/") return null;
   const district = districtRegistry.districts.find(
     (entry) => pathname === `/districts/${entry.district_id}`,
   );
-  const label =
-    topic?.[1] ??
-    district?.canonical_label ??
-    primaryLinks.find(({ href }) => href === pathname)?.label ??
-    "Page not found";
-  if (pathname === "/") return null;
+  const label = district?.canonical_label ?? "Page not found";
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs">
       <Link href="/" className="control" aria-label="Back to Home">
@@ -52,16 +58,19 @@ export function AppNavigation() {
   const trigger = useRef<HTMLButtonElement>(null);
   const links = (
     <nav aria-label="Main navigation" className="top-nav-links">
-      {primaryLinks.map(({ href, label, Icon }) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={pathname === href ? "page" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          <Icon size={17} aria-hidden="true" /> {label}
-        </Link>
-      ))}
+      {primaryLinks.map(({ href, label, Icon, section }) => {
+        const isCurrent = pathname === "/" && section === null;
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isCurrent ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            <Icon size={17} aria-hidden="true" /> {label}
+          </Link>
+        );
+      })}
     </nav>
   );
   return (

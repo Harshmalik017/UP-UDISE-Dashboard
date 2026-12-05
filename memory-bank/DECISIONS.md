@@ -294,3 +294,13 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **Alternatives:** Replacing `py` with `python3` alone cannot work because the source workbooks and raw staging are excluded from Git. Uploading private inputs, installing Python on Vercel, or silently skipping all validation is unnecessary and rejected.
 - **Dependencies:** Use ESLint 9.x, the common supported peer range of the installed Next.js plugins, rather than suppressing ESLint 10 conflicts with install flags. Its upstream support notice is a separate tooling lifecycle limitation.
 - **Boundary:** Commit regenerated outputs only after local source validation. Hosted payload integrity is not full source/semantic acceptance. No source inputs are published and no redistribution rights, account access or successful hosted deployment are implied.
+
+## DEC-034: Two-page official-inspired UP dashboard adaptation
+
+- **Date / owner:** 2026-12-06; project owner.
+- **Related tasks:** DOC-003, UI-001.1, LAYOUT-002, HOME-001, HOME-003, STATE-002, DIST-002, COMP-002.3, TEST-002, DOC-006.
+- **Decision:** Adapt the official UDISE+ Uttar Pradesh dashboard hierarchy into a two-page-type structure: Home (`/`) and 75 canonical district pages (`/districts/[district_id]`). Keep all branding, icons, and verified data independent of Government of India / NIC ownership.
+- **Home & District composition:** Place the enlarged SVG district map and canonical district selector beside a deep-navy summary band (Schools, Teachers, Students) and six cream/featured key education indicator cards using only verified bindings. Preserve the two school-count charts, shift the source/year pills to the bottom of Home, and embed inline 10-topic indicator tabs and district comparison on Home. District pages lock geography to their route, provide a district switcher, show explicit state-only notices for non-district indicators (such as GER), and retain complete district CSV exports.
+- **Legacy URLs:** Temporary redirects (`redirect()`) route `/analytics/[topic]` to Home or district inline `#indicators` and `/comparison` to Home inline `#comparison`, preserving valid query parameters.
+- **Boundary:** Supersedes earlier separate analytics/comparison pages and topic-dialog navigation; retains all source-integrity, raw-marker, disabled-PDF, and owner manual UI review gates.
+

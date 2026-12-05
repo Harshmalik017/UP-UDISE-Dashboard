@@ -1,31 +1,29 @@
-import Link from "next/link";
 import {
   areaNames,
+  districts,
   loadHighlights,
   loadManifest,
   loadPartition,
   reportRows,
 } from "@/lib/dashboard-data";
-import {
-  indicatorLabel,
-  sourceLabel,
-  omissionStatements,
-  TOPICS,
-} from "@/lib/catalogue";
+import { omissionStatements, TOPICS } from "@/lib/catalogue";
+import type { Query } from "@/lib/dashboard-types";
 import { ExportControls } from "./export-controls";
-import { IndicatorDialog } from "./indicator-dialog";
-import { IndicatorTables } from "./data-display";
-import { ArrowRight, Landmark, MapPinned } from "lucide-react";
+import { SummaryBand } from "./summary-band";
+import { DistrictJump } from "./district-jump";
+import { InlineIndicators } from "./inline-indicators";
+import { Landmark, MapPinned } from "lucide-react";
 
 export function Factsheet({
   area,
+  query = {},
   embedded = false,
 }: {
   area: string;
+  query?: Query;
   embedded?: boolean;
 }) {
   const TitleTag = embedded ? "h2" : "h1";
-  const DetailTag = embedded ? "h4" : "h3";
   const AreaIcon = area === "up" ? Landmark : MapPinned;
   const manifest = loadManifest();
   const highlights = loadHighlights().areas[area] ?? [];
@@ -86,18 +84,37 @@ export function Factsheet({
       ...omissionStatements(manifest.omissions),
     ],
   };
+
+  const view = typeof query.view === "string" ? query.view : undefined;
+  const requestedTopic =
+    typeof query.topic === "string" ? query.topic : undefined;
+  const activeTopic = TOPICS.some(([slug]) => slug === requestedTopic)
+    ? requestedTopic!
+    : "school-profile";
+  const indicatorsQuery = view === "indicators" ? query : {};
+
   return (
     <div className="stack">
-      <header>
-        <p className="eyebrow">
-          {area === "up" ? "State" : "District"} factsheet
-        </p>
+      <header className="district-header-card">
         <div className="heading-actions">
-          <TitleTag>
-            <AreaIcon size={26} aria-hidden="true" /> {title}
-          </TitleTag>
-          <ExportControls report={report} filename={`${area}-factsheet`} />
+          <div>
+            <p className="eyebrow">
+              {area === "up" ? "State" : "District"} factsheet
+            </p>
+            <TitleTag>
+              <AreaIcon size={26} aria-hidden="true" /> {title}
+            </TitleTag>
+          </div>
+          {area !== "up" && (
+            <DistrictJump
+              districts={districts}
+              currentId={area}
+              label="Switch district"
+              buttonLabel="Switch"
+            />
+          )}
         </div>
+        <ExportControls report={report} filename={`${area}-factsheet`} />
       </header>
       {area === "dist-lalitpur" && (
         <p className="notice">
@@ -105,71 +122,13 @@ export function Factsheet({
           for Lalitpur in the source. It is not zero.
         </p>
       )}
-      <section className="stack">
-        <div className="indicator-grid">
-          {TOPICS.map(([slug, label]) => {
-            const topicSections = sections.filter(
-              (section) => section.table.domain === slug,
-            );
-            if (!topicSections.length)
-              return (
-                <p className="notice" key={slug}>
-                  {label}: no published data for {areaNames[area]}.
-                </p>
-              );
-            const sources = [
-              ...new Set(
-                topicSections.flatMap(({ table }) =>
-                  loadPartition(table.table_id).bindings.map((binding) =>
-                    sourceLabel(binding.source_family),
-                  ),
-                ),
-              ),
-            ];
-            return (
-              <article className="panel stack" data-topic={slug} key={slug}>
-                <DetailTag>{label}</DetailTag>
-                <div className="indicator-actions">
-                  <div className="source-pills" aria-label="Used data sources">
-                    {sources.map((source) => (
-                      <span className="source-pill" key={source}>
-                        Used data source: {source}
-                      </span>
-                    ))}
-                  </div>
-                  <IndicatorDialog title={`${areaNames[area]} - ${label}`}>
-                    <div className="stack">
-                      {topicSections.map(({ table }) => (
-                        <section key={table.table_id}>
-                          <div className="heading-actions">
-                            <DetailTag>{indicatorLabel(table)}</DetailTag>
-                            <Link
-                              className="control icon-button"
-                              href={`/analytics/${table.domain}?table=${table.table_id}&area=${area}`}
-                            >
-                              <ArrowRight size={16} aria-hidden="true" />{" "}
-                              Explore {indicatorLabel(table).toLowerCase()}
-                            </Link>
-                          </div>
-                          <IndicatorTables
-                            rows={loadPartition(
-                              table.table_id,
-                            ).observations.filter(
-                              (row) => row.geography.id === area,
-                            )}
-                            bindings={loadPartition(table.table_id).bindings}
-                            names={areaNames}
-                          />
-                        </section>
-                      ))}
-                    </div>
-                  </IndicatorDialog>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      <SummaryBand areaId={area} areaLabel={areaNames[area]} />
+      <InlineIndicators
+        activeTopic={activeTopic}
+        query={indicatorsQuery}
+        actionPath={area === "up" ? "/" : `/districts/${area}`}
+        lockedArea={area === "up" ? undefined : area}
+      />
     </div>
   );
 }

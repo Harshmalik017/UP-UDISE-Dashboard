@@ -32,9 +32,13 @@ import {
 export function AnalyticsPanel({
   domain,
   query,
+  actionPath = "/",
+  lockedArea,
 }: {
   domain: string;
   query: Query;
+  actionPath?: string;
+  lockedArea?: string;
 }) {
   const manifest = loadManifest();
   const tables = manifest.tables.filter((table) => table.domain === domain);
@@ -43,6 +47,8 @@ export function AnalyticsPanel({
   for (const key of Object.keys(query)) {
     if (
       ![
+        "view",
+        "topic",
         "table",
         "indicator",
         "area",
@@ -61,31 +67,44 @@ export function AnalyticsPanel({
     return (
       <p className="notice">No verified data is available for this topic.</p>
     );
+  if (lockedArea && !available.some((table) => table.district_count > 0))
+    return (
+      <p className="notice">
+        {TOPICS.find(([slug]) => slug === domain)?.[1] ?? domain}: reported at
+        Uttar Pradesh state level only in the supplied source. Not available at
+        district grain.
+      </p>
+    );
 
   const requestedTable = scalar(query, "table", messages);
-  const requestedArea = scalar(query, "area", messages);
+  const requestedArea = lockedArea ?? scalar(query, "area", messages);
   const candidate =
     available.find((table) => table.table_id === requestedTable) ??
     defaultTable;
-  const reportTypes = [
-    ...(available.some((table) => table.state_count > 0) ? ["state"] : []),
-    ...(available.some((table) => table.district_count > 0)
-      ? ["district"]
-      : []),
-  ];
-  const defaultType =
-    requestedArea && requestedArea !== "up"
+  const reportTypes = lockedArea
+    ? ["district"]
+    : [
+        ...(available.some((table) => table.state_count > 0) ? ["state"] : []),
+        ...(available.some((table) => table.district_count > 0)
+          ? ["district"]
+          : []),
+      ];
+  const defaultType = lockedArea
+    ? "district"
+    : requestedArea && requestedArea !== "up"
       ? "district"
       : candidate.state_count > 0
         ? "state"
         : "district";
-  const reportType = validOption(
-    scalar(query, "report", messages),
-    reportTypes,
-    reportTypes.includes(defaultType) ? defaultType : reportTypes[0],
-    "report type",
-    messages,
-  );
+  const reportType = lockedArea
+    ? "district"
+    : validOption(
+        scalar(query, "report", messages),
+        reportTypes,
+        reportTypes.includes(defaultType) ? defaultType : reportTypes[0],
+        "report type",
+        messages,
+      );
   const eligible = available.filter((table) =>
     reportType === "district"
       ? table.district_count > 0
@@ -129,13 +148,15 @@ export function AnalyticsPanel({
     (row) => row.source_period === period,
   );
   const areaIds = [...new Set(periodRows.map((row) => row.geography.id))];
-  const area = validOption(
-    requestedArea,
-    reportType === "district" ? ["districts", ...areaIds] : ["up"],
-    reportType === "district" ? "districts" : "up",
-    "geography",
-    messages,
-  );
+  const area = lockedArea
+    ? lockedArea
+    : validOption(
+        requestedArea,
+        reportType === "district" ? ["districts", ...areaIds] : ["up"],
+        reportType === "district" ? "districts" : "up",
+        "geography",
+        messages,
+      );
   // Old indicator links remain valid entry points, but no longer hide other breakdowns.
   if (
     legacyBinding &&
@@ -237,6 +258,8 @@ export function AnalyticsPanel({
     ],
   };
   const corrected = new URLSearchParams({
+    view: "indicators",
+    topic: domain,
     table: tableId,
     report: reportType,
     period,
@@ -259,7 +282,10 @@ export function AnalyticsPanel({
 
   return (
     <div className="stack">
-      <ValidationMessages messages={messages} correctedUrl={`?${corrected}`} />
+      <ValidationMessages
+        messages={messages}
+        correctedUrl={`${actionPath}?${corrected}#indicators`}
+      />
       <AnalyticsFilters
         key={corrected.toString()}
         domain={domain}
@@ -269,6 +295,9 @@ export function AnalyticsPanel({
         initialPeriod={period}
         initialArea={area}
         names={areaNames}
+        actionPath={actionPath}
+        resetHref={`${actionPath}?view=indicators&topic=${domain}#indicators`}
+        lockedArea={lockedArea}
       />
       {!rows.length ? (
         <>

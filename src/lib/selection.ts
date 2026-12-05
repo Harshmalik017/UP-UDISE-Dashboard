@@ -48,6 +48,7 @@ export function comparisonSelection(query: Query, ids: string[]) {
   for (const key of Object.keys(query)) {
     if (
       ![
+        "view",
         "district",
         "up",
         "table",

@@ -22,6 +22,9 @@ export function AnalyticsFilters({
   initialPeriod,
   initialArea,
   names,
+  actionPath = "/",
+  resetHref,
+  lockedArea,
 }: {
   domain: string;
   categories: AnalyticsCategory[];
@@ -30,6 +33,9 @@ export function AnalyticsFilters({
   initialPeriod: string;
   initialArea: string;
   names: Record<string, string>;
+  actionPath?: string;
+  resetHref?: string;
+  lockedArea?: string;
 }) {
   const [tableId, setTableId] = useState(initialTable);
   const [reportType, setReportType] = useState(initialType);
@@ -70,7 +76,13 @@ export function AnalyticsFilters({
   }
 
   return (
-    <form className="panel filter-grid">
+    <form
+      action={`${actionPath}#indicators`}
+      method="get"
+      className="panel filter-grid"
+    >
+      <input type="hidden" name="view" value="indicators" />
+      <input type="hidden" name="topic" value={domain} />
       <label>
         Indicators
         <select
@@ -90,36 +102,40 @@ export function AnalyticsFilters({
           ))}
         </select>
       </label>
-      <label>
-        Report Type
-        <select
-          name="report"
-          value={reportType}
-          onChange={(event) => {
-            const type = event.target.value;
-            const options = categories.filter(
-              (item) => periodsFor(item, type).length > 0,
-            );
-            selectCategory(
-              options.find(
-                (item) =>
-                  item.sheet === category.sheet &&
-                  item.workbook === (type === "state" ? "WB-IN" : "WB-UP"),
-              ) ??
-                options.find((item) => item.sheet === category.sheet) ??
-                options[0],
-              type,
-            );
-          }}
-        >
-          {categories.some((item) => item.statePeriods.length > 0) && (
-            <option value="state">State</option>
-          )}
-          {categories.some((item) => item.districtPeriods.length > 0) && (
-            <option value="district">District</option>
-          )}
-        </select>
-      </label>
+      {lockedArea ? (
+        <input type="hidden" name="report" value="district" />
+      ) : (
+        <label>
+          Report Type
+          <select
+            name="report"
+            value={reportType}
+            onChange={(event) => {
+              const type = event.target.value;
+              const options = categories.filter(
+                (item) => periodsFor(item, type).length > 0,
+              );
+              selectCategory(
+                options.find(
+                  (item) =>
+                    item.sheet === category.sheet &&
+                    item.workbook === (type === "state" ? "WB-IN" : "WB-UP"),
+                ) ??
+                  options.find((item) => item.sheet === category.sheet) ??
+                  options[0],
+                type,
+              );
+            }}
+          >
+            {categories.some((item) => item.statePeriods.length > 0) && (
+              <option value="state">State</option>
+            )}
+            {categories.some((item) => item.districtPeriods.length > 0) && (
+              <option value="district">District</option>
+            )}
+          </select>
+        </label>
+      )}
       <label>
         Report Year
         <select
@@ -128,7 +144,10 @@ export function AnalyticsFilters({
           onChange={(event) => {
             const next = event.target.value;
             setPeriod(next);
-            if (!category.districtsByPeriod[next]?.includes(area))
+            if (
+              !lockedArea &&
+              !category.districtsByPeriod[next]?.includes(area)
+            )
               setArea(reportType === "district" ? "districts" : "up");
           }}
         >
@@ -139,7 +158,9 @@ export function AnalyticsFilters({
           ))}
         </select>
       </label>
-      {reportType === "district" ? (
+      {lockedArea ? (
+        <input type="hidden" name="area" value={lockedArea} />
+      ) : reportType === "district" ? (
         <label>
           Select District
           <select
@@ -163,7 +184,13 @@ export function AnalyticsFilters({
       <button className="control primary" type="submit">
         <SlidersHorizontal size={16} aria-hidden="true" /> Apply
       </button>
-      <Link href={`/analytics/${domain}`} className="control">
+      <Link
+        href={
+          resetHref ??
+          `${actionPath}?view=indicators&topic=${domain}#indicators`
+        }
+        className="control"
+      >
         <RotateCcw size={16} aria-hidden="true" /> Reset
       </Link>
     </form>

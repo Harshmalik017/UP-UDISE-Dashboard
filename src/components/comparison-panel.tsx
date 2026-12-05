@@ -134,7 +134,11 @@ export function ComparisonPanel({ query }: { query: Query }) {
       ),
     ],
   };
-  const corrected = new URLSearchParams({ table: tableId, period });
+  const corrected = new URLSearchParams({
+    view: "comparison",
+    table: tableId,
+    period,
+  });
   if (selection.valid) {
     for (const id of selection.selected) corrected.append("district", id);
     if (selection.includeUp) corrected.set("up", "yes");
@@ -144,8 +148,12 @@ export function ComparisonPanel({ query }: { query: Query }) {
   );
   return (
     <div className="stack">
-      <ValidationMessages messages={messages} correctedUrl={`?${corrected}`} />
-      <form className="panel filter-grid">
+      <ValidationMessages
+        messages={messages}
+        correctedUrl={`/?${corrected}#comparison`}
+      />
+      <form action="/#comparison" method="get" className="panel filter-grid">
+        <input type="hidden" name="view" value="comparison" />
         <label>
           Indicators
           <select name="table" defaultValue={tableId}>
@@ -171,7 +179,13 @@ export function ComparisonPanel({ query }: { query: Query }) {
           <ArrowLeftRight size={16} aria-hidden="true" /> Show indicator
         </button>
       </form>
-      <form className="panel stack" key={`${tableId}-${period}`}>
+      <form
+        action="/#comparison"
+        method="get"
+        className="panel stack"
+        key={`${tableId}-${period}`}
+      >
+        <input type="hidden" name="view" value="comparison" />
         <input type="hidden" name="table" value={tableId} />
         <label>
           Report Year
@@ -214,7 +228,7 @@ export function ComparisonPanel({ query }: { query: Query }) {
           <button className="control primary" type="submit">
             <ArrowLeftRight size={16} aria-hidden="true" /> Compare
           </button>
-          <Link href="/comparison" className="control">
+          <Link href="/?view=comparison#comparison" className="control">
             <RotateCcw size={16} aria-hidden="true" /> Reset
           </Link>
         </div>

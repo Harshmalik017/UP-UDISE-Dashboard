@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Factsheet } from "@/components/factsheet";
 import { districts } from "@/lib/dashboard-data";
+import type { Query } from "@/lib/dashboard-types";
 
 export function generateStaticParams() {
   return districts.map(({ district_id }) => ({ district_id }));
@@ -9,19 +10,24 @@ export function generateStaticParams() {
 
 async function DistrictContent({
   params,
+  searchParams,
 }: {
   params: Promise<{ district_id: string }>;
+  searchParams: Promise<Query>;
 }) {
   const { district_id } = await params;
   if (!districts.some((district) => district.district_id === district_id))
     notFound();
-  return <Factsheet area={district_id} />;
+  const query = await searchParams;
+  return <Factsheet area={district_id} query={query} />;
 }
 
 export default function DistrictFactsheet({
   params,
+  searchParams,
 }: {
   params: Promise<{ district_id: string }>;
+  searchParams: Promise<Query>;
 }) {
   return (
     <Suspense
@@ -32,7 +38,7 @@ export default function DistrictFactsheet({
         </section>
       }
     >
-      <DistrictContent params={params} />
+      <DistrictContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

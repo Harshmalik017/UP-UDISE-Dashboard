@@ -15,6 +15,17 @@ committed publication hashes before Next.js compilation. The normal local build
 retains immutable-source and reproducibility checks. This is build configuration,
 not evidence of a successful hosted deployment or closure of release/rights gates.
 
+**Two-page official-inspired adaptation (DEC-034):** Home (`/`) and the 75
+canonical district pages (`/districts/[district_id]`) now use a white masthead,
+an enlarged district map beside a navy Schools/Teachers/Students summary band and
+key education indicator cards, preserved school-count charts, inline 10-topic
+indicator tabs, inline district comparison on Home, and bottom source/year pills.
+Legacy `/analytics/[topic]` and `/comparison` routes issue temporary redirects
+to the corresponding inline `#indicators` or `#comparison` section. Verified
+contrast (44 token pairs), lint, typecheck, formatting, and source-verified
+build pass locally; owner manual UI review and inherited data/map/PDF gates
+remain open.
+
 ## Phase Three audit and completed follow-up
 
 | Area | Implemented |
