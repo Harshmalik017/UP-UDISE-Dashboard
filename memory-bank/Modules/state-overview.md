@@ -1,6 +1,6 @@
 # State Overview (Uttar Pradesh)
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 A UP-level summary within scrolling Home's Overview/State content. There is no separate State overview page; its legacy URL redirects to `/#state-factsheet`. This retained contract documents supported categories, source periods and coverage, not another navigation entry.
@@ -41,6 +41,6 @@ A UP-level summary within scrolling Home's Overview/State content. There is no s
 
 ## References
 - [PRD](../PRD.md)
-- [Navigation design](../Designs/navigation.md)
-- [current status and verification policy](../PROJECT_STATUS.md)
+- [Navigation design](../DESIGN.md#navigation-design)
+- [current status and verification policy](../PRD.md#implementation-status-and-verification)
 - [Task register](../../tasks/TASK_REGISTER.csv)

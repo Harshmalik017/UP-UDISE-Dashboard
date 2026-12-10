@@ -1,6 +1,6 @@
 # Navigation and Layout
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Defines the shared header with Home and Comparison only, mobile dialog, breadcrumbs, skip link and disclaimer footer. Scrolling Home contains Overview, district discovery, State factsheet and data notes; its first section links to ten analytics topics. Individual district factsheets remain. No standalone download/context page or sidebar remains (DEC-025).
@@ -30,14 +30,14 @@ Defines the shared header with Home and Comparison only, mobile dialog, breadcru
 ## Open questions and risks
 - DEC-015: visual style must not reduce contrast or focus visibility.
 - DEC-024 approves the illustrative local SVG map; public rights and official-boundary certification remain open.
-- The design source is [navigation.md](../Designs/navigation.md). Its route names must match the module filenames in this folder.
+- The design source is [navigation.md](../DESIGN.md#navigation-design). Its route names must match the module filenames in this folder.
 
 ## Verification (planned)
 - Every navigation target resolves to a route (FR-002).
 - Keyboard-only traversal and focus visibility are checked (NFR-002).
 
 ## References
-- [Navigation design](../Designs/navigation.md)
+- [Navigation design](../DESIGN.md#navigation-design)
 - [Routing architecture](../Architecture/routing-architecture.md)
 - [PRD](../PRD.md)
 - [Task register](../../tasks/TASK_REGISTER.csv)

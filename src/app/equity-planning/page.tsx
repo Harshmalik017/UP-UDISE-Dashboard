@@ -10,7 +10,6 @@ import {
   Mars,
   Receipt,
   FileText,
-  Scale,
   School,
   Trees,
   TrendingUp,
@@ -20,7 +19,6 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { ExcelDownload } from "@/components/excel-download";
 import { EquityExplorer, type EquityLens } from "@/components/equity-explorer";
 import { EquityPlanEvidence } from "@/components/equity-plan-evidence";
 import {
@@ -35,17 +33,8 @@ import {
   indicatorLabel,
   sourceLabel,
 } from "@/lib/catalogue";
-import {
-  districts,
-  loadManifest,
-  loadPartition,
-  reportRows,
-} from "@/lib/dashboard-data";
-import type {
-  MapObservation,
-  Observation,
-  Report,
-} from "@/lib/dashboard-types";
+import { districts, loadPartition } from "@/lib/dashboard-data";
+import type { MapObservation, Observation } from "@/lib/dashboard-types";
 import { observationColumns } from "@/lib/observation-layout";
 
 export const metadata = { title: "Equity planning | UP Education" };
@@ -235,24 +224,6 @@ const inclusionCards: StateCardSpec[] = [
     ),
   },
   {
-    table: 27,
-    Icon: Scale,
-    tone: "violet",
-    branches: (
-      [
-        ["Primary", Backpack, "B"],
-        ["Upper primary", BookOpen, "C"],
-        ["Elementary", School, "D"],
-        ["Secondary", School, "E"],
-        ["Higher secondary", GraduationCap, "F"],
-      ] as const
-    ).map(([title, Icon, column]) => ({
-      title,
-      Icon,
-      metrics: [["Parity index", column]],
-    })),
-  },
-  {
     table: 33,
     Icon: UserCheck,
     tone: "amber",
@@ -332,8 +303,6 @@ const financeCards: StateCardSpec[] = [
 ];
 
 const cmsReports = [
-  { table: "10a", Icon: Users, tone: "blue" },
-  { table: "10b", Icon: Coins, tone: "teal" },
   { table: "40b", Icon: Wallet, tone: "amber" },
   { table: "40c", Icon: School, tone: "violet" },
   { table: "40d", Icon: Receipt, tone: "green" },
@@ -533,30 +502,6 @@ function CmsReportCard({ spec }: { spec: (typeof cmsReports)[number] }) {
   );
 }
 
-function sectionReport(label: string, tableIds: string[]): Report {
-  const manifest = loadManifest();
-  return {
-    title: `${label} - Uttar Pradesh`,
-    filters:
-      "State report; all published periods, source breakdowns and categories for the displayed report cards; raw source units",
-    rows: tableIds.flatMap((tableId) => {
-      const partition = loadPartition(tableId);
-      return reportRows(
-        partition.observations.filter(
-          (row) => row.geography.type === "state" && row.geography.id === "up",
-        ),
-        partition,
-      );
-    }),
-    omissions: [
-      ...manifest.limitations,
-      ...manifest.omissions
-        .filter((omission) => tableIds.includes(omission.table_id))
-        .map((omission) => `${omission.binding_key}: ${omission.reason}`),
-    ],
-  };
-}
-
 export default function EquityPlanningPage() {
   const lenses: EquityLens[] = lensSpecs.map((spec) => ({
     title: spec.title,
@@ -567,7 +512,6 @@ export default function EquityPlanningPage() {
   return (
     <div className="stack">
       <header className="panel hero">
-        <p className="eyebrow">Uttar Pradesh · District evidence</p>
         <h1>
           <MapPinned size={26} aria-hidden="true" /> Equity planning
         </h1>
@@ -589,15 +533,8 @@ export default function EquityPlanningPage() {
         >
           <div className="heading-actions">
             <h3>Inclusion</h3>
-            <ExcelDownload
-              report={sectionReport(
-                "Inclusion",
-                inclusionCards.map((spec) => `WB-UP-T${spec.table}`),
-              )}
-              filename="uttar-pradesh-inclusion"
-            />
           </div>
-          <div className="equity-card-grid">
+          <div className="equity-card-grid equity-card-grid--inclusion">
             {inclusionCards.map((spec) => (
               <StateIndicatorCard key={spec.table} spec={spec} />
             ))}
@@ -610,20 +547,18 @@ export default function EquityPlanningPage() {
         >
           <div className="heading-actions">
             <h3>Finance</h3>
-            <ExcelDownload
-              report={sectionReport("Finance", [
-                ...financeCards.map((spec) => `WB-UP-T${spec.table}`),
-                ...cmsReports.map(
-                  (spec) => `WB-IN-T${spec.table.toUpperCase()}`,
-                ),
-              ])}
-              filename="uttar-pradesh-finance"
-            />
           </div>
-          <div className="equity-card-grid">
+          <div className="equity-card-grid equity-card-grid--finance">
             {financeCards.map((spec) => (
               <StateIndicatorCard key={spec.table} spec={spec} />
             ))}
+          </div>
+          <div
+            className="equity-card-carousel--finance"
+            role="region"
+            aria-label="Additional Finance reports"
+            tabIndex={0}
+          >
             {cmsReports.map((spec) => (
               <CmsReportCard key={spec.table} spec={spec} />
             ))}

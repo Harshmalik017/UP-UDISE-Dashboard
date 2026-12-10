@@ -1,6 +1,6 @@
 # Contextual Data Notes
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Documents how the dashboard reads and transforms the UP workbooks: source definitions, periods, limitations, transformations, disclaimer and attribution. DEC-026 removes the technical Home notes and all definition anchors rather than moving them to another page. Source/year pills remain above Explore indicators; canonical data documentation and export dictionaries retain detailed provenance. The standalone Methodology page remains removed with a legacy redirect to Home. This is a documentation/export contract, not an on-screen section.
@@ -43,5 +43,5 @@ Documents how the dashboard reads and transforms the UP workbooks: source defini
 
 ## References
 - [PRD](../PRD.md)
-- [current status and verification policy](../PROJECT_STATUS.md)
+- [current status and verification policy](../PRD.md#implementation-status-and-verification)
 - [Task register](../../tasks/TASK_REGISTER.csv)

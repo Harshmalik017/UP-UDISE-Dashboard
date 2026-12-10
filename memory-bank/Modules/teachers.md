@@ -1,6 +1,6 @@
 # Teachers and Pupil-Teacher Ratio (PTR)
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Shows teacher counts, teacher requirement and surplus, and pupil-teacher ratios for UP at state and district level.

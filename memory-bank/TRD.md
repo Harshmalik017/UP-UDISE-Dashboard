@@ -33,11 +33,12 @@
 
 ## Exports
 
-CSV and Equity Planning XLSX exports retain source metadata, missing markers,
-omissions, attribution and the disclaimer. Spreadsheet formula-like text must
-be neutralised without changing numeric negatives. PDF downloads are not
-currently exposed; their acceptance remains open. See [reports](./Modules/reports.md)
-for the detailed contract.
+CSV exports retain source metadata, missing markers, omissions, attribution
+and the disclaimer. Equity Planning exposes no XLSX download actions
+(DEC-053); any future spreadsheet export must neutralise formula-like text
+without changing numeric negatives. PDF downloads are not currently exposed;
+their acceptance remains open. See [reports](./Modules/reports.md) for the
+detailed contract.
 
 ## Verification
 
@@ -46,7 +47,7 @@ The owner handles manual UI review. Engineering checks include `npm run lint`,
 appropriate production build. `npm run build` runs the source-verified
 `prebuild` and requires both original workbooks and the necessary staging data.
 Do not treat a successful build as source-semantic, accessibility or UI
-acceptance. See [project status](./PROJECT_STATUS.md).
+acceptance. See [project status](./PRD.md#implementation-status-and-verification).
 
 ## Deployment
 

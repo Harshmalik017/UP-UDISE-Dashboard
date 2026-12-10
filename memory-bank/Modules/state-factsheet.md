@@ -1,6 +1,6 @@
 # State Factsheet (Uttar Pradesh)
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 UP-level factsheet embedded after district discovery on scrolling Home (`/#state-factsheet`). The standalone page is removed; its legacy URL is a temporary redirect. The shared [Factsheet](../../src/components/factsheet.tsx) retains published observations, source periods, coverage and PDF/CSV controls, with a lower heading hierarchy in embedded mode. Dictionary downloads are retired, not internal metadata (DEC-028).
@@ -48,5 +48,5 @@ The page and export include all published UP-state observations. Four-column des
 
 ## References
 - [PRD](../PRD.md)
-- [current status and verification policy](../PROJECT_STATUS.md)
+- [current status and verification policy](../PRD.md#implementation-status-and-verification)
 - [Task register](../../tasks/TASK_REGISTER.csv)

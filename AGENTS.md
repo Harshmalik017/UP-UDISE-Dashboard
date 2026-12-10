@@ -7,10 +7,12 @@ These instructions apply to every AI agent or contributor working in this reposi
 Read these in order before any change:
 
 1. [memory-bank/index.md](memory-bank/index.md): navigation and reading order.
-2. [memory-bank/PROJECT_STATUS.md](memory-bank/PROJECT_STATUS.md): what is planned versus implemented.
-3. [memory-bank/PRD.md](memory-bank/PRD.md) and [memory-bank/ACCEPTANCE_CRITERIA.md](memory-bank/ACCEPTANCE_CRITERIA.md).
-4. [memory-bank/DECISIONS.md](memory-bank/DECISIONS.md), [memory-bank/RISKS_AND_ISSUES.md](memory-bank/RISKS_AND_ISSUES.md) and [memory-bank/OPEN_QUESTIONS.md](memory-bank/OPEN_QUESTIONS.md).
-5. [tasks/MASTER_TASKS.md](tasks/MASTER_TASKS.md) and [tasks/TASK_REGISTER.csv](tasks/TASK_REGISTER.csv): the canonical task source.
+2. [memory-bank/PRD.md](memory-bank/PRD.md): scope, requirements, acceptance criteria, current status and open gates.
+3. [memory-bank/TRD.md](memory-bank/TRD.md): application, data integrity, verification and deployment.
+4. [memory-bank/DESIGN.md](memory-bank/DESIGN.md): the consolidated design reference.
+5. Relevant [memory-bank/Data/](memory-bank/Data/) and [memory-bank/Modules/](memory-bank/Modules/) documents.
+6. [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified changes and historical decisions.
+7. [tasks/MASTER_TASKS.md](tasks/MASTER_TASKS.md) and [tasks/TASK_REGISTER.csv](tasks/TASK_REGISTER.csv): the canonical task source.
 
 For a request naming a page or URL, start with that route and trace only the
 components, styles, data and documentation relevant to the requested change.
@@ -42,21 +44,21 @@ assume a shared component is exclusive to one page.
 ## 5. Changelog and documentation
 
 - Record each completed change in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md) with its Task_ID.
-- Keep [memory-bank/PROJECT_STATUS.md](memory-bank/PROJECT_STATUS.md) accurate: only implemented features may be described as working.
-- Record decisions in [memory-bank/DECISIONS.md](memory-bank/DECISIONS.md) and new risks or questions in the matching register.
+- Keep the current-status and verification sections in [memory-bank/PRD.md](memory-bank/PRD.md) accurate: only implemented features may be described as working.
+- Record decisions in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md) and new risks or questions in the [open-gates register](memory-bank/PRD.md#open-gates).
 - Update directly related documentation in the same change.
 - Use relative Markdown links. Do not reference session-local or machine-specific paths in project docs.
 
 ## 6. Reuse, types, and tests
 
 - Reuse existing modules, classifications, and data dictionary entries before adding new ones.
-- Keep types and classifications consistent with the Data and Designs documents.
-- Follow the [verification policy](memory-bank/PROJECT_STATUS.md#verification-policy): the owner handles manual UI testing; use lint, type checking and production build. Preserve pipeline source-integrity checks.
+- Keep types and classifications consistent with the Data documents and consolidated design reference.
+- Follow the [verification policy](memory-bank/PRD.md#verification-policy): the owner handles manual UI testing; use lint, type checking and production build. Preserve pipeline source-integrity checks.
 
 ## 7. Map and export rules
 
 - Map and export output must come from verified data only. Show omissions explicitly.
-- Follow the rules in [memory-bank/Designs/](memory-bank/Designs/) and [memory-bank/Modules/reports.md](memory-bank/Modules/reports.md).
+- Follow the rules in [memory-bank/DESIGN.md](memory-bank/DESIGN.md) and [memory-bank/Modules/reports.md](memory-bank/Modules/reports.md).
 - Every export carries the disclaimer in [README.md](README.md).
 
 ## 8. Deployment prerequisites

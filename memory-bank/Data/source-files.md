@@ -1,6 +1,6 @@
 # Source files
 
-This document records the two supplied source workbooks: identity, structure and the immutability rule. Counts are verified against the workbooks; the derived inventories are in [workbook-inventory.md](workbook-inventory.md) and the machine-readable catalogues in [table-inventory.csv](table-inventory.csv). The overall plan is in [current status and verification policy](../PROJECT_STATUS.md).
+This document records the two supplied source workbooks: identity, structure and the immutability rule. Counts are verified against the workbooks; the derived inventories are in [workbook-inventory.md](workbook-inventory.md) and the machine-readable catalogues in [table-inventory.csv](table-inventory.csv). The overall plan is in [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Workbook identity
 

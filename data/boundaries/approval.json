@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "candidate_sha256": "95B1A375392C7E013598DC22676CDBB3E42647F353C6CCC597CE89976D81DC33",
-  "decision_reference": "memory-bank/DECISIONS.md#dec-024-local-illustrative-nfhs-map-and-completion-verification",
+  "decision_reference": "memory-bank/ChangeLog.md#dec-024-local-illustrative-nfhs-map-and-completion-verification",
   "usage_scope": "local_illustrative_only",
   "limitations": [
     "Exact administrative vintage and original CRS provenance are unverified.",

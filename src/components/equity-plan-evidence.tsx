@@ -295,6 +295,47 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
         </p>
       </div>
 
+      <div className="stack">
+        <div>
+          <h3>PAB allocation and execution signals</h3>
+        </div>
+        <dl className="equity-plan-signals">
+          <div>
+            <dt>Priority districts’ share of State Government schools</dt>
+            <dd>22.8%</dd>
+          </div>
+          <div>
+            <dt>Share of new secondary schools approved in 2026–27</dt>
+            <dd>32%</dd>
+          </div>
+          <div>
+            <dt>Share of CwSN toilets approved in 2026–27</dt>
+            <dd>25%</dd>
+          </div>
+          <div>
+            <dt>Share of elementary ICT labs approved in 2026–27</dt>
+            <dd>23%</dd>
+          </div>
+          <div>
+            <dt>Share of KGBV works approved in 2026–27</dt>
+            <dd>22%</dd>
+          </div>
+          <div>
+            <dt>Share of dilapidated-building replacements in 2026–27</dt>
+            <dd>20%</dd>
+          </div>
+          <div>
+            <dt>Non-recurring budget utilisation</dt>
+            <dd>46.6% → 63.4%</dd>
+            <small>2024–25 to 2025–26</small>
+          </div>
+          <div>
+            <dt>Actual spill-over carried into 2026–27</dt>
+            <dd>₹1,31,240 lakh</dd>
+          </div>
+        </dl>
+      </div>
+
       <div className="equity-plan-overview">
         <div className="stack">
           <div>
@@ -325,47 +366,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div className="stack">
-          <div>
-            <h3>PAB allocation and execution signals</h3>
-          </div>
-          <dl className="equity-plan-signals">
-            <div>
-              <dt>Priority districts’ share of State Government schools</dt>
-              <dd>22.8%</dd>
-            </div>
-            <div>
-              <dt>Share of new secondary schools approved in 2026–27</dt>
-              <dd>32%</dd>
-            </div>
-            <div>
-              <dt>Share of CwSN toilets approved in 2026–27</dt>
-              <dd>25%</dd>
-            </div>
-            <div>
-              <dt>Share of elementary ICT labs approved in 2026–27</dt>
-              <dd>23%</dd>
-            </div>
-            <div>
-              <dt>Share of KGBV works approved in 2026–27</dt>
-              <dd>22%</dd>
-            </div>
-            <div>
-              <dt>Share of dilapidated-building replacements in 2026–27</dt>
-              <dd>20%</dd>
-            </div>
-            <div>
-              <dt>Non-recurring budget utilisation</dt>
-              <dd>46.6% → 63.4%</dd>
-              <small>2024–25 to 2025–26</small>
-            </div>
-            <div>
-              <dt>Actual spill-over carried into 2026–27</dt>
-              <dd>₹1,31,240 lakh</dd>
-            </div>
-          </dl>
         </div>
       </div>
 

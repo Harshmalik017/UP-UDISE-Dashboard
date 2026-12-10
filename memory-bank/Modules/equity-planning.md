@@ -6,9 +6,21 @@ uses published observations and does not create a composite equity score.
 State-only measures are not presented as district observations. Individual
 missing values remain explicit.
 
-Inclusion and Finance provide XLSX downloads of published source observations
-with their periods, units, markers, provenance, omissions and disclaimer.
-Legacy analytics links redirect to the appropriate section.
+Inclusion report cards use two columns on wider screens and one column on
+narrower screens; the section has no XLSX download. Finance cards use three
+columns on wide screens, two on medium screens and one on narrow screens
+(DEC-052). Neither Inclusion nor Finance exposes an XLSX download (DEC-053).
+Finance omits CMS Tables 10a and 10b while retaining the other report cards
+(DEC-054). Legacy analytics links redirect to the appropriate section.
+The district-values table uses a taller responsive scroll viewport capped at
+`min(40rem, 75vh)` and retains its sticky header (DEC-055).
+The Table 27 gender parity in enrolment card is omitted from Inclusion; its
+published observations remain unchanged (DEC-056). Finance keeps its first
+row's responsive grid and presents the additional CMS cards one at a time in a
+horizontal-scroll region (DEC-057).
+The eight PAB allocation and execution signals follow their introduction in a
+responsive grid with up to six cards per row; remaining cards wrap rather than
+scroll horizontally (DEC-059 supersedes DEC-058's layout).
 
 ## Owner-supplied evidence
 
@@ -28,5 +40,5 @@ Source attachments:
 These summaries are not a new observation feed or source-workbook downloads.
 Other researched sources, including the NFHS extract, are not loaded by the
 app. Public redistribution rights and owner manual UI review remain open; see
-[decisions](../DECISIONS.md), [open questions](../OPEN_QUESTIONS.md) and
+[decisions](../ChangeLog.md#decision-register-consolidated), [open questions](../PRD.md#open-gates) and
 [source provenance](../Data/nfhs/SOURCE.md).

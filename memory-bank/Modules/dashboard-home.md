@@ -1,6 +1,6 @@
 # Dashboard Home
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district dropdowns/map, then the embedded State factsheet. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
@@ -43,7 +43,7 @@ Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sec
 
 ## References
 - [PRD](../PRD.md)
-- [Navigation design](../Designs/navigation.md)
+- [Navigation design](../DESIGN.md#navigation-design)
 - [Routing architecture](../Architecture/routing-architecture.md)
-- [current status and verification policy](../PROJECT_STATUS.md)
+- [current status and verification policy](../PRD.md#implementation-status-and-verification)
 - [Task register](../../tasks/TASK_REGISTER.csv)

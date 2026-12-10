@@ -1,16 +1,20 @@
 # Comparison
 
-Phase Three retains `/comparison` as the second top-bar entry alongside Home. Its selection, matching UP references, source-specific periods and shared exports are unchanged; presentation now shares icons, period pills and coloured panels. No reports hub is required.
+Phase Three retains `/comparison` as the second top-bar entry alongside Home. Its district limit, source-matching behavior and shared exports are unchanged; presentation now shares icons, period pills and coloured panels. No reports hub is required.
 
-**DEC-032 override:** Comparison now defaults to Table and reuses factsheet/analytics management tables (blue All Schools, green State Government Schools), hierarchical headers and source-matched count/percentage cells. It shows all published breakdowns/categories for one source table and selected Report Year, rather than one Breakdown/dimension selection. Legacy valid indicator links choose their source year; dimension links no longer hide other categories. Three-column desktop chart groups preserve source, unit, value type, period and dimensions; grades remain categorical. PDF/CSV controls sit beside Table/Chart. PDF is temporarily disabled with a visible explanation pending owner PDF design finalisation; CSV stays independent. Four districts plus optional same-source UP reference, raw markers, missing intersections and invalid-selection blocking remain unchanged.
+**DEC-032 override:** Comparison now defaults to Table and reuses factsheet/analytics management tables (blue All Schools, green State Government Schools), hierarchical headers and source-matched count/percentage cells. It shows all published breakdowns/categories for one source table and selected Report Year, rather than one Breakdown/dimension selection. Legacy valid indicator links choose their source year; dimension links no longer hide other categories. Three-column desktop chart groups preserve source, unit, value type, period and dimensions; grades remain categorical. PDF/CSV controls sit beside Table/Chart. PDF is temporarily disabled with a visible explanation pending owner PDF design finalisation; CSV stays independent. Up to four districts with an always-included same-source UP reference (DEC-050), raw markers, missing intersections and invalid-selection blocking remain unchanged.
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**DEC-049 overlay:** The Comparison result header omits its portal-source and explanatory paragraphs. CSV controls sit beside the period pill, and the no-selection/blocked notice is centered. Source provenance remains in exports; comparison logic is unchanged.
+
+**DEC-050 overlay:** Uttar Pradesh is always included as the reference; the checkbox is removed. Report Year follows Indicators, and the chosen year/reference persist when district selections are submitted. Results still require at least one selected district.
+
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Lets users compare two districts, or a district against UP. Comparisons are blocked when units or periods do not match.
 
 ## In scope
-- Up to four districts plus an optional UP reference (FR-017, DEC-014, DEC-021).
+- Up to four districts with an always-included UP reference (FR-017, DEC-014, DEC-050).
 - Blocking of incompatible units or periods with a visible reason (FR-017).
 - PDF output of comparisons (FR-018).
 
@@ -46,5 +50,5 @@ Lets users compare two districts, or a district against UP. Comparisons are bloc
 
 ## References
 - [PRD](../PRD.md)
-- [Navigation design](../Designs/navigation.md)
+- [Navigation design](../DESIGN.md#navigation-design)
 - [Task register](../../tasks/TASK_REGISTER.csv)

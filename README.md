@@ -4,7 +4,7 @@
 
 ## Status
 
-**Phase Three and the follow-up UI simplification are implemented locally; owner manual review is pending. Full data/release acceptance remains incomplete.** Home has source/year/geographic-availability pills (UDISE+ first), Explore indicators buttons, three responsive school/district KPIs, light-blue All Schools in Uttar Pradesh and light-green State Government Schools charts, and a full-width district map without its repeated heading/year. Factsheet summary cards, standalone school-level/PGI/reference panels and topic value counts are removed; three-column topic cards retain complete indicator dialogs. Home has no breadcrumbs; other pages have Back-to-Home and a combined location-to-page pill. Analytics opens Table by default, with deduplicated Indicators, geographic Report Type, source-specific Report Year and conditional Select District. Hierarchical breakdown columns retain inline units and district-only factsheet actions without repeated cell provenance. Chart-grid cards omit UP title text/X-axis labels and use management colours. All chart cards have black, unfilled image-copy icons after their year pills; copied PNGs include the disclaimer/attribution. Dialog close buttons are white on red. Existing nonempty Data notes open from an information icon before PDF. Ten topics, 75 district factsheets and full CSV downloads remain; all PDF buttons are temporarily disabled until the owner finalises the PDF design. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [completed and pending work](memory-bank/PROJECT_STATUS.md) and [ChangeLog](memory-bank/ChangeLog.md).
+**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** It includes Home, ten analytics topics, one dynamic route serving 75 district factsheets, Comparison and Equity Planning. Analytics uses a Category dropdown before Indicators. School Profile orders filters as Report Type, conditional Select District, Category, Indicators and Report Year. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
 
 ## What this project is
 
@@ -35,14 +35,13 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 
 ## Documentation map
 
-- [Current status](memory-bank/PROJECT_STATUS.md): consolidated phase audit, implementation scope, pending gates and verification policy.
+- [Product requirements](memory-bank/PRD.md): scope, acceptance criteria, current implementation status, verification policy and open gates.
 - [AGENTS.md](AGENTS.md): operating instructions for agents and contributors.
 - [memory-bank/index.md](memory-bank/index.md): full Memory Bank index.
-- [memory-bank/PRD.md](memory-bank/PRD.md) and [memory-bank/ACCEPTANCE_CRITERIA.md](memory-bank/ACCEPTANCE_CRITERIA.md): requirements.
-- [memory-bank/TRD.md](memory-bank/TRD.md) and [memory-bank/DESIGN.md](memory-bank/DESIGN.md): technical, deployment and design overviews.
-- [memory-bank/Architecture/](memory-bank/Architecture/), [memory-bank/Designs/](memory-bank/Designs/), [memory-bank/Modules/](memory-bank/Modules/), [memory-bank/Data/](memory-bank/Data/), [memory-bank/Deployment/](memory-bank/Deployment/).
+- [memory-bank/TRD.md](memory-bank/TRD.md) and [memory-bank/DESIGN.md](memory-bank/DESIGN.md): technical and consolidated design references.
+- [memory-bank/Architecture/](memory-bank/Architecture/), [memory-bank/Modules/](memory-bank/Modules/), [memory-bank/Data/](memory-bank/Data/), [memory-bank/Deployment/](memory-bank/Deployment/).
 - [tasks/](tasks/): canonical task register and generated master view.
-- [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md), [memory-bank/DECISIONS.md](memory-bank/DECISIONS.md), [memory-bank/RISKS_AND_ISSUES.md](memory-bank/RISKS_AND_ISSUES.md), [memory-bank/OPEN_QUESTIONS.md](memory-bank/OPEN_QUESTIONS.md).
+- [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified milestones and historical decision register.
 
 ## Running the project
 
@@ -115,7 +114,7 @@ py -3.11 -B pipeline\inspect_boundary.py
 ```
 
 The SVG renderer is enabled for illustrative local use under
-[DEC-024](memory-bank/DECISIONS.md#dec-024-local-illustrative-nfhs-map-and-completion-verification).
+[DEC-024](memory-bank/ChangeLog.md#dec-024-local-illustrative-nfhs-map-and-completion-verification).
 The [boundary report](data/reports/boundary-readiness.json) and
 [approval record](data/boundaries/approval.json) retain the notice, vintage, CRS
 and name-only crosswalk limitations. Local approval is not public-deployment

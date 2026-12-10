@@ -1,12 +1,12 @@
 # Data architecture
 
-**Status: Partly implemented.** All 104 tables are structurally staged. The local analytical publisher now emits 124,755 UP-only observations across 104 content-addressed table partitions, with schema, coverage, provenance and reproducibility checks. It omits 274 bindings and labels inferred units honestly. This is not complete semantic certification. See [current status](../PROJECT_STATUS.md) and [publication evidence](../../data/reports/dashboard-publication.json).
+**Status: Partly implemented.** All 104 tables are structurally staged. The local analytical publisher now emits 124,755 UP-only observations across 104 content-addressed table partitions, with schema, coverage, provenance and reproducibility checks. It omits 274 bindings and labels inferred units honestly. This is not complete semantic certification. See [current status](../PRD.md#implementation-status-and-verification) and [publication evidence](../../data/reports/dashboard-publication.json).
 
 ## Current publication mechanism
 
 [build_dashboard_data.py](../../pipeline/build_dashboard_data.py) reuses the source guard, staged table loader, canonical roster, coverage generator and Ajv schema validator. The manifest whitelists immutable hashed filenames; server loaders verify file hashes before projecting selected observations into client components. The manifest is replaced atomically only after two byte-identical extractions. `npm run build` first checks the generated files for drift. Original workbook bytes and markers are never rewritten.
 
-Partitioning is currently by source table, with explicit domain, grain and period inside the contract. This is a documented deviation from the original directory hierarchy, not completion of DATA-007.2. Per-file actual byte sizes are recorded in [current status and verification policy](../PROJECT_STATUS.md); no unmeasured threshold is imposed. Full workbook/staging payloads and boundary candidates are not public assets.
+Partitioning is currently by source table, with explicit domain, grain and period inside the contract. This is a documented deviation from the original directory hierarchy, not completion of DATA-007.2. Per-file actual byte sizes are recorded in [current status and verification policy](../PRD.md#implementation-status-and-verification); no unmeasured threshold is imposed. Full workbook/staging payloads and boundary candidates are not public assets.
 
 Shared definitions: [TRD](../TRD.md), [PRD](../PRD.md). JSON layout and partitioning: [json-database-design](json-database-design.md).
 
@@ -117,4 +117,4 @@ Tokens found in the sources: `-`, `NA`, `na`, `Not available`, `*` and blank cel
 | Unit and scale verification (293 bindings) | Planned, OQ-010 |
 | Cross-workbook reconciliation implementation | Planned |
 
-Reference: [current status and verification policy](../PROJECT_STATUS.md) sections 4.4, 7 and 11.
+Reference: [current status and verification policy](../PRD.md#implementation-status-and-verification) sections 4.4, 7 and 11.

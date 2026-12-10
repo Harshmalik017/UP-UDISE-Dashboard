@@ -1,6 +1,6 @@
 # PARAKH Learning Outcomes
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Shows PARAKH assessment results for UP. Results are from the 2024 assessment, which differs from the 2025-26 core period.

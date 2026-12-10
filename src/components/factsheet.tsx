@@ -98,9 +98,6 @@ export function Factsheet({
       <header className="district-header-card">
         <div className="heading-actions">
           <div>
-            <p className="eyebrow">
-              {area === "up" ? "State" : "District"} factsheet
-            </p>
             <TitleTag>
               <AreaIcon size={26} aria-hidden="true" /> {title}
             </TitleTag>

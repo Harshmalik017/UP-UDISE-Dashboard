@@ -1,21 +1,20 @@
 # Memory Bank Index
 
-- [PRD](./PRD.md): product scope and requirements.
+- [PRD](./PRD.md): product scope, requirements, acceptance criteria, current status and open gates.
 - [TRD](./TRD.md): application, data integrity, verification and deployment.
-- [Design](./DESIGN.md): pages and shared UI rules.
+- [Design](./DESIGN.md): the consolidated design reference for pages, components and shared UI rules.
 - [Modules](./Modules/): page and feature details, including [Equity Planning](./Modules/equity-planning.md).
 
 ## Supporting records
 
-The required reading order is in [AGENTS.md](../AGENTS.md). Project records:
-[status](./PROJECT_STATUS.md), [acceptance](./ACCEPTANCE_CRITERIA.md),
-[decisions](./DECISIONS.md), [risks](./RISKS_AND_ISSUES.md),
-[questions](./OPEN_QUESTIONS.md), [changelog](./ChangeLog.md) and the
-[task register](../tasks/TASK_REGISTER.csv).
+The required reading order is in [AGENTS.md](../AGENTS.md). Historical
+decisions and verified milestones are in the [ChangeLog](./ChangeLog.md);
+current acceptance, status, risks and open questions are consolidated in the
+[PRD](./PRD.md). The [task register](../tasks/TASK_REGISTER.csv) is canonical.
 
 Detailed [data](./Data/), including [discovery](./Data/PROJECT_DISCOVERY.md),
 [indicator inventory](./Data/INDICATOR_INVENTORY.md) and
-[coverage summary](./Data/DATA_COVERAGE_MATRIX.md), plus [designs](./Designs/),
+[coverage summary](./Data/DATA_COVERAGE_MATRIX.md), plus
 [architecture](./Architecture/) and [deployment](./Deployment/) records remain
 available for relevant work.
 

@@ -2,7 +2,7 @@
 
 Phase Three retains all 75 individual routes at `/districts/[district_id]` and their downloads. Only the district landing page moved into scrolling Home (`/#districts`). Heading/action icons, period pills and card fills share the State factsheet implementation; no district detail is replaced by a state value.
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 A one-page factsheet for each of the 75 canonical UP districts. It shows a district profile, supported KPIs, a comparison against UP, history only where the source supports it, and an omissions summary.

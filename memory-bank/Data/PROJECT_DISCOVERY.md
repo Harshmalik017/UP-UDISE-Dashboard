@@ -1,8 +1,8 @@
 # Project Discovery: UP UDISE+ Dashboard
 
-Evidence date: 2026-12-03. Scope: Phase One (milestone M0) discovery of the UP Education Department UDISE+ dashboard. Workspace paths and application/asset observations below are the initial discovery snapshot, not current project status. The Tab-1 app and staged NFHS boundary candidate were added later; see [PROJECT_STATUS](../PROJECT_STATUS.md) and [boundary-source.md](./boundary-source.md).
+Evidence date: 2026-12-03. Scope: Phase One (milestone M0) discovery of the UP Education Department UDISE+ dashboard. Workspace paths and application/asset observations below are the initial discovery snapshot, not current project status. The Tab-1 app and staged NFHS boundary candidate were added later; see [PROJECT_STATUS](../PRD.md#implementation-status-and-verification) and [boundary-source.md](./boundary-source.md).
 
-Governing plan: [current status and verification policy](../PROJECT_STATUS.md). Shared identifiers: FR/NFR (requirements), DEC (decisions), RISK (risks), OQ (open questions), AC (acceptance criteria), as defined in the plan and used in [PRD](../PRD.md) and [ACCEPTANCE_CRITERIA](../ACCEPTANCE_CRITERIA.md).
+Governing plan: [current status and verification policy](../PRD.md#implementation-status-and-verification). Shared identifiers: FR/NFR (requirements), DEC (decisions), RISK (risks), OQ (open questions), AC (acceptance criteria), as defined in the plan and used in [PRD](../PRD.md) and [ACCEPTANCE_CRITERIA](../PRD.md#acceptance-criteria).
 
 ## 1. Workspace evidence
 
@@ -11,10 +11,10 @@ Verified on 2026-12-03 in the project workspace:
 | Item | Finding | Consequence |
 |---|---|---|
 | Source workbooks | Two `.xlsx` files at project root (section 2) | Read-only inputs; hashes below |
-| Original plan | Retired after phase consolidation; see [current status](../PROJECT_STATUS.md) | Historical approval boundary: documentation only |
+| Original plan | Retired after phase consolidation; see [current status](../PRD.md#implementation-status-and-verification) | Historical approval boundary: documentation only |
 | `memory-bank\` | Initially contained four catalogue CSVs and empty category folders | Later documentation and implementation are tracked in the task register and changelog |
 | `tasks\` | Present but empty at initial evidence time | The canonical task register and rendered views were added later |
-| Application code | None at initial evidence time | A Tab-1 Next.js slice was later added; see [PROJECT_STATUS](../PROJECT_STATUS.md) |
+| Application code | None at initial evidence time | A Tab-1 Next.js slice was later added; see [PROJECT_STATUS](../PRD.md#implementation-status-and-verification) |
 | Geographic assets | None found at initial evidence time | An NFHS GeoJSON candidate was later staged, but remains unverified (RISK-001, OQ-002) |
 | Official codes | No LGD or UDISE district code table found | Internal IDs only (DEC-009, OQ-003) |
 | Git | Project folder is not a Git repository | No commit history to rely on |
@@ -65,7 +65,7 @@ Indicator registry (`Data\indicator-registry.csv`): 3,847 source bindings (WB-IN
 - Value types: count 3,060; percent 424; ratio/index 86; currency 273; categorical 4.
 - Unit status: 3,422 inferred from header; 62 "verify scale"; 86 inferred from header/title; 273 "verify unit scale"; 4 categorical. Units are heuristic until verified: 335 bindings need verification (RISK-007, OQ-010).
 
-These are the initial catalogue counts, before the later partial A2 migration. The current migration state and remaining limitations are recorded in [ChangeLog](../ChangeLog.md) and [current status and verification policy](../PROJECT_STATUS.md); the original discovery evidence is preserved as a dated snapshot.
+These are the initial catalogue counts, before the later partial A2 migration. The current migration state and remaining limitations are recorded in [ChangeLog](../ChangeLog.md) and [current status and verification policy](../PRD.md#implementation-status-and-verification); the original discovery evidence is preserved as a dated snapshot.
 
 Coverage matrix (`Data\coverage-matrix.csv`): 104 rows, unique `coverage_id` values. District and history support per sheet is recorded there; the UI must read it (FR-025).
 

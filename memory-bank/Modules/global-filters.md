@@ -1,13 +1,13 @@
 # Global Filters
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Filters that apply across modules (district, category, period). They offer only combinations the registry supports, and URL state is validated with visible feedback.
 
 ## Current interaction
 
-- Analytics use Indicators (one choice per published sheet, without workbook suffixes), Report Type (State or District geography), Report Year (source-specific period), and Select District (District reports only, including All districts). Year precedes the district selector.
+- Analytics use Indicators (one choice per published sheet, without workbook suffixes), Report Type (State or District geography), Report Year (source-specific period), and Select District (District reports only, including All districts). Except on School Profile, Report Year precedes the district selector. School Profile places Report Type first, Select District second for District reports, then Category, Indicators and Report Year (DEC-046).
 - State prefers an eligible WB-IN source and District prefers WB-UP; explicit valid source-table links retain their source. Workbook provenance remains in the source details and exports, not duplicated choices. State/District never means treating WB-IN rows as district data. Equivalent-looking workbook series are not merged.
 - The Breakdown and dimension selectors are removed from analytics. Every published binding and observed dimension tuple for the selected table/year/geography appears in the default Table view. Breakdowns are hierarchical columns with shared headings; dimension tuples remain distinct rows and are described with the location. Source/status/cell/unit details are always visible per value; the Categories column, source checkbox and rounding caption are removed.
 - Table/Chart and PDF/CSV share one wrapping toolbar, with a filled active tab and outlined inactive tab. Charts group sibling columns only when workbook, sheet, unit, type, period and dimensions match; long labels receive extra vertical spacing. The chart grid retains one/two/three columns at base/768/1200 px.
@@ -15,7 +15,9 @@ Filters that apply across modules (district, category, period). They offer only 
 - Table values include `%` or other non-count units inline, never Number as a value suffix. Source details retain explicit unit/status metadata. Location cells are plain text; compact sorting is retained. Only District reports have a final Actions column linking each location/dimension row to its factsheet.
 - Comparison retains its existing single-binding and observed-category controls to ensure comparable definitions; this redesign does not broaden comparison semantics.
 - No raw header `>` separators or column suffixes appear in filter labels. Reset and apply actions use the installed Lucide icon set.
-- The owner will manually review this redesign. No browser tests were run.
+- Browser verification confirms the School Profile State and District filter
+  order and that other analytics topics keep their previous order. The owner
+  will manually review the rendered, responsive and keyboard behavior.
 
 ## In scope
 - Filters constrained to registry-supported valid combinations (FR-016, FR-025).
@@ -41,7 +43,7 @@ Filters that apply across modules (district, category, period). They offer only 
 
 ## Open questions and risks
 - RISK-014: filters must stop incompatible source periods from being combined.
-- OQ-001 is resolved by DEC-021: comparisons allow up to four districts plus an optional UP reference. This is a comparison control, not a global filter.
+- OQ-001/DEC-021 initially allowed an optional UP reference; DEC-050 supersedes this for the current Comparison UI, which always includes UP. This is a comparison control, not a global filter.
 - RISK-007 and OQ-010: filter labels use unit and scale data that is still being verified.
 - Coverage is driven by the coverage matrix (FR-025). The matrix must be complete before filters ship.
 
@@ -51,5 +53,5 @@ Filters that apply across modules (district, category, period). They offer only 
 
 ## References
 - [PRD](../PRD.md)
-- [Navigation design](../Designs/navigation.md)
+- [Navigation design](../DESIGN.md#navigation-design)
 - [Task register](../../tasks/TASK_REGISTER.csv)

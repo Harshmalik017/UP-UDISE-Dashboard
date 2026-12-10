@@ -83,18 +83,21 @@ export function ComparisonPanel({ query }: { query: Query }) {
     "report year",
     messages,
   );
-  const requested = [
-    ...selection.selected,
-    ...(selection.includeUp ? ["up"] : []),
-  ];
-  const rows = messages.length
-    ? []
-    : partition.observations.filter(
-        (row) =>
-          requested.includes(row.geography.id) && row.source_period === period,
-      );
+  const requested = [...selection.selected, "up"];
+  const rows =
+    messages.length || selection.selected.length === 0
+      ? []
+      : partition.observations.filter(
+          (row) =>
+            requested.includes(row.geography.id) &&
+            row.source_period === period,
+        );
   const missing = requested
-    .filter((id) => !rows.some((row) => row.geography.id === id))
+    .filter(
+      (id) =>
+        selection.selected.length > 0 &&
+        !rows.some((row) => row.geography.id === id),
+    )
     .map(
       (id) =>
         `${areaNames[id] ?? id}: no observation at the identical source definition and period. No substitute is used.`,
@@ -140,13 +143,13 @@ export function ComparisonPanel({ query }: { query: Query }) {
   });
   if (selection.valid) {
     for (const id of selection.selected) corrected.append("district", id);
-    if (selection.includeUp) corrected.set("up", "yes");
+    corrected.set("up", "yes");
   }
   const downloads = (
     <ExportControls report={report} filename="district-comparison" />
   );
   return (
-    <div className="stack">
+    <div className="stack comparison-panel">
       <ValidationMessages messages={messages} correctedUrl={`?${corrected}`} />
       <form action="/comparison" method="get" className="panel filter-grid">
         <label>
@@ -155,6 +158,16 @@ export function ComparisonPanel({ query }: { query: Query }) {
             {tables.map((table) => (
               <option key={table.table_id} value={table.table_id}>
                 {indicatorLabel(table)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Report Year
+          <select name="period" defaultValue={period}>
+            {periods.map((year) => (
+              <option key={year} value={year}>
+                {year}
               </option>
             ))}
           </select>
@@ -169,7 +182,7 @@ export function ComparisonPanel({ query }: { query: Query }) {
               key={`${id}-${index}`}
             />
           ))}
-        {selection.includeUp && <input type="hidden" name="up" value="yes" />}
+        <input type="hidden" name="up" value="yes" />
         <button className="control" type="submit">
           <ArrowLeftRight size={16} aria-hidden="true" /> Show indicator
         </button>
@@ -181,16 +194,8 @@ export function ComparisonPanel({ query }: { query: Query }) {
         key={`${tableId}-${period}`}
       >
         <input type="hidden" name="table" value={tableId} />
-        <label>
-          Report Year
-          <select name="period" defaultValue={period}>
-            {periods.map((year) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
-        </label>
+        <input type="hidden" name="period" value={period} />
+        <input type="hidden" name="up" value="yes" />
         <fieldset>
           <legend>Select up to four districts</legend>
           <div className="selection-grid">
@@ -209,15 +214,6 @@ export function ComparisonPanel({ query }: { query: Query }) {
             ))}
           </div>
         </fieldset>
-        <label>
-          <input
-            type="checkbox"
-            name="up"
-            value="yes"
-            defaultChecked={selection.includeUp}
-          />{" "}
-          Include a separate Uttar Pradesh reference
-        </label>
         <div className="export-controls">
           <button className="control primary" type="submit">
             <ArrowLeftRight size={16} aria-hidden="true" /> Compare
@@ -234,23 +230,12 @@ export function ComparisonPanel({ query }: { query: Query }) {
             {indicatorLabel(info)}
           </h2>
           <span className="period-pill">{period}</span>
+          {downloads}
         </div>
-        <p>
-          <a href="https://udiseplus.gov.in/" target="_blank" rel="noreferrer">
-            Data source: UDISE+ portal
-          </a>
-          {" · "}Supplementary series retain their supplied workbook sources.
-        </p>
-        <p className="source-note">
-          All published breakdowns are shown for one source table and report
-          year. Only matching source bindings, units and dimension tuples are
-          compared. PGI grades remain categorical.
-        </p>
       </header>
       {rows.length ? (
         <SeriesViews
           defaultView="table"
-          actions={downloads}
           chart={
             <div className="chart-grid">
               {chartGroups.map((observations) => {
@@ -289,14 +274,11 @@ export function ComparisonPanel({ query }: { query: Query }) {
           }
         />
       ) : (
-        <>
-          {downloads}
-          <p className="notice">
-            {messages.length
-              ? "Comparison blocked until invalid selections are corrected."
-              : "Choose one to four districts and activate Compare. No district is preselected."}
-          </p>
-        </>
+        <p className="notice">
+          {messages.length
+            ? "Comparison blocked until invalid selections are corrected."
+            : "Choose one to four districts and activate Compare. No district is preselected."}
+        </p>
       )}
       {missing.length > 0 && !messages.length && (
         <section className="notice">

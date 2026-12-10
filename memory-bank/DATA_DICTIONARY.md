@@ -2,7 +2,7 @@
 
 This document defines every column in the four catalogue CSVs under [Data](./Data/). The catalogues were generated from the two source workbooks by a read-only extraction step (openpyxl, read-only mode). The workbooks and CSVs are not edited by any documentation step.
 
-Related documents: [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md), [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md), [OPEN_QUESTIONS](./OPEN_QUESTIONS.md), [TRD](./TRD.md).
+Related documents: [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md), [RISKS_AND_ISSUES](./PRD.md#open-gates), [OPEN_QUESTIONS](./PRD.md#open-gates), [TRD](./TRD.md).
 
 ## Workbook codes
 

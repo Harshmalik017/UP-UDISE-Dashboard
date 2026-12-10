@@ -1,6 +1,6 @@
 # Reports and Exports
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Defines the download outputs: UTF-8 CSV exports and one-click PDFs for the state factsheet, district factsheet, and comparison outputs.
@@ -38,6 +38,10 @@ Defines the download outputs: UTF-8 CSV exports and one-click PDFs for the state
 ## Implemented export contract
 
 - DEC-038 adds browser-side XLSX downloads to Equity Planning's Inclusion and Finance sections, replacing their Open report links and expandable report interface. Workbooks contain Report context and Source observations sheets, with all published UP rows for the displayed source tables (all source periods/categories, not just summary metrics). Inclusion includes WB-UP Tabs 25, 26, 27 and 33; Finance includes WB-UP Tabs 37, 39, 40 and WB-IN's five CMS tables (10a, 10b, 40b, 40c, 40d). Raw numeric precision, units, missing markers, source bindings/cells/hashes, omissions, disclaimer and attribution remain. Text cells are written as strings, not formulas. Generation failures are logged and announced; duplicate downloads are disabled while preparing. The lazily loaded `write-excel-file` writer is pinned to the audit-clean 4.1.1 release. This is a derived analytical export, not a source-workbook download.
+- **DEC-053 overlay:** The Inclusion and Finance Download XLSX actions are removed from Equity Planning. No section XLSX export is currently exposed on that page; report data and other exports are unchanged.
+- **DEC-054 overlay:** Finance omits its CMS Table 10a and 10b cards on Equity Planning; the published observations remain unchanged.
+- **DEC-056 overlay:** The Inclusion Table 27 gender parity card is omitted on Equity Planning; published observations and other routes remain unchanged.
+- **DEC-057 overlay:** The first Finance row retains its responsive grid; remaining CMS cards are shown one at a time in a horizontal-scroll region. Their content is unchanged.
 - DEC-032 temporarily disables every Download PDF button pending owner PDF design finalisation. Shared controls expose no generation handler and show an explicit reason; PDF templates remain for later work. This supersedes enabled-PDF claims below without accepting FR-018 or closing OQ-005. Valid CSV downloads remain available.
 - Comparison now exports all source-table breakdowns/categories for the selected source year and locations, matching its shared management tables. Its retained PDF chart definitions use the same homogeneous groups as the screen, but no PDF action is enabled.
 

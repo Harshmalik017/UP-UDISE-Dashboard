@@ -113,4 +113,4 @@ Proposed tolerances must be confirmed before they are used to pass or fail a bui
 
 - [data-processing-workflow.md](data-processing-workflow.md) for where these checks run.
 - [historical-data.md](historical-data.md) for period rules.
-- [current status and verification policy](../PROJECT_STATUS.md) for the test plan that exercises these checks.
+- [current status and verification policy](../PRD.md#implementation-status-and-verification) for the test plan that exercises these checks.

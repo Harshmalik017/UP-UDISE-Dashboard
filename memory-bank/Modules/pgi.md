@@ -1,6 +1,6 @@
 # Performance Grading Index (PGI)
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Shows PGI grades for UP by year. PGI grades are categorical. The dashboard shows grade labels and never ranks them numerically.

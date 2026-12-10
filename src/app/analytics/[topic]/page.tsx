@@ -39,7 +39,6 @@ async function AnalyticsContent({
   return (
     <div className="stack">
       <header>
-        <p className="eyebrow">Uttar Pradesh</p>
         <h1>
           <TopicIcon size={26} aria-hidden="true" /> {entry[1]}
         </h1>
@@ -57,7 +56,6 @@ export default function AnalyticsPage(props: PageProps<"/analytics/[topic]">) {
       fallback={
         <div className="stack">
           <header>
-            <p className="eyebrow">Uttar Pradesh</p>
             <h1>Indicators</h1>
           </header>
           <p role="status">Loading indicators...</p>

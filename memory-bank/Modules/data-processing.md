@@ -1,6 +1,6 @@
 # Data Processing
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Describes the build-time pipeline. It reads the UP workbooks with Python and openpyxl, binds indicators to header paths, applies aliases, and writes static JSON and CSV catalogues. No runtime database or live ingestion (DEC-008).
@@ -58,5 +58,5 @@ Describes the build-time pipeline. It reads the UP workbooks with Python and ope
 ## References
 - [PRD](../PRD.md)
 - [Architecture](../Architecture/routing-architecture.md)
-- [current status and verification policy](../PROJECT_STATUS.md)
+- [current status and verification policy](../PRD.md#implementation-status-and-verification)
 - [Task register](../../tasks/TASK_REGISTER.csv)

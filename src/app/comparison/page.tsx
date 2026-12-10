@@ -15,11 +15,13 @@ export default function ComparisonPage({
   return (
     <div className="stack">
       <header>
-        <p className="eyebrow">Uttar Pradesh</p>
         <h1>
           <ArrowLeftRight size={26} aria-hidden="true" /> Compare districts
         </h1>
-        <p>Choose up to four districts. Add Uttar Pradesh as a reference.</p>
+        <p>
+          Choose up to four districts. Uttar Pradesh is always included as a
+          reference.
+        </p>
       </header>
       <Suspense fallback={<p role="status">Loading comparison...</p>}>
         <Content searchParams={searchParams} />

@@ -1,6 +1,6 @@
 # Component architecture
 
-**Status: Implemented local components; full acceptance pending.** The inventory below names the retained implementation, not speculative wrapper APIs. See [current status](../PROJECT_STATUS.md).
+**Status: Implemented local components; full acceptance pending.** The inventory below names the retained implementation, not speculative wrapper APIs. See [current status](../PRD.md#implementation-status-and-verification).
 
 Related: [frontend-architecture](frontend-architecture.md), [routing-architecture](routing-architecture.md), [export-architecture](export-architecture.md), [map-architecture](map-architecture.md).
 

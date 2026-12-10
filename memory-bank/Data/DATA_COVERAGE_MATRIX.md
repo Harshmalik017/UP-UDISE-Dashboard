@@ -102,11 +102,11 @@ Eleven UP-level sheets were compared for matching paths between the two workbook
 
 - **District-sum additivity is not established.** Zero comparable columns were tested. Do not claim that district values add up to the UP total (RISK-008).
 - **Tab-45a and Tab-45c** (WB-IN) contain 27 formula cells (14 and 13). Their UP state observations are not UI-ready until the formula meaning is resolved (OQ-008); do not use cached values as verified results.
-- **Tab-35 (WB-IN)** is PGI-titled with a state/UT grain. Its UP row is a candidate for state-level PGI distribution only; it is not district data and is not UI-ready until its bindings are verified (ISSUE-C in [RISKS_AND_ISSUES](../RISKS_AND_ISSUES.md)).
+- **Tab-35 (WB-IN)** is PGI-titled with a state/UT grain. Its UP row is a candidate for state-level PGI distribution only; it is not district data and is not UI-ready until its bindings are verified (ISSUE-C in [RISKS_AND_ISSUES](../PRD.md#open-gates)).
 - **Units and scales:** 42 Tab-37 percentage bindings are verified against the source title. Currency scale for 231 bindings and rate scale for 62 bindings remain unverified (RISK-007, OQ-010).
 
 ## Related
 
 - [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md): binding and indicator counts.
-- [RISKS_AND_ISSUES](../RISKS_AND_ISSUES.md) and [OPEN_QUESTIONS](../OPEN_QUESTIONS.md).
+- [RISKS_AND_ISSUES](../PRD.md#open-gates) and [OPEN_QUESTIONS](../PRD.md#open-gates).
 - [district-aliases.csv](./district-aliases.csv): the six PARAKH spelling aliases (DEC-010).

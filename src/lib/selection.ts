@@ -43,8 +43,6 @@ export function comparisonSelection(query: Query, ids: string[]) {
     );
   if (query.up !== undefined && query.up !== "yes")
     messages.push('The UP reference parameter must be "yes".');
-  if (query.up === "yes" && selected.length === 0)
-    messages.push("Select at least one district before adding a UP reference.");
   for (const key of Object.keys(query)) {
     if (
       ![
@@ -61,7 +59,6 @@ export function comparisonSelection(query: Query, ids: string[]) {
   }
   return {
     selected,
-    includeUp: query.up === "yes",
     messages,
     valid: messages.length === 0,
   };

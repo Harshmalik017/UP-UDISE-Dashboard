@@ -63,4 +63,4 @@ The full table-extraction pipeline command and arguments remain undecided.
 
 - [data-validation.md](data-validation.md) for the rules applied in step 10.
 - [source-files.md](source-files.md) for the hashes checked in steps 1 and 12.
-- [current status and verification policy](../PROJECT_STATUS.md) for how the pipeline is tested.
+- [current status and verification policy](../PRD.md#implementation-status-and-verification) for how the pipeline is tested.

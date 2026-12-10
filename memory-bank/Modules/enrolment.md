@@ -1,6 +1,6 @@
 # Enrolment and Inclusion
 
-**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PROJECT_STATUS.md) and [current status and verification policy](../PROJECT_STATUS.md).
+**Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 ## Purpose
 Shows enrolment counts and rates for UP. It also covers inclusion: gross enrolment ratio (GER), age-specific enrolment rate, the gender parity index (GPI), and social-group breakdowns.

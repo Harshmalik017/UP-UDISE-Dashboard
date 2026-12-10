@@ -61,7 +61,7 @@ The same view-model feeds screen, comparison, CSV and PDF outputs (plan section 
 
 ## Component status
 
-Implemented components and current engineering evidence are listed in [PROJECT_STATUS](../PROJECT_STATUS.md). Non-UI gates do not establish owner acceptance, source-semantic certification or public/deployment readiness.
+Implemented components and current engineering evidence are listed in [PROJECT_STATUS](../PRD.md#implementation-status-and-verification). Non-UI gates do not establish owner acceptance, source-semantic certification or public/deployment readiness.
 
 ## Open items affecting the system design
 
@@ -70,4 +70,4 @@ Implemented components and current engineering evidence are listed in [PROJECT_S
 - Public redistribution rights for workbooks and boundaries are unverified (RISK-010, OQ-006).
 - Partition thresholds depend on Phase Two output measurements (NFR-009).
 
-Reference: [current status and verification policy](../PROJECT_STATUS.md) sections 7 and 10.
+Reference: [current status and verification policy](../PRD.md#implementation-status-and-verification) sections 7 and 10.
