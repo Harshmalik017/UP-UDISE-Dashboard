@@ -21,7 +21,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ExcelDownload } from "@/components/excel-download";
-import { EquityAvailability } from "@/components/equity-availability";
 import { EquityExplorer, type EquityLens } from "@/components/equity-explorer";
 import { EquityPlanEvidence } from "@/components/equity-plan-evidence";
 import {
@@ -340,80 +339,6 @@ const cmsReports = [
   { table: "40d", Icon: Receipt, tone: "green" },
 ] satisfies { table: string; Icon: LucideIcon; tone: EquityTone }[];
 
-type GapStatus = "state" | "unpublished" | "withheld" | "external";
-
-const districtGaps: { indicator: string; status: GapStatus; reason: string }[] =
-  [
-    {
-      indicator:
-        "Gross enrolment ratio, age-specific enrolment rate and gender parity index",
-      status: "state",
-      reason:
-        "Published for Uttar Pradesh as a whole only. A matching district population count for 2025-26 has not been verified, so district figures cannot be worked out.",
-    },
-    {
-      indicator: "Out-of-school children",
-      status: "unpublished",
-      reason:
-        "No verified district-wide count exists for 2025-26. ASER 2024 gives rural survey estimates of children not enrolled, but these are not district-wide counts and are not shown here.",
-    },
-    {
-      indicator: "Retention rate",
-      status: "state",
-      reason:
-        "Published for Uttar Pradesh only. District dropout and transition rates measure something different.",
-    },
-    {
-      indicator: "Household schooling and preschool attendance",
-      status: "external",
-      reason:
-        "NFHS district results are not part of this dashboard. The UDISE+ preschool indicator above covers Grade 1 entrants only.",
-    },
-    {
-      indicator: "Population, literacy and poverty",
-      status: "external",
-      reason:
-        "Census and IIPS population data and NITI Aayog district poverty estimates are not part of this dashboard.",
-    },
-    {
-      indicator: "Aspirational District status and scores",
-      status: "external",
-      reason:
-        "The official list of districts is not part of this dashboard, and no district performance-score download has been verified.",
-    },
-    {
-      indicator: "District learning trend",
-      status: "unpublished",
-      reason:
-        "This page uses PARAKH Assessment 2024. No comparable earlier district results are available in the dashboard.",
-    },
-    {
-      indicator: "Distribution across PARAKH proficiency levels",
-      status: "withheld",
-      reason:
-        "The scale behind the level-wise distributions and background breakdowns is not yet confirmed, so they are held back. The percentage of proficient students is shown above.",
-    },
-    {
-      indicator: "Teacher sanctioned posts and vacancies",
-      status: "unpublished",
-      reason:
-        "No verified district release. The pupil–teacher ratio and teacher requirement shown are not vacancy counts.",
-    },
-    {
-      indicator: "District infrastructure proportions",
-      status: "withheld",
-      reason:
-        "Some digital-facility percentages are held back because the source column headings and values do not agree.",
-    },
-    {
-      indicator:
-        "Budget allocation, actual education spending and household spending",
-      status: "state",
-      reason:
-        "Published for Uttar Pradesh as a whole only. Samagra Shiksha approvals do not show district spending.",
-    },
-  ];
-
 function friendlyPeriod(period: string): string {
   return period
     .replace("(RE)", "(revised estimate)")
@@ -521,6 +446,7 @@ function StateIndicatorCard({ spec }: { spec: StateCardSpec }) {
       title={title}
       tone={spec.tone}
       meta={meta}
+      fiveColumns={spec.table === 27}
       branches={branches.map(({ series, title, Icon, tone }) => {
         const periods = new Set(series.map(({ period }) => period));
         return {
@@ -533,6 +459,12 @@ function StateIndicatorCard({ spec }: { spec: StateCardSpec }) {
             label,
             value: cardValue(row),
             Icon: genderIcons[label],
+            gender:
+              label === "Boys"
+                ? "male"
+                : label === "Girls"
+                  ? "female"
+                  : undefined,
           })),
         };
       })}
@@ -571,14 +503,22 @@ function CmsReportCard({ spec }: { spec: (typeof cmsReports)[number] }) {
         title,
         Icon:
           title === "Rural" ? Trees : title === "Urban" ? Building2 : spec.Icon,
+        tone:
+          title === "Male" ? "blue" : title === "Female" ? "rose" : undefined,
         period: "Survey 2025",
         metrics: [],
       };
       branches.set(title, branch);
     }
     branch.metrics.push({
-      label: labels.join(" / "),
+      label: `${labels.join(" / ")}${spec.table === "10a" ? "" : " Avg."}`,
       value: cardValue(row),
+      average: spec.table !== "10a",
+      gender: [title, ...labels].includes("Male")
+        ? "male"
+        : [title, ...labels].includes("Female")
+          ? "female"
+          : undefined,
     });
   }
   if (branches.size === 0)
@@ -625,17 +565,6 @@ export default function EquityPlanningPage() {
     order: spec.order,
     ...loadSeries(spec, "district"),
   }));
-  const incomplete = lenses.flatMap((lens) => {
-    const reported = new Set(
-      lens.rows
-        .filter((row) => row.value_status !== "unresolved_marker")
-        .map((row) => row.geography.id),
-    );
-    const missing = districts.filter(
-      (district) => !reported.has(district.district_id),
-    );
-    return missing.length > 0 ? [{ lens, missing }] : [];
-  });
   return (
     <div className="stack">
       <header className="panel hero">
@@ -705,31 +634,6 @@ export default function EquityPlanningPage() {
             ))}
           </div>
         </section>
-      </section>
-      <section
-        id="equity-data-availability"
-        className="panel stack"
-        aria-labelledby="equity-availability-title"
-      >
-        <div>
-          <h2 id="equity-availability-title">
-            Data not available by indicator
-          </h2>
-          <p>
-            Missing or withheld district values are never replaced with zeros or
-            state figures.
-          </p>
-        </div>
-        <EquityAvailability
-          gaps={districtGaps}
-          districtCount={districts.length}
-          incomplete={incomplete.map(({ lens, missing }) => ({
-            title: lens.title,
-            source: lens.source,
-            period: lens.period,
-            missing: missing.map(({ canonical_label }) => canonical_label),
-          }))}
-        />
       </section>
     </div>
   );

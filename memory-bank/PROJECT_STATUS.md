@@ -30,8 +30,7 @@ review and inherited data/map/PDF gates remain open.
 **Equity planning (DEC-035):** The masthead links to a separate
 `/equity-planning` page that reuses published UDISE+, PARAKH and district PGI
 observations and the illustrative district map. It includes a single-indicator
-district table, separate state-only context, and an indicator-level
-unavailability section at the bottom. No new external dataset was imported.
+district table and separate state-only context. No new external dataset was imported.
 Lint and the source-verified production build passed; manual UI review is
 pending. See the [equity plan](../EQUITY_PLANNING_PLAN.md).
 
@@ -52,8 +51,16 @@ analysis adds a top-15 district frequency table (explicitly a count, not a
 composite score), nine condensed recommendation themes and selected reported
 PAB allocation/utilisation context to Equity Planning. The existing published
 indicator explorer, state reports, observation partitions and XLSX exports are
-unchanged. Primary-source budget verification, redistribution rights and owner
+unchanged at the time. Primary-source budget verification, redistribution rights and owner
 manual UI review remain open.
+
+**Equity card and map presentation:** The district indicator explorer keeps
+district names and map focus/hover values on the page rather than linking to
+factsheets. Gender metrics use blue and pink surfaces, the five gender-parity
+levels share a desktop row, and CMS expenditure averages are labelled as
+averages. The map licence texts are in a collapsible footer section rather
+than a separate notice page. The indicator-unavailability section is removed;
+individual missing values remain explicit. Owner manual UI review remains pending.
 
 ## Phase Three audit and completed follow-up
 
@@ -65,7 +72,7 @@ manual UI review remain open.
 | Factsheets | Summary highlight cards and the All available indicators heading are removed. Three-column desktop topic cards have count-free titles, used-source pills and Explore Indicators dialogs with every published topic/source table. Embedded school-level/PGI summaries remain removed; district-specific school/PGI content, matching reference tables and full PDF/CSV downloads remain. |
 | Analytics | Deduplicated Indicators without workbook suffixes; geographic Report Type selects a supported source (State prefers WB-IN, District WB-UP; valid explicit source links remain). Source-specific Report Year precedes District-only Select District. Table is default; selected tabs are filled, downloads inline. Hierarchical breakdown columns preserve location/period/dimension/estimate tuples; repeated source/status/cell/inferred-unit annotations are removed, not inline units, missing markers or export provenance. Grouped charts omit UP from titles and X-axis labels, retain value/category labels and use light blue for All schools/light green for State Government Schools. All chart cards, including histories and comparison, have PNG-copy icons after their year pills. Nonempty Data notes open from an information icon before PDF; no standalone/empty notes panel remains. Location sorting and District-only factsheet Actions remain. |
 | Home cleanup | Technical source/transformation, boundary, dataset-identity, omission-ledger and indicator-definition sections, plus the duplicate disclaimer section, are removed. The footer has a theme-filled background, centered content and the required disclaimer/attribution. |
-| Provenance | Source metadata, raw markers, inferred-unit statuses, withholding rules and export omission reasons remain. Boundary limitations remain in canonical documentation/approval records; both licence notices are available in the [public notice asset](../public/boundary-notices.txt), linked from the footer. |
+| Provenance | Source metadata, raw markers, inferred-unit statuses, withholding rules and export omission reasons remain. Boundary limitations remain in canonical documentation/approval records; both licence notices appear in the collapsible footer. |
 | Files and documentation | The three phase plans and supplementary discussion notes are retired. Application tests, Vitest configuration/dependency, browser test results and Memory Bank Testing documents are removed at the owner's request. Pipeline integrity checks and their source-validation evidence are retained. |
 
 These changes supersede earlier presentation requirements under [DEC-030](./DECISIONS.md#dec-030-chart-image-copy-and-compact-map-factsheet-and-table-presentation), with earlier decisions retained in the register.

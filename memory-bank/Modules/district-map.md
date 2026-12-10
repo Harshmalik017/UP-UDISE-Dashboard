@@ -1,9 +1,9 @@
 # District Map
 
-**Status:** Native SVG enabled for illustrative local use under DEC-024. DEC-027 simplifies Home to a full-card-width map below Overview's charts. All 75 keyboard-focusable district links, source periods, labels, no-data hatching and focus/hover values remain. Map dropdowns, legend, count, value list and explanatory paragraph are removed. Unchanged licence notices are linked in the global footer; limitations remain in the canonical [boundary evidence](../Data/boundary-source.md). Manual review, official-boundary certification and public rights remain open.
+**Status:** Native SVG enabled for illustrative local use under DEC-024. DEC-027 simplifies Home to a full-card-width map below Overview's charts. All 75 keyboard-focusable district links, source periods, labels, no-data hatching and focus/hover values remain. Map dropdowns, legend, count, value list and explanatory paragraph are removed. Licence notices are displayed in a collapsible global footer section; limitations remain in the canonical [boundary evidence](../Data/boundary-source.md). Manual review, official-boundary certification and public rights remain open.
 
 ## Purpose
-A map of the 75 UP districts. Users open a district factsheet directly by clicking or keyboard-activating its map link. Home fills use the verified all-management school-count series; analytics maps retain the selected source series. Missing values retain hatching and explicit text in accessible link labels and focus/hover values. The [licence notices](../../public/boundary-notices.txt) remain unchanged.
+A map of the 75 UP districts. On Home and analytics, users open a district factsheet directly by clicking or keyboard-activating its map link. The Equity Planning explorer keeps district interactions on the same page while retaining focus and hover values. Home fills use the verified all-management school-count series; analytics maps retain the selected source series. Missing values retain hatching and explicit text in accessible labels and focus/hover values.
 
 ## In scope
 - Data-backed fills, hover/focus values, click, keyboard selection and no-data state (FR-015, presentation override DEC-027).

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { DistrictMap } from "./district-map";
 import { formatMeasuredValue } from "@/lib/catalogue";
@@ -94,6 +93,7 @@ export function EquityExplorer({
               districts={map}
               rows={lens.rows}
               title={lens.title}
+              linkToDistrict={false}
             />
             <p className="heading-hint">
               Boundaries are simplified.{" "}
@@ -147,11 +147,7 @@ export function EquityExplorer({
               <tbody>
                 {rows.map(({ district_id, canonical_label, observation }) => (
                   <tr key={district_id}>
-                    <th scope="row">
-                      <Link href={`/districts/${district_id}`}>
-                        {canonical_label}
-                      </Link>
-                    </th>
+                    <th scope="row">{canonical_label}</th>
                     <td>{equityValue(observation)}</td>
                   </tr>
                 ))}

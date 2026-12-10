@@ -346,3 +346,10 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **Data and rights:** This is a page-level summary of the owner-supplied attachments, not a new dashboard observation feed or a source-workbook download. Attribute the source and disclose that the reported PAB figures should be checked against primary minutes before operational use. The owner authorization covers this local page update only; public redistribution rights remain unverified under OQ-006.
 - **Verification:** Engineering checks and a production build; owner manual UI review remains pending.
 
+## DEC-040: Equity card and district explorer presentation
+
+- **Related tasks:** LAYOUT-002, INCL-001.3, FIN-001.3, DIST-005, DOC-006.
+- **Decision:** Keep the district indicator table and map on Equity Planning without district-factsheet navigation. Show gender-specific metrics in blue and pink, arrange the five parity levels in one desktop row, and label source-reported CMS expenditure averages. Remove the indicator-unavailability section; preserve individual missing values and export omissions.
+- **Boundary notices:** At the owner's direction, remove the separate notice page and its footer link. Retain the copyright and permission notices in a collapsible footer section.
+- **Boundary:** This changes presentation only, not source observations, exports or the existing public-rights and owner manual-review gates.
+

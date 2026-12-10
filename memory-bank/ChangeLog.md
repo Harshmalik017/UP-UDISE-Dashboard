@@ -746,3 +746,11 @@ unverified; DEPLOY-002.1 remains In Review.
 - Added the attached analysis' top-15 district frequency list, explicitly described as a count across 120 indicators rather than an index, plus nine condensed AWP&B 2027–28 recommendation themes and selected PAB allocation/utilisation signals.
 - Linked named districts to their existing factsheets where the supplied spelling matches the canonical district registry. The existing published-indicator explorer, report cards, generated observations and section exports are unchanged.
 - Recorded attachment hashes and source limitations in the equity plan and decision register. PAB figures are identified as secondary-source reporting; redistribution rights and owner manual review remain open.
+
+## Entry 61: Equity card and explorer presentation
+
+**Task_IDs:** LAYOUT-002, INCL-001.3, FIN-001.3, DIST-005, DOC-006.
+
+- Kept district names and map interactions in the indicator explorer on the page, styled male and female metrics blue and pink, placed the five parity levels in a desktop row, and labelled source-reported CMS expenditure averages. Removed the indicator-unavailability section while retaining individual no-data values and export omissions.
+- Replaced the separate boundary-notice page and footer link with copyright and licence notices in a collapsible footer section, as agreed with the owner (DEC-040).
+- Lint, typecheck, formatting, task-render verification and the source-verified production build passed. Production HTML checks covered the non-link map, five parity cards, average labels, retained notices and removed section. No source or generated data changed; owner manual UI review remains pending.

@@ -10,10 +10,12 @@ export function DistrictMap({
   districts,
   rows,
   title = "District map",
+  linkToDistrict = true,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
   title?: string;
+  linkToDistrict?: boolean;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -61,7 +63,7 @@ export function DistrictMap({
           viewBox="0 0 510 490"
           className="district-map"
           role="group"
-          aria-label={`${title}: ${districts.length} districts of Uttar Pradesh. Select a district to open its factsheet.`}
+          aria-label={`${title}: ${districts.length} districts of Uttar Pradesh.${linkToDistrict ? " Select a district to open its factsheet." : " Focus on a district to see its value."}`}
         >
           <defs>
             <pattern
@@ -79,8 +81,18 @@ export function DistrictMap({
             return (
               <g key={district.id}>
                 <a
-                  href={`/districts/${district.id}`}
+                  href={
+                    linkToDistrict ? `/districts/${district.id}` : undefined
+                  }
+                  role={linkToDistrict ? undefined : "img"}
+                  tabIndex={linkToDistrict ? undefined : 0}
                   aria-label={label}
+                  onClick={() => {
+                    if (!linkToDistrict) {
+                      setSelected(district.id);
+                      setTooltip({ x: 2, y: 2 });
+                    }
+                  }}
                   onFocus={() => {
                     setSelected(district.id);
                     setTooltip({ x: 2, y: 2 });

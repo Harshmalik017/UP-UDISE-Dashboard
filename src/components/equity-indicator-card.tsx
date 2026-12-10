@@ -7,6 +7,8 @@ export type EquityMetric = {
   label: string;
   value: string;
   Icon?: LucideIcon;
+  gender?: "male" | "female";
+  average?: boolean;
 };
 
 export type EquityBranch = {
@@ -23,12 +25,14 @@ export function EquityIndicatorCard({
   tone,
   meta,
   branches,
+  fiveColumns = false,
 }: {
   Icon: LucideIcon;
   title: string;
   tone: EquityTone;
   meta: string;
   branches: EquityBranch[];
+  fiveColumns?: boolean;
 }) {
   return (
     <article className={`equity-card equity-tone-${tone}`}>
@@ -41,7 +45,9 @@ export function EquityIndicatorCard({
           <p>{meta}</p>
         </div>
       </header>
-      <ul className="equity-branches">
+      <ul
+        className={`equity-branches${fiveColumns ? " equity-branches--five" : ""}`}
+      >
         {branches.map((branch) => (
           <li
             key={branch.title}
@@ -60,15 +66,27 @@ export function EquityIndicatorCard({
               )}
             </div>
             <dl className="equity-metrics">
-              {branch.metrics.map(({ label, value, Icon: MetricIcon }) => (
-                <div key={label}>
-                  <dt>
-                    {MetricIcon && <MetricIcon size={13} aria-hidden="true" />}
-                    {label}
-                  </dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
+              {branch.metrics.map(
+                ({ label, value, Icon: MetricIcon, gender, average }) => (
+                  <div
+                    key={label}
+                    className={[
+                      gender && `equity-metric--${gender}`,
+                      average && "equity-metric--average",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <dt>
+                      {MetricIcon && (
+                        <MetricIcon size={13} aria-hidden="true" />
+                      )}
+                      {label}
+                    </dt>
+                    <dd>{value}</dd>
+                  </div>
+                ),
+              )}
             </dl>
           </li>
         ))}

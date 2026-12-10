@@ -58,9 +58,14 @@ Findings: statuses are reported / caution / suppressed (NFHS-6: 6,494 / 330 / 15
 
 ### First release (separate `/equity-planning` route)
 
-The masthead links to Equity planning. The page combines the existing illustrative district map with a selectable table of published UDISE+, PARAKH and district PGI measures. Numeric priority lenses sort by the selected measure only, while PGI grades and CWSN shares stay alphabetical. Uttar Pradesh GER and retention appear separately as state context. The page ends with **Data not available by indicator**, including districts with missing values in the selected set of lenses.
+The masthead links to Equity planning. The page combines the existing illustrative district map with a selectable table of published UDISE+, PARAKH and district PGI measures. Numeric priority lenses sort by the selected measure only, while PGI grades and CWSN shares stay alphabetical. Uttar Pradesh GER and retention appear separately as state context. The indicator-unavailability section is removed; individual missing values remain explicit.
 
 The state-only Inclusion and Finance sections use 12 branching cards, one full-width report per row, with exact report names from the corresponding workbook index and sub-cards by level, age, year or source-defined CMS groups. Inclusion shows enrolment, gender parity and retention. Finance shows government spending, elementary and secondary budgets, and all five CMS reports: private coaching participation, private coaching expenditure, household spending per student, expenditure by school type and expenditure by item. All published CMS headings and subheadings are retained, including repeated Total labels across residence, level and gender. The Open report links and expandable chart/filter interface are removed. Each section has a Download XLSX button containing all published UP observations for its displayed source tables, including categories and periods beyond the selected summary metrics, with raw source units, markers, provenance, omissions and disclaimer. Both topics remain outside Indicators navigation; old report URLs redirect to the matching section (see [DEC-038](./memory-bank/DECISIONS.md#dec-038-source-index-report-names-complete-cms-cards-and-section-excel-downloads)).
+
+In the district explorer, names and map values do not navigate away. Gender
+metrics use blue and pink backgrounds; the five gender-parity levels fit one
+desktop row and wrap on smaller screens. Source-reported CMS expenditure
+averages are labelled as averages without changing values or exports.
 
 The wider design below is a follow-up, not a description of the current page. Verified external downloads, including the locally saved NFHS extract, are not loaded by the app.
 
@@ -95,7 +100,7 @@ The page shows the top 15 districts from the workbook's frequency-count ranking 
 
 ## Open items for discussion
 
-1. Review the first release manually on localhost, including lens selection, the map, and the bottom availability table.
+1. Review the first release manually on localhost, including lens selection and the map.
 2. Confirm rights and attribution before importing or publishing any new source (see [OQ-006](./memory-bank/OPEN_QUESTIONS.md#oq-006-public-redistribution-permission-for-supplied-workbooks-and-boundaries)).
 3. Confirm which verified files to import and review their district crosswalks, definitions and omissions before use. Link verification did not add any data to the project.
 4. Which lenses lead the map, and whether to adopt any composite.
