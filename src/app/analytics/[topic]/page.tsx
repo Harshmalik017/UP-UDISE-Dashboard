@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AnalyticsPanel } from "@/components/analytics-panel";
-import { TOPICS } from "@/lib/catalogue";
+import { ANALYTICS_TOPICS } from "@/lib/catalogue";
 import type { Query } from "@/lib/dashboard-types";
 import { TOPIC_ICONS } from "@/components/topic-icons";
 
 export function generateStaticParams() {
-  return TOPICS.map(([topic]) => ({ topic }));
+  return ANALYTICS_TOPICS.map(([topic]) => ({ topic }));
 }
 
 async function Content({
@@ -34,7 +34,7 @@ export default async function AnalyticsPage({
   searchParams: Promise<Query>;
 }) {
   const { topic } = await params;
-  const entry = TOPICS.find(([slug]) => slug === topic);
+  const entry = ANALYTICS_TOPICS.find(([slug]) => slug === topic);
   if (!entry) notFound();
   const TopicIcon = TOPIC_ICONS[entry[0]];
   return (
@@ -50,7 +50,7 @@ export default async function AnalyticsPage({
         </p>
       </header>
       <nav aria-label="Indicator topics" className="topic-tabs-list">
-        {TOPICS.map(([slug, label]) => {
+        {ANALYTICS_TOPICS.map(([slug, label]) => {
           const Icon = TOPIC_ICONS[slug];
           return (
             <Link

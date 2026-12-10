@@ -12,8 +12,9 @@ import {
   ArrowRight,
   ArrowLeftRight,
   BookOpen,
+  MapPinned,
 } from "lucide-react";
-import { TOPICS } from "@/lib/catalogue";
+import { ANALYTICS_TOPICS } from "@/lib/catalogue";
 import districtRegistry from "@/data/generated/district-registry.json";
 
 const primaryLinks = [
@@ -30,12 +31,20 @@ const primaryLinks = [
     Icon: ArrowLeftRight,
     matchPrefix: "/comparison",
   },
+  {
+    href: "/equity-planning",
+    label: "Equity planning",
+    Icon: MapPinned,
+    matchPrefix: null,
+  },
 ];
 
 export function AppBreadcrumbs() {
   const pathname = usePathname();
   if (pathname === "/") return null;
-  const topic = TOPICS.find(([slug]) => pathname === `/analytics/${slug}`);
+  const topic = ANALYTICS_TOPICS.find(
+    ([slug]) => pathname === `/analytics/${slug}`,
+  );
   const district = districtRegistry.districts.find(
     (entry) => pathname === `/districts/${entry.district_id}`,
   );

@@ -303,3 +303,46 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **Home & District composition:** On Home, stack the enlarged SVG district map and canonical district selector full-width above the deep-navy summary band (Schools, Teachers, Students) and six cream/featured key education indicator cards using only verified bindings. Preserve the two school-count charts, shift the source/year pills to the bottom of Home, and link Indicators (`/analytics/school-profile`) and Compare districts (`/comparison`) from the white masthead pill navigation. District pages lock geography to their route, provide a district switcher, show explicit state-only notices for non-district indicators (such as GER), embed inline 10-topic tabs, and retain complete district CSV exports.
 - **Boundary:** Retains all source-integrity, raw-marker, disabled-PDF, and owner manual UI review gates.
 
+## DEC-035: Equity planning page
+
+- **Date / owner:** 2026-12-06; project owner.
+- **Related tasks:** LAYOUT-002, DIST-005, DOC-006.
+- **Decision:** Add a separate `/equity-planning` page and masthead entry using the existing publication and canonical district map. Show one indicator at a time without constructing an equity index, and keep state-only context separate.
+- **Availability:** List unavailable indicators and concrete reasons at the bottom of this page. This is a page-specific exception to DEC-026; existing routes keep their presentation. Preserve raw missing-value markers and do not load newly verified external files while source-use and redistribution questions remain open.
+- **Verification:** Lint and the source-verified production build only; the owner handles manual UI review.
+
+## DEC-036: Inclusion and Finance move to Equity Planning
+
+- **Date / owner:** 2026-12-06; project owner.
+- **Related tasks:** LAYOUT-002, INCL-001.3, FIN-001.3, DOC-006.
+- **Decision:** Share Home's indicator cards with Equity Planning, add state-only Inclusion and Finance cards, and move both complete reports from Indicators to the Equity Planning page. Old report links redirect with their filters, and district factsheets and comparison retain their existing topics and coverage.
+- **Data:** Keep budget estimates, survey periods, source units and state grain explicit. No new sources, revisions to source values or changes to the bottom district availability section.
+- **Verification:** Lint and source-verified production build only; owner manual UI review remains pending.
+
+## DEC-037: Branching cards, chart-only reports and plain-language Equity Planning
+
+- **Date / owner:** 2026-12-06; project owner.
+- **Related tasks:** LAYOUT-002, INCL-001.3, FIN-001.3, DOC-006.
+- **Decision:** Replace the eight Home-style cards with branching cards: one parent card per indicator, using the official indicator names already used in the Indicators selector, with filled sub-cards and icons by level, age group, year or rural/urban households (separate Rural, Urban and All households cards for household spending). Remove source sheet labels (`Tab-XX`) from visible text. The Inclusion and Finance reports on this page show charts only, with no table view and no CSV/PDF download; data notes remain. Remove the page intro and anchor-link paragraphs, put the source pill beside the indicator heading, shrink the status line, simplify map hint wording, and redesign the availability section with plain-language statuses.
+- **Data:** Only published state-level columns are shown, with their own periods (estimate and actual labels spelled out). Budget amounts reported in ₹ thousand are shown in ₹ crore (÷ 10,000, exact, labelled on the card). No new sources, no source-value changes. Other routes keep their table views and downloads.
+- **Verification:** Lint and source-verified production build only; owner manual UI review remains pending.
+
+## DEC-038: Source-index report names, complete CMS cards and section Excel downloads
+
+- **Date / owner:** 2026-12-06; project owner.
+- **Related tasks:** INCL-001.3, FIN-001.3, EXPORT-004, EXPORT-006, LAYOUT-002, DOC-006.
+- **Approval:** The owner confirmed all five CMS reports as branching cards, one full-width report per row, removal of the Open Inclusion/Finance links and expandable report interface, and modern `.xlsx` downloads.
+- **Decision:** Show the exact report title from the index of the workbook actually used for each card. Remove the word "only" from the card's Uttar Pradesh metadata. Preserve source-defined CMS residence, education-level, gender, management and expense-item headings; restore repeated Total labels collapsed by the canonical parser in the three-level CMS hierarchy. Legacy analytics URLs target the matching static section.
+- **Exports:** Inclusion and Finance each download all published UP observations for their displayed source tables, with original units/precision, source periods, raw markers, provenance, explicit omissions and the exact disclaimer/attribution. Do not download or alter the source workbook. Use lazy browser-side `write-excel-file` pinned to audit-clean 4.1.1; expose download failures.
+- **Supersedes:** DEC-037's expandable chart-only report interface and its prohibition on downloads in these two sections. Other analytics, district factsheet and comparison behavior is unchanged.
+- **Verification:** Source/index/header checks, actual XLSX round-trip, lint, types, formatting, task integrity and source-verified production build. Owner manual UI review and inherited acceptance gates remain open.
+
+## DEC-039: Owner-supplied 2027–28 equity-planning evidence
+
+- **Date / owner:** 2026-12-10; project owner.
+- **Related tasks:** LAYOUT-002, DIST-005, DOC-006.
+- **Context:** The owner supplied a December 2026 district-equity/PAB workbook and an AWP&B 2027–28 recommendation note, and requested that the Equity Planning page be updated from them.
+- **Decision:** Add the workbook's top-15 district frequency count and the note's nine equity recommendation themes and reported PAB allocation/execution context to Equity Planning. Label the frequency as a count, not a score or composite index; retain the existing published-indicator explorer, Inclusion/Finance sections and availability disclosures unchanged.
+- **Data and rights:** This is a page-level summary of the owner-supplied attachments, not a new dashboard observation feed or a source-workbook download. Attribute the source and disclose that the reported PAB figures should be checked against primary minutes before operational use. The owner authorization covers this local page update only; public redistribution rights remain unverified under OQ-006.
+- **Verification:** Engineering checks and a production build; owner manual UI review remains pending.
+

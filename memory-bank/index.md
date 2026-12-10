@@ -2,7 +2,7 @@
 
 This folder holds requirements, source catalogues and implementation records. Start with [PROJECT_STATUS](./PROJECT_STATUS.md) for completed work, the Phase Three audit, remaining gates and the verification policy. The three phase plans and supplementary notes have been retired at the owner's request; decisions are retained in [DECISIONS](./DECISIONS.md) and completed changes in [ChangeLog](./ChangeLog.md).
 
-The simplified local dashboard includes ten analytics topics, 75 district factsheets, comparison and downloads. Full source/map/export acceptance and owner manual UI review remain incomplete. Application tests, test outputs and the Testing documentation folder are removed; source-integrity validation remains.
+The local dashboard includes eight analytics topics, Equity Planning with Inclusion and Finance branching reports (including all five CMS reports and section XLSX downloads), 75 district factsheets, comparison and downloads. Full source/map/export acceptance and owner manual UI review remain incomplete. Application tests, test outputs and the Testing documentation folder are removed; source-integrity validation remains.
 
 ## 1. Documents in this folder
 

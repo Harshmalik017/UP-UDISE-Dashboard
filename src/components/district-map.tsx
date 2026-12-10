@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { formatValue, unitLabel } from "@/lib/catalogue";
-import type { MapDistrict, Observation } from "@/lib/dashboard-types";
+import type { MapDistrict, MapObservation } from "@/lib/dashboard-types";
 
 const colours = ["#ede9f9", "#d3c9ef", "#af95e0", "#7c57c9", "#4a2f9e"];
 
@@ -12,7 +12,7 @@ export function DistrictMap({
   title = "District map",
 }: {
   districts: MapDistrict[];
-  rows: Observation[];
+  rows: MapObservation[];
   title?: string;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -29,14 +29,14 @@ export function DistrictMap({
   );
   const numeric = [...values.values()]
     .filter(
-      (row): row is Observation & { value: number } =>
+      (row): row is MapObservation & { value: number } =>
         row.value_status === "observed" && typeof row.value === "number",
     )
     .map((row) => row.value);
   const minimum = numeric.length ? Math.min(...numeric) : 0;
   const maximum = numeric.length ? Math.max(...numeric) : 0;
   const step = (maximum - minimum) / colours.length;
-  function fill(row: Observation | undefined) {
+  function fill(row: MapObservation | undefined) {
     if (row?.value_status === "observed" && typeof row.value === "number") {
       const bin = step
         ? Math.min(colours.length - 1, Math.floor((row.value - minimum) / step))
@@ -47,7 +47,7 @@ export function DistrictMap({
       ? "#ddf3f0"
       : `url(#${patternId})`;
   }
-  function valueLabel(row: Observation | undefined) {
+  function valueLabel(row: MapObservation | undefined) {
     if (!row) return "No data";
     if (row.value_status === "unresolved_marker")
       return `No data (${row.value ?? "blank"})`;

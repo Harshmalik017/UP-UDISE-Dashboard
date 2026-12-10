@@ -27,6 +27,34 @@ district-locked topic tabs. Verified contrast (44 token pairs), lint,
 typecheck, formatting, and source-verified build pass locally; owner manual UI
 review and inherited data/map/PDF gates remain open.
 
+**Equity planning (DEC-035):** The masthead links to a separate
+`/equity-planning` page that reuses published UDISE+, PARAKH and district PGI
+observations and the illustrative district map. It includes a single-indicator
+district table, separate state-only context, and an indicator-level
+unavailability section at the bottom. No new external dataset was imported.
+Lint and the source-verified production build passed; manual UI review is
+pending. See the [equity plan](../EQUITY_PLANNING_PLAN.md).
+
+**Inclusion and Finance (DEC-036 to DEC-038):** Equity Planning shows 12
+state-only branching report cards, one full-width report per row, with exact
+report names from the corresponding workbook index. Finance includes all five
+CMS reports and their published residence, education-level, gender, school-type
+and expenditure-item breakdowns. The Open report links and expandable
+chart/filter interface are removed. Each section has a Download XLSX action
+for all published UP observations in its displayed source tables, retaining
+raw units, periods, markers, provenance, omissions and the disclaimer.
+Legacy analytics URLs redirect to the corresponding section. District
+factsheet and comparison coverage is unchanged; owner manual UI review remains
+pending.
+
+**AWP&B 2027–28 equity evidence (DEC-039):** The owner-supplied December 2026
+analysis adds a top-15 district frequency table (explicitly a count, not a
+composite score), nine condensed recommendation themes and selected reported
+PAB allocation/utilisation context to Equity Planning. The existing published
+indicator explorer, state reports, observation partitions and XLSX exports are
+unchanged. Primary-source budget verification, redistribution rights and owner
+manual UI review remain open.
+
 ## Phase Three audit and completed follow-up
 
 | Area | Implemented |
@@ -47,7 +75,7 @@ These changes supersede earlier presentation requirements under [DEC-030](./DECI
 - DEC-031 follow-up: source workbooks live directly in `memory-bank`, with unchanged filenames and hashes. Indicator pages and category dialogs share management-split tables (All Schools / State Government Schools where reported), with matching source percentages in parentheses beside counts. Other management records and tables without management splits remain available; absent splits are explicit. Dialogs have no Categories column. Source/year/action pills have black outlines. Every indicator page links the UDISE+ portal below its heading; Home uses "A Closer view of Uttar Pradesh School Education" without the old eyebrow.
 - The [publisher](../pipeline/build_dashboard_data.py) produces 124,755 UP-only observations across 104 source-table partitions, with schema, source-integrity and reproducibility guards. Both workbooks remain immutable.
 - The registry contains 3,847 bindings and 2,142 source-defined indicator IDs. 274 withheld bindings remain excluded, not replaced with zeros.
-- Ten analytics topics show all published breakdowns/categories for the selected table, geographic report type and source period, retaining signed numeric charts, categorical PGI labels and matching history with missing gaps. Workbook series remain separate; Report Type denotes geography, not workbook provenance.
+- Eight analytics topics plus the two Equity Planning reports show all published breakdowns/categories for the selected table, geographic report type and source period, retaining signed numeric charts, categorical PGI labels and matching history with missing gaps. Workbook series remain separate; Report Type denotes geography, not workbook provenance.
 - Comparison supports up to four districts and an optional matching UP reference, showing all published breakdowns for one source table/year with separate management tables and homogeneous chart groups. Invalid/incompatible selections produce visible feedback.
 - Shared CSV exports preserve source cells, units/statuses, periods, omissions and the disclaimer. PDF templates remain, but all PDF download controls are temporarily disabled pending owner design finalisation (DEC-032). Dictionary download functionality is removed; the internal integrity-checked dictionary remains. Full bespoke PDF/chart fidelity is not accepted.
 - The map is illustrative local use under DEC-024. Its 75 joins include 74 exact names and a name-only Faizabad/Ayodhya crosswalk; this is not official-boundary certification.

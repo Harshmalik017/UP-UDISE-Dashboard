@@ -85,6 +85,11 @@ export type MapDistrict = {
   label: { x: number; y: number };
 };
 
+export type MapObservation = Pick<
+  Observation,
+  "geography" | "source_period" | "value" | "value_status" | "unit"
+>;
+
 export type ReportRow = {
   geography: string;
   indicator_id: string;

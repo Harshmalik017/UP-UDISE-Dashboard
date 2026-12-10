@@ -10,6 +10,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import { getSummaryMetrics } from "@/lib/summary-metrics";
+import { IndicatorKpiCard } from "./indicator-kpi-card";
 
 const STAT_ICONS = {
   schools: School,
@@ -86,32 +87,7 @@ export function SummaryBand({
             const Icon =
               INDICATOR_ICONS[item.id as keyof typeof INDICATOR_ICONS] ??
               BarChart3;
-            return (
-              <article
-                key={item.id}
-                className={
-                  item.featured
-                    ? "indicator-kpi-card indicator-kpi-card--featured"
-                    : "indicator-kpi-card"
-                }
-              >
-                <div className="indicator-kpi-head">
-                  <h3>
-                    <Icon size={17} aria-hidden="true" /> {item.title}
-                  </h3>
-                  <span className="period-pill">{item.period}</span>
-                </div>
-                <dl className="indicator-kpi-pairs">
-                  {item.pairs.map((pair) => (
-                    <div key={pair.label}>
-                      <dt>{pair.label}</dt>
-                      <dd>{pair.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {item.note && <p className="indicator-kpi-sub">{item.note}</p>}
-              </article>
-            );
+            return <IndicatorKpiCard key={item.id} Icon={Icon} {...item} />;
           })}
         </div>
       </section>

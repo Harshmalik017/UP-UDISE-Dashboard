@@ -381,7 +381,7 @@ export function SourceBars({
         </div>
         <p className="notice">
           No numeric chart is available. Categorical labels and missing values
-          are preserved in the table.
+          are not plotted.
         </p>
       </section>
     );

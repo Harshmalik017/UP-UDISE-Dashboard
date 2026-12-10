@@ -15,26 +15,26 @@ export type AnalyticsCategory = {
 };
 
 export function AnalyticsFilters({
-  domain,
   categories,
   initialTable,
   initialType,
   initialPeriod,
   initialArea,
   names,
-  actionPath = "/",
+  actionPath,
   resetHref,
+  formParams,
   lockedArea,
 }: {
-  domain: string;
   categories: AnalyticsCategory[];
   initialTable: string;
   initialType: string;
   initialPeriod: string;
   initialArea: string;
   names: Record<string, string>;
-  actionPath?: string;
-  resetHref?: string;
+  actionPath: string;
+  resetHref: string;
+  formParams: Record<string, string>;
   lockedArea?: string;
 }) {
   const [tableId, setTableId] = useState(initialTable);
@@ -76,17 +76,10 @@ export function AnalyticsFilters({
   }
 
   return (
-    <form
-      action={lockedArea ? `${actionPath}#indicators` : actionPath}
-      method="get"
-      className="panel filter-grid"
-    >
-      {lockedArea && (
-        <>
-          <input type="hidden" name="view" value="indicators" />
-          <input type="hidden" name="topic" value={domain} />
-        </>
-      )}
+    <form action={actionPath} method="get" className="panel filter-grid">
+      {Object.entries(formParams).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       <label>
         Indicators
         <select
@@ -188,15 +181,7 @@ export function AnalyticsFilters({
       <button className="control primary" type="submit">
         <SlidersHorizontal size={16} aria-hidden="true" /> Apply
       </button>
-      <Link
-        href={
-          resetHref ??
-          (lockedArea
-            ? `${actionPath}?view=indicators&topic=${domain}#indicators`
-            : actionPath)
-        }
-        className="control"
-      >
+      <Link href={resetHref} className="control">
         <RotateCcw size={16} aria-hidden="true" /> Reset
       </Link>
     </form>

@@ -21,13 +21,16 @@ export function ExportControls({
   report,
   filename,
   notes,
+  downloads = true,
 }: {
   report: Report;
   filename: string;
   notes?: string;
+  downloads?: boolean;
 }) {
   const pdfNoticeId = useId();
   const [error, setError] = useState("");
+  if (!downloads && !notes?.trim()) return null;
 
   function downloadCsv() {
     setError("");
@@ -71,27 +74,31 @@ export function ExportControls({
           </Dialog.Portal>
         </Dialog.Root>
       )}
-      <button
-        className="control primary"
-        type="button"
-        disabled
-        aria-describedby={pdfNoticeId}
-      >
-        <Download size={16} aria-hidden="true" />
-        Download PDF
-      </button>
-      <button
-        className="control"
-        type="button"
-        disabled={!report.rows.length}
-        onClick={downloadCsv}
-      >
-        <Download size={16} aria-hidden="true" /> Download CSV
-      </button>
-      <p className="source-note" id={pdfNoticeId}>
-        PDF downloads are temporarily disabled until the PDF design is
-        finalised.
-      </p>
+      {downloads && (
+        <>
+          <button
+            className="control primary"
+            type="button"
+            disabled
+            aria-describedby={pdfNoticeId}
+          >
+            <Download size={16} aria-hidden="true" />
+            Download PDF
+          </button>
+          <button
+            className="control"
+            type="button"
+            disabled={!report.rows.length}
+            onClick={downloadCsv}
+          >
+            <Download size={16} aria-hidden="true" /> Download CSV
+          </button>
+          <p className="source-note" id={pdfNoticeId}>
+            PDF downloads are temporarily disabled until the PDF design is
+            finalised.
+          </p>
+        </>
+      )}
       {error && (
         <p role="alert" className="notice">
           {error}

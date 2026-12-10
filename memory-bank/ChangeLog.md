@@ -699,3 +699,50 @@ unverified; DEPLOY-002.1 remains In Review.
 - Redesigned District pages (`src/app/districts/[district_id]/page.tsx`, `src/components/factsheet.tsx`) with a district switcher, verified district summary band, explicit state-only GER notice, inline district-locked topic tabs (`src/components/inline-indicators.tsx`), and complete CSV export; removed unused `src/components/indicator-dialog.tsx`.
 - Passed `npm run lint`, `npm run typecheck`, `npm run format:check`, `py -3.11 pipeline\validate_color_contrast.py`, `npm run build`, and `py -3.11 tasks\render_tasks.py --check`.
 
+## Entry 55: Equity planning source-link verification
+
+**Task_IDs:** DISC-001, DOC-006 (documentation follow-up only).
+
+- Verified public downloads and their coverage for the [equity planning draft](../EQUITY_PLANNING_PLAN.md#2-confirmed-data-sources). Recorded rural survey, historical-boundary and state-only limits, and kept unverified district gaps explicit.
+- No data was imported, and no application code, source workbook or task status changed. Redistribution and implementation remain separate gates.
+
+## Entry 56: Equity planning page
+
+**Task_IDs:** LAYOUT-002, DIST-005, DOC-006.
+
+- Added [Equity planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route) as a separate route with 12 published indicator lenses, the existing illustrative district map, state context, and a bottom availability table. Missing values are not ranked or zero-filled.
+- `npm run lint` and the source-verified `npm run build` passed. No new data, dependencies, or task-status changes; manual UI review remains with the owner.
+
+## Entry 57: Home-style cards for Equity Planning
+
+**Task_IDs:** LAYOUT-002, INCL-001.3, FIN-001.3, DOC-006.
+
+- Added eight cards using Home's shared indicator design. Moved the Inclusion and Finance reports out of Indicators and into [Equity Planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route), preserving report filters, downloads and legacy links.
+- Lint and the source-verified production build passed. No UI tests or dataset changes.
+
+
+## Entry 58: Branching cards and chart-only reports on Equity Planning
+
+**Task_IDs:** LAYOUT-002, INCL-001.3, FIN-001.3, DOC-006.
+
+- Replaced the eight state cards with branching cards using official indicator names, filled icon sub-cards (levels, age groups, years, rural and urban households) and no `Tab-XX` labels. Inclusion and Finance reports now show charts only, with no table view or CSV/PDF download (see [DEC-037](./DECISIONS.md#dec-037-branching-cards-chart-only-reports-and-plain-language-equity-planning)).
+- Removed the intro and link paragraphs, moved the source pill beside the indicator heading, reduced the status line size, simplified the map hint and rebuilt the availability section with plain-language status chips.
+- Lint and the source-verified production build passed. No dataset changes; manual UI review remains with the owner.
+
+## Entry 59: Source-index titles, complete CMS reports and section XLSX downloads
+
+**Task_IDs:** INCL-001.3, FIN-001.3, EXPORT-004, EXPORT-006, LAYOUT-002, DOC-006.
+
+- Updated [Equity Planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route) to 12 full-width branching report cards, one per row, with exact report names from each source workbook's index. Removed "only" from the card scope label.
+- Included all five CMS reports and all 222 published UP metrics, with source-defined residence, level, gender, school-type and expense headings. Restored repeated Total headers collapsed by the canonical parser. All CMS bindings, values and periods were checked against the read-only workbook; all 12 displayed index titles match exactly. Both source SHA-256 values remain unchanged.
+- Removed Open Inclusion/Finance links and their expandable chart/filter interface. Legacy analytics redirects now target the corresponding static section. Added section Download XLSX controls using lazy, pinned `write-excel-file` 4.1.1, preserving original numeric precision/units, markers, source provenance, omissions, disclaimer and attribution (see [DEC-038](./DECISIONS.md#dec-038-source-index-report-names-complete-cms-cards-and-section-excel-downloads)).
+- Lint, typecheck, formatting and source-verified production build pass. Independent openpyxl round-trips verified the actual Inclusion (77 rows) and Finance (279 rows) XLSX outputs, plus formula-like text, negative numbers, blank/marker preservation and explicit non-finite-value failure. Production HTML checks confirmed all five CMS reports, source-ordered metric headings, 12 report cards, two XLSX actions and removed report links/interface. Dependency installation reports zero vulnerabilities.
+- Source data, generated datasets and task statuses are unchanged. Owner manual UI/download review and inherited source/map/export acceptance gates remain open.
+
+## Entry 60: Attachment-based AWP&B equity planning evidence
+
+**Task_IDs:** LAYOUT-002, DIST-005, DOC-006.
+
+- Added the attached analysis' top-15 district frequency list, explicitly described as a count across 120 indicators rather than an index, plus nine condensed AWP&B 2027–28 recommendation themes and selected PAB allocation/utilisation signals.
+- Linked named districts to their existing factsheets where the supplied spelling matches the canonical district registry. The existing published-indicator explorer, report cards, generated observations and section exports are unchanged.
+- Recorded attachment hashes and source limitations in the equity plan and decision register. PAB figures are identified as secondary-source reporting; redistribution rights and owner manual review remain open.

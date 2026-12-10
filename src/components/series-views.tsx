@@ -11,10 +11,17 @@ export function SeriesViews({
   defaultView = "chart",
 }: {
   chart: ReactNode;
-  table: ReactNode;
+  table?: ReactNode;
   actions?: ReactNode;
   defaultView?: "table" | "chart";
 }) {
+  if (!table)
+    return (
+      <div className="stack">
+        {actions && <div className="series-toolbar">{actions}</div>}
+        {chart}
+      </div>
+    );
   return (
     <Tabs.Root defaultValue={defaultView} className="stack">
       <div className="series-toolbar">

@@ -11,6 +11,31 @@ export const TOPICS = [
   ["finance", "Finance"],
 ] as const;
 
+export const EQUITY_REPORT_TOPICS = ["inclusion", "finance"] as const;
+export const EQUITY_REPORT_ANCHOR = "planning-reports";
+export const EQUITY_INDEX_TITLES: Record<string, string> = {
+  "25": "Table 25: Gross Enrolment Ratio (GER) by social groups and level of school education, state Uttar Pradesh, UDISE+, 2025-26",
+  "26": "Table 26: Age Specific Enrolment Rate (ASER) by Gender and Level of School Education, state Uttar Pradesh, UDISE+, 2025-26",
+  "27": "Table 27: Gender Parity Index (GPI) of GER by Level of School Education, state Uttar Pradesh, UDISE+, 2025-26",
+  "33": "Table 33: Retention rate by level of education and gender, state Uttar Pradesh, UDISE+, 2025-26",
+  "37": "Table 37: Percentage of government expenditure on education, state Uttar Pradesh, 2005-06 to 2025-26",
+  "39": "Table 39: Budgeted expenditure on elementary education (Revenue account)- Total expenditure (Rupees in Thousands) by years, state Uttar Pradesh, 2014-15 to 2022-23",
+  "40": "Table 40: Budgeted expenditure on secondary education (Revenue Account)- Total expenditure (Rupees in Thousands) by years, state Uttar Pradesh, 2014-15 to 2022-23",
+  "10a":
+    "Table 10a: Percentage of students who were taking/had taken private coaching during the current academic year by gender and residence, according to states, India, CMS, 2025",
+  "10b":
+    "Table 10b: Average expenditure (Rupees) on private coaching per student made by household currently enrolled in school education during the current academic year by levels of current enrolment, gender and residence, according to states, India, CMS, 2025",
+  "40b":
+    "Table 40b: Average expenditure (Rupees) per student made by household on currently enrolled in school education during the current academic year by level of current enrolment, according to gender, residence and states, India, CMS, 2025",
+  "40c":
+    "Table 40c: Average expenditure (Rupees) per student on school expenditure made by household during the current academic year by type of school for each level of enrolment and management, according to states, India, CMS Education, 2025",
+  "40d":
+    "Table 40d: Average expenditure (Rupees) per student made by household on school education by items of expenditure, residence and gender, according to states, India, CMS Education, 2025",
+};
+export const ANALYTICS_TOPICS = TOPICS.filter(
+  ([slug]) => !EQUITY_REPORT_TOPICS.some((topic) => slug === topic),
+);
+
 export const CHART_COLOURS = Array.from(
   { length: 6 },
   (_, index) => `var(--palette-chart-${index + 1})`,

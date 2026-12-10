@@ -34,11 +34,15 @@ export function AnalyticsPanel({
   query,
   actionPath,
   lockedArea,
+  reportAnchor,
+  chartOnly = false,
 }: {
   domain: string;
   query: Query;
   actionPath?: string;
   lockedArea?: string;
+  reportAnchor?: string;
+  chartOnly?: boolean;
 }) {
   const manifest = loadManifest();
   const tables = manifest.tables.filter((table) => table.domain === domain);
@@ -258,8 +262,19 @@ export function AnalyticsPanel({
     ],
   };
   const resolvedActionPath = actionPath ?? `/analytics/${domain}`;
+  const anchor = lockedArea
+    ? "#indicators"
+    : reportAnchor
+      ? `#${reportAnchor}`
+      : "";
+  const formParams: Record<string, string> = lockedArea
+    ? { view: "indicators", topic: domain }
+    : reportAnchor
+      ? { topic: domain }
+      : {};
+  const resetParams = new URLSearchParams(formParams).toString();
   const corrected = new URLSearchParams({
-    ...(lockedArea ? { view: "indicators", topic: domain } : {}),
+    ...formParams,
     table: tableId,
     report: reportType,
     period,
@@ -271,7 +286,7 @@ export function AnalyticsPanel({
     teachers:
       "Tab-13 excludes pre-primary enrolment; Tab-14 is a separate source definition. These series are never merged.",
     inclusion:
-      "GER, ASER and GPI are state-level only. GER above 100 is displayed as reported.",
+      "Gross enrolment ratio, age-specific enrolment rate and gender parity index are state-level only. Gross enrolment ratios above 100 are displayed as reported.",
     progression:
       "Retention and population context are state-level only; promotion, repetition, dropout and transition retain their published district observations.",
     pgi: "District PGI grades are categorical labels, not scores or ranks. State distribution counts remain separate. Akanshi-1 is preserved without invented ordering.",
@@ -284,27 +299,19 @@ export function AnalyticsPanel({
     <div className="stack">
       <ValidationMessages
         messages={messages}
-        correctedUrl={
-          lockedArea
-            ? `${resolvedActionPath}?${corrected}#indicators`
-            : `?${corrected}`
-        }
+        correctedUrl={`${anchor ? resolvedActionPath : ""}?${corrected}${anchor}`}
       />
       <AnalyticsFilters
         key={corrected.toString()}
-        domain={domain}
         categories={categories}
         initialTable={tableId}
         initialType={reportType}
         initialPeriod={period}
         initialArea={area}
         names={areaNames}
-        actionPath={resolvedActionPath}
-        resetHref={
-          lockedArea
-            ? `${resolvedActionPath}?view=indicators&topic=${domain}#indicators`
-            : resolvedActionPath
-        }
+        actionPath={`${resolvedActionPath}${anchor}`}
+        resetHref={`${resolvedActionPath}${resetParams ? `?${resetParams}` : ""}${anchor}`}
+        formParams={formParams}
         lockedArea={lockedArea}
       />
       {!rows.length ? (
@@ -313,6 +320,7 @@ export function AnalyticsPanel({
             report={report}
             filename={`${domain}-${tableId}`}
             notes={notes}
+            downloads={!chartOnly}
           />
           <p className="notice">No data is available for this selection.</p>
         </>
@@ -320,11 +328,14 @@ export function AnalyticsPanel({
         <SeriesViews
           defaultView="table"
           actions={
-            <ExportControls
-              report={report}
-              filename={`${domain}-${tableId}`}
-              notes={notes}
-            />
+            chartOnly && !notes ? undefined : (
+              <ExportControls
+                report={report}
+                filename={`${domain}-${tableId}`}
+                notes={notes}
+                downloads={!chartOnly}
+              />
+            )
           }
           chart={
             <div className="chart-grid">
@@ -409,12 +420,14 @@ export function AnalyticsPanel({
             </div>
           }
           table={
-            <IndicatorTables
-              rows={rows}
-              names={areaNames}
-              bindings={partition.bindings}
-              districtActions={reportType === "district"}
-            />
+            chartOnly ? undefined : (
+              <IndicatorTables
+                rows={rows}
+                names={areaNames}
+                bindings={partition.bindings}
+                districtActions={reportType === "district"}
+              />
+            )
           }
         />
       )}
