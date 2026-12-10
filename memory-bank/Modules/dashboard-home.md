@@ -6,13 +6,13 @@
 those routes and the main navigation entry have been removed.
 
 ## Purpose
-Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district dropdowns/map, then the embedded State factsheet. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
+Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district selector/map, and the Inclusion and Finance reports above Data Sources. The district selector shares a row with the map heading on wider screens and wraps on narrow screens. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
 
 ## In scope
 - UP summary KPI cards and charts, generated from the indicator registry (FR-001).
 - Source period and coverage labels on every KPI card (FR-023, FR-025).
 - Ten icon-labelled Explore indicators buttons and source names in the first section; Home and Comparison are the only primary menu entries (FR-002).
-- State factsheet exports and all 75 district factsheet destinations remain; source definitions/provenance are retained in metadata and exports, not Home anchors.
+- State factsheet exports and all 75 district factsheet destinations remain; the school-count overview has no CSV action. Source definitions/provenance are retained in metadata and exports, not Home anchors.
 
 ## Out of scope
 - Any India or other-state view (DEC-003).

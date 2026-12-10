@@ -1,23 +1,24 @@
 # Equity Planning
 
-The `/equity-planning` page combines an illustrative district map and
-single-indicator explorer with state-level Inclusion and Finance reports. It
-uses published observations and does not create a composite equity score.
-State-only measures are not presented as district observations. Individual
-missing values remain explicit.
+The `/equity-planning` page combines an illustrative district map,
+single-indicator explorer and supporting evidence. The state-level Inclusion
+and Finance reports now appear on Home above Data Sources. They use published
+observations and do not create a composite equity score. State-only measures
+are not presented as district observations. Individual missing values remain
+explicit.
 
-Inclusion report cards use two columns on wider screens and one column on
-narrower screens; the section has no XLSX download. Finance cards use three
-columns on wide screens, two on medium screens and one on narrow screens
-(DEC-052). Neither Inclusion nor Finance exposes an XLSX download (DEC-053).
+On Home, Inclusion report cards use two columns on wider screens and one
+column on narrower screens; the section has no XLSX download. Finance cards
+use three columns on wide screens, two on medium screens and one on narrow
+screens (DEC-052). Neither report section exposes an XLSX download (DEC-053).
 Finance omits CMS Tables 10a and 10b while retaining the other report cards
 (DEC-054). Legacy analytics links redirect to the appropriate section.
 The district-values table uses a taller responsive scroll viewport capped at
 `min(40rem, 75vh)` and retains its sticky header (DEC-055).
 The Table 27 gender parity in enrolment card is omitted from Inclusion; its
 published observations remain unchanged (DEC-056). Finance keeps its first
-row's responsive grid and presents the additional CMS cards one at a time in a
-horizontal-scroll region (DEC-057).
+row's responsive grid and stacks each additional CMS report on its own row
+(DEC-060).
 The eight PAB allocation and execution signals follow their introduction in a
 responsive grid with up to six cards per row; remaining cards wrap rather than
 scroll horizontally (DEC-059 supersedes DEC-058's layout).

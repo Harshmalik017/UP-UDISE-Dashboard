@@ -4,6 +4,7 @@ import {
   HeroBandSection,
   OverviewChartsSection,
 } from "@/components/home-sections";
+import { EquityReports } from "@/components/equity-reports";
 
 export const metadata = { title: "Home | UP Education" };
 
@@ -18,6 +19,7 @@ export default function Home() {
       </header>
       <HeroBandSection />
       <OverviewChartsSection />
+      <EquityReports />
       <section className="panel" aria-label="Data sources">
         <h2>Data sources</h2>
         <DataSources />

@@ -3,19 +3,16 @@ import { tab1, LEVELS } from "@/lib/tab1";
 import {
   districts,
   loadDictionary,
-  loadHighlights,
   loadManifest,
   loadPartition,
-  reportRows,
 } from "@/lib/dashboard-data";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
-import { omissionStatements, sourceLabel, TOPICS } from "@/lib/catalogue";
+import { sourceLabel } from "@/lib/catalogue";
 import { SchoolLevelChart } from "./school-level-chart";
 import { DistrictMap } from "./district-map";
 import { CopyChartButton } from "./copy-chart-button";
 import { SummaryBand } from "./summary-band";
 import { DistrictJump } from "./district-jump";
-import { ExportControls } from "./export-controls";
 
 const SCHOOL_PERIOD = "2025-26";
 
@@ -78,9 +75,16 @@ export function HeroBandSection() {
   return (
     <section className="hero-band" aria-label="Uttar Pradesh overview and map">
       <div className="map-discovery-card" id="districts">
-        <h2>
-          <MapPinned size={20} aria-hidden="true" /> Explore your district
-        </h2>
+        <div className="district-discovery-header">
+          <h2>
+            <MapPinned size={20} aria-hidden="true" /> Explore your district
+          </h2>
+          <DistrictJump
+            districts={districts}
+            label="Select a district"
+            buttonLabel="Open district"
+          />
+        </div>
         {map ? (
           <DistrictMap
             districts={map}
@@ -92,15 +96,10 @@ export function HeroBandSection() {
             <h3>District map not yet available</h3>
             <p>
               Boundary approval is still pending. Use the district selector
-              below to open a district page.
+              above to open a district page.
             </p>
           </section>
         )}
-        <DistrictJump
-          districts={districts}
-          label="Select a district"
-          buttonLabel="Open district"
-        />
       </div>
 
       <SummaryBand
@@ -113,39 +112,6 @@ export function HeroBandSection() {
 }
 
 export function OverviewChartsSection() {
-  const manifest = loadManifest();
-  const highlights = loadHighlights().areas.up ?? [];
-  const highlightedDomains = new Set(
-    highlights.map((highlight) => highlight.domain),
-  );
-  const pgi = loadPartition("WB-IN-T35");
-  if (pgi.observations.some((row) => row.geography.id === "up"))
-    highlightedDomains.add("pgi");
-  const missing = TOPICS.filter(([slug]) => !highlightedDomains.has(slug)).map(
-    ([slug, label]) =>
-      `${label}: no comparable source observation at state grain for the documented default indicator (${manifest.default_tables[slug]}).`,
-  );
-  const stateSections = manifest.tables
-    .filter((table) => table.binding_count > 0 && table.state_count > 0)
-    .map((table) => {
-      const partition = loadPartition(table.table_id);
-      return reportRows(
-        partition.observations.filter((row) => row.geography.id === "up"),
-        partition,
-      );
-    });
-  const stateReport = {
-    title: "Uttar Pradesh education factsheet",
-    filters:
-      "Uttar Pradesh; all published observations and categories; source-specific periods; UP and national report series kept separate",
-    rows: stateSections.flat(),
-    omissions: [
-      ...manifest.limitations,
-      ...missing,
-      ...omissionStatements(manifest.omissions),
-    ],
-  };
-
   return (
     <section
       id="overview"
@@ -154,7 +120,6 @@ export function OverviewChartsSection() {
     >
       <div className="heading-actions">
         <h2>School counts by management and level</h2>
-        <ExportControls report={stateReport} filename="up-factsheet" />
       </div>
       <div className="school-charts" aria-label="School counts by management">
         {(

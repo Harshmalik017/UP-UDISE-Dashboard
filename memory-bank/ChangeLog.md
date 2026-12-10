@@ -1515,3 +1515,44 @@ This historical register preserves the decision IDs, approval states, alternativ
 - Retained inline district factsheet topic reports, Comparison and Equity
   Planning. Published observations and source provenance are unchanged.
 - Updated the current product, routing, navigation and design documentation.
+
+## Entry 88: Stack additional Finance reports
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Replaced the horizontally scrollable Finance CMS continuation with a
+  single-column list so Household spending per student, School expenditure by
+  school type, and Household spending by expense each appear on their own row.
+- Kept the Finance first-row responsive grid and the individual table scroll
+  regions unchanged. Published observations and source provenance are
+  unchanged (DEC-060).
+
+### DEC-060: Stack additional Finance reports
+
+- **Date / owner:** 2026-12-10; project owner.
+- **Decision:** Preserve the Finance first-row responsive grid and display each
+  additional CMS report on its own row rather than in a horizontal carousel.
+- **Supersedes:** DEC-057's horizontal presentation only.
+- **Boundary:** Report content, table-level scrolling and published
+  observations remain unchanged; owner manual UI review remains open.
+
+## Entry 89: Move Equity reports to Home
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Moved the Inclusion and Finance reports to Home above Data Sources; Equity
+  Planning retains its district map, explorer and evidence sections.
+- Placed the Home district selector beside the map heading and removed the
+  school-count overview's CSV action. Other export controls are unchanged.
+- Reused the existing report rendering and data-selection logic without
+  changing observation values or source provenance (DEC-061).
+
+### DEC-061: Place Inclusion and Finance reports on Home
+
+- **Date / owner:** 2026-12-10; project owner.
+- **Decision:** Display the Inclusion and Finance report sections on Home above
+  Data Sources instead of on the Equity Planning page. Keep the district
+  selector in the map heading row and remove the school-count overview CSV
+  action.
+- **Boundary:** Report content, source bindings, published observations and
+  factsheet exports remain unchanged; owner manual UI review remains open.
