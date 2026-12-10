@@ -100,6 +100,12 @@ class GraphIntegrity(unittest.TestCase):
 
 
 class ReadinessAndStaleness(unittest.TestCase):
+    def test_only_master_view_is_generated(self):
+        tasks, by_id, children, _ = run_validate(make_row("X-001"))
+        outputs, _ = rt.build_outputs(tasks, by_id, children)
+        self.assertEqual(list(outputs), ["MASTER_TASKS.md"])
+        self.assertNotIn("Detail sheet:", outputs["MASTER_TASKS.md"])
+
     def test_parent_rollup_edge_is_not_a_prerequisite_and_parent_is_not_ready(self):
         tasks, by_id, children, _ = run_validate(
             make_row("X-001", Dependencies="X-001.1"),

@@ -1,32 +1,29 @@
 # Product Requirements: UP Education Department UDISE+ Dashboard
 
-Status: **Requirements with partial implementation.** See [PROJECT_STATUS](./PROJECT_STATUS.md) for the implemented local scope and remaining acceptance gates. The owner-approved complete local Phase Two target and localhost stopping procedure are in [current status and verification policy](PROJECT_STATUS.md) and DEC-021. Requirements below are not claims of full implementation.
-
-Requirement IDs (FR, NFR) and decision IDs (DEC) are the shared contract IDs. Acceptance criteria are defined in [ACCEPTANCE_CRITERIA](./ACCEPTANCE_CRITERIA.md) under the same ID with a sub-number (for example FR-004.1). Evidence is in [PROJECT_DISCOVERY](./PROJECT_DISCOVERY.md) and the catalogues in [Data](./Data/). Scope and decisions come from [current status and verification policy](PROJECT_STATUS.md) sections 1, 2 and 4.
+Status: partial implementation and acceptance. See [project status](./PROJECT_STATUS.md)
+for implemented features and open gates, [design](./DESIGN.md) for current UI
+guidance, and [acceptance criteria](./ACCEPTANCE_CRITERIA.md) for verification.
+The requirement tables below retain the original FR/NFR baseline; current
+presentation decisions supersede conflicting historical UI descriptions.
 
 ## 1. Product summary
 
-A local analytics dashboard for school education indicators in **Uttar Pradesh**, built from two supplied UDISE+ workbooks (2025-26 core tables plus PGI, PARAKH, CAMS, finance and CMS supplementary tables). Home contains hero source/year pills, Explore indicators, Overview, a district map and State factsheet content. It retains 75 district factsheets, ten analytics categories, comparisons, PDF and CSV outputs. Public release remains gated.
+A dashboard for Uttar Pradesh school education indicators, using published
+UDISE+, PGI, PARAKH, finance and CMS data. It includes Home, indicator topics,
+75 district factsheets, district comparison and Equity Planning. CSV and
+section XLSX exports are available; PDF downloads are not exposed and PDF
+acceptance remains deferred. Public-release and owner UI-review gates remain open.
 
-**Current scope override (DEC-026):** The owner removed on-screen Source/definition actions, technical Home sections, availability/omission/source-coverage disclosures, the duplicate district-list panel and the overview chart-equivalent table. Definitions, withholding reasons and provenance remain in canonical metadata, documentation and exports. The two overview charts use verified all-management and state-government counts. Footer disclaimer/attribution and concise map limitations/licence notices remain. Application tests and UI-testing documents are retired; owner manual review and lint/type/build/source-integrity checks replace the earlier testing-workflow proposals below.
-
-**Latest presentation override (DEC-027):** Source/year pills are compact and inside the hero beneath its heading. Preview badge, hero introduction and Home breadcrumbs are removed; other pages have Back-to-Home and pill navigation. Buttons use solid theme fills and white text. Cards omit repeated source/inferred-unit notes and Number labels; non-count units appear inline. Graphs omit gridlines/subtitles and bars have distinct colours and numeric labels. District discovery is a full-width map with keyboard-focusable factsheet links, without dropdowns, legend, value list or explanatory paragraph. Licence notices remain in the footer and boundary limitations in canonical documentation/approval records. Embedded state highlights use six desktop columns; standalone school-level/PGI summary panels are removed only from the embedded view. Source metadata, missing-value handling, district content, published topic tables and exports are unchanged. This supersedes conflicting presentation criteria below, not data/map/public-release acceptance.
-
-**Subsequent presentation override (DEC-028):** UDISE+ 2025-26 is the first source pill; all source pills identify published State/District/both availability. Headings/icons and period pills share a wrapping row. Factsheets use four desktop highlight columns and three topic cards with used-source pills and modal indicator tables. Breadcrumb context is one location-to-page arrow pill beside Back. Numeric chart Y-axis labels are hidden; categories and bar value labels are bold. Analytics use separate Category, geographic Report Type (State/District), source-specific Report Year and District-only Select District controls. All breakdowns/categories appear in tables and three-column desktop charts; numeric values carry non-count units inline, locations are unlinked and District reports alone have final factsheet Actions. PDF/CSV buttons remain without the old heading panel; dictionary downloads are retired while metadata and exports retain provenance. Workbook series are never merged. This supersedes conflicting earlier presentation, not source/map/export/manual acceptance.
-
-**Subsequent presentation override (DEC-029):** Factsheet highlights no longer have Explore indicator buttons; topic-card dialogs remain. Analytics uses a deduplicated Indicators selector without workbook suffixes, followed by geographic Report Type and source-specific periods. State prefers an eligible WB-IN source, District WB-UP, and valid explicit source links retain their source. Table is the default, with PDF/CSV inline beside Table/Chart and only the active view filled. Breakdowns become hierarchical columns with shared headers, distinct dimension/estimate rows and always-visible source/status/cell/unit details. Categories, the source checkbox and rounding caption are removed. Screen and PDF charts group sibling measures only within matching source, unit, type, period and dimensions; raw CSV and provenance remain unchanged. Earlier conflicting presentation is superseded, not manual/source/map/export acceptance.
-
-**Latest presentation override (DEC-030):** Remove map heading/year, factsheet summary cards, topic-card value counts and the All available indicators heading. Tables omit repeated source/status/cell/inferred-unit annotations, retaining inline units, estimate qualifiers and missing markers. Chart-grid titles omit UP, management titles use State Government Schools, and X-axis labels are hidden. All schools uses light blue and State Government Schools light green; the overview card surfaces also differ. Every chart card has an icon-only PNG-copy action after its year pill, with disclaimer/attribution, complete scrollable chart content and explicit clipboard/rendering failure feedback. Existing nonempty Data notes move to an information dialog before Download PDF; empty notes show no icon. Metadata, PDF/CSV provenance, source periods and inherited acceptance gates are unchanged.
+Current navigation has no shared breadcrumbs or Back controls. Analytics uses
+a Category dropdown before Indicators and reads URL data inside Suspense
+(DEC-042). Source provenance, withholding rules and missing-value handling
+remain intact. Earlier presentation decisions are recorded in [decisions](./DECISIONS.md).
 
 Disclaimer (exact text, to appear in the UI and documentation): "This dashboard is for demonstration and analysis. It is not an official Government of Uttar Pradesh website. For official records and services, contact the concerned department."
-
-**DEC-031 follow-up:** Indicator pages and category dialogs use the same hierarchical tables split into All Schools and State Government Schools where the source reports those managements. Matching source counts/percentages share a cell as `count (percentage%)`; percentage-only measures remain visible in parentheses. Other management records and source tables without a management split remain intact, with absent splits explicitly identified. No Categories column remains in dialogs. Source/year/topic-action pills have black borders; indicator headings have a data-source portal link. Home reads "A Closer view of Uttar Pradesh School Education" without its former eyebrow. Source workbooks move directly to `memory-bank` with unchanged names/bytes/hashes. No source interpretation, generated data, chart grouping or export provenance changes.
 
 Attribution: `© 2026 Developer Details (Data Consultant). All Rights Reserved.` Developer profile: [Harsh Malik](https://www.linkedin.com/in/harshmalik017). UDISE+ portal: [udiseplus.gov.in](https://udiseplus.gov.in/). The dashboard must not imply official government ownership or unverified public redistribution rights.
 
 ## 2. Scope and exclusions
-
-**DEC-032 presentation/export override:** Home statistics have three responsive cards without Indicator topics, and the All schools chart is titled All Schools in Uttar Pradesh. Chart-copy icons are black without fill/border; dialog closes are white on red. Remove standalone district school-level, PGI-history and district/UP-reference panels, retaining observations in dialogs/CSV and UP references in Comparison. Shared All Schools tables use blue fills; State Government Schools tables use green. Comparison reuses these tables, paired source percentages, all published breakdowns, source-year selection and grouped charts, with Table default and inline downloads. Every PDF download control is temporarily disabled with an explicit design-pending reason until owner finalisation; FR-018 remains deferred, not accepted. CSV and all data/source acceptance rules remain unchanged.
 
 In scope: Uttar Pradesh state and its 75 canonical districts; English UI; static data; client-side exports.
 
@@ -62,9 +59,10 @@ Journeys (each must end in a visible result or an explained omission):
 
 ## 4. Pages and navigation (FR-002)
 
-Primary top-bar entries: Home and Comparison. Home is a single scrolling page: hero source/year pills; ten Explore indicators buttons; KPIs and two school-count graph cards; full-width district map; State highlights and published topic tables. No section-switching buttons, map dropdowns/legend/value list or technical notes/definitions section remains. Home district discovery opens factsheets directly through map links. Downloads remain with factsheets, comparison and analytics controls. DEC-026/027 supersede earlier disclosure requirements.
-
-Analytics categories (from the plan's module list): School profile; Infrastructure; Digital facilities; Teachers and PTR; Enrolment; Inclusion; Progression; PGI; PARAKH; Finance.
+Home, Indicators, district factsheets, Comparison and Equity Planning are
+separate page types; see [design](./DESIGN.md). Inclusion and Finance reports
+are shown on Equity Planning. The original ten analytics categories remain
+documented in the requirement baseline below.
 
 ## 5. Functional requirements
 

@@ -2,6 +2,36 @@
 
 ## Current outcome
 
+**Source input availability:** The owner removed both workbooks from this
+workspace. The source-verified local build and data regeneration require the
+original, hash-matching inputs to be restored; the Vercel build instead checks
+the committed publication. Historical build results below predate their removal.
+
+**Task documentation cleanup:** The task register and generated master view
+remain; the supplementary generated phase, module, progress, dependency and
+release sheets are retired. Historical references to them describe past work.
+
+**Documentation entry points:** The index now points to the PRD, concise TRD
+with deployment, design overview and modules. The former equity plan is
+consolidated into the Equity Planning module. Supporting project and data
+records remain; data discovery, indicator inventory and coverage summaries are
+under Data. This does not change application or data acceptance.
+
+**Homepage map readability (DEC-043):** The Home map has a 700px height cap
+instead of 620px, with bold Verdana district labels and no white label halo.
+Labels use white on the two darkest purple fills and navy elsewhere. Other
+map layouts, source values and district navigation are unchanged; owner manual
+UI review remains pending.
+
+**Analytics/navigation cleanup (DEC-042):** All pages omit the shared breadcrumbs
+and Back button. Analytics replaces its topic-tab row with a Category dropdown
+immediately before Indicators, and omits the header's data-source paragraph.
+Shared export controls expose CSV, not a disabled PDF button or PDF notice;
+there is no active PDF download handler. Analytics route URL promises are read
+inside Suspense, preserving instant-navigation validation. Data, provenance,
+footer attribution and owner manual UI acceptance gates remain unchanged.
+This supersedes conflicting presentation statements below.
+
 The local dashboard is implemented with partial data acceptance. Phase One documentation is accepted; Phase Two's full source, map and export acceptance is not complete. Phase Three's layout and the subsequent owner-requested simplification are implemented locally. Owner manual UI review remains pending. Git is initialized for the owner's requested publication to the supplied repository's main branch. No deployment or source-workbook publication is included.
 
 **DEC-032 follow-up:** Home has three responsive, aligned school/district cards without Indicator topics, and the first overview chart is titled All Schools in Uttar Pradesh. Copy buttons are black icons without fill/border; all dialog close buttons are white on red. District school-level, PGI-history and district/UP-reference panels are removed, not their topic-dialog/CSV observations. Shared management tables have blue All Schools and green State Government Schools fills. Comparison now uses these same tables, paired source counts/percentages, all published breakdowns, source-year selection, grouped charts and Table-first inline downloads. Every Download PDF button is disabled with an explicit design-pending explanation; CSV remains available. This supersedes older current-scope statements below about standalone district panels and enabled PDF downloads.
@@ -32,7 +62,7 @@ review and inherited data/map/PDF gates remain open.
 observations and the illustrative district map. It includes a single-indicator
 district table and separate state-only context. No new external dataset was imported.
 Lint and the source-verified production build passed; manual UI review is
-pending. See the [equity plan](../EQUITY_PLANNING_PLAN.md).
+pending. See the [equity planning module](./Modules/equity-planning.md).
 
 **Inclusion and Finance (DEC-036 to DEC-038):** Equity Planning shows 12
 state-only branching report cards, one full-width report per row, with exact
@@ -56,9 +86,11 @@ manual UI review remain open.
 
 **Equity card and map presentation:** The district indicator explorer keeps
 district names and map focus/hover values on the page rather than linking to
-factsheets. Gender metrics use blue and pink surfaces, the five gender-parity
-levels share a desktop row, and CMS expenditure averages are labelled as
-averages. The map licence texts are in a collapsible footer section rather
+factsheets. The explorer aligns the map and district-values cards in the same
+grid row, with the map hint inside the map card. Inclusion and Finance reports
+use tables with source-reported totals in the final columns; gender metrics use
+blue and pink surfaces, and CMS expenditure averages are labelled as averages.
+The map licence texts are in a collapsible footer section rather
 than a separate notice page. The indicator-unavailability section is removed;
 individual missing values remain explicit. Owner manual UI review remains pending.
 

@@ -12,6 +12,11 @@ Read these in order before any change:
 4. [memory-bank/DECISIONS.md](memory-bank/DECISIONS.md), [memory-bank/RISKS_AND_ISSUES.md](memory-bank/RISKS_AND_ISSUES.md) and [memory-bank/OPEN_QUESTIONS.md](memory-bank/OPEN_QUESTIONS.md).
 5. [tasks/MASTER_TASKS.md](tasks/MASTER_TASKS.md) and [tasks/TASK_REGISTER.csv](tasks/TASK_REGISTER.csv): the canonical task source.
 
+For a request naming a page or URL, start with that route and trace only the
+components, styles, data and documentation relevant to the requested change.
+Inspect shared code and other routes when the change could affect them; do not
+assume a shared component is exclusive to one page.
+
 ## 2. Source data is immutable
 
 - The UDISE+ workbooks are read-only inputs. Never edit, re-save, re-format, or rename them.

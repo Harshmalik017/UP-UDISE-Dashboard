@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Download, Info, X } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
 import { reportCsv } from "@/lib/export-csv";
@@ -28,7 +28,6 @@ export function ExportControls({
   notes?: string;
   downloads?: boolean;
 }) {
-  const pdfNoticeId = useId();
   const [error, setError] = useState("");
   if (!downloads && !notes?.trim()) return null;
 
@@ -75,29 +74,14 @@ export function ExportControls({
         </Dialog.Root>
       )}
       {downloads && (
-        <>
-          <button
-            className="control primary"
-            type="button"
-            disabled
-            aria-describedby={pdfNoticeId}
-          >
-            <Download size={16} aria-hidden="true" />
-            Download PDF
-          </button>
-          <button
-            className="control"
-            type="button"
-            disabled={!report.rows.length}
-            onClick={downloadCsv}
-          >
-            <Download size={16} aria-hidden="true" /> Download CSV
-          </button>
-          <p className="source-note" id={pdfNoticeId}>
-            PDF downloads are temporarily disabled until the PDF design is
-            finalised.
-          </p>
-        </>
+        <button
+          className="control"
+          type="button"
+          disabled={!report.rows.length}
+          onClick={downloadCsv}
+        >
+          <Download size={16} aria-hidden="true" /> Download CSV
+        </button>
       )}
       {error && (
         <p role="alert" className="notice">

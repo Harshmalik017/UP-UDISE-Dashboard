@@ -1,6 +1,6 @@
 # Data coverage matrix
 
-This is the human-readable summary of [coverage-matrix.csv](./Data/coverage-matrix.csv). The CSV is the record. It has one row per data table (104 rows: WB-IN 57, WB-UP 47) and drives UI support decisions (FR-025). [coverage-support.json](../data/generated/coverage-support.json) mirrors these decisions as machine-readable table-level flags. Column definitions are in [DATA_DICTIONARY](./DATA_DICTIONARY.md). Table-level classification is in [table-inventory.csv](./Data/table-inventory.csv).
+This is the human-readable summary of [coverage-matrix.csv](./coverage-matrix.csv). The CSV is the record. It has one row per data table (104 rows: WB-IN 57, WB-UP 47) and drives UI support decisions (FR-025). [coverage-support.json](../../data/generated/coverage-support.json) mirrors these decisions as machine-readable table-level flags. Column definitions are in [DATA_DICTIONARY](../DATA_DICTIONARY.md). Table-level classification is in [table-inventory.csv](./table-inventory.csv).
 
 The generated flags do not certify individual bindings or valid dimension combinations. State-row presence is marked as a candidate until binding verification; district support reflects source grain only. Filter metadata retains the exact source-family, period and grain tuple, and unlisted combinations must be rejected.
 
@@ -85,7 +85,7 @@ The UI must display these tokens as no-data, with an explanation, and must never
 
 - Tab-15 has **50 rows** for Lalitpur against **60** for Agra.
 - The "Other schools" management block is **absent** for Lalitpur.
-- The validated coverage exception is recorded in [tab15-lalitpur-coverage-validation.json](../data/reports/tab15-lalitpur-coverage-validation.json): status `unsupported_source_absent`, source row count 0, generated observation count 0.
+- The validated coverage exception is recorded in [tab15-lalitpur-coverage-validation.json](../../data/reports/tab15-lalitpur-coverage-validation.json): status `unsupported_source_absent`, source row count 0, generated observation count 0.
 - Do not generate zero rows for the missing block (FR-022). Show a no-data state with an omission note (RISK-004).
 
 ## Tab-10 (district-titled, India/state/UT rows)
@@ -102,11 +102,11 @@ Eleven UP-level sheets were compared for matching paths between the two workbook
 
 - **District-sum additivity is not established.** Zero comparable columns were tested. Do not claim that district values add up to the UP total (RISK-008).
 - **Tab-45a and Tab-45c** (WB-IN) contain 27 formula cells (14 and 13). Their UP state observations are not UI-ready until the formula meaning is resolved (OQ-008); do not use cached values as verified results.
-- **Tab-35 (WB-IN)** is PGI-titled with a state/UT grain. Its UP row is a candidate for state-level PGI distribution only; it is not district data and is not UI-ready until its bindings are verified (ISSUE-C in [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md)).
+- **Tab-35 (WB-IN)** is PGI-titled with a state/UT grain. Its UP row is a candidate for state-level PGI distribution only; it is not district data and is not UI-ready until its bindings are verified (ISSUE-C in [RISKS_AND_ISSUES](../RISKS_AND_ISSUES.md)).
 - **Units and scales:** 42 Tab-37 percentage bindings are verified against the source title. Currency scale for 231 bindings and rate scale for 62 bindings remain unverified (RISK-007, OQ-010).
 
 ## Related
 
 - [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md): binding and indicator counts.
-- [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md) and [OPEN_QUESTIONS](./OPEN_QUESTIONS.md).
-- [district-aliases.csv](./Data/district-aliases.csv): the six PARAKH spelling aliases (DEC-010).
+- [RISKS_AND_ISSUES](../RISKS_AND_ISSUES.md) and [OPEN_QUESTIONS](../OPEN_QUESTIONS.md).
+- [district-aliases.csv](./district-aliases.csv): the six PARAKH spelling aliases (DEC-010).

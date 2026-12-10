@@ -12,7 +12,9 @@ This document records the two supplied source workbooks: identity, structure and
 
 Verification status: the owner requested relocating both workbooks from the project root directly into `memory-bank` on 2026-12-04. Both SHA-256 values matched before and after the move; filenames and bytes are unchanged.
 
-Links to the files: [WB-IN](../Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx) and [WB-UP](<../Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx>).
+The owner removed the workbooks from this workspace. The pipeline expects the
+original files at these paths under `memory-bank`; restore unmodified copies
+through an authorised channel before source-verified generation or local build.
 
 ## Worksheet structure
 

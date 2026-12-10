@@ -29,7 +29,7 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 
 ## Source data
 
-- State and district UDISE+ workbooks are directly in [memory-bank](memory-bank/) (read-only, original filenames and hashes unchanged). Current paths: [source-files](memory-bank/Data/source-files.md). Inventory: [workbook-inventory](memory-bank/Data/workbook-inventory.md).
+- The owner removed the state and district UDISE+ workbooks from this workspace. Their expected paths and hashes are in [source-files](memory-bank/Data/source-files.md); restore unmodified originals before source-verified data generation or a local production build. Inventory: [workbook-inventory](memory-bank/Data/workbook-inventory.md).
 - Catalogues: [memory-bank/Data/table-inventory.csv](memory-bank/Data/table-inventory.csv) (104 tables), [memory-bank/Data/indicator-registry.csv](memory-bank/Data/indicator-registry.csv) (3,847 bindings), [memory-bank/Data/district-aliases.csv](memory-bank/Data/district-aliases.csv) (75 canonical districts plus six PARAKH spelling variants).
 - Official source: the UDISE+ (Unified District Information System for Education Plus) portal, [udiseplus.gov.in](https://udiseplus.gov.in/). The URL is taken from the Phase Two plan (A3); it has not been re-verified against the live site.
 
@@ -39,8 +39,9 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 - [AGENTS.md](AGENTS.md): operating instructions for agents and contributors.
 - [memory-bank/index.md](memory-bank/index.md): full Memory Bank index.
 - [memory-bank/PRD.md](memory-bank/PRD.md) and [memory-bank/ACCEPTANCE_CRITERIA.md](memory-bank/ACCEPTANCE_CRITERIA.md): requirements.
+- [memory-bank/TRD.md](memory-bank/TRD.md) and [memory-bank/DESIGN.md](memory-bank/DESIGN.md): technical, deployment and design overviews.
 - [memory-bank/Architecture/](memory-bank/Architecture/), [memory-bank/Designs/](memory-bank/Designs/), [memory-bank/Modules/](memory-bank/Modules/), [memory-bank/Data/](memory-bank/Data/), [memory-bank/Deployment/](memory-bank/Deployment/).
-- [tasks/](tasks/): task register, master plan, progress, dependencies, and release plan.
+- [tasks/](tasks/): canonical task register and generated master view.
 - [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md), [memory-bank/DECISIONS.md](memory-bank/DECISIONS.md), [memory-bank/RISKS_AND_ISSUES.md](memory-bank/RISKS_AND_ISSUES.md), [memory-bank/OPEN_QUESTIONS.md](memory-bank/OPEN_QUESTIONS.md).
 
 ## Running the project

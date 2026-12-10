@@ -1,6 +1,6 @@
 # Navigation design
 
-**Status:** Implemented locally under DEC-025; owner manual review pending. See [routing architecture](../Architecture/routing-architecture.md) for active routes and legacy redirects.
+**Status:** Implemented locally; owner manual review pending. [DEC-042](../DECISIONS.md#dec-042-analytics-category-dropdown-and-navigation-cleanup) supersedes the older navigation baseline below: the masthead retains Home, Indicators, Compare districts and Equity planning. Analytics has eight Category choices before Indicators instead of topic tabs; district inline tabs are unchanged. See [routing architecture](../Architecture/routing-architecture.md) for active routes and legacy redirects.
 
 ## Primary navigation (FR-002)
 
@@ -36,7 +36,7 @@ Digital facilities and inclusion are retained separate topics under the shared t
 
 - **Skip link** to main content, first focusable element.
 - **Header:** dashboard title, primary navigation, and the current geography (Uttar Pradesh or a district name).
-- **Breadcrumbs:** Hidden on Home. Other pages show Back-to-Home beside one combined pill containing the Uttar Pradesh link, right-arrow icon and current Comparison/topic/district label (DEC-028).
+- **Breadcrumbs / Back:** Removed from every page (DEC-042). The masthead and page headings provide navigation and context.
 - **Footer:** disclaimer text and attribution on every page ([FR-020](../PRD.md)). See [methodology](../Modules/methodology.md).
 - **Current page:** `aria-current="page"` on the active item.
 
@@ -49,6 +49,7 @@ Digital facilities and inclusion are retained separate topics under the shared t
 ## URL state and filters
 
 - Analytics/comparison filters are URL-backed and validated against the registry ([FR-016](../PRD.md)). Invalid values show visible feedback. Home has no map dropdowns or district-list search; all sections remain mounted.
+- On analytics routes, Category precedes Indicators and navigates to the selected topic's default report, like the retired topic links. Table/year/geography filters are not carried between unrelated topics. District-locked inline reports retain their existing topic tabs and filter controls.
 - Navigating between pages keeps only the filters valid for the destination page. Filters that do not apply are removed with a message stating what changed, not dropped silently.
 - State-only pages omit or disable district-only selectors with a coverage explanation.
 
@@ -65,5 +66,5 @@ Digital facilities and inclusion are retained separate topics under the shared t
 ## Verification (planned)
 
 - Owner manual keyboard traversal of Home, topic buttons and mobile navigation; no automated UI testing in Phase Three.
-- Check `aria-current` and breadcrumb text on every route.
+- Check `aria-current`, selected Category and the absence of breadcrumbs/Back on every route.
 - Route coverage checked against the list above in [current status and verification policy](../PROJECT_STATUS.md).

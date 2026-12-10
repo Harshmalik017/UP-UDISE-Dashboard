@@ -1,6 +1,6 @@
 # Export architecture
 
-**Status: Implemented locally; full spike acceptance partial.** Shared browser-side PDF/CSV controls remain on Home's State factsheet, individual district factsheets, comparison and analytics. Dictionary download functionality is retired under DEC-028; the internal dictionary and CSV provenance columns remain. Analytics exports every published breakdown/category for the selected table, geographic report type, source year and area. No Reports/Downloads hub implementation remains. See [export contract](../Modules/reports.md) and OQ-005 for fidelity limits.
+**Status: CSV implemented locally; PDF acceptance deferred.** Under [DEC-042](../DECISIONS.md#dec-042-analytics-category-dropdown-and-navigation-cleanup), shared export controls expose CSV only: the disabled PDF button and design-pending notice are removed, and there is no active PDF download handler. The unused PDF template and historical architecture below remain, not a working export claim. Dictionary download functionality is retired under DEC-028; the internal dictionary and CSV provenance columns remain. Analytics exports every published breakdown/category for the selected table, geographic report type, source year and area. No Reports/Downloads hub implementation remains. See [export contract](../Modules/reports.md) and OQ-005 for fidelity limits.
 
 Related: [frontend-architecture](frontend-architecture.md), [data-architecture](data-architecture.md), [security-architecture](security-architecture.md), [PRD](../PRD.md), [TRD](../TRD.md).
 

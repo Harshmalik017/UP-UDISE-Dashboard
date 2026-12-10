@@ -8,14 +8,10 @@ import {
   Menu,
   X,
   House,
-  ArrowLeft,
-  ArrowRight,
   ArrowLeftRight,
   BookOpen,
   MapPinned,
 } from "lucide-react";
-import { ANALYTICS_TOPICS } from "@/lib/catalogue";
-import districtRegistry from "@/data/generated/district-registry.json";
 
 const primaryLinks = [
   { href: "/", label: "Home", Icon: House, matchPrefix: null },
@@ -38,34 +34,6 @@ const primaryLinks = [
     matchPrefix: null,
   },
 ];
-
-export function AppBreadcrumbs() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
-  const topic = ANALYTICS_TOPICS.find(
-    ([slug]) => pathname === `/analytics/${slug}`,
-  );
-  const district = districtRegistry.districts.find(
-    (entry) => pathname === `/districts/${entry.district_id}`,
-  );
-  const label =
-    topic?.[1] ??
-    district?.canonical_label ??
-    primaryLinks.find(({ href }) => href === pathname)?.label ??
-    "Page not found";
-  return (
-    <nav aria-label="Breadcrumb" className="breadcrumbs">
-      <Link href="/" className="control" aria-label="Back to Home">
-        <ArrowLeft size={16} aria-hidden="true" /> Back
-      </Link>
-      <span className="breadcrumb-pill">
-        <Link href="/">Uttar Pradesh</Link>
-        <ArrowRight size={14} aria-hidden="true" />
-        <span aria-current="page">{label}</span>
-      </span>
-    </nav>
-  );
-}
 
 export function AppNavigation() {
   const pathname = usePathname();

@@ -8,7 +8,7 @@ This register lists the 15 contract risks (RISK-001 to RISK-015), then the issue
 
 **Task area** names the affected part of the task register (see plan §8 task prefixes).
 
-Related: [OPEN_QUESTIONS](./OPEN_QUESTIONS.md), [DECISIONS](./DECISIONS.md), [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./DATA_COVERAGE_MATRIX.md).
+Related: [OPEN_QUESTIONS](./OPEN_QUESTIONS.md), [DECISIONS](./DECISIONS.md), [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md).
 
 ---
 

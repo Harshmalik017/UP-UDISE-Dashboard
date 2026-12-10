@@ -1,6 +1,6 @@
 # Indicator inventory
 
-This document summarises [indicator-registry.csv](./Data/indicator-registry.csv): how many source bindings exist, how many distinct indicator IDs they map to, and how they break down by workbook, value type, unit status and binding status. Column definitions are in [DATA_DICTIONARY](./DATA_DICTIONARY.md).
+This document summarises [indicator-registry.csv](./indicator-registry.csv): how many source bindings exist, how many distinct indicator IDs they map to, and how they break down by workbook, value type, unit status and binding status. Column definitions are in [DATA_DICTIONARY](../DATA_DICTIONARY.md).
 
 ## The rule: bindings are not indicators
 
@@ -43,7 +43,7 @@ Check: 2,135 + 1,712 − 1,705 (shared) = 2,142.
 | `categorical` | 4 | 0 | 4 |
 | **Total** | **3,847** | **2,135** | **1,712** |
 
-All 442 percent bindings use the `percent` unit label. The source-guarded audit resolved the original unit flags; see [indicator-classification.md](./Data/indicator-classification.md) for verified source units and remaining explicit blocks.
+All 442 percent bindings use the `percent` unit label. The source-guarded audit resolved the original unit flags; see [indicator-classification.md](./indicator-classification.md) for verified source units and remaining explicit blocks.
 
 ## By unit status
 

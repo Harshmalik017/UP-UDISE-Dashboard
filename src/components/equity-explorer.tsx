@@ -87,28 +87,24 @@ export function EquityExplorer({
       </div>
       <div className="equity-explorer-grid">
         {map ? (
-          <div className="stack">
-            <DistrictMap
-              key={selected}
-              districts={map}
-              rows={lens.rows}
-              title={lens.title}
-              linkToDistrict={false}
-            />
-            <p className="heading-hint">
-              Boundaries are simplified.{" "}
-              {lens.rows.some((row) => row.value_status === "categorical_grade")
+          <DistrictMap
+            key={selected}
+            districts={map}
+            rows={lens.rows}
+            title={lens.title}
+            linkToDistrict={false}
+            description={`Boundaries are simplified. ${
+              lens.rows.some((row) => row.value_status === "categorical_grade")
                 ? "Each colour shows the grade a district reported."
-                : "A darker colour means a higher value."}{" "}
-              Striped districts have no value reported.
-            </p>
-          </div>
+                : "A darker colour means a higher value."
+            } Striped districts have no value reported.`}
+          />
         ) : (
           <p className="notice">
             The map is unavailable. Use the table to see district values.
           </p>
         )}
-        <div className="panel stack">
+        <div className="panel stack equity-values-card">
           <div>
             <div className="equity-values-heading">
               <h3 id="equity-values-title">{lens.title}</h3>

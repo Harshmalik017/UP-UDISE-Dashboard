@@ -45,8 +45,8 @@ This changelog is append-only. Entries record verified milestones. No dates are 
 - [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md)
 - [OPEN_QUESTIONS](./OPEN_QUESTIONS.md)
 - [DATA_DICTIONARY](./DATA_DICTIONARY.md)
-- [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md)
-- [DATA_COVERAGE_MATRIX](./DATA_COVERAGE_MATRIX.md)
+- [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md)
+- [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md)
 - [ChangeLog](./ChangeLog.md) (this file)
 
 ## Entry 2: Remaining Phase One documentation and QA (M0)
@@ -703,21 +703,21 @@ unverified; DEPLOY-002.1 remains In Review.
 
 **Task_IDs:** DISC-001, DOC-006 (documentation follow-up only).
 
-- Verified public downloads and their coverage for the [equity planning draft](../EQUITY_PLANNING_PLAN.md#2-confirmed-data-sources). Recorded rural survey, historical-boundary and state-only limits, and kept unverified district gaps explicit.
+- Verified public downloads and their coverage for the equity planning draft. Recorded rural survey, historical-boundary and state-only limits, and kept unverified district gaps explicit.
 - No data was imported, and no application code, source workbook or task status changed. Redistribution and implementation remain separate gates.
 
 ## Entry 56: Equity planning page
 
 **Task_IDs:** LAYOUT-002, DIST-005, DOC-006.
 
-- Added [Equity planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route) as a separate route with 12 published indicator lenses, the existing illustrative district map, state context, and a bottom availability table. Missing values are not ranked or zero-filled.
+- Added [Equity planning](./Modules/equity-planning.md) as a separate route with 12 published indicator lenses, the existing illustrative district map, state context, and a bottom availability table. Missing values are not ranked or zero-filled.
 - `npm run lint` and the source-verified `npm run build` passed. No new data, dependencies, or task-status changes; manual UI review remains with the owner.
 
 ## Entry 57: Home-style cards for Equity Planning
 
 **Task_IDs:** LAYOUT-002, INCL-001.3, FIN-001.3, DOC-006.
 
-- Added eight cards using Home's shared indicator design. Moved the Inclusion and Finance reports out of Indicators and into [Equity Planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route), preserving report filters, downloads and legacy links.
+- Added eight cards using Home's shared indicator design. Moved the Inclusion and Finance reports out of Indicators and into [Equity Planning](./Modules/equity-planning.md), preserving report filters, downloads and legacy links.
 - Lint and the source-verified production build passed. No UI tests or dataset changes.
 
 
@@ -733,7 +733,7 @@ unverified; DEPLOY-002.1 remains In Review.
 
 **Task_IDs:** INCL-001.3, FIN-001.3, EXPORT-004, EXPORT-006, LAYOUT-002, DOC-006.
 
-- Updated [Equity Planning](../EQUITY_PLANNING_PLAN.md#first-release-separate-equity-planning-route) to 12 full-width branching report cards, one per row, with exact report names from each source workbook's index. Removed "only" from the card scope label.
+- Updated [Equity Planning](./Modules/equity-planning.md) to 12 full-width branching report cards, one per row, with exact report names from each source workbook's index. Removed "only" from the card scope label.
 - Included all five CMS reports and all 222 published UP metrics, with source-defined residence, level, gender, school-type and expense headings. Restored repeated Total headers collapsed by the canonical parser. All CMS bindings, values and periods were checked against the read-only workbook; all 12 displayed index titles match exactly. Both source SHA-256 values remain unchanged.
 - Removed Open Inclusion/Finance links and their expandable chart/filter interface. Legacy analytics redirects now target the corresponding static section. Added section Download XLSX controls using lazy, pinned `write-excel-file` 4.1.1, preserving original numeric precision/units, markers, source provenance, omissions, disclaimer and attribution (see [DEC-038](./DECISIONS.md#dec-038-source-index-report-names-complete-cms-cards-and-section-excel-downloads)).
 - Lint, typecheck, formatting and source-verified production build pass. Independent openpyxl round-trips verified the actual Inclusion (77 rows) and Finance (279 rows) XLSX outputs, plus formula-like text, negative numbers, blank/marker preservation and explicit non-finite-value failure. Production HTML checks confirmed all five CMS reports, source-ordered metric headings, 12 report cards, two XLSX actions and removed report links/interface. Dependency installation reports zero vulnerabilities.
@@ -754,3 +754,74 @@ unverified; DEPLOY-002.1 remains In Review.
 - Kept district names and map interactions in the indicator explorer on the page, styled male and female metrics blue and pink, placed the five parity levels in a desktop row, and labelled source-reported CMS expenditure averages. Removed the indicator-unavailability section while retaining individual no-data values and export omissions.
 - Replaced the separate boundary-notice page and footer link with copyright and licence notices in a collapsible footer section, as agreed with the owner (DEC-040).
 - Lint, typecheck, formatting, task-render verification and the source-verified production build passed. Production HTML checks covered the non-link map, five parity cards, average labels, retained notices and removed section. No source or generated data changed; owner manual UI review remains pending.
+
+## Entry 62: Align equity explorer cards
+
+**Task_IDs:** LAYOUT-002, DOC-006.
+
+- Align the map and district-values cards in the same responsive grid row; keep the map hint below the cards and retain the scrollable district table.
+- Lint, typecheck, formatting, task-render verification and the source-verified production build passed. Owner manual UI review remains pending.
+
+## Entry 63: Equity report tables and explorer refinements
+
+**Task_IDs:** LAYOUT-002, INCL-001.3, FIN-001.3, UI-002.3, DOC-006.
+
+- Moved the map hint inside its card, limited the explorer to two responsive cards, and improved SVG district-label typography. Converted all Inclusion and Finance report cards to scrollable semantic tables with reported totals last and retained source values, periods and missing-value handling.
+- Simplified the requested evidence copy while preserving the frequency count's exclusion and non-index caveat; source rights and PAB verification remain open in the project records (DEC-041).
+- Lint, typecheck, formatting, task-register checks and the source-verified build passed; production HTML checks covered the report tables, total-column ordering, explorer structure and requested text removals. Owner manual UI review remains pending.
+
+## Entry 64: Analytics controls and instant-navigation repair
+
+**Task_IDs:** LAYOUT-001.2, LAYOUT-002, FILTER-001.3, FILTER-001.4, EXPORT-003, DOC-006.
+
+- Removed shared breadcrumbs and Back from every page. Replaced the analytics topic-tab row with a Category dropdown immediately before Indicators, using the existing eight-topic catalogue and default topic destinations. District inline tabs are unchanged.
+- Removed the analytics data-source header paragraph and shared disabled PDF button/design-pending notice. No PDF handler is enabled; CSV, Data notes, XLSX and export provenance are unchanged.
+- Moved the analytics route's `params` read inside Suspense with a labelled loading fallback; `searchParams` remains suspended. Kept static topic generation and not-found handling without disabling instant-navigation validation (DEC-042).
+- Lint, typecheck, source formatting, task-register validation and the production build passed. The prebuild verified immutable sources and 124,755 observations across 104 byte-reproducible partitions. Localhost HTML checks passed on School profile, Teachers, Comparison, Agra and Home for breadcrumb/Back/PDF removal; both analytics pages also passed Category-before-Indicators, selected-topic, removed-tabs/source-paragraph and retained-CSV assertions.
+- No source/generated data or task statuses changed. Owner manual UI and client-navigation review remains pending.
+
+## Entry 65: Homepage map size and clear district labels
+
+**Task_IDs:** HOME-003, LAYOUT-002, DOC-006.
+
+- Increased the Home map height cap from 620px to 700px and switched its bold district labels to Verdana without white strokes or text shadows (DEC-043). White text on the two darkest purple fills and navy elsewhere preserves contrast without a halo. Other maps retain their existing typography and sizing.
+- Lint, typecheck, source formatting, task-register checks and the source-verified production build passed. All five label/fill combinations exceed 4.5:1 contrast (minimum 5.17:1). Production HTML/CSS checks verified all 75 district links, contrast-aware label colours, the 700px cap and the scoped halo-free font rules.
+- Source observations, geometry, fills, exports and task statuses are unchanged. Owner manual visual/responsive/keyboard acceptance remains pending.
+
+## Entry 66: Page-focused navigation and source availability
+
+**Task_IDs:** DOC-006.
+
+- Added page-focused investigation guidance and simplified the Memory Bank index.
+- Recorded that the owner removed the source workbooks; source-verified local
+  builds and data generation require the original hash-matching files.
+- No application, source data, pipeline or task status changed.
+
+## Entry 67: Retire supplementary task sheets
+
+**Task_IDs:** TASK-002, DOC-006, DOC-007.
+
+- Removed the supplementary generated task Markdown sheets and retained the
+  canonical register and generated master view. The renderer now validates the
+  register and writes only the master view; task statuses are unchanged.
+- The production data, source-integrity checks and application are unchanged.
+
+## Entry 68: Simplify the documentation entry points
+
+**Task_IDs:** DOC-002, DOC-003, DOC-006, DIST-005.
+
+- Consolidated the technical and deployment summary in TRD, added a concise
+  design overview and indexed the main product, technical, design and module
+  documents. Removed duplicated historical presentation overlays from the PRD.
+- Retired the separate equity plan after preserving current page behavior,
+  attachment hashes and evidence limitations in the equity module.
+- Retained the source catalogues and supporting acceptance, decision, risk,
+  design and deployment records. No application or data behavior changed.
+
+## Entry 69: Organize data documentation
+
+**Task_IDs:** DISC-001, DISC-004, DISC-005, DOC-006.
+
+- Moved the discovery, indicator inventory and coverage summaries into Data;
+  updated their links and the task register. Source catalogues and app data
+  are unchanged.

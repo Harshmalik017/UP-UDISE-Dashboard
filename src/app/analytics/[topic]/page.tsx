@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AnalyticsPanel } from "@/components/analytics-panel";
@@ -26,7 +25,7 @@ async function Content({
   );
 }
 
-export default async function AnalyticsPage({
+async function AnalyticsContent({
   params,
   searchParams,
 }: {
@@ -44,29 +43,28 @@ export default async function AnalyticsPage({
         <h1>
           <TopicIcon size={26} aria-hidden="true" /> {entry[1]}
         </h1>
-        <p>
-          Data source: <a href="https://udiseplus.gov.in/">UDISE+ portal</a>{" "}
-          (supplied workbooks, including supplementary source tables).
-        </p>
       </header>
-      <nav aria-label="Indicator topics" className="topic-tabs-list">
-        {ANALYTICS_TOPICS.map(([slug, label]) => {
-          const Icon = TOPIC_ICONS[slug];
-          return (
-            <Link
-              key={slug}
-              href={`/analytics/${slug}`}
-              className="topic-tab"
-              aria-current={slug === topic ? "true" : undefined}
-            >
-              <Icon size={16} aria-hidden="true" /> {label}
-            </Link>
-          );
-        })}
-      </nav>
       <Suspense fallback={<p role="status">Loading indicators...</p>}>
         <Content topic={topic} searchParams={searchParams} />
       </Suspense>
     </div>
+  );
+}
+
+export default function AnalyticsPage(props: PageProps<"/analytics/[topic]">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="stack">
+          <header>
+            <p className="eyebrow">Uttar Pradesh</p>
+            <h1>Indicators</h1>
+          </header>
+          <p role="status">Loading indicators...</p>
+        </div>
+      }
+    >
+      <AnalyticsContent {...props} />
+    </Suspense>
   );
 }

@@ -142,6 +142,8 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **Alternatives considered:** Maintaining Markdown task sheets as the primary record. Rejected: it creates two ledgers that can disagree.
 - **Consequences:** No tooling exists yet that renders Markdown views from the CSV or checks them for consistency. Until it does, the rule is a documented convention, not an enforced control.
 - **Status:** Accepted for Phase One.
+- **Cleanup update:** The owner retired supplementary rendered sheets; the
+  register and generated master view remain. Earlier sheet lists are historical.
 
 ## DEC-017: `Estimated_Effort` is "Not estimated - capacity not established" for all tasks
 
@@ -352,4 +354,41 @@ Related: [TRD](./TRD.md) (technical detail), [RISKS_AND_ISSUES](./RISKS_AND_ISSU
 - **Decision:** Keep the district indicator table and map on Equity Planning without district-factsheet navigation. Show gender-specific metrics in blue and pink, arrange the five parity levels in one desktop row, and label source-reported CMS expenditure averages. Remove the indicator-unavailability section; preserve individual missing values and export omissions.
 - **Boundary notices:** At the owner's direction, remove the separate notice page and its footer link. Retain the copyright and permission notices in a collapsible footer section.
 - **Boundary:** This changes presentation only, not source observations, exports or the existing public-rights and owner manual-review gates.
+
+## DEC-041: Equity report tables and explorer layout
+
+- **Related tasks:** LAYOUT-002, INCL-001.3, FIN-001.3, UI-002.3, DOC-006.
+- **Decision:** Place the map explanation inside the map card, keep two responsive explorer cards, and present Inclusion and Finance card breakdowns as tables with reported totals last. Generalise the priority-count explanation and remove the requested explanatory copy.
+- **Boundary:** Report values, periods, markers and exports are unchanged. The recommendation note remains a secondary source; primary PAB verification, redistribution rights and owner manual UI review remain open.
+
+## DEC-042: Analytics Category dropdown and navigation cleanup
+
+- **Date / owner:** 2026-12-10; project owner.
+- **Related tasks:** LAYOUT-001.2, LAYOUT-002, FILTER-001.3, FILTER-001.4, EXPORT-003, DOC-006.
+- **Decision:** Remove shared breadcrumbs and Back on every page. Replace analytics topic tabs with a Category dropdown immediately before Indicators; changing it navigates to that topic's defaults, matching the old links. Remove the analytics data-source header paragraph and the shared disabled PDF button/design-pending notice. CSV and nonempty Data notes remain; no PDF download handler is enabled.
+- **Routing:** Read analytics `params` and `searchParams` beneath Suspense rather than opting out of instant navigations. Keep static topic generation and unknown-topic not-found behavior.
+- **Boundary:** District inline topic tabs, observations, source metadata, footer attribution, CSV contents and XLSX exports are unchanged. Existing PDF/source/map gates and owner manual UI review remain open.
+
+## DEC-043: Homepage map size and label readability
+
+- **Related tasks:** HOME-003, LAYOUT-002, DOC-006.
+- **Decision:** Increase the Home map height cap from 620px to 700px. Use bold Verdana labels without a white stroke or text shadow, choosing white text on the two darkest purple fills and navy elsewhere.
+- **Boundary:** Scope sizing and typography to Home. Preserve district geometry, fills, data, factsheet links, keyboard/tooltip behavior and other map layouts. Owner manual UI review and inherited map/source/public-rights gates remain open.
+
+## DEC-044: Simplify documentation entry points
+
+- **Related tasks:** DOC-002, DOC-003, DOC-006, DIST-005.
+- **Decision:** Use the index to navigate to the PRD, concise TRD including
+  deployment, design overview and feature modules. Retire the separate equity
+  plan after preserving page behavior and attachment provenance in its module.
+- **Boundary:** Keep supporting acceptance, decisions, risks, source
+  catalogues and required design/deployment records. No application or data
+  acceptance is implied by documentation cleanup.
+
+## DEC-045: Group source documentation
+
+- **Related tasks:** DISC-001, DISC-004, DISC-005, DOC-006.
+- **Decision:** Place the discovery, indicator inventory and coverage summaries
+  under Data while retaining their historical evidence and task references.
+- **Boundary:** No source catalogues, source workbooks or generated data change.
 

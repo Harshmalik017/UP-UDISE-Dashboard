@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { ANALYTICS_TOPICS } from "@/lib/catalogue";
 
 export type AnalyticsCategory = {
   id: string;
@@ -25,6 +27,7 @@ export function AnalyticsFilters({
   resetHref,
   formParams,
   lockedArea,
+  topic,
 }: {
   categories: AnalyticsCategory[];
   initialTable: string;
@@ -36,7 +39,9 @@ export function AnalyticsFilters({
   resetHref: string;
   formParams: Record<string, string>;
   lockedArea?: string;
+  topic?: string;
 }) {
+  const router = useRouter();
   const [tableId, setTableId] = useState(initialTable);
   const [reportType, setReportType] = useState(initialType);
   const [period, setPeriod] = useState(initialPeriod);
@@ -80,6 +85,23 @@ export function AnalyticsFilters({
       {Object.entries(formParams).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
+      {topic && (
+        <label>
+          Category
+          <select
+            value={topic}
+            onChange={(event) =>
+              router.push(`/analytics/${event.target.value}`)
+            }
+          >
+            {ANALYTICS_TOPICS.map(([slug, label]) => (
+              <option key={slug} value={slug}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label>
         Indicators
         <select

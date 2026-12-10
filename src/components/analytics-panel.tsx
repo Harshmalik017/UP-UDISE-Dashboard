@@ -313,6 +313,9 @@ export function AnalyticsPanel({
         resetHref={`${resolvedActionPath}${resetParams ? `?${resetParams}` : ""}${anchor}`}
         formParams={formParams}
         lockedArea={lockedArea}
+        topic={
+          resolvedActionPath === `/analytics/${domain}` ? domain : undefined
+        }
       />
       {!rows.length ? (
         <>

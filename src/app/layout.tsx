@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
-import { AppBreadcrumbs, AppNavigation } from "@/components/app-navigation";
+import { AppNavigation } from "@/components/app-navigation";
 import { BoundaryNotices } from "@/components/boundary-notices";
 import { ATTRIBUTION, DISCLAIMER } from "@/lib/catalogue";
 
@@ -41,9 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <div className="app-frame">
           <div className="content-column">
-            <Suspense fallback={null}>
-              <AppBreadcrumbs />
-            </Suspense>
             <main id="main-content" className="app-content" tabIndex={-1}>
               {children}
             </main>

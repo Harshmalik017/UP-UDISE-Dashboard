@@ -2,7 +2,7 @@
 
 This document defines every column in the four catalogue CSVs under [Data](./Data/). The catalogues were generated from the two source workbooks by a read-only extraction step (openpyxl, read-only mode). The workbooks and CSVs are not edited by any documentation step.
 
-Related documents: [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./DATA_COVERAGE_MATRIX.md), [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md), [OPEN_QUESTIONS](./OPEN_QUESTIONS.md), [TRD](./TRD.md).
+Related documents: [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md), [RISKS_AND_ISSUES](./RISKS_AND_ISSUES.md), [OPEN_QUESTIONS](./OPEN_QUESTIONS.md), [TRD](./TRD.md).
 
 ## Workbook codes
 
@@ -64,7 +64,7 @@ One row per worksheet, 104 rows (WB-IN 57, WB-UP 47). It classifies every data t
 
 ## 2. `indicator-registry.csv`
 
-One row per source binding, 3,847 rows (WB-IN 2,135, WB-UP 1,712). A binding is one measure column of one sheet. A binding is not an indicator. See [INDICATOR_INVENTORY](./INDICATOR_INVENTORY.md) for the rule.
+One row per source binding, 3,847 rows (WB-IN 2,135, WB-UP 1,712). A binding is one measure column of one sheet. A binding is not an indicator. See [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md) for the rule.
 
 | Column | Meaning |
 |---|---|

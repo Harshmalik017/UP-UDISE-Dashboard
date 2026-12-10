@@ -300,9 +300,9 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
           <div>
             <h3>15 recurring-priority districts</h3>
             <p className="heading-hint">
-              Count of appearances among the ten most disadvantaged across 120
-              indicators; not a score or composite index. ST indicators are
-              excluded from this count because only 17 districts are ranked.
+              Number of times each district appears among the most disadvantaged
+              across the included indicators; not a score or composite index. ST
+              indicators are excluded because they rank only 17 districts.
             </p>
           </div>
           <div className="table-scroll">
@@ -330,10 +330,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
         <div className="stack">
           <div>
             <h3>PAB allocation and execution signals</h3>
-            <p className="heading-hint">
-              Figures reported in the supplied recommendation note; verify
-              against the primary PAB minutes before operational use.
-            </p>
           </div>
           <dl className="equity-plan-signals">
             <div>
@@ -370,10 +366,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
               <dd>₹1,31,240 lakh</dd>
             </div>
           </dl>
-          <p>
-            The note recommends district-weighted non-salary allocations and
-            completing pending works before proposing new ones.
-          </p>
         </div>
       </div>
 
@@ -424,11 +416,7 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
         <em>
           Uttar Pradesh District Equity Analysis and PAB 2025–26 / 2026–27
         </em>{" "}
-        and{" "}
-        <em>UP AWP&amp;B 2027–28: Equity-Driven Investment Recommendations</em>,
-        supplied 9 December 2026. Redistribution rights have not been
-        independently verified; this material is shown for the local preview
-        only.
+        and <em>UP AWP&amp;B 2027–28</em>.
       </p>
     </section>
   );

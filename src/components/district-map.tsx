@@ -11,11 +11,13 @@ export function DistrictMap({
   rows,
   title = "District map",
   linkToDistrict = true,
+  description,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
   title?: string;
   linkToDistrict?: boolean;
+  description?: string;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -57,7 +59,10 @@ export function DistrictMap({
   }
   const current = districts.find((district) => district.id === selected);
   return (
-    <section className="panel stack" aria-label="District indicator map">
+    <section
+      className={`panel stack${description ? " equity-map-card" : ""}`}
+      aria-label="District indicator map"
+    >
       <div className="district-map-frame">
         <svg
           viewBox="0 0 510 490"
@@ -78,6 +83,7 @@ export function DistrictMap({
           </defs>
           {districts.map((district) => {
             const label = `${district.name}: ${valueLabel(values.get(district.id))}`;
+            const districtFill = fill(values.get(district.id));
             return (
               <g key={district.id}>
                 <a
@@ -133,7 +139,7 @@ export function DistrictMap({
                 >
                   <path
                     d={district.path}
-                    fill={fill(values.get(district.id))}
+                    fill={districtFill}
                     fillRule="evenodd"
                     stroke={selected === district.id ? "#0f1e33" : "#ffffff"}
                     strokeWidth={selected === district.id ? 2 : 1}
@@ -147,6 +153,11 @@ export function DistrictMap({
                   textAnchor="middle"
                   dominantBaseline="middle"
                   className="district-map-label"
+                  color={
+                    districtFill === colours[3] || districtFill === colours[4]
+                      ? "#ffffff"
+                      : "#0f1e33"
+                  }
                   aria-hidden="true"
                 >
                   {district.name}
@@ -171,6 +182,7 @@ export function DistrictMap({
           ? `${current.name}: ${valueLabel(values.get(current.id))}`
           : ""}
       </p>
+      {description && <p className="heading-hint">{description}</p>}
     </section>
   );
 }

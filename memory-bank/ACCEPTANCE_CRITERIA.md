@@ -2,7 +2,14 @@
 
 Status key: **Verified** = checked with recorded evidence. **Partially verified** = some checks are recorded; others remain. **Planned** = acceptance has not been verified. A partial application exists; Planned does not imply absence of code. The latest full local execution and stopping requirements are in [current status and verification policy](PROJECT_STATUS.md).
 
-Every criterion below uses the same ID as the requirement it verifies, with a sub-number (for example FR-004.1 verifies FR-004). Requirements are in the [PRD](./PRD.md). Evidence is in [PROJECT_DISCOVERY](./PROJECT_DISCOVERY.md). Current progress is in [PROJECT_STATUS](./PROJECT_STATUS.md).
+**DEC-042 overlay:** No shared breadcrumbs or Back controls remain on any page.
+Analytics has Category immediately before Indicators, with the current topic selected,
+and no topic-tab row or data-source header paragraph. Shared downloads retain CSV
+without a PDF action or disabled-PDF notice. Analytics awaits both URL promises
+inside Suspense rather than disabling instant-navigation validation. Owner manual
+UI review remains required; removing PDF controls does not accept FR-018.
+
+Every criterion below uses the same ID as the requirement it verifies, with a sub-number (for example FR-004.1 verifies FR-004). Requirements are in the [PRD](./PRD.md). Evidence is in [PROJECT_DISCOVERY](./Data/PROJECT_DISCOVERY.md). Current progress is in [PROJECT_STATUS](./PROJECT_STATUS.md).
 
 **DEC-026 scope override:** Older component/browser/unit-test methods below are historical acceptance proposals, not active test tasks. Application test runners, UI-testing documents and historical UI/preparation outputs have been removed at the owner's request. The owner performs manual UI review; engineering checks are lint, types, formatting, build and source/task integrity. Source/definition buttons, technical Home sections, on-screen availability/coverage/omission disclosures and the overview table are intentionally removed. Export omission reasons and metadata remain. Historical criteria involving retired files are not current deliverable requirements.
 

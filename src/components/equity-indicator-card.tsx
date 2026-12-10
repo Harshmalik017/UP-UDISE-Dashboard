@@ -25,15 +25,23 @@ export function EquityIndicatorCard({
   tone,
   meta,
   branches,
-  fiveColumns = false,
 }: {
   Icon: LucideIcon;
   title: string;
   tone: EquityTone;
   meta: string;
   branches: EquityBranch[];
-  fiveColumns?: boolean;
 }) {
+  const metrics = branches.flatMap((branch) => branch.metrics);
+  const labels = [...new Set(metrics.map((metric) => metric.label))];
+  const totalCount = (label: string) =>
+    label.split(" / ").filter((part) => /^total(?: avg\.)?$/i.test(part))
+      .length;
+  labels.sort((a, b) => totalCount(a) - totalCount(b));
+  const orderedBranches = [...branches].sort(
+    (a, b) => Number(a.title === "Total") - Number(b.title === "Total"),
+  );
+
   return (
     <article className={`equity-card equity-tone-${tone}`}>
       <header className="equity-card-head">
@@ -45,52 +53,72 @@ export function EquityIndicatorCard({
           <p>{meta}</p>
         </div>
       </header>
-      <ul
-        className={`equity-branches${fiveColumns ? " equity-branches--five" : ""}`}
+      <div
+        className="table-scroll equity-table-scroll"
+        role="region"
+        aria-label={`${title} data`}
+        tabIndex={0}
       >
-        {branches.map((branch) => (
-          <li
-            key={branch.title}
-            className={`equity-branch equity-tone-${branch.tone ?? tone}`}
-          >
-            <div className="equity-branch-head">
-              <span
-                className="equity-icon equity-icon--small"
-                aria-hidden="true"
-              >
-                <branch.Icon size={16} />
-              </span>
-              <h5>{branch.title}</h5>
-              {branch.period && (
-                <span className="period-pill">{branch.period}</span>
-              )}
-            </div>
-            <dl className="equity-metrics">
-              {branch.metrics.map(
-                ({ label, value, Icon: MetricIcon, gender, average }) => (
-                  <div
-                    key={label}
-                    className={[
-                      gender && `equity-metric--${gender}`,
-                      average && "equity-metric--average",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    <dt>
+        <table className="equity-table">
+          <caption className="sr-only">{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              {labels.map((label) => {
+                const MetricIcon = metrics.find(
+                  (metric) => metric.label === label && metric.Icon,
+                )?.Icon;
+                return (
+                  <th scope="col" key={label}>
+                    <span className="equity-table-category">
                       {MetricIcon && (
                         <MetricIcon size={13} aria-hidden="true" />
                       )}
                       {label}
-                    </dt>
-                    <dd>{value}</dd>
-                  </div>
-                ),
-              )}
-            </dl>
-          </li>
-        ))}
-      </ul>
+                    </span>
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {orderedBranches.map((branch) => (
+              <tr
+                key={branch.title}
+                className={`equity-tone-${branch.tone ?? tone}`}
+              >
+                <th scope="row">
+                  <span className="equity-table-category">
+                    <branch.Icon size={16} aria-hidden="true" />
+                    <span>
+                      {branch.title}
+                      {branch.period && <small>{branch.period}</small>}
+                    </span>
+                  </span>
+                </th>
+                {labels.map((label) => {
+                  const metric = branch.metrics.find(
+                    (item) => item.label === label,
+                  );
+                  return (
+                    <td
+                      key={label}
+                      className={[
+                        metric?.gender && `equity-metric--${metric.gender}`,
+                        metric?.average && "equity-metric--average",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      {metric ? metric.value : "Not reported"}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </article>
   );
 }

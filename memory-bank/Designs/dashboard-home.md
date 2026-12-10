@@ -36,7 +36,7 @@ No section-switching or district KPI navigation button remains. Removed district
 ## Tablet and mobile
 
 - KPI cards: two per row at 640 to 1023 px, one per row below 640 px.
-- Map SVG fills its container without a height cap; topic buttons wrap. Factsheet highlights use one/two/four columns at base/480/1200 px; indicator topic cards use one/two/three at base/768/1200 px. Long headings and inline period pills wrap in flow.
+- Map SVG fills its container with a 700px height cap (increased from 620px). Home district labels use bold Verdana without a white stroke or text shadow, with light text on the two darkest purple fills and navy text elsewhere. Other map layouts retain their existing typography. Topic buttons wrap. Factsheet highlights use one/two/four columns at base/480/1200 px; indicator topic cards use one/two/three at base/768/1200 px. Long headings and inline period pills wrap in flow.
 - Full rules in [responsive-design.md](responsive-design.md).
 
 ## States

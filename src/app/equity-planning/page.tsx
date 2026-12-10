@@ -446,7 +446,6 @@ function StateIndicatorCard({ spec }: { spec: StateCardSpec }) {
       title={title}
       tone={spec.tone}
       meta={meta}
-      fiveColumns={spec.table === 27}
       branches={branches.map(({ series, title, Icon, tone }) => {
         const periods = new Set(series.map(({ period }) => period));
         return {
@@ -582,10 +581,6 @@ export default function EquityPlanningPage() {
       <section className="stack" aria-labelledby="equity-context">
         <div>
           <h2 id="equity-context">Inclusion and finance</h2>
-          <p>
-            These figures apply to Uttar Pradesh as a whole, not to individual
-            districts.
-          </p>
         </div>
         <section
           id="inclusion"
