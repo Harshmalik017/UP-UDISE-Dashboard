@@ -24,10 +24,6 @@ Defines the download outputs: UTF-8 CSV exports and one-click PDFs for the state
 - DEC: DEC-004, DEC-005
 - OQ: OQ-005
 
-## Related tasks (from TASK_REGISTER.csv)
-- EXPORT-001 to EXPORT-006
-- Consumers: STATE-003, DIST-006, COMP-003
-
 ## Open questions and risks
 - OQ-005: direct downloads, A4 pages, repeated headers/page numbers and page bounds are tested. Full chart fidelity, exhaustive overlap/content and failure/retry acceptance remain open.
 - RISK-002: the browser-side approach works for source tables; broader spike acceptance remains partial.
@@ -61,4 +57,3 @@ Defines the download outputs: UTF-8 CSV exports and one-click PDFs for the state
 
 ## References
 - [PRD](../PRD.md)
-- [Task register](../../tasks/TASK_REGISTER.csv)

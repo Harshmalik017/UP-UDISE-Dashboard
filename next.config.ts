@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { EQUITY_REPORT_TOPICS } from "./src/lib/catalogue";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -7,11 +6,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
-      ...EQUITY_REPORT_TOPICS.map((topic) => ({
-        source: `/analytics/${topic}`,
-        destination: `/equity-planning#${topic}`,
-        permanent: false,
-      })),
       {
         source: "/districts",
         destination: "/#districts",

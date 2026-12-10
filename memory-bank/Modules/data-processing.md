@@ -32,11 +32,6 @@ Describes the build-time pipeline. It reads the UP workbooks with Python and ope
 - NFR: NFR-009, NFR-011, NFR-012, NFR-013, NFR-015, NFR-016
 - DEC: DEC-008, DEC-009, DEC-010, DEC-011, DEC-012
 
-## Related tasks (from TASK_REGISTER.csv)
-- DISC-002 to DISC-005
-- DATA-001 to DATA-011, with subtasks (see register)
-- TEST-001
-
 ## Open questions and risks
 - RISK-006: the original duplicate-header bindings now have source-resolved paths. Keep future repeats blocked unless source context distinguishes them.
 - RISK-007: the source-guarded unit audit resolved the original 293 unit flags, but 72 Tab-4–6 mappings, 24 cross-workbook aggregates and two Tab-40a denominators remain blocked (OQ-010).
@@ -59,4 +54,3 @@ Describes the build-time pipeline. It reads the UP workbooks with Python and ope
 - [PRD](../PRD.md)
 - [Architecture](../Architecture/routing-architecture.md)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)

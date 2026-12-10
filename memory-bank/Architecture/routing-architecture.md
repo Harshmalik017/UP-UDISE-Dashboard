@@ -1,6 +1,9 @@
 # Routing architecture
 
-**Status: Implemented local structure; acceptance partial.** DEC-025 consolidates landing content in scrolling Home. Owner manual review and original source/export acceptance remain open.
+**Status: Implemented local structure; acceptance partial.** Standalone
+Indicators category routes and their navigation links are removed. District
+factsheets retain inline topic reports. Owner manual review and original
+source/export acceptance remain open.
 
 Related: [frontend-architecture](frontend-architecture.md), [component-architecture](component-architecture.md), [PRD](../PRD.md), [TRD](../TRD.md).
 
@@ -13,14 +16,13 @@ Related: [frontend-architecture](frontend-architecture.md), [component-architect
 | `/state-factsheet` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/districts` | Temporary redirect to `/#districts` | FR-004, FR-015 | 75 districts | 307 |
 | `/districts/[district_id]` | Individual factsheet, matching UP reference, omissions and exports | FR-004, FR-005, FR-021, FR-022 | One canonical district | 75 generated params |
-| `/analytics/[topic]` | Ten analytics topics | FR-006 to FR-014 | Supported UP/district observations | Implemented locally |
 | `/comparison` | Up to four districts plus optional matching UP | FR-017, DEC-014 | Districts and UP | Implemented locally |
 | `/reports` | Temporary redirect to `/#state-factsheet`; no hub implementation | FR-018, FR-019 | UP | 307 |
 | `/methodology` | Temporary redirect to `/`; technical/definition UI removed under DEC-026 | FR-020 | Context in docs/exports | 307 |
 
 Home mounts every section in document order without view-query selection or tab buttons. Legacy view queries do not hide content. Redirects are declared in [next.config.ts](../../next.config.ts); `/districts/:path*` is never redirected. Removed source/boundary/indicator-definition anchors have no remaining internal links.
 
-## Analytics modules
+## Factsheet topic modules
 
 The ten analytics categories map to plan task sheets 09a to 09j:
 
@@ -37,7 +39,9 @@ The ten analytics categories map to plan task sheets 09a to 09j:
 | `parakh` | 09i | FR-013 (assessment year 2024) |
 | `finance` | 09j | FR-014 |
 
-The ten slugs are implemented from the shared topic catalogue. Unknown topics return not-found with Home navigation.
+The ten slugs remain in the shared topic catalogue for inline factsheet reports.
+Standalone `/analytics/[topic]` routes, including their former redirects, are
+removed.
 
 ## Query-state rules
 

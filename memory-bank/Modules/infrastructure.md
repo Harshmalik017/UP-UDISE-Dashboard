@@ -25,10 +25,6 @@ Shows school building and facility availability, and digital infrastructure such
 - NFR: NFR-001, NFR-004, NFR-016
 - DEC: DEC-006, DEC-011, DEC-012
 
-## Related tasks (from TASK_REGISTER.csv)
-- INFRA-001, INFRA-001.1 to INFRA-001.6
-- DIGITAL-001, DIGITAL-001.1 to DIGITAL-001.6
-
 ## Open questions and risks
 - RISK-007: units of facility counts need verification (OQ-010).
 - RISK-006: duplicate-header paths are resolved; keep the source-conflicted Tab-4–6 proportion bindings hidden and note the omission.
@@ -47,4 +43,3 @@ Shows school building and facility availability, and digital infrastructure such
 - [PRD](../PRD.md)
 - [Routing architecture](../Architecture/routing-architecture.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

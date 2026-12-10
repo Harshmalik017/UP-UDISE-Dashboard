@@ -2,6 +2,10 @@
 
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
+**Current scope:** Standalone Indicators category pages are removed. The
+analytics-page filter descriptions below are historical; district factsheets
+retain their inline topic reports and source-aware filters.
+
 ## Purpose
 Filters that apply across modules (district, category, period). They offer only combinations the registry supports, and URL state is validated with visible feedback.
 
@@ -38,9 +42,6 @@ Filters that apply across modules (district, category, period). They offer only 
 - DEC: DEC-009, DEC-010, DEC-018
 - AC: AC-004
 
-## Related tasks (from TASK_REGISTER.csv)
-- FILTER-001, FILTER-001.1 to FILTER-001.5, FILTER-002
-
 ## Open questions and risks
 - RISK-014: filters must stop incompatible source periods from being combined.
 - OQ-001/DEC-021 initially allowed an optional UP reference; DEC-050 supersedes this for the current Comparison UI, which always includes UP. This is a comparison control, not a global filter.
@@ -54,4 +55,3 @@ Filters that apply across modules (district, category, period). They offer only 
 ## References
 - [PRD](../PRD.md)
 - [Navigation design](../DESIGN.md#navigation-design)
-- [Task register](../../tasks/TASK_REGISTER.csv)

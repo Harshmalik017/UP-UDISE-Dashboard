@@ -28,9 +28,6 @@ Shows teacher counts, teacher requirement and surplus, and pupil-teacher ratios 
 - NFR: NFR-007, NFR-016
 - DEC: DEC-011, DEC-012
 
-## Related tasks (from TASK_REGISTER.csv)
-- TEACH-001, TEACH-001.1 to TEACH-001.6
-
 ## Open questions and risks
 - RISK-005: Tab-10 is state and UT data, not districts. Do not use it as district data.
 - RISK-007 and OQ-010: units of ratio and count bindings need verification.
@@ -44,4 +41,3 @@ Shows teacher counts, teacher requirement and surplus, and pupil-teacher ratios 
 ## References
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

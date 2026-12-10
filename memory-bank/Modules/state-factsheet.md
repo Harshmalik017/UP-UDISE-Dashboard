@@ -31,10 +31,6 @@ The page and export include all published UP-state observations. Four-column des
 - NFR: NFR-008, NFR-016
 - DEC: DEC-004, DEC-005
 
-## Related tasks (from TASK_REGISTER.csv)
-- STATE-003
-- PDF and export work: EXPORT-001 to EXPORT-006 (see [reports.md](reports.md))
-
 ## Open questions and risks
 - OQ-005: the owner approved the PDF spike and its pass criteria (DEC-021); feasibility remains unverified until the spike passes.
 - RISK-002: the one-click PDF approach has not been prototyped.
@@ -49,4 +45,3 @@ The page and export include all published UP-state observations. Four-column des
 ## References
 - [PRD](../PRD.md)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)

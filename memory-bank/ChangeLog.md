@@ -54,7 +54,7 @@ This changelog is append-only. Entries record verified milestones. No dates are 
 **Status:** Completed for the documentation baseline. No application code, dependency, or workbook changes.
 
 - Written: the core Memory Bank documents, Architecture, Designs, Data, Testing, Deployment, and Modules (19 files). Root [AGENTS.md](../AGENTS.md) and [README.md](../README.md) were also written.
-- Task system: [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv) is the canonical source, with 213 rows (30 parents, 183 leaves). [render_tasks.py](../tasks/render_tasks.py) regenerates the rendered sheets. It is an extra file beyond the plan's 33-file list, and it is kept because [AGENTS.md](../AGENTS.md) depends on it.
+- Task system at that time: [TASK_REGISTER.csv](./ChangeLog.md#entry-86-retire-task-tracking) was the canonical source, with 213 rows (30 parents, 183 leaves). [render_tasks.py](./ChangeLog.md#entry-86-retire-task-tracking) regenerated the rendered sheets. It was an extra file beyond the plan's 33-file list and was retained because [AGENTS.md](../AGENTS.md) then depended on it; the folder was later retired in Entry 86.
 - QA checks run: 71 Memory Bank Markdown files, 32 task Markdown files, and 3 root Markdown files. Both workbook SHA-256 values match the contract. No relative link is broken. The task register has no duplicate IDs, no missing dependencies, no cycles, and no Done task with a non-Done dependency. No session-local paths appear in project docs.
 - Open: the copyright line and developer-profile URL from the original brief are not in the plan or the project folder. README carries marked placeholders. The official portal URL is also unverified and carries a placeholder.
 - Open: OQ-011 (42 Tab-37 bindings typed currency but holding percentages) and OQ-012 (Tab-40a period inconsistency) are recorded in [OPEN_QUESTIONS](./PRD.md#open-gates).
@@ -63,9 +63,9 @@ This changelog is append-only. Entries record verified milestones. No dates are 
 
 **Status:** Validator and tests complete. Task statuses are unchanged and remain In Progress until M0 acceptance. No application code, dependency, or workbook changes.
 
-- [render_tasks.py](../tasks/render_tasks.py): removed the snapshot constraints on phase ≥2 and QA-001/QA-002 progress. Blocked is allowed for AI Agent and Developer tasks, with Notes stating the blocker, resolution owner and resolution action. External tasks must be Blocked. A Done task requires every dependency to be Done, including child rollups. Parent rollup edges no longer gate leaf readiness. Executable phase ≥2 implementation tasks must be reachable from FOUND-000. Product decisions are exempt from this gate through an explicit ID set. Added `--check`, which validates and reports stale views without writing.
-- [test_render_tasks.py](../tasks/test_render_tasks.py): 12 focused unit tests covering blocked internal work, External status, invalid Done dependencies and children, the authorisation gate, decision exemption, duplicate IDs, cycles, rollup readiness and stale-file detection.
-- [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv): added resolution actions to four Blocked rows (MAP-001.1, DOC-009, DEPLOY-001.2, DEPLOY-002.2). FOUND-004 now depends on FOUND-000 so the ADR does not start before the authorisation gate.
+- [historical render_tasks.py](./ChangeLog.md#entry-86-retire-task-tracking): removed the snapshot constraints on phase ≥2 and QA-001/QA-002 progress. Blocked is allowed for AI Agent and Developer tasks, with Notes stating the blocker, resolution owner and resolution action. External tasks must be Blocked. A Done task requires every dependency to be Done, including child rollups. Parent rollup edges no longer gate leaf readiness. Executable phase ≥2 implementation tasks must be reachable from FOUND-000. Product decisions are exempt from this gate through an explicit ID set. Added `--check`, which validates and reports stale views without writing.
+- [historical test_render_tasks.py](./ChangeLog.md#entry-86-retire-task-tracking): 12 focused unit tests covering blocked internal work, External status, invalid Done dependencies and children, the authorisation gate, decision exemption, duplicate IDs, cycles, rollup readiness and stale-file detection.
+- [historical TASK_REGISTER.csv](./ChangeLog.md#entry-86-retire-task-tracking): added resolution actions to four Blocked rows (MAP-001.1, DOC-009, DEPLOY-001.2, DEPLOY-002.2). FOUND-004 now depends on FOUND-000 so the ADR does not start before the authorisation gate.
 - Checks: `py -3.11 tasks\render_tasks.py --check` passes (213 rows; 196 Not Started, 4 In Progress, 4 Blocked, 9 Done). The 32 rendered views were regenerated and report current. The unit tests pass.
 - Limitation: validation runs on the register snapshot only. It cannot check historical status transitions.
 
@@ -116,7 +116,7 @@ This changelog is append-only. Entries record verified milestones. No dates are 
   - Merges the old-to-new mapping into [indicator-id-migration.csv](./Data/indicator-id-migration.csv) (466 rows).
 - Result: 3,847 bindings, 2,098 unique IDs (was 2,082), and zero IDs that span more than one value type.
 - Not done: the 578 IDs of 60+ characters (possible truncation, unverified), the Tab-10 body extent, and the DEC-003 versus plan §2 conflict on using WB-IN UP rows.
-- [TASK_REGISTER.csv](../tasks/TASK_REGISTER.csv): DATA-004.1 moved from Not Started to In Progress. Views regenerated.
+- [historical TASK_REGISTER.csv](./ChangeLog.md#entry-86-retire-task-tracking): DATA-004.1 moved from Not Started to In Progress. Views regenerated.
 
 ### Verification
 
@@ -1496,3 +1496,22 @@ This historical register preserves the decision IDs, approval states, alternativ
 - Merged all eleven design documents into the single [design reference](./DESIGN.md).
 - Preserved the full historical decision register above and updated the index, operating instructions, README and task references.
 - Removed the redundant standalone records and design directory after preserving their content; task sheets were regenerated from the canonical register.
+
+## Entry 86: Retire task tracking
+
+**Status:** Completed at the owner's request.
+
+- Removed the complete `tasks/` directory, including the canonical task register, rendered master view, renderer, tests and local cache.
+- Updated the operating instructions, README, Memory Bank index, PRD, TRD and module references. Historical task-file links now point to this retirement record.
+- Retired the task-register portions of AC-005, AC-006 and NFR-015. Task IDs and task-area labels in earlier records remain historical only.
+- No application code, source workbooks or dashboard observations were changed.
+
+## Entry 87: Remove standalone Indicators pages
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Removed all standalone Indicators category routes, their main navigation
+  link and the former Inclusion/Finance redirects from those routes.
+- Retained inline district factsheet topic reports, Comparison and Equity
+  Planning. Published observations and source provenance are unchanged.
+- Updated the current product, routing, navigation and design documentation.

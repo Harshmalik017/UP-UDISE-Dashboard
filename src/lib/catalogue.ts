@@ -11,7 +11,6 @@ export const TOPICS = [
   ["finance", "Finance"],
 ] as const;
 
-export const EQUITY_REPORT_TOPICS = ["inclusion", "finance"] as const;
 export const EQUITY_REPORT_ANCHOR = "planning-reports";
 export const EQUITY_INDEX_TITLES: Record<string, string> = {
   "25": "Table 25: Gross Enrolment Ratio (GER) by social groups and level of school education, state Uttar Pradesh, UDISE+, 2025-26",
@@ -32,10 +31,6 @@ export const EQUITY_INDEX_TITLES: Record<string, string> = {
   "40d":
     "Table 40d: Average expenditure (Rupees) per student made by household on school education by items of expenditure, residence and gender, according to states, India, CMS Education, 2025",
 };
-export const ANALYTICS_TOPICS = TOPICS.filter(
-  ([slug]) => !EQUITY_REPORT_TOPICS.some((topic) => slug === topic),
-);
-
 export const CHART_COLOURS = Array.from(
   { length: 6 },
   (_, index) => `var(--palette-chart-${index + 1})`,

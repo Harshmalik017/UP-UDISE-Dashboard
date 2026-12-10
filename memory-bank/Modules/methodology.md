@@ -25,10 +25,6 @@ Documents how the dashboard reads and transforms the UP workbooks: source defini
 - NFR: NFR-012, NFR-013, NFR-016
 - DEC: DEC-003, DEC-010, DEC-011, DEC-012, DEC-018
 
-## Related tasks (from TASK_REGISTER.csv)
-- DOC-008, DOC-010
-- DOC-009 public redistribution approval is a separate future-publication gate (OQ-006). It does not prevent truthful local contextual notes.
-
 ## Open questions and risks
 - OQ-006: public redistribution permission is unverified.
 - RISK-010: licence rights unverified. The disclaimer cannot claim permission until this is resolved.
@@ -44,4 +40,3 @@ Documents how the dashboard reads and transforms the UP workbooks: source defini
 ## References
 - [PRD](../PRD.md)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)

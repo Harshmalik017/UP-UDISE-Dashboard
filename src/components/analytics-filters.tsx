@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
-import { ANALYTICS_TOPICS } from "@/lib/catalogue";
 
 export type AnalyticsCategory = {
   id: string;
@@ -27,7 +25,6 @@ export function AnalyticsFilters({
   resetHref,
   formParams,
   lockedArea,
-  topic,
 }: {
   categories: AnalyticsCategory[];
   initialTable: string;
@@ -39,9 +36,7 @@ export function AnalyticsFilters({
   resetHref: string;
   formParams: Record<string, string>;
   lockedArea?: string;
-  topic?: string;
 }) {
-  const router = useRouter();
   const [tableId, setTableId] = useState(initialTable);
   const [reportType, setReportType] = useState(initialType);
   const [period, setPeriod] = useState(initialPeriod);
@@ -79,21 +74,6 @@ export function AnalyticsFilters({
   );
   const periods = periodsFor(category, reportType);
   const districtIds = category.districtsByPeriod[period] ?? [];
-  const categoryFilter = topic ? (
-    <label>
-      Category
-      <select
-        value={topic}
-        onChange={(event) => router.push(`/analytics/${event.target.value}`)}
-      >
-        {ANALYTICS_TOPICS.map(([slug, label]) => (
-          <option key={slug} value={slug}>
-            {label}
-          </option>
-        ))}
-      </select>
-    </label>
-  ) : null;
   const indicatorsFilter = (
     <label>
       Indicators
@@ -199,23 +179,10 @@ export function AnalyticsFilters({
       {Object.entries(formParams).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
-      {topic === "school-profile" ? (
-        <>
-          {reportTypeFilter}
-          {districtFilter}
-          {categoryFilter}
-          {indicatorsFilter}
-          {reportYearFilter}
-        </>
-      ) : (
-        <>
-          {categoryFilter}
-          {indicatorsFilter}
-          {reportTypeFilter}
-          {reportYearFilter}
-          {districtFilter}
-        </>
-      )}
+      {indicatorsFilter}
+      {reportTypeFilter}
+      {reportYearFilter}
+      {districtFilter}
       <button className="control primary" type="submit">
         <SlidersHorizontal size={16} aria-hidden="true" /> Apply
       </button>

@@ -6,10 +6,10 @@
   Installed versions and commands are in [package.json](../package.json).
 - The application reads generated, UP-only JSON. There is no database,
   authentication service or live data ingestion.
-- Main routes are Home (`/`), Indicators (`/analytics/[topic]`), district
-  factsheets (`/districts/[district_id]`), Comparison (`/comparison`) and
-  Equity Planning (`/equity-planning`). See [design](./DESIGN.md) and
-  [modules](./Modules/).
+- Main routes are Home (`/`), district factsheets (`/districts/[district_id]`),
+  Comparison (`/comparison`) and Equity Planning (`/equity-planning`).
+  Standalone Indicators category routes are removed; factsheet topic reports
+  remain. See [design](./DESIGN.md) and [modules](./Modules/).
 - Interactive filters use supported source combinations and source-specific
   periods; invalid selections must be visible. Unknown district IDs must not
   display another district's data.
@@ -43,8 +43,8 @@ detailed contract.
 ## Verification
 
 The owner handles manual UI review. Engineering checks include `npm run lint`,
-`npm run typecheck`, `npm run format:check`, the task-register check and an
-appropriate production build. `npm run build` runs the source-verified
+`npm run typecheck`, `npm run format:check`, data and pipeline integrity checks,
+and an appropriate production build. `npm run build` runs the source-verified
 `prebuild` and requires both original workbooks and the necessary staging data.
 Do not treat a successful build as source-semantic, accessibility or UI
 acceptance. See [project status](./PRD.md#implementation-status-and-verification).

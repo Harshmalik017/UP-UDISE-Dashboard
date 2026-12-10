@@ -12,7 +12,6 @@ Read these in order before any change:
 4. [memory-bank/DESIGN.md](memory-bank/DESIGN.md): the consolidated design reference.
 5. Relevant [memory-bank/Data/](memory-bank/Data/) and [memory-bank/Modules/](memory-bank/Modules/) documents.
 6. [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified changes and historical decisions.
-7. [tasks/MASTER_TASKS.md](tasks/MASTER_TASKS.md) and [tasks/TASK_REGISTER.csv](tasks/TASK_REGISTER.csv): the canonical task source.
 
 For a request naming a page or URL, start with that route and trace only the
 components, styles, data and documentation relevant to the requested change.
@@ -33,17 +32,14 @@ assume a shared component is exclusive to one page.
 - Label any unit or scale inferred from a header as inferred until it is verified.
 - When data is missing, show an explicit omission, not a zero.
 
-## 4. Task IDs and status
+## 4. Task tracking (retired)
 
-- Every change maps to a Task_ID in [tasks/TASK_REGISTER.csv](tasks/TASK_REGISTER.csv). Do not create task IDs outside that file.
-- Task statuses: Not Started, In Progress, Blocked, In Review, Done.
-- Mark a task Done only when its Acceptance_Criteria are verified and its deliverable exists.
-- Progress is leaf-based. Parent tasks are not counted as progress points.
-- Regenerate the rendered task sheets with `py -3.11 tasks\render_tasks.py` after changing the register. Do not hand-edit generated Markdown.
+- The owner retired the `tasks/` directory, including its register, generated view, renderer and tests.
+- Do not create new task IDs or rely on task statuses. IDs in earlier records are historical references only.
 
 ## 5. Changelog and documentation
 
-- Record each completed change in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md) with its Task_ID.
+- Record each completed change in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md); task IDs are no longer maintained.
 - Keep the current-status and verification sections in [memory-bank/PRD.md](memory-bank/PRD.md) accurate: only implemented features may be described as working.
 - Record decisions in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md) and new risks or questions in the [open-gates register](memory-bank/PRD.md#open-gates).
 - Update directly related documentation in the same change.

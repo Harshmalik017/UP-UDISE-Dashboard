@@ -9,16 +9,16 @@ descriptions.
 ## 1. Product summary
 
 A dashboard for Uttar Pradesh school education indicators, using published
-UDISE+, PGI, PARAKH, finance and CMS data. It includes Home, indicator topics,
-75 district factsheets, district comparison and Equity Planning. CSV exports
+UDISE+, PGI, PARAKH, finance and CMS data. It includes Home, 75 district
+factsheets with inline indicator topics, district comparison and Equity Planning. CSV exports
 remain available; Equity Planning no longer exposes section XLSX downloads
 (DEC-053). PDF downloads are not exposed and PDF acceptance remains deferred.
 Public-release and owner UI-review gates remain open.
 
-Current navigation has no shared breadcrumbs or Back controls. Analytics uses
-a Category dropdown before Indicators and reads URL data inside Suspense
-(DEC-042). Source provenance, withholding rules and missing-value handling
-remain intact. Earlier presentation decisions are recorded in the
+Current navigation has no shared breadcrumbs or Back controls. Standalone
+Indicators category pages and their navigation link have been removed; district
+factsheet topic reports remain. Source provenance, withholding rules and
+missing-value handling remain intact. Earlier presentation decisions are recorded in the
 [ChangeLog](./ChangeLog.md#decision-register-consolidated).
 
 Comparison always includes a matching Uttar Pradesh reference; users choose
@@ -64,7 +64,7 @@ Journeys (each must end in a visible result or an explained omission):
 
 ## 4. Pages and navigation (FR-002)
 
-Home, Indicators, district factsheets, Comparison and Equity Planning are
+Home, district factsheets, Comparison and Equity Planning are
 separate page types; see [design](./DESIGN.md). Inclusion and Finance reports
 are shown on Equity Planning. The original ten analytics categories remain
 documented in the requirement baseline below.
@@ -145,6 +145,10 @@ Interaction and export rules:
 | NFR-015 | Traceability | Every FR and NFR maps to at least one task and one verification criterion; a check fails on any gap. | NFR-015.1, AC-005 |
 | NFR-016 | Honest status | Every feature is labelled Planned or Implemented; "Implemented" requires a recorded passing verification. | NFR-016.1 |
 
+**NFR-015 current scope:** Task-register mapping and its automated check were
+retired with the task-tracking folder. Requirement-to-acceptance-criterion
+traceability remains documented here.
+
 ## 8. Open items affecting these requirements
 
 OQ-001 comparison selection limit (FR-017). OQ-002 boundary source, licence and vintage (FR-015). OQ-003 official codes (DEC-009). OQ-004 map library (FR-015). OQ-005 PDF spike criteria (FR-018). OQ-006 public redistribution rights (NFR-013 context; hosting). OQ-007 meaning of Other/unspecified rows (FR-007). OQ-008 meaning of Tab-45a and Tab-45c formula results (out of UI scope until resolved). OQ-009 "Akanshi-1" PGI label (FR-012). OQ-010 unit scale for flagged bindings (FR-007, FR-014).
@@ -155,9 +159,17 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 ### Current implementation
 
-The application is implemented locally with partial data acceptance: Home, ten analytics topics, one dynamic district-factsheet route serving the 75 canonical districts, Comparison and Equity Planning. School Profile filters put Report Type first, show Select District only for district reports, and use themed dropdowns and scrollbars. Page eyebrow text has been removed. Equity Planning keeps the Inclusion and Finance card layouts, removes the Table 27 Inclusion card and XLSX actions, omits the two CMS Finance cards, and presents eight PAB signals in a six-plus-two responsive grid. The Finance CMS continuation remains horizontally scrollable. These presentation changes do not alter source observations or resolve data acceptance.
+The application is implemented locally with partial data acceptance: Home, one dynamic district-factsheet route serving the 75 canonical districts, Comparison and Equity Planning. Standalone Indicators category pages and their navigation link are removed; district factsheets retain inline topic reports. Page eyebrow text has been removed. Equity Planning keeps the Inclusion and Finance card layouts, removes the Table 27 Inclusion card and XLSX actions, omits the two CMS Finance cards, and presents eight PAB signals in a six-plus-two responsive grid. The Finance CMS continuation remains horizontally scrollable. These presentation changes do not alter source observations or resolve data acceptance.
 
 The owner has not completed manual visual, responsive, keyboard or accessibility review. Data-semantic, source-conflict, map-boundary, PDF, redistribution-rights and hosting gates remain open; see [Open gates](#open-gates). No public deployment or official-boundary certification is claimed.
+
+### Task tracking
+
+At the owner's request, the entire `tasks/` directory was removed, including
+the canonical register, generated master view, renderer and tests. Task IDs and
+task-area labels in earlier records are historical only. The task-mapping
+portions of AC-005, AC-006 and NFR-015 are retired; the project's current
+requirements and verification guidance remain in this PRD.
 
 ### Source availability
 
@@ -165,12 +177,17 @@ The owner removed the original state and district workbooks from this workspace.
 
 ### Verification policy
 
-The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and `py -3.11 tasks\render_tasks.py --check` as appropriate. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
+The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
 
 
 ## Acceptance criteria
 
-Status key: **Verified** = checked with recorded evidence. **Partially verified** = some checks are recorded; others remain. **Planned** = acceptance has not been verified. A partial application exists; Planned does not imply absence of code. The latest full local execution and stopping requirements are in [current status and verification policy](PRD.md#implementation-status-and-verification).
+**Current scope override:** Standalone Indicators category routes and their
+navigation links are retired. Earlier analytics-page criteria and overlays below
+are historical; retained district factsheet reports, Comparison and Equity
+Planning remain subject to their own acceptance gates.
+
+Status key: **Verified** = checked with recorded evidence. **Partially verified** = some checks are recorded; others remain. **Planned** = acceptance has not been verified. **Retired** = no longer applicable under the current owner-approved scope. A partial application exists; Planned does not imply absence of code. The latest full local execution and stopping requirements are in [current status and verification policy](PRD.md#implementation-status-and-verification).
 
 **DEC-042 overlay:** No shared breadcrumbs or Back controls remain on any page.
 Analytics has Category immediately before Indicators, with the current topic selected,
@@ -249,7 +266,7 @@ Every criterion below uses the same ID as the requirement it verifies, with a su
 
 **DEC-027 presentation override:** No Home breadcrumbs, preview badge or introduction. Compact source/year pills sit beneath the hero heading; non-Home pages have Back-to-Home and pill navigation. Controls use theme fills/white text; card units appear inline without repeated Number/source/inferred-unit notes. Charts have no gridlines or repeated subtitles; bars have palette colours and numeric labels. Home district discovery uses only the full-width map's 75 keyboard-focusable factsheet links, without dropdowns/legend/value list/count/explanatory paragraph. Footer licence notices and canonical boundary documentation remain. Embedded state highlights use one/two/three/six columns at base/480/768/1200 px, without standalone school-level/PGI summaries; district content, published topic tables and complete exports remain. These changes supersede conflicting map search/legend/list, card-disclosure and embedded-summary presentation criteria below. Manual UI acceptance and inherited source/map/export/release gates remain open.
 
-**Current verification overlay:** The tables below retain the original criterion-level baseline where a full criterion has not been re-audited. Phase One acceptance is complete as recorded in [ChangeLog](./ChangeLog.md); its old Planned wording is not current task status. The new local dashboard's route, filter, download, data, keyboard and automated accessibility evidence is in [current status and verification policy](PRD.md#implementation-status-and-verification). Do not interpret that scoped evidence as full acceptance of map, source semantics, manual accessibility, exhaustive factsheet content or all original visualization requirements. The [canonical register](../tasks/TASK_REGISTER.csv) distinguishes Done, In Review and Blocked.
+**Current verification overlay:** The tables below retain the original criterion-level baseline where a full criterion has not been re-audited. Phase One acceptance is complete as recorded in [ChangeLog](./ChangeLog.md); task-tracking criteria are retired as described above. The new local dashboard's route, filter, download, data, keyboard and automated accessibility evidence is in [current status and verification policy](PRD.md#implementation-status-and-verification). Do not interpret that scoped evidence as full acceptance of map, source semantics, manual accessibility, exhaustive factsheet content or all original visualization requirements.
 
 **DEC-028 follow-up overlay:** Four desktop factsheet highlights replace six; period pills share heading/icon rows. Three-column topic cards open complete tables in labelled Base UI dialogs with used-source pills. Source pills show State/District/both availability, with UDISE+ first. Breadcrumb context is one arrow pill. Numeric chart Y-axis labels are hidden and category/bar labels bold. Analytics separate Category, State/District geographic Report Type, source-specific Report Year and District-only Select District. All breakdowns/dimensions appear in tables and three-column charts; non-count units sit with values and only District reports have a final Open Factsheet Actions column. Location sorting remains compact; location cells are plain text. PDF/CSV are the only download actions, without the old analytics heading panel. Internal dictionary metadata remains, but dictionary downloads are retired. These overrides do not certify rendered/keyboard/manual UI behavior or close inherited source/map/export gates.
 
@@ -269,8 +286,8 @@ Every criterion below uses the same ID as the requirement it verifies, with a su
 | AC-002 | CSV catalogues parse; IDs are unique and non-empty. | Parse each catalogue in `Data\` with a CSV reader and check the ID column. Recorded: `table-inventory.csv` has 104 rows with unique IDs; `coverage-matrix.csv` has 104 rows with unique `coverage_id` values; `indicator-registry.csv` has 3,847 unique binding keys. Repeatable parser check for all four files is planned. | Partially verified |
 | AC-003 | All 106 worksheets and 104 data tables are classified. | Compare the worksheet list of both workbooks with the inventory. Recorded: 104 data tables (57 WB-IN, 47 WB-UP) are in `table-inventory.csv`. The worksheet-to-classification comparison (including the 2 Table Index sheets) is not yet automated. | Partially verified |
 | AC-004 | All 75 canonical districts are accounted for; 6 aliases are explicit; UP aggregate rows are not counted as districts. | Check `district-aliases.csv`: 81 rows = 75 canonical + 6 aliases. Recorded. Check that Tab-10 UP and India rows (1 UP, 1 India) are excluded from district counts is planned. | Partially verified |
-| AC-005 | Every FR and NFR maps to at least one task and one verification criterion. | Traceability check across the PRD, this file and the task register (`tasks\MASTER_TASKS.md`). No task register is yet complete, so the check cannot run. | Planned |
-| AC-006 | Dependencies are valid: no missing target, self-edge or cycle. | Graph check on the task dependency register once the task files exist. Not run. | Planned |
+| AC-005 | Every FR and NFR maps to at least one task and one verification criterion. | Retired with the task-tracking workflow; requirement-to-acceptance-criterion traceability remains in this PRD. | Retired |
+| AC-006 | Dependencies are valid: no missing target, self-edge or cycle. | Retired with the task-tracking workflow. | Retired |
 | AC-007 | Source workbook SHA-256 is unchanged after documentation generation. | Compare SHA-256 with the recorded values: WB-IN `7E96D51E…095780F`, WB-UP `BE88959F…206722`. Recorded as matching at the start of Phase One. The end-of-phase check is still to run. | Partially verified |
 
 ### 2. Functional requirement criteria
@@ -327,7 +344,7 @@ Every criterion below uses the same ID as the requirement it verifies, with a su
 | NFR-012.1 | Both workbook SHA-256 values match the recorded values before and after each generation run; a mismatch fails the run. | Pipeline check (see AC-007). Start-of-phase check matched the recorded values. | Partially verified |
 | NFR-013.1 | A secret scan finds no credentials, tokens or keys; environment files are excluded from version control. | Secret-scanning step in CI (proposed) and a `.gitignore` check. Not yet configured. | Planned |
 | NFR-014.1 | All UI, export and documentation text is English; no language switcher exists. | Text review and grep-style check for Hindi strings in the UI and exports. | Planned |
-| NFR-015.1 | Every FR and NFR maps to at least one task and one verification criterion; a check fails on any gap. | Traceability check (see AC-005). This document and the PRD provide the criteria side; the task side is pending. | Planned |
+| NFR-015.1 | Every FR and NFR maps to at least one task and one verification criterion; a check fails on any gap. | Retired with the task-tracking workflow. Requirement-to-acceptance-criterion mapping remains documented in the PRD. | Retired |
 | NFR-016.1 | Every feature is labelled Planned or Implemented; "Implemented" requires a recorded passing verification. | Review of current status documents against verification records. The limited Tab-1 app and pipeline are distinguished from planned or blocked features. | Partially verified |
 
 ### 4. Gaps in these criteria
@@ -349,7 +366,7 @@ This register lists the 15 contract risks (RISK-001 to RISK-015), then the issue
 
 **Owner values:** `AI Agent`, `Developer`, `External` (plan §8).
 
-**Task area** names the affected part of the task register (see plan §8 task prefixes).
+**Task area** is a historical classification from the retired task register.
 
 Related: [OPEN_QUESTIONS](./PRD.md#open-gates), [DECISIONS](./ChangeLog.md#decision-register-consolidated), [INDICATOR_INVENTORY](./Data/INDICATOR_INVENTORY.md), [DATA_COVERAGE_MATRIX](./Data/DATA_COVERAGE_MATRIX.md).
 

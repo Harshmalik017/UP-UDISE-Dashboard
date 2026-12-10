@@ -10,7 +10,8 @@
 The required reading order is in [AGENTS.md](../AGENTS.md). Historical
 decisions and verified milestones are in the [ChangeLog](./ChangeLog.md);
 current acceptance, status, risks and open questions are consolidated in the
-[PRD](./PRD.md). The [task register](../tasks/TASK_REGISTER.csv) is canonical.
+[PRD](./PRD.md). Task tracking was retired; historical IDs remain in earlier
+records only.
 
 Detailed [data](./Data/), including [discovery](./Data/PROJECT_DISCOVERY.md),
 [indicator inventory](./Data/INDICATOR_INVENTORY.md) and

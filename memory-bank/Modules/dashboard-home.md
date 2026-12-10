@@ -2,6 +2,9 @@
 
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
+**Current scope:** Home has no links to standalone Indicators category pages;
+those routes and the main navigation entry have been removed.
+
 ## Purpose
 Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district dropdowns/map, then the embedded State factsheet. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
 
@@ -28,10 +31,6 @@ Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sec
 - FR: FR-001, FR-002, FR-023, FR-025
 - NFR: NFR-001, NFR-002, NFR-004, NFR-005, NFR-016
 
-## Related tasks (from TASK_REGISTER.csv)
-- HOME-001, HOME-002, HOME-003, HOME-004
-- Dependencies named in the register: DATA-007.2, UI-003, LAYOUT-002
-
 ## Open questions and risks
 - RISK-014: mixed source families and reference periods can produce false comparisons on the home cards.
 - RISK-007: unit and scale of bindings must be verified (OQ-010) before any value is shown.
@@ -46,4 +45,3 @@ Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sec
 - [Navigation design](../DESIGN.md#navigation-design)
 - [Routing architecture](../Architecture/routing-architecture.md)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)

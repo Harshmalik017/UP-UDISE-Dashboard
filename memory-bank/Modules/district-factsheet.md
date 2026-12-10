@@ -38,9 +38,6 @@ Each factsheet includes all published observations for that exact district in di
 - DEC: DEC-009, DEC-011, DEC-012, DEC-014
 - AC: AC-004
 
-## Related tasks (from TASK_REGISTER.csv)
-- DIST-001 to DIST-006
-
 ## Open questions and risks
 - RISK-008: district-sum additivity is not established. Do not show UP totals as sums of districts without verification.
 - RISK-004 and RISK-005 apply as noted above.
@@ -57,4 +54,3 @@ Each factsheet includes all published observations for that exact district in di
 - [PRD](../PRD.md)
 - [Routing architecture](../Architecture/routing-architecture.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

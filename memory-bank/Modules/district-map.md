@@ -23,10 +23,6 @@ A map of the 75 UP districts. On Home and analytics, users open a district facts
 - NFR: NFR-001, NFR-002, NFR-004, NFR-005, NFR-016
 - DEC: DEC-009, DEC-006
 
-## Related tasks (from TASK_REGISTER.csv)
-- MAP-001, MAP-001.1 to MAP-001.6
-- Original task statuses are retained where full acceptance is unmet. DEC-024 local approval does not certify administrative vintage/CRS or public rights; see [boundary-source.md](../Data/boundary-source.md).
-
 ## Open questions and risks
 - RISK-001: candidate GeoJSON is staged but map use and spatial joins are unverified.
 - OQ-002: boundary source, licence, and administrative vintage are not decided.
@@ -43,4 +39,3 @@ A map of the 75 UP districts. On Home and analytics, users open a district facts
 ## References
 - [PRD](../PRD.md)
 - [Routing architecture](../Architecture/routing-architecture.md)
-- [Task register](../../tasks/TASK_REGISTER.csv)

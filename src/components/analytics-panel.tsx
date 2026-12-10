@@ -39,7 +39,7 @@ export function AnalyticsPanel({
 }: {
   domain: string;
   query: Query;
-  actionPath?: string;
+  actionPath: string;
   lockedArea?: string;
   reportAnchor?: string;
   chartOnly?: boolean;
@@ -261,7 +261,7 @@ export function AnalyticsPanel({
         .map((omission) => `${omission.binding_key}: ${omission.reason}`),
     ],
   };
-  const resolvedActionPath = actionPath ?? `/analytics/${domain}`;
+  const resolvedActionPath = actionPath;
   const anchor = lockedArea
     ? "#indicators"
     : reportAnchor
@@ -313,9 +313,6 @@ export function AnalyticsPanel({
         resetHref={`${resolvedActionPath}${resetParams ? `?${resetParams}` : ""}${anchor}`}
         formParams={formParams}
         lockedArea={lockedArea}
-        topic={
-          resolvedActionPath === `/analytics/${domain}` ? domain : undefined
-        }
       />
       {!rows.length ? (
         <>

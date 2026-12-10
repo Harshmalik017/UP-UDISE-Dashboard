@@ -26,9 +26,6 @@ Shows aggregate school statistics by area and management type. It never exposes 
 - NFR: NFR-016
 - DEC: DEC-011
 
-## Related tasks (from TASK_REGISTER.csv)
-- SCHOOL-001, SCHOOL-001.1, SCHOOL-001.2, SCHOOL-001.3, SCHOOL-001.4, SCHOOL-001.5, SCHOOL-001.6
-
 ## Open questions and risks
 - RISK-006: duplicate-header paths are resolved; preserve explicit omissions for any source-conflicted binding.
 - RISK-007: units of count bindings need verification (OQ-010).
@@ -43,4 +40,3 @@ Shows aggregate school statistics by area and management type. It never exposes 
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)

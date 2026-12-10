@@ -29,10 +29,6 @@ Shows enrolment counts and rates for UP. It also covers inclusion: gross enrolme
 - NFR: NFR-004, NFR-016
 - DEC: DEC-011, DEC-012
 
-## Related tasks (from TASK_REGISTER.csv)
-- ENROL-001, ENROL-001.1 to ENROL-001.6
-- INCL-001, INCL-001.1 to INCL-001.6
-
 ## Open questions and risks
 - Tab-23 header mismatch: the workbook sheet title is about divyang enrolment, but its column headers read "Foundational (Grade 1 & 2)". Registry bindings match the sheet headers. Not verified which label is correct, so treat as unverified until checked in DATA-002.
 - OQ-007: the meaning of Other or unspecified rows is unknown.
@@ -50,4 +46,3 @@ Shows enrolment counts and rates for UP. It also covers inclusion: gross enrolme
 ## References
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

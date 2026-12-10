@@ -7,7 +7,6 @@ education data. Use the existing components and styles in `src/components` and
 ## Pages
 
 - Home (`/`): district map, state summaries and charts.
-- Indicators (`/analytics/[topic]`): source-aware filters, tables and charts.
 - District (`/districts/[district_id]`): district factsheet and topic views.
 - Comparison (`/comparison`): up to four districts and an optional UP reference.
 - Equity Planning (`/equity-planning`): district explorer, state reports and
@@ -31,6 +30,10 @@ See [reports](./Modules/reports.md) for export rules and
 [current status and open gates](./PRD.md#implementation-status-and-verification) for open acceptance gates.
 
 This is the canonical design reference. It consolidates the shared design system, responsive and interaction guidance, page layouts, and report rules. Where historical proposals conflict with current implementation decisions, follow the current status and acceptance notes in [the PRD](./PRD.md).
+
+**Current scope:** Standalone Indicators category pages and their navigation
+link are removed. References to those pages in earlier design sections are
+historical; district factsheet inline topic reports remain.
 
 ---
 

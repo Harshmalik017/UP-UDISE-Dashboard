@@ -4,11 +4,11 @@
 
 ## Status
 
-**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** It includes Home, ten analytics topics, one dynamic route serving 75 district factsheets, Comparison and Equity Planning. Analytics uses a Category dropdown before Indicators. School Profile orders filters as Report Type, conditional Select District, Category, Indicators and Report Year. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
+**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** It includes Home, one dynamic route serving 75 district factsheets, Comparison and Equity Planning. Standalone Indicators category pages and their navigation link have been removed; district factsheets retain their inline topic reports. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
 
 ## What this project is
 
-Latest follow-up (DEC-031): indicator pages and category dialogs share All Schools / State Government Schools tables where reported, with matching percentages in the count cell as `count (percentage%)`. Other source categories remain available and missing management splits are explicit. Dialogs have no Categories column. Source/year/topic-action pills have black outlines; indicator pages link the data-source portal under their heading. Home reads "A Closer view of Uttar Pradesh School Education" without the old eyebrow.
+District reports retain All Schools / State Government Schools tables where reported, with matching percentages in the count cell as `count (percentage%)`. Other source categories remain available and missing management splits are explicit.
 
 DEC-032 extends those tables to Comparison, with blue All Schools and green State Government Schools fills. Comparison opens Table by default and shows all published breakdowns for the selected source year and up to four districts plus an optional matching UP reference. The removed district panels' underlying observations remain in topic dialogs and CSV exports. PDF templates are retained but no PDF generation action is enabled.
 
@@ -18,7 +18,7 @@ The local application includes:
 
 - A single scrolling Home with source-labelled Overview, district discovery and State factsheet content.
 - Direct map-link discovery and factsheets for all 75 canonical districts, with categorical PGI records in indicator dialogs and matching UP references in Comparison.
-- Ten analytics routes with source/binding/observed-dimension filters, sortable tables and chart/table tabs.
+- District factsheets with inline source-aware topic reports, sortable tables and chart/table tabs.
 - Comparison of up to four districts plus an optional matching UP reference.
 - UTF-8 CSV downloads with full provenance; PDF downloads temporarily disabled and dictionary downloads retired.
 - Responsive top-bar navigation, explicit no-data states and export omission records.
@@ -40,7 +40,6 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 - [memory-bank/index.md](memory-bank/index.md): full Memory Bank index.
 - [memory-bank/TRD.md](memory-bank/TRD.md) and [memory-bank/DESIGN.md](memory-bank/DESIGN.md): technical and consolidated design references.
 - [memory-bank/Architecture/](memory-bank/Architecture/), [memory-bank/Modules/](memory-bank/Modules/), [memory-bank/Data/](memory-bank/Data/), [memory-bank/Deployment/](memory-bank/Deployment/).
-- [tasks/](tasks/): canonical task register and generated master view.
 - [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified milestones and historical decision register.
 
 ## Running the project
@@ -92,8 +91,6 @@ npm run lint
 npm run typecheck
 npm run format:check
 npm run data:test
-py -3.11 tasks\render_tasks.py --check
-py -3.11 -B -m unittest discover -s tasks -p test_render_tasks.py
 ```
 
 The current local handoff uses `npm run dev`, not a production server.

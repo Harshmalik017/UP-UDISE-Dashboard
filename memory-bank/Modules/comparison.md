@@ -35,9 +35,6 @@ Lets users compare two districts, or a district against UP. Comparisons are bloc
 - DEC: DEC-014
 - RISK: RISK-014
 
-## Related tasks (from TASK_REGISTER.csv)
-- COMP-001, COMP-002, COMP-002.1 to COMP-002.4, COMP-003
-
 ## Open questions and risks
 - OQ-001 is resolved by DEC-021: four districts maximum plus optional UP. Selection must be retained and all chosen districts shown on narrow screens.
 - RISK-014: mixed source families and periods risk false comparisons.
@@ -51,4 +48,3 @@ Lets users compare two districts, or a district against UP. Comparisons are bloc
 ## References
 - [PRD](../PRD.md)
 - [Navigation design](../DESIGN.md#navigation-design)
-- [Task register](../../tasks/TASK_REGISTER.csv)

@@ -25,10 +25,6 @@ Shows education expenditure for UP: a percentage series, finance history, and CM
 - NFR: NFR-007, NFR-016
 - DEC: DEC-018
 
-## Related tasks (from TASK_REGISTER.csv)
-- FIN-001, FIN-001.1 to FIN-001.6
-- Dependency: DATA-011
-
 ## Open questions and risks
 - RISK-007 and OQ-010: unit and scale verification remains required before display.
 - RISK-014: finance periods differ from the 2025-26 core. Label each period; do not relabel.
@@ -43,4 +39,3 @@ Shows education expenditure for UP: a percentage series, finance history, and CM
 ## References
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

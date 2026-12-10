@@ -28,9 +28,6 @@ Shows PARAKH assessment results for UP. Results are from the 2024 assessment, wh
 - NFR: NFR-007, NFR-016
 - DEC: DEC-010, DEC-018
 
-## Related tasks (from TASK_REGISTER.csv)
-- PARAKH-001, PARAKH-001.1 to PARAKH-001.6
-
 ## Open questions and risks
 - RISK-003: assessment year 2024 differs from the 2025-26 core period. Label it.
 - RISK-007: average scores are typed `count`. Their unit is unverified (OQ-010).
@@ -45,4 +42,3 @@ Shows PARAKH assessment results for UP. Results are from the 2024 assessment, wh
 ## References
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

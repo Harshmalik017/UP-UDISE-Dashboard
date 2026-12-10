@@ -27,10 +27,6 @@ Shows PGI grades for UP by year. PGI grades are categorical. The dashboard shows
 - NFR: NFR-004, NFR-016
 - DEC: DEC-018
 
-## Related tasks (from TASK_REGISTER.csv)
-- PGI-001, PGI-001.1 to PGI-001.6
-- Dependency: DATA-011
-
 ## Open questions and risks
 - RISK-015: PGI grades are categorical. Numeric ranking would misrepresent them.
 - OQ-009: `Akanshi-1` occurs in a district grade cell and a separate summary label. Keep the roles distinct; do not treat the summary label as a district or numeric score.
@@ -44,4 +40,3 @@ Shows PGI grades for UP by year. PGI grades are categorical. The dashboard shows
 ## References
 - [PRD](../PRD.md)
 - [Indicator registry](../Data/indicator-registry.csv)
-- [Task register](../../tasks/TASK_REGISTER.csv)

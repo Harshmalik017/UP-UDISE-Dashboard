@@ -26,9 +26,6 @@ A UP-level summary within scrolling Home's Overview/State content. There is no s
 - FR: FR-002, FR-003, FR-021, FR-023, FR-025
 - NFR: NFR-001, NFR-002, NFR-016
 
-## Related tasks (from TASK_REGISTER.csv)
-- STATE-001, STATE-001.1, STATE-001.2, STATE-002, STATE-003
-
 ## Open questions and risks
 - RISK-014: mixing source families and reference periods can cause false comparisons across categories.
 - RISK-003: PARAKH assessment year 2024 differs from the 2025-26 core period. Label it; do not relabel it.
@@ -43,4 +40,3 @@ A UP-level summary within scrolling Home's Overview/State content. There is no s
 - [PRD](../PRD.md)
 - [Navigation design](../DESIGN.md#navigation-design)
 - [current status and verification policy](../PRD.md#implementation-status-and-verification)
-- [Task register](../../tasks/TASK_REGISTER.csv)
