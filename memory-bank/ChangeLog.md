@@ -1556,3 +1556,45 @@ This historical register preserves the decision IDs, approval states, alternativ
   action.
 - **Boundary:** Report content, source bindings, published observations and
   factsheet exports remain unchanged; owner manual UI review remains open.
+
+## Entry 90: Expand Equity Planning evidence
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Added reported Class 8-to-9 transition comparisons, five indicative planning
+  targets, and six cross-cutting implementation actions to the existing
+  district-frequency, PAB-signal and nine-theme evidence.
+- Clarified the indicator-count methodology, year differences, proxy measures,
+  source data gaps and the need to verify PAB figures against primary minutes.
+- Kept attachment-derived material as a planning summary, separate from the
+  generated observation feed. No source workbook or published observation was
+  changed.
+- Updated the Equity Planning module and current implementation status.
+- Verification: lint, TypeScript, formatting and the publication-verified
+  production build passed. The rendered Equity Planning page showed the new
+  transition, targets and cross-cutting sections. Owner manual visual,
+  responsive, keyboard and accessibility review remains open.
+
+### DEC-062: Expand attachment-based Equity Planning evidence
+
+- **Date / owner:** 2026-12-10; owner request.
+- **Decision:** Present transition-group comparisons, indicative targets and
+  cross-cutting actions alongside the existing district priorities, PAB
+  context and nine recommendation themes.
+- **Boundary:** Label targets as indicative, distinguish source periods, retain
+  proxy/data-gap and primary-verification caveats, and do not treat attachment
+  summaries as generated dashboard observations. Public redistribution rights
+  and owner manual UI review remain open.
+
+## Entry 91: Make Equity Planning easier to explore
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Added in-page navigation and icon-led tinted cards for planning signals,
+  transition rates, targets and actions; made expandable focus districts more
+  discoverable and the priority table keyboard-scrollable.
+- Kept source figures, caveats, district links, the map and explorer unchanged.
+- Verification: lint, typecheck, formatting, publication-verified production
+  build and production HTTP content checks passed. Card icon, body and value
+  colour pairs measured at least 5.47:1. Owner manual visual, responsive,
+  keyboard and accessibility review remains open.

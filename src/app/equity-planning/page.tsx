@@ -1,4 +1,4 @@
-import { MapPinned } from "lucide-react";
+import { ArrowDown, Compass, MapPinned, Target } from "lucide-react";
 import { EquityExplorer, type EquityLens } from "@/components/equity-explorer";
 import { EquityPlanEvidence } from "@/components/equity-plan-evidence";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
@@ -113,10 +113,24 @@ export default function EquityPlanningPage() {
   }));
   return (
     <div className="stack">
-      <header className="panel hero">
-        <h1>
-          <MapPinned size={26} aria-hidden="true" /> Equity planning
-        </h1>
+      <header className="panel hero equity-page-hero">
+        <div>
+          <h1>
+            <MapPinned size={26} aria-hidden="true" /> Equity planning
+          </h1>
+          <p>Turn district evidence into focused actions for every learner.</p>
+        </div>
+        <nav className="equity-quick-links" aria-label="On this page">
+          <a href="#equity-plan-evidence">
+            <Compass size={17} aria-hidden="true" /> Planning overview
+          </a>
+          <a href="#equity-recommendations">
+            <Target size={17} aria-hidden="true" /> Recommendations
+          </a>
+          <a href="#equity-explorer-title">
+            <ArrowDown size={17} aria-hidden="true" /> Explore districts
+          </a>
+        </nav>
       </header>
       <EquityPlanEvidence districts={districts} />
       <EquityExplorer

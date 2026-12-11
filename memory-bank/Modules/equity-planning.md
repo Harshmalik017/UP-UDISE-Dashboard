@@ -22,14 +22,28 @@ row's responsive grid and stacks each additional CMS report on its own row
 The eight PAB allocation and execution signals follow their introduction in a
 responsive grid with up to six cards per row; remaining cards wrap rather than
 scroll horizontally (DEC-059 supersedes DEC-058's layout).
+The page provides in-page links to the planning overview, recommendations and
+district explorer. Evidence, targets and actions use colour-tinted cards with
+labelled content and decorative icons; recommendation cards expand to show
+their focus districts. Colours do not encode a priority ranking.
 
 ## Owner-supplied evidence
 
 The page also summarises a top-15 district frequency count across 120 indicators
 (excluding limited-coverage ST indicators), nine recommendation themes and
-selected reported PAB allocation/utilisation context. The frequency is a count,
-not a weighted score or composite index. The PAB figures are secondary-source
-summaries and need primary-source verification before operational use.
+selected reported PAB allocation/utilisation context. The analysis covers 128
+indicators; language and mathematics are ranked separately. The frequency is a
+count, not a weighted score or composite index. The page also presents
+reported Class 8-to-9 transition rates by group, five indicative planning
+targets and six cross-cutting implementation actions. These targets are not
+approved government commitments.
+
+PAB figures are secondary-source summaries and need primary-source
+verification before operational use. Many 2026–27 issue figures use UDISE+
+2024–25, while the district rankings use UDISE+ 2025–26. Some group-specific
+district measures are proxies, and the source notes data gaps and anomalies.
+The page summarizes the source material rather than reproducing every workbook
+row; it is not a new observation feed.
 
 Source attachments:
 

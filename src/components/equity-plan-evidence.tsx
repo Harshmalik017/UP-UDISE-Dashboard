@@ -1,14 +1,27 @@
 import Link from "next/link";
 import {
   Accessibility,
+  ArrowRightLeft,
+  Baby,
+  BarChart3,
+  BedDouble,
   BookOpen,
   Building2,
+  CalendarCheck,
   ChevronDown,
+  ClipboardList,
   GraduationCap,
   Heart,
+  Landmark,
+  Laptop,
+  ListChecks,
+  MapPinned,
+  PieChart,
   School,
+  TrendingUp,
   Users,
   UserRound,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -37,6 +50,90 @@ const priorityDistricts = [
   ["Budaun", 29, false],
   ["Farrukhabad", 28, false],
   ["Chitrakoot", 27, true],
+] as const;
+
+const transitionRates = [
+  ["Uttar Pradesh", "78.7%"],
+  ["India", "88.3%"],
+  ["General", "86.7%"],
+  ["Muslim", "72.7%"],
+  ["Scheduled Caste (SC)", "73.6%"],
+  ["Scheduled Tribe (ST)", "68.0%"],
+] as const;
+
+const signals = [
+  {
+    label: "Priority districts’ share of State Government schools",
+    value: "22.8%",
+    Icon: School,
+  },
+  {
+    label: "Share of new secondary schools approved in 2026–27",
+    value: "32%",
+    Icon: Building2,
+  },
+  {
+    label: "Share of CwSN toilets approved in 2026–27",
+    value: "25%",
+    Icon: Accessibility,
+  },
+  {
+    label: "Share of elementary ICT labs approved in 2026–27",
+    value: "23%",
+    Icon: Laptop,
+  },
+  {
+    label: "Share of KGBV works approved in 2026–27",
+    value: "22%",
+    Icon: BedDouble,
+  },
+  {
+    label: "Share of dilapidated-building replacements in 2026–27",
+    value: "20%",
+    Icon: Wrench,
+  },
+  {
+    label: "Non-recurring budget utilisation",
+    value: "46.6% → 63.4%",
+    note: "2024–25 to 2025–26",
+    Icon: TrendingUp,
+  },
+  {
+    label: "Actual spill-over carried into 2026–27",
+    value: "₹1,31,240 lakh",
+    Icon: Landmark,
+  },
+] as const;
+
+const planningTargets = [
+  [
+    "Class 8 to 9 transition in priority districts",
+    "At least 72%",
+    ArrowRightLeft,
+  ],
+  ["Upper-primary dropout in priority districts", "Below 8%", GraduationCap],
+  ["Vacant KGBV seats reported in PAB", "Fill 10,335 seats", BedDouble],
+  [
+    "Inclusive-education training",
+    "At least one trained teacher in every school enrolling CwSN",
+    Accessibility,
+  ],
+  ["Non-recurring budget utilisation", "At least 75%", PieChart],
+] as const;
+
+const crossCuttingActions = [
+  ["Use equity evidence to weight district allocations.", MapPinned],
+  ["Complete pending works before approving new sanctions.", Wrench],
+  [
+    "Tag activities and report outcomes disaggregated by relevant groups.",
+    ClipboardList,
+  ],
+  [
+    "Target vocational education where secondary dropout is highest.",
+    GraduationCap,
+  ],
+  ["Confirm indicative targets, baselines and definitions.", ListChecks],
+  ["Conduct an annual district equity review.", CalendarCheck],
 ] as const;
 
 const recommendations: Recommendation[] = [
@@ -252,7 +349,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Early childhood care and education",
-    Icon: School,
+    Icon: Baby,
     action:
       "Clear pending pre-primary works, expand school-linked provision with co-located Anganwadi centres, and target furniture and play material by reported need.",
     groups: [
@@ -284,55 +381,48 @@ function districtName(name: string, districts: District[]) {
 
 export function EquityPlanEvidence({ districts }: { districts: District[] }) {
   return (
-    <section className="panel stack" aria-labelledby="equity-plan-evidence">
-      <div>
-        <h2 id="equity-plan-evidence">
-          District priorities and AWP&amp;B 2027–28
-        </h2>
-        <p>
-          Evidence and recommendations from the owner-supplied December 2026
-          analysis. These planning proposals are not government decisions.
-        </p>
+    <section
+      className="panel stack equity-plan"
+      aria-labelledby="equity-plan-evidence"
+    >
+      <div className="equity-section-intro">
+        <span className="equity-section-icon" aria-hidden="true">
+          <BarChart3 size={22} />
+        </span>
+        <div>
+          <h2 id="equity-plan-evidence">
+            District priorities and AWP&amp;B 2027–28
+          </h2>
+          <p>
+            Evidence and recommendations from the owner-supplied December 2026
+            analysis. These planning proposals are not government decisions.
+          </p>
+        </div>
       </div>
 
       <div className="stack">
         <div>
           <h3>PAB allocation and execution signals</h3>
+          <p className="heading-hint">
+            These are reported secondary-source summaries, not independently
+            verified operational figures. Many 2026–27 issue figures use UDISE+
+            2024–25, while district rankings use UDISE+ 2025–26.
+          </p>
         </div>
         <dl className="equity-plan-signals">
-          <div>
-            <dt>Priority districts’ share of State Government schools</dt>
-            <dd>22.8%</dd>
-          </div>
-          <div>
-            <dt>Share of new secondary schools approved in 2026–27</dt>
-            <dd>32%</dd>
-          </div>
-          <div>
-            <dt>Share of CwSN toilets approved in 2026–27</dt>
-            <dd>25%</dd>
-          </div>
-          <div>
-            <dt>Share of elementary ICT labs approved in 2026–27</dt>
-            <dd>23%</dd>
-          </div>
-          <div>
-            <dt>Share of KGBV works approved in 2026–27</dt>
-            <dd>22%</dd>
-          </div>
-          <div>
-            <dt>Share of dilapidated-building replacements in 2026–27</dt>
-            <dd>20%</dd>
-          </div>
-          <div>
-            <dt>Non-recurring budget utilisation</dt>
-            <dd>46.6% → 63.4%</dd>
-            <small>2024–25 to 2025–26</small>
-          </div>
-          <div>
-            <dt>Actual spill-over carried into 2026–27</dt>
-            <dd>₹1,31,240 lakh</dd>
-          </div>
+          {signals.map(({ label, value, Icon, ...signal }, index) => (
+            <div
+              key={label}
+              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index % 6]}`}
+            >
+              <span className="equity-metric-icon" aria-hidden="true">
+                <Icon size={19} />
+              </span>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+              {"note" in signal && <small>{signal.note}</small>}
+            </div>
+          ))}
         </dl>
       </div>
 
@@ -341,13 +431,20 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
           <div>
             <h3>15 recurring-priority districts</h3>
             <p className="heading-hint">
-              Number of times each district appears among the most disadvantaged
-              across the included indicators; not a score or composite index. ST
-              indicators are excluded because they rank only 17 districts.
+              Number of appearances among the most disadvantaged across 120
+              indicators; not a score or composite index. The analysis covers
+              128 indicators in total. Language and mathematics are ranked
+              separately, and ST indicators are excluded from this count because
+              they rank only 17 districts.
             </p>
           </div>
-          <div className="table-scroll">
-            <table>
+          <div
+            className="table-scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Recurring-priority districts"
+          >
+            <table aria-label="Recurring-priority districts">
               <thead>
                 <tr>
                   <th scope="col">District</th>
@@ -367,10 +464,77 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
             </table>
           </div>
         </div>
+        <div className="stack">
+          <div>
+            <h3>Class 8 to 9 transition</h3>
+            <p className="heading-hint">
+              The reported UP rate is below the national rate, with lower
+              reported transition for Muslim, SC and ST children.
+            </p>
+          </div>
+          <dl className="equity-plan-rates">
+            {transitionRates.map(([group, rate], index) => (
+              <div
+                key={group}
+                className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index % 6]}`}
+              >
+                <span className="equity-metric-icon" aria-hidden="true">
+                  <Users size={19} />
+                </span>
+                <dt>{group}</dt>
+                <dd>{rate}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="stack">
+        <div>
+          <h3>Indicative planning targets</h3>
+          <p className="heading-hint">
+            Targets cited in the recommendation note for planning consideration;
+            they are not approved government commitments.
+          </p>
+        </div>
+        <dl className="equity-plan-targets">
+          {planningTargets.map(([label, target, Icon], index) => (
+            <div
+              key={label}
+              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose"][index]}`}
+            >
+              <span className="equity-metric-icon" aria-hidden="true">
+                <Icon size={19} />
+              </span>
+              <dt>{label}</dt>
+              <dd>{target}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="stack">
+        <h3>Cross-cutting implementation actions</h3>
+        <ol className="equity-plan-actions">
+          {crossCuttingActions.map(([action, Icon], index) => (
+            <li
+              key={action}
+              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index]}`}
+            >
+              <span className="equity-metric-icon" aria-hidden="true">
+                <Icon size={19} />
+              </span>
+              <span>{action}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div>
-        <h3>Recommendations by equity theme</h3>
+        <h3 id="equity-recommendations">Recommendations by equity theme</h3>
+        <p className="heading-hint">
+          Open a card to see the districts highlighted for each theme.
+        </p>
         <div className="equity-recommendations">
           {recommendations.map(({ title, Icon, action, groups }, index) => (
             <details
@@ -384,6 +548,9 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
                 <span>
                   <strong>{title}</strong>
                   <small>{action}</small>
+                  <span className="equity-recommendation-prompt">
+                    View focus districts
+                  </span>
                 </span>
                 <ChevronDown
                   className="equity-recommendation-chevron"
@@ -412,11 +579,16 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
       </div>
 
       <p className="heading-hint">
-        Source:{" "}
+        Source: owner-supplied{" "}
         <em>
           Uttar Pradesh District Equity Analysis and PAB 2025–26 / 2026–27
         </em>{" "}
-        and <em>UP AWP&amp;B 2027–28</em>.
+        workbook and{" "}
+        <em>Uttar Pradesh AWP&amp;B 2027–28 Equity Recommendations</em>. Some
+        group-specific district measures are proxies, and the source notes data
+        gaps and anomalies; verify PAB figures against primary minutes before
+        operational use. This page summarizes the source material and does not
+        reproduce every workbook row or create a new observation feed.
       </p>
     </section>
   );
