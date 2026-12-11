@@ -3,8 +3,10 @@
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 **Current scope:** The standalone Indicators category pages and their main
-navigation link are removed. Home, Comparison and Equity Planning remain;
-district factsheets retain their inline topic reports.
+navigation link are removed. Home is Equity Planning; the former Home is
+available as UDISE+ (`/udise-plus`), alongside Comparison. The legacy
+`/equity-planning` route redirects to Home. District factsheets retain their
+inline topic reports.
 
 ## Purpose
 Defines the shared header with Home and Comparison only, mobile dialog, breadcrumbs, skip link and disclaimer footer. Scrolling Home contains Overview, district discovery, State factsheet and data notes; its first section links to ten analytics topics. Individual district factsheets remain. No standalone download/context page or sidebar remains (DEC-025).

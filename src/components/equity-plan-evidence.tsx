@@ -2,16 +2,12 @@ import Link from "next/link";
 import {
   Accessibility,
   ArrowRightLeft,
-  Baby,
   BarChart3,
   BedDouble,
-  BookOpen,
   Building2,
   CalendarCheck,
-  ChevronDown,
   ClipboardList,
   GraduationCap,
-  Heart,
   Landmark,
   Laptop,
   ListChecks,
@@ -20,16 +16,15 @@ import {
   School,
   TrendingUp,
   Users,
-  UserRound,
   Wrench,
-  type LucideIcon,
 } from "lucide-react";
+import type { EquityThemeIcon } from "@/components/equity-theme-icons";
 
 type District = { district_id: string; canonical_label: string };
 type PriorityGroup = { label: string; districts: string[] };
 type Recommendation = {
   title: string;
-  Icon: LucideIcon;
+  icon: EquityThemeIcon;
   action: string;
   groups: PriorityGroup[];
 };
@@ -139,7 +134,7 @@ const crossCuttingActions = [
 const recommendations: Recommendation[] = [
   {
     title: "Learning outcomes",
-    Icon: BookOpen,
+    icon: "learning",
     action:
       "Strengthen language and mathematics support in Grades 6–9, pair remediation with DIET and BRC mentoring, and target the reported SC learning gaps.",
     groups: [
@@ -177,7 +172,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Transition and access",
-    Icon: School,
+    icon: "transition",
     action:
       "Prioritise secondary access in low-transition areas, prepare proposals against habitation distance norms, complete pending works, and restore transport support.",
     groups: [
@@ -200,7 +195,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Dropout and retention",
-    Icon: GraduationCap,
+    icon: "retention",
     action:
       "Direct out-of-school support and community mobilisation towards higher-need districts, with early-warning follow-up in Grades 6–8 and secondary bridge support.",
     groups: [
@@ -227,7 +222,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Gender equity",
-    Icon: Heart,
+    icon: "gender",
     action:
       "Use vacant KGBV places for girls at risk of not entering Class 9 before adding capacity; complete pending hostel works and address transport barriers.",
     groups: [
@@ -254,7 +249,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "SC, ST and Muslim children",
-    Icon: Users,
+    icon: "socialGroups",
     action:
       "Track transition and planned support by social group, converge with scholarship and hostel schemes, and address the reported gaps for ST children in Sonbhadra and Lalitpur.",
     groups: [
@@ -288,7 +283,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Children with special needs",
-    Icon: Accessibility,
+    icon: "specialNeeds",
     action:
       "Reconcile UDISE+, PRABANDH and UDID records, prioritise accessible facilities and secondary support, and complete approved special-educator recruitment.",
     groups: [
@@ -304,7 +299,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Infrastructure and digital facilities",
-    Icon: Building2,
+    icon: "infrastructure",
     action:
       "Use school-level gap lists to prioritise basic works and review progress quarterly; release ICT support where electricity and internet are available.",
     groups: [
@@ -326,7 +321,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Teacher availability",
-    Icon: UserRound,
+    icon: "teachers",
     action:
       "Redeploy surplus teachers to the highest-need districts before new recruitment, and prioritise subject-teacher, BRC and female-teacher deployment gaps.",
     groups: [
@@ -349,7 +344,7 @@ const recommendations: Recommendation[] = [
   },
   {
     title: "Early childhood care and education",
-    Icon: Baby,
+    icon: "earlyChildhood",
     action:
       "Clear pending pre-primary works, expand school-linked provision with co-located Anganwadi centres, and target furniture and play material by reported need.",
     groups: [
@@ -366,6 +361,28 @@ const recommendations: Recommendation[] = [
     ],
   },
 ];
+
+export function getEquityRecommendations(districts: District[]) {
+  const byName = new Map(
+    districts.map((district) => [
+      district.canonical_label.toLocaleLowerCase("en"),
+      district.district_id,
+    ]),
+  );
+  return recommendations.map(({ title, icon, action, groups }) => ({
+    title,
+    icon,
+    action,
+    groups: groups.map(({ label, districts: names }) => ({
+      label,
+      districtIds: names.map((name) => {
+        const id = byName.get(name.toLocaleLowerCase("en"));
+        if (!id) throw new Error(`Unknown recommendation district: ${name}`);
+        return id;
+      }),
+    })),
+  }));
+}
 
 function districtName(name: string, districts: District[]) {
   const district = districts.find(
@@ -528,54 +545,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
             </li>
           ))}
         </ol>
-      </div>
-
-      <div>
-        <h3 id="equity-recommendations">Recommendations by equity theme</h3>
-        <p className="heading-hint">
-          Open a card to see the districts highlighted for each theme.
-        </p>
-        <div className="equity-recommendations">
-          {recommendations.map(({ title, Icon, action, groups }, index) => (
-            <details
-              key={title}
-              className={`equity-recommendation equity-tone-${["blue", "teal", "amber", "rose", "violet", "green"][index % 6]}`}
-            >
-              <summary>
-                <span className="equity-icon" aria-hidden="true">
-                  <Icon size={20} />
-                </span>
-                <span>
-                  <strong>{title}</strong>
-                  <small>{action}</small>
-                  <span className="equity-recommendation-prompt">
-                    View focus districts
-                  </span>
-                </span>
-                <ChevronDown
-                  className="equity-recommendation-chevron"
-                  size={18}
-                  aria-hidden="true"
-                />
-              </summary>
-              <div className="equity-recommendation-detail">
-                {groups.map(({ label, districts: names }) => (
-                  <p key={label}>
-                    <strong>{label}:</strong>{" "}
-                    {names
-                      .map((name) => districtName(name, districts))
-                      .map((name, districtIndex) => (
-                        <span key={districtIndex}>
-                          {districtIndex > 0 ? ", " : ""}
-                          {name}
-                        </span>
-                      ))}
-                  </p>
-                ))}
-              </div>
-            </details>
-          ))}
-        </div>
       </div>
 
       <p className="heading-hint">

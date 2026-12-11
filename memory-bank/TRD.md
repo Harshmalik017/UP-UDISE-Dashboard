@@ -6,8 +6,9 @@
   Installed versions and commands are in [package.json](../package.json).
 - The application reads generated, UP-only JSON. There is no database,
   authentication service or live data ingestion.
-- Main routes are Home (`/`), district factsheets (`/districts/[district_id]`),
-  Comparison (`/comparison`) and Equity Planning (`/equity-planning`).
+- Main routes are Equity Planning Home (`/`), the UDISE+ dashboard
+  (`/udise-plus`), district factsheets (`/districts/[district_id]`) and
+  Comparison (`/comparison`). `/equity-planning` redirects to Home.
   Standalone Indicators category routes are removed; factsheet topic reports
   remain. See [design](./DESIGN.md) and [modules](./Modules/).
 - Interactive filters use supported source combinations and source-specific

@@ -2,11 +2,12 @@
 
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
-**Current scope:** Home has no links to standalone Indicators category pages;
-those routes and the main navigation entry have been removed.
+**Current scope:** This dashboard is now UDISE+ at `/udise-plus`; Equity
+Planning is the landing page at `/`. Standalone Indicators category pages and
+their main navigation entry have been removed.
 
 ## Purpose
-Single scrolling landing page. [Home](../../src/app/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district selector/map, and the Inclusion and Finance reports above Data Sources. The district selector shares a row with the map heading on wider screens and wraps on narrow screens. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
+Single scrolling UDISE+ page. [UDISE+](../../src/app/udise-plus/page.tsx) composes [Home sections](../../src/components/home-sections.tsx): separate source/year pills above Explore indicators, KPIs, two school-count charts, district selector/map, and the Inclusion and Finance reports above Data Sources. The district selector shares a row with the map heading on wider screens and wraps on narrow screens. Technical data notes/definitions, the duplicate district-search panel and the overview table are removed (DEC-026).
 
 ## In scope
 - UP summary KPI cards and charts, generated from the indicator registry (FR-001).

@@ -1,13 +1,15 @@
 # Equity Planning
 
-The `/equity-planning` page combines an illustrative district map,
-single-indicator explorer and supporting evidence. The state-level Inclusion
-and Finance reports now appear on Home above Data Sources. They use published
+Equity Planning is the landing page at `/`; `/equity-planning` redirects there.
+It combines a district selection map, nine theme maps, a single-indicator
+explorer and supporting evidence. The former Home is now the UDISE+ dashboard
+at `/udise-plus`, with state-level Inclusion and Finance reports above Data
+Sources. They use published
 observations and do not create a composite equity score. State-only measures
 are not presented as district observations. Individual missing values remain
 explicit.
 
-On Home, Inclusion report cards use two columns on wider screens and one
+On the UDISE+ dashboard, Inclusion report cards use two columns on wider screens and one
 column on narrower screens; the section has no XLSX download. Finance cards
 use three columns on wide screens, two on medium screens and one on narrow
 screens (DEC-052). Neither report section exposes an XLSX download (DEC-053).
@@ -23,9 +25,21 @@ The eight PAB allocation and execution signals follow their introduction in a
 responsive grid with up to six cards per row; remaining cards wrap rather than
 scroll horizontally (DEC-059 supersedes DEC-058's layout).
 The page provides in-page links to the planning overview, recommendations and
-district explorer. Evidence, targets and actions use colour-tinted cards with
-labelled content and decorative icons; recommendation cards expand to show
-their focus districts. Colours do not encode a priority ranking.
+district explorer. The selection map and district dropdown show matching
+theme-level actions and the specific displayed focus groups for a district.
+The selector sits alongside the section heading when space permits. The selected
+district has a recommendation-count pill and icon-led action cards in two
+columns on wider screens, one on narrow screens.
+An explicit message appears when a district is not named in these summaries;
+this is not evidence that the district has no need. Each theme map highlights
+the union of districts in that theme's displayed focus lists, with a theme-level
+action, count and visible district-name pills. Each theme uses a distinct map
+highlight colour, matched by its card heading, outlined pills and light card
+background. Cards show three per row on wide screens and wrap
+on narrower screens. Main-map district labels identify whether each district is
+named in a displayed theme. The theme maps are illustrative and not an exhaustive
+district assessment. Evidence, targets and actions use colour-tinted cards with
+labelled content and decorative icons. Colours do not encode a priority ranking.
 
 ## Owner-supplied evidence
 
@@ -36,7 +50,8 @@ indicators; language and mathematics are ranked separately. The frequency is a
 count, not a weighted score or composite index. The page also presents
 reported Class 8-to-9 transition rates by group, five indicative planning
 targets and six cross-cutting implementation actions. These targets are not
-approved government commitments.
+approved government commitments. Target cards show five per row on wide screens
+and wrap on narrower screens.
 
 PAB figures are secondary-source summaries and need primary-source
 verification before operational use. Many 2026–27 issue figures use UDISE+

@@ -4,21 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { Menu, X, House, ArrowLeftRight, MapPinned } from "lucide-react";
+import { Menu, X, House, ArrowLeftRight, BarChart3 } from "lucide-react";
 
 const primaryLinks = [
   { href: "/", label: "Home", Icon: House, matchPrefix: null },
+  { href: "/udise-plus", label: "UDISE+", Icon: BarChart3, matchPrefix: null },
   {
     href: "/comparison",
     label: "Compare districts",
     Icon: ArrowLeftRight,
     matchPrefix: "/comparison",
-  },
-  {
-    href: "/equity-planning",
-    label: "Equity planning",
-    Icon: MapPinned,
-    matchPrefix: null,
   },
 ];
 

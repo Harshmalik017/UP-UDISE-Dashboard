@@ -9,8 +9,8 @@ descriptions.
 ## 1. Product summary
 
 A dashboard for Uttar Pradesh school education indicators, using published
-UDISE+, PGI, PARAKH, finance and CMS data. It includes Home, 75 district
-factsheets with inline indicator topics, district comparison and Equity Planning. CSV exports
+UDISE+, PGI, PARAKH, finance and CMS data. It includes an Equity Planning home,
+a UDISE+ dashboard, 75 district factsheets with inline indicator topics and district comparison. CSV exports
 remain available; Equity Planning no longer exposes section XLSX downloads
 (DEC-053). PDF downloads are not exposed and PDF acceptance remains deferred.
 Public-release and owner UI-review gates remain open.
@@ -159,7 +159,7 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 ### Current implementation
 
-The application is implemented locally with partial data acceptance: Home, one dynamic district-factsheet route serving the 75 canonical districts, Comparison and Equity Planning. Standalone Indicators category pages and their navigation link are removed; district factsheets retain inline topic reports. Home hosts the state Inclusion and Finance reports above Data Sources; the district selector shares a row with the map heading, and the school-count overview no longer has a CSV action. Equity Planning retains the map and explorer, and its owner-supplied evidence section presents district-frequency priorities, nine expandable recommendation themes, transition-group comparisons, indicative targets, cross-cutting actions and source caveats. In-page links and icon-led tinted cards help navigate the evidence. This remains a secondary-source planning summary, not a new observation feed. The reports retain their responsive layouts, omissions and stacked additional Finance CMS cards; these presentation changes do not alter source observations or resolve data acceptance.
+The application is implemented locally with partial data acceptance: Equity Planning is the home route, and the former Home is now the UDISE+ dashboard at `/udise-plus`. The existing `/equity-planning` route redirects to Home. One dynamic district-factsheet route serves the 75 canonical districts; Comparison and inline district topic reports remain. The UDISE+ dashboard retains state Inclusion and Finance reports above Data Sources. Equity Planning provides district selection and nine illustrative theme maps based on districts named in the existing recommendation summaries, alongside its explorer and evidence. A district not named in those summaries is explicitly identified as such; this does not assert an absence of need. The actions are theme-level proposals, not district-specific government decisions. This remains a secondary-source planning summary, not a new observation feed. These changes do not alter source observations or resolve data acceptance.
 
 The owner has not completed manual visual, responsive, keyboard or accessibility review. Data-semantic, source-conflict, map-boundary, PDF, redistribution-rights and hosting gates remain open; see [Open gates](#open-gates). No public deployment or official-boundary certification is claimed.
 

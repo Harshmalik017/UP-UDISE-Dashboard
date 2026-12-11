@@ -1598,3 +1598,98 @@ This historical register preserves the decision IDs, approval states, alternativ
   build and production HTTP content checks passed. Card icon, body and value
   colour pairs measured at least 5.47:1. Owner manual visual, responsive,
   keyboard and accessibility review remains open.
+
+## Entry 92: Make Equity Planning the landing page
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Moved the former Home dashboard to `/udise-plus`, made Equity Planning the
+  landing page and redirected its former route to Home.
+- Added district selection and nine theme maps based on the existing named
+  focus groups. Selection shows matching theme-level actions and the relevant
+  group labels; unnamed districts have an explicit omission message.
+- Reused the approved illustrative boundaries and existing recommendation
+  summaries, retaining source, proxy and verification limitations. No source
+  observations were changed.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks covered all nine maps, 75 selectable districts,
+  keyboard selection, an unnamed district, a theme-map click and mobile page
+  width. The legacy redirect and UDISE+ route returned the expected responses.
+  Source-verified regeneration and owner manual UI review remain open.
+
+## Entry 93: Refine recommendation theme maps
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Set the theme-map grid to three cards on wide screens, added shared theme
+  icons and district-count pills, and displayed named districts as small pills.
+- Removed per-card legends and the section subtitle; the main map legend and
+  source limitations remain. District lists and map highlighting are unchanged.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks verified three, two and one columns at desktop,
+  intermediate and mobile widths, respectively; district counts matched
+  visible pills on all nine cards, the main legend remained and map selection
+  worked. Source-verified regeneration and owner manual UI review remain open.
+
+## Entry 94: Simplify district planning presentation
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Set five planning target cards per row on wide screens and filled the
+  quick links with distinct theme colours.
+- Removed the requested hero and district-map hints and map legend. Map
+  district labels still identify named districts, and the source note retains
+  the illustrative-boundary caveat.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks verified five, two and one target columns at wide,
+  intermediate and mobile widths, filled quick links, map selection and the
+  retained boundary caveat. Source regeneration and owner UI review remain open.
+
+## Entry 95: Fix district map hydration
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Rendered each map district title as a single string so the server and client
+  produce matching SVG title content, retaining the named-district description.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. A clean development-browser load reported no console or runtime
+  errors; named and unnamed district titles and map selection were verified.
+  Source regeneration and owner manual UI review remain open.
+
+## Entry 98: Match theme map card colours
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Matched each theme card heading and outlined district pills to its map
+  highlight, with a lightly tinted card background.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks confirmed matching colours across all nine cards,
+  heading and pill text contrast of at least 4.5:1, and no desktop or mobile
+  page overflow. Owner manual UI review remains open.
+
+## Entry 97: Refine selected district recommendations
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Aligned the district selector with its section heading and added a count pill
+  beside the selected district name.
+- Displayed district actions in responsive two-column cards with their existing
+  theme icons and matching map colours. Retained the proposal caveat in the
+  theme-map source note.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks covered the aligned selector, count and theme icons,
+  two desktop columns, one mobile column and the unnamed-district state.
+  Source regeneration and owner manual UI review remain open.
+
+## Entry 96: Consolidate equity theme recommendations
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Removed the duplicate actions-by-theme section and placed each theme's action
+  on its existing map card. District selection retains matching group labels.
+- Assigned each theme map a distinct highlight colour; district lists and
+  underlying focus groups remain unchanged.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks confirmed nine distinct map colours, matching district
+  counts and lists, actions and district selection at desktop and mobile widths.
+  Source regeneration and owner manual UI review remain open.

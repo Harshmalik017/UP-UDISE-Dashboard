@@ -1048,16 +1048,222 @@ select:open {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.equity-map-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.equity-planning-layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 57rem) {
+  .equity-planning-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.equity-district-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.equity-district-select {
+  width: min(100%, 20rem);
+}
+.equity-planning-map,
+.equity-theme-map {
+  display: block;
+  width: 100%;
+  max-height: 30rem;
+}
+.equity-map-district {
+  fill: #e2e8f0;
+  stroke: #fff;
+  stroke-width: 1;
+  cursor: pointer;
+}
+.equity-map-district.is-named {
+  fill: #5b3cc4;
+}
+.equity-theme-map-card .equity-map-district.is-named {
+  fill: var(--theme-map-color);
+}
+.equity-theme-learning {
+  --theme-map-color: #1d4ed8;
+}
+.equity-theme-transition {
+  --theme-map-color: #0f766e;
+}
+.equity-theme-retention {
+  --theme-map-color: #b45309;
+}
+.equity-theme-gender {
+  --theme-map-color: #be185d;
+}
+.equity-theme-socialGroups {
+  --theme-map-color: #6d28d9;
+}
+.equity-theme-specialNeeds {
+  --theme-map-color: #15803d;
+}
+.equity-theme-infrastructure {
+  --theme-map-color: #0369a1;
+}
+.equity-theme-teachers {
+  --theme-map-color: #a21caf;
+}
+.equity-theme-earlyChildhood {
+  --theme-map-color: #b91c1c;
+}
+.equity-map-district.is-selected,
+.equity-map-district:focus-visible {
+  stroke: #c2410c;
+  stroke-width: 4;
+  outline: none;
+}
+.equity-map-district:hover {
+  stroke: #0f1e33;
+  stroke-width: 2;
+}
+.equity-district-result,
+.equity-theme-map-card {
+  padding: 1rem;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 1rem;
+  background: white;
+}
+.equity-district-result {
+  scroll-margin-top: 1rem;
+}
+.equity-theme-map-card {
+  background: color-mix(in srgb, var(--theme-map-color) 4%, white);
+}
+.equity-district-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.equity-district-result-heading h3 {
+  margin: 0;
+}
+.equity-district-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .equity-district-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.equity-district-action {
+  min-width: 0;
+  padding: 0.8rem;
+  border-left: 4px solid var(--theme-map-color);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--theme-map-color) 10%, white);
+}
+.equity-district-action h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.equity-district-action h4 svg {
+  flex: none;
+  color: var(--theme-map-color);
+}
+.equity-district-action p {
+  margin-top: 0.4rem;
+}
+.equity-theme-maps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 40rem) {
+  .equity-theme-maps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .equity-theme-maps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.equity-theme-section-heading,
+.equity-theme-card-heading,
+.equity-theme-card-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.equity-theme-card-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.equity-theme-card-heading h3 {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.equity-theme-section-heading svg {
+  flex: none;
+  color: var(--palette-navy);
+}
+.equity-theme-map-card h3 {
+  color: var(--theme-map-color);
+  font-size: 1rem;
+}
+.equity-theme-card-heading h3 svg {
+  flex: none;
+}
+.equity-theme-action {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+.equity-district-count {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--palette-surface-tint-blue);
+  color: var(--palette-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.equity-district-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.equity-district-pills li {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--palette-surface-tint-blue);
+  color: var(--palette-navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.equity-theme-map-card .equity-district-count,
+.equity-theme-map-card .equity-district-pills li {
+  border: 1px solid var(--theme-map-color);
+  background: white;
+  color: var(--theme-map-color);
+}
 .equity-page-hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-.equity-page-hero p {
-  margin-top: 0.4rem;
-  color: var(--palette-text-secondary);
 }
 .equity-quick-links {
   display: flex;
@@ -1070,16 +1276,16 @@ select:open {
   gap: 0.4rem;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--palette-navy);
+  border: 1px solid var(--tone);
   border-radius: 0.75rem;
-  background: var(--palette-surface);
-  color: var(--palette-navy);
+  background: var(--tone);
+  color: white;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
 }
 .equity-quick-links a:hover {
-  background: var(--palette-surface-tint-blue);
+  filter: brightness(0.85);
   text-decoration: underline;
 }
 .equity-quick-links a:focus-visible,
@@ -1148,9 +1354,11 @@ select:open {
   }
 }
 @media (min-width: 80rem) {
-  .equity-plan-rates,
-  .equity-plan-targets {
+  .equity-plan-rates {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .equity-plan-targets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .equity-plan-rates dt,
@@ -1230,84 +1438,6 @@ select:open {
 }
 .equity-plan-signals small {
   color: var(--palette-text-secondary);
-}
-.equity-recommendations {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: 0.8rem;
-  margin-top: 0.75rem;
-}
-.equity-recommendation {
-  align-self: start;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--tone);
-  border-radius: 0.9rem;
-  background: var(--tone-tint);
-}
-.equity-recommendation summary {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  padding: 0.85rem;
-  color: var(--tone-ink);
-  cursor: pointer;
-  list-style: none;
-}
-.equity-recommendation summary::-webkit-details-marker {
-  display: none;
-}
-.equity-recommendation summary:focus-visible {
-  outline: 3px solid var(--palette-focus-ring);
-  outline-offset: -3px;
-}
-.equity-recommendation summary .equity-icon {
-  background: var(--tone);
-}
-.equity-recommendation summary strong,
-.equity-recommendation summary small {
-  display: block;
-}
-.equity-recommendation-prompt {
-  display: inline-block;
-  margin-top: 0.6rem;
-  color: var(--tone-ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-decoration: underline;
-}
-.equity-recommendation summary:hover .equity-recommendation-prompt {
-  text-decoration-thickness: 2px;
-}
-.equity-recommendation summary strong {
-  margin-bottom: 0.25rem;
-}
-.equity-recommendation summary small {
-  color: var(--palette-text-primary);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-.equity-recommendation-chevron {
-  flex: none;
-  margin-left: auto;
-  color: var(--tone-ink);
-}
-.equity-recommendation[open] .equity-recommendation-chevron {
-  transform: rotate(180deg);
-}
-.equity-recommendation[open] summary {
-  border-bottom: 1px solid color-mix(in srgb, var(--tone) 30%, white);
-}
-.equity-recommendation-detail {
-  display: grid;
-  gap: 0.55rem;
-  padding: 0.85rem;
-  color: var(--palette-text-primary);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-.equity-recommendation-detail p {
-  margin: 0;
 }
 .equity-card {
   display: grid;

@@ -6,11 +6,12 @@ education data. Use the existing components and styles in `src/components` and
 
 ## Pages
 
-- Home (`/`): district map, state summaries and charts.
+- Home (`/`): Equity Planning district selector, theme maps, evidence and
+  indicator explorer.
+- UDISE+ (`/udise-plus`): district map, state summaries and charts.
 - District (`/districts/[district_id]`): district factsheet and topic views.
 - Comparison (`/comparison`): up to four districts and an optional UP reference.
-- Equity Planning (`/equity-planning`): district explorer, state reports and
-  evidence; see [module](./Modules/equity-planning.md).
+- `/equity-planning` redirects to Home; see [module](./Modules/equity-planning.md).
 
 ## Shared rules
 
