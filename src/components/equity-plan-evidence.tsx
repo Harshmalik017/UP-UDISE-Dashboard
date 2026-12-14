@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Accessibility,
-  ArrowRightLeft,
   BarChart3,
   BedDouble,
   Building2,
@@ -12,10 +11,8 @@ import {
   Laptop,
   ListChecks,
   MapPinned,
-  PieChart,
   School,
   TrendingUp,
-  Users,
   Wrench,
 } from "lucide-react";
 import type { EquityThemeIcon } from "@/components/equity-theme-icons";
@@ -45,15 +42,6 @@ const priorityDistricts = [
   ["Budaun", 29, false],
   ["Farrukhabad", 28, false],
   ["Chitrakoot", 27, true],
-] as const;
-
-const transitionRates = [
-  ["Uttar Pradesh", "78.7%"],
-  ["India", "88.3%"],
-  ["General", "86.7%"],
-  ["Muslim", "72.7%"],
-  ["Scheduled Caste (SC)", "73.6%"],
-  ["Scheduled Tribe (ST)", "68.0%"],
 ] as const;
 
 const signals = [
@@ -98,22 +86,6 @@ const signals = [
     value: "₹1,31,240 lakh",
     Icon: Landmark,
   },
-] as const;
-
-const planningTargets = [
-  [
-    "Class 8 to 9 transition in priority districts",
-    "At least 72%",
-    ArrowRightLeft,
-  ],
-  ["Upper-primary dropout in priority districts", "Below 8%", GraduationCap],
-  ["Vacant KGBV seats reported in PAB", "Fill 10,335 seats", BedDouble],
-  [
-    "Inclusive-education training",
-    "At least one trained teacher in every school enrolling CwSN",
-    Accessibility,
-  ],
-  ["Non-recurring budget utilisation", "At least 75%", PieChart],
 ] as const;
 
 const crossCuttingActions = [
@@ -410,10 +382,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
           <h2 id="equity-plan-evidence">
             District priorities and AWP&amp;B 2027–28
           </h2>
-          <p>
-            Evidence and recommendations from the owner-supplied December 2026
-            analysis. These planning proposals are not government decisions.
-          </p>
         </div>
       </div>
 
@@ -481,53 +449,6 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
             </table>
           </div>
         </div>
-        <div className="stack">
-          <div>
-            <h3>Class 8 to 9 transition</h3>
-            <p className="heading-hint">
-              The reported UP rate is below the national rate, with lower
-              reported transition for Muslim, SC and ST children.
-            </p>
-          </div>
-          <dl className="equity-plan-rates">
-            {transitionRates.map(([group, rate], index) => (
-              <div
-                key={group}
-                className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index % 6]}`}
-              >
-                <span className="equity-metric-icon" aria-hidden="true">
-                  <Users size={19} />
-                </span>
-                <dt>{group}</dt>
-                <dd>{rate}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-
-      <div className="stack">
-        <div>
-          <h3>Indicative planning targets</h3>
-          <p className="heading-hint">
-            Targets cited in the recommendation note for planning consideration;
-            they are not approved government commitments.
-          </p>
-        </div>
-        <dl className="equity-plan-targets">
-          {planningTargets.map(([label, target, Icon], index) => (
-            <div
-              key={label}
-              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose"][index]}`}
-            >
-              <span className="equity-metric-icon" aria-hidden="true">
-                <Icon size={19} />
-              </span>
-              <dt>{label}</dt>
-              <dd>{target}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <div className="stack">

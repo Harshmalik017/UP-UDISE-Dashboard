@@ -35,11 +35,11 @@ this is not evidence that the district has no need. Each theme map highlights
 the union of districts in that theme's displayed focus lists, with a theme-level
 action, count and visible district-name pills. Each theme uses a distinct map
 highlight colour, matched by its card heading, outlined pills and light card
-background. Cards show three per row on wide screens and wrap
-on narrower screens. Main-map district labels identify whether each district is
-named in a displayed theme. The theme maps are illustrative and not an exhaustive
-district assessment. Evidence, targets and actions use colour-tinted cards with
-labelled content and decorative icons. Colours do not encode a priority ranking.
+background. Cards show three per row on wide screens and wrap on narrower
+screens. Main-map district labels identify whether each district is named in a
+displayed theme. The theme maps are illustrative and not an exhaustive district
+assessment. Evidence and actions use colour-tinted cards with labelled content
+and decorative icons. Colours do not encode a priority ranking.
 
 ## Owner-supplied evidence
 
@@ -47,11 +47,9 @@ The page also summarises a top-15 district frequency count across 120 indicators
 (excluding limited-coverage ST indicators), nine recommendation themes and
 selected reported PAB allocation/utilisation context. The analysis covers 128
 indicators; language and mathematics are ranked separately. The frequency is a
-count, not a weighted score or composite index. The page also presents
-reported Class 8-to-9 transition rates by group, five indicative planning
-targets and six cross-cutting implementation actions. These targets are not
-approved government commitments. Target cards show five per row on wide screens
-and wrap on narrower screens.
+count, not a weighted score or composite index. The page also presents six
+cross-cutting implementation actions. Transition rate comparisons and
+indicative planning targets are omitted from the current presentation.
 
 PAB figures are secondary-source summaries and need primary-source
 verification before operational use. Many 2026–27 issue figures use UDISE+

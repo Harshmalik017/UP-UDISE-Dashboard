@@ -1102,7 +1102,7 @@ select:open {
   --theme-map-color: #b45309;
 }
 .equity-theme-gender {
-  --theme-map-color: #be185d;
+  --theme-map-color: #854d0e;
 }
 .equity-theme-socialGroups {
   --theme-map-color: #6d28d9;
@@ -1141,6 +1141,9 @@ select:open {
 }
 .equity-theme-map-card {
   background: color-mix(in srgb, var(--theme-map-color) 4%, white);
+}
+.equity-theme-map-card.equity-theme-gender {
+  background: color-mix(in srgb, var(--theme-map-color) 12%, white);
 }
 .equity-district-result-heading {
   display: flex;
@@ -1329,51 +1332,6 @@ select:open {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
   align-items: start;
-}
-.equity-plan-rates,
-.equity-plan-targets {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin: 0;
-}
-.equity-plan-rates > div,
-.equity-plan-targets > div {
-  display: grid;
-  min-width: 0;
-  gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid color-mix(in srgb, var(--tone) 35%, white);
-  border-radius: 0.75rem;
-  background: var(--tone-tint);
-}
-@media (min-width: 40rem) {
-  .equity-plan-rates,
-  .equity-plan-targets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 80rem) {
-  .equity-plan-rates {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .equity-plan-targets {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-.equity-plan-rates dt,
-.equity-plan-targets dt {
-  color: var(--palette-text-primary);
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-.equity-plan-rates dd,
-.equity-plan-targets dd {
-  margin: 0;
-  color: var(--tone-ink);
-  font-size: 1.1rem;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
 }
 .equity-plan-actions {
   display: grid;

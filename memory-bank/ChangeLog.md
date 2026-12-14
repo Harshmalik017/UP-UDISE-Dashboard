@@ -1693,3 +1693,17 @@ This historical register preserves the decision IDs, approval states, alternativ
   passed. Browser checks confirmed nine distinct map colours, matching district
   counts and lists, actions and district selection at desktop and mobile widths.
   Source regeneration and owner manual UI review remain open.
+
+## Entry 99: Simplify equity planning evidence
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Replaced the Gender equity heart with a two-person male-and-female icon and
+  changed its coordinated theme colour to warm yellow.
+- Removed the Class 8-to-9 transition comparison, indicative planning targets
+  and evidence-intro paragraph, while retaining the other planning content.
+- Verification: lint, typecheck, formatting and the publication-verified
+  production build passed. Browser checks confirmed the warm-yellow gender card,
+  two-person icon, 5.72:1 heading contrast, removal of the requested content
+  and retention of the cross-cutting actions. Owner manual UI review remains
+  open.
