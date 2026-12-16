@@ -1707,3 +1707,31 @@ This historical register preserves the decision IDs, approval states, alternativ
   two-person icon, 5.72:1 heading contrast, removal of the requested content
   and retention of the cross-cutting actions. Owner manual UI review remains
   open.
+
+## Entry 100: Focus district selection on equity gaps
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Removed the four home-page quick links and the visible planning-indicator
+  label while retaining an accessible name for the selector.
+- Reframed selected-district cards around the existing named focus groups as
+  equity gaps, replacing the recommendation count with a theme count and
+  removing action text from that panel. Theme-map recommendations remain.
+- Verification: lint, typecheck, formatting and the publication-verified
+  production build passed. Browser checks covered a named and an unnamed
+  district, retained theme-map actions, and the accessible indicator selector.
+  Source regeneration and owner manual UI review remain open.
+
+## Entry 101: Refine equity maps and district priorities
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Removed theme-map recommendation text and the map-section note; retained
+  source, omission and boundary caveats with the evidence attribution.
+- Added an indicator-map legend distinguishing numeric values, categorical
+  grades and missing data, and changed the priority district table to
+  non-link pills retaining counts and aspirational status.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks covered numeric and categorical legends, all 15
+  district counts and statuses, district selection and the nine theme cards.
+  Source regeneration and owner manual UI review remain open.

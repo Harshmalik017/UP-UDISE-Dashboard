@@ -968,7 +968,40 @@ select:open {
   }
 }
 .equity-map-card {
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr;
+}
+.equity-map-legend,
+.equity-map-scale,
+.equity-map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.equity-map-legend {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+}
+.equity-map-scale-swatches {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 0.25rem;
+}
+.equity-map-scale-swatches span {
+  width: 1.15rem;
+  height: 0.8rem;
+}
+.equity-map-legend-swatch,
+.equity-map-no-data {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--palette-border-control);
+  border-radius: 0.15rem;
+}
+.equity-map-no-data {
+  background: repeating-linear-gradient(135deg, #e2e2e6 0 3px, #6b7280 3px 4px);
 }
 .equity-values-card {
   grid-template-rows: auto minmax(0, 1fr);
@@ -1227,10 +1260,6 @@ select:open {
 .equity-theme-card-heading h3 svg {
   flex: none;
 }
-.equity-theme-action {
-  margin-top: 0.6rem;
-  font-size: 0.85rem;
-}
 .equity-district-count {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
@@ -1268,34 +1297,6 @@ select:open {
   justify-content: space-between;
   gap: 1rem;
 }
-.equity-quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.equity-quick-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--tone);
-  border-radius: 0.75rem;
-  background: var(--tone);
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.equity-quick-links a:hover {
-  filter: brightness(0.85);
-  text-decoration: underline;
-}
-.equity-quick-links a:focus-visible,
-.equity-plan .table-scroll:focus-visible {
-  outline: 3px solid var(--palette-focus-ring);
-  outline-offset: 2px;
-}
 .equity-plan {
   gap: 2rem;
 }
@@ -1332,6 +1333,23 @@ select:open {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
   align-items: start;
+}
+.equity-priority-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.equity-priority-pills li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 0.85rem;
+  background: var(--palette-surface-tint-blue);
+  font-size: 0.8rem;
 }
 .equity-plan-actions {
   display: grid;

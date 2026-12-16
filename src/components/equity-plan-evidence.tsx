@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Accessibility,
   BarChart3,
@@ -341,10 +340,9 @@ export function getEquityRecommendations(districts: District[]) {
       district.district_id,
     ]),
   );
-  return recommendations.map(({ title, icon, action, groups }) => ({
+  return recommendations.map(({ title, icon, groups }) => ({
     title,
     icon,
-    action,
     groups: groups.map(({ label, districts: names }) => ({
       label,
       districtIds: names.map((name) => {
@@ -356,19 +354,7 @@ export function getEquityRecommendations(districts: District[]) {
   }));
 }
 
-function districtName(name: string, districts: District[]) {
-  const district = districts.find(
-    ({ canonical_label }) =>
-      canonical_label.toLocaleLowerCase("en") === name.toLocaleLowerCase("en"),
-  );
-  return district ? (
-    <Link href={`/districts/${district.district_id}`}>{name}</Link>
-  ) : (
-    name
-  );
-}
-
-export function EquityPlanEvidence({ districts }: { districts: District[] }) {
+export function EquityPlanEvidence() {
   return (
     <section
       className="panel stack equity-plan"
@@ -423,31 +409,18 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
               they rank only 17 districts.
             </p>
           </div>
-          <div
-            className="table-scroll"
-            tabIndex={0}
-            role="region"
+          <ul
+            className="equity-priority-pills"
             aria-label="Recurring-priority districts"
           >
-            <table aria-label="Recurring-priority districts">
-              <thead>
-                <tr>
-                  <th scope="col">District</th>
-                  <th scope="col">Appearances / 120</th>
-                  <th scope="col">Aspirational district</th>
-                </tr>
-              </thead>
-              <tbody>
-                {priorityDistricts.map(([name, count, aspirational]) => (
-                  <tr key={name}>
-                    <th scope="row">{districtName(name, districts)}</th>
-                    <td>{count}</td>
-                    <td>{aspirational ? "Yes" : "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+            {priorityDistricts.map(([name, count, aspirational]) => (
+              <li key={name}>
+                <strong>{name}</strong>
+                <span>{count} / 120 appearances</span>
+                <span>Aspirational district: {aspirational ? "Yes" : "—"}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -477,8 +450,11 @@ export function EquityPlanEvidence({ districts }: { districts: District[] }) {
         <em>Uttar Pradesh AWP&amp;B 2027–28 Equity Recommendations</em>. Some
         group-specific district measures are proxies, and the source notes data
         gaps and anomalies; verify PAB figures against primary minutes before
-        operational use. This page summarizes the source material and does not
-        reproduce every workbook row or create a new observation feed.
+        operational use. Theme maps highlight districts named in the displayed
+        focus lists; other districts are not assessed by this display.
+        Boundaries are illustrative and not certified official. This page
+        summarizes the source material and does not reproduce every workbook row
+        or create a new observation feed.
       </p>
     </section>
   );

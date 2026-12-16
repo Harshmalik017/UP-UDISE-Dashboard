@@ -12,7 +12,6 @@ type District = { district_id: string; canonical_label: string };
 type Recommendation = {
   title: string;
   icon: EquityThemeIcon;
-  action: string;
   groups: { label: string; districtIds: string[] }[];
 };
 
@@ -119,8 +118,8 @@ export function EquityDistrictPlanning({
               </svg>
             ) : (
               <p className="notice">
-                The map is unavailable. Use the district list to view
-                recommendations.
+                The map is unavailable. Use the district list to view named
+                equity gaps.
               </p>
             )}
           </div>
@@ -130,24 +129,21 @@ export function EquityDistrictPlanning({
             aria-live="polite"
           >
             {!selected ? (
-              <p>
-                Choose a district to see its highlighted themes and proposed
-                actions.
-              </p>
+              <p>Choose a district to see its named equity gaps.</p>
             ) : (
               <>
                 <div className="equity-district-result-heading">
                   <h3>{selected.canonical_label}</h3>
-                  <span className="equity-district-count">
-                    {matches.length}{" "}
-                    {matches.length === 1
-                      ? "Recommendation"
-                      : "Recommendations"}
+                  <span
+                    className="equity-district-count"
+                    aria-label={`${matches.length} ${matches.length === 1 ? "theme" : "themes"} with named equity gaps`}
+                  >
+                    {matches.length} {matches.length === 1 ? "theme" : "themes"}
                   </span>
                 </div>
                 {matches.length ? (
                   <div className="equity-district-actions">
-                    {matches.map(({ title, icon, action, groups }) => {
+                    {matches.map(({ title, icon, groups }) => {
                       const Icon = equityThemeIcons[icon];
                       return (
                         <article
@@ -159,10 +155,9 @@ export function EquityDistrictPlanning({
                             {title}
                           </h4>
                           <p>
-                            <strong>Listed under:</strong>{" "}
+                            <strong>Equity Gaps:</strong>{" "}
                             {groups.map(({ label }) => label).join("; ")}
                           </p>
-                          <p>{action}</p>
                         </article>
                       );
                     })}
@@ -171,7 +166,7 @@ export function EquityDistrictPlanning({
                   <p>
                     No district-specific focus is named in the displayed theme
                     summaries for this district. This does not mean there are no
-                    needs or recommendations in the complete sources.
+                    needs in the complete sources.
                   </p>
                 )}
               </>
@@ -186,8 +181,7 @@ export function EquityDistrictPlanning({
             id="equity-recommendations"
             className="equity-theme-section-heading"
           >
-            <Target size={22} aria-hidden="true" /> Recommendations by equity
-            theme
+            <Target size={22} aria-hidden="true" /> Districts with Equity Gaps
           </h2>
         </div>
         <div className="equity-theme-maps">
@@ -216,7 +210,6 @@ export function EquityDistrictPlanning({
                     District: {ids.size}
                   </span>
                 </div>
-                <p className="equity-theme-action">{recommendation.action}</p>
                 {map ? (
                   <svg
                     viewBox="0 0 510 490"
@@ -249,15 +242,6 @@ export function EquityDistrictPlanning({
             );
           })}
         </div>
-        <p className="heading-hint">
-          Source: owner-supplied December 2026 equity analysis and AWP&amp;B
-          recommendations. Some measures are proxies; source gaps, different
-          reference periods and unverified PAB figures remain. Boundaries are
-          illustrative and not certified official. Each map highlights the
-          districts named in its displayed focus lists; other districts are not
-          assessed by this display. Actions are theme-level proposals, not
-          district-specific government decisions.
-        </p>
       </div>
     </section>
   );

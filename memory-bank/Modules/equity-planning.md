@@ -24,18 +24,18 @@ row's responsive grid and stacks each additional CMS report on its own row
 The eight PAB allocation and execution signals follow their introduction in a
 responsive grid with up to six cards per row; remaining cards wrap rather than
 scroll horizontally (DEC-059 supersedes DEC-058's layout).
-The page provides in-page links to the planning overview, recommendations and
-district explorer. The selection map and district dropdown show matching
-theme-level actions and the specific displayed focus groups for a district.
-The selector sits alongside the section heading when space permits. The selected
-district has a recommendation-count pill and icon-led action cards in two
-columns on wider screens, one on narrow screens.
+The selection map and district dropdown show the specific displayed focus groups
+as equity gaps for a district, without theme-level recommendations in the
+selected-district panel. The selector sits alongside the section heading when
+space permits. The selected district has a count of matching themes and icon-led
+gap cards in two columns on wider screens, one on narrow screens. The indicator
+selector has an accessible name without a visible label.
 An explicit message appears when a district is not named in these summaries;
 this is not evidence that the district has no need. Each theme map highlights
-the union of districts in that theme's displayed focus lists, with a theme-level
-action, count and visible district-name pills. Each theme uses a distinct map
-highlight colour, matched by its card heading, outlined pills and light card
-background. Cards show three per row on wide screens and wrap on narrower
+the union of districts in that theme's displayed focus lists, with a count and
+visible district-name pills, without recommendation text. Each theme uses a
+distinct map highlight colour, matched by its card heading, outlined pills and
+light card background. Cards show three per row on wide screens and wrap on narrower
 screens. Main-map district labels identify whether each district is named in a
 displayed theme. The theme maps are illustrative and not an exhaustive district
 assessment. Evidence and actions use colour-tinted cards with labelled content
@@ -47,7 +47,10 @@ The page also summarises a top-15 district frequency count across 120 indicators
 (excluding limited-coverage ST indicators), nine recommendation themes and
 selected reported PAB allocation/utilisation context. The analysis covers 128
 indicators; language and mathematics are ranked separately. The frequency is a
-count, not a weighted score or composite index. The page also presents six
+count, not a weighted score or composite index. The priority districts appear as
+non-link pills retaining their appearance counts and aspirational status. The
+indicator map uses a light-to-dark legend for numeric values and separate
+labels for categorical grades and missing data. The page also presents six
 cross-cutting implementation actions. Transition rate comparisons and
 indicative planning targets are omitted from the current presentation.
 

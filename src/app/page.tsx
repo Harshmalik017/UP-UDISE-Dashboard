@@ -1,4 +1,4 @@
-import { ArrowDown, Compass, MapPinned, Target } from "lucide-react";
+import { MapPinned } from "lucide-react";
 import { EquityExplorer, type EquityLens } from "@/components/equity-explorer";
 import {
   EquityPlanEvidence,
@@ -124,27 +124,13 @@ export default function EquityPlanningPage() {
             <MapPinned size={26} aria-hidden="true" /> Equity planning
           </h1>
         </div>
-        <nav className="equity-quick-links" aria-label="On this page">
-          <a className="equity-tone-blue" href="#district-planning-title">
-            <MapPinned size={17} aria-hidden="true" /> Plan by district
-          </a>
-          <a className="equity-tone-teal" href="#equity-plan-evidence">
-            <Compass size={17} aria-hidden="true" /> Planning overview
-          </a>
-          <a className="equity-tone-violet" href="#equity-recommendations">
-            <Target size={17} aria-hidden="true" /> Recommendations
-          </a>
-          <a className="equity-tone-amber" href="#equity-explorer-title">
-            <ArrowDown size={17} aria-hidden="true" /> Explore districts
-          </a>
-        </nav>
       </header>
       <EquityDistrictPlanning
         districts={districts}
         map={map}
         recommendations={getEquityRecommendations(districts)}
       />
-      <EquityPlanEvidence districts={districts} />
+      <EquityPlanEvidence />
       <EquityExplorer lenses={lenses} districts={districts} map={map} />
     </div>
   );

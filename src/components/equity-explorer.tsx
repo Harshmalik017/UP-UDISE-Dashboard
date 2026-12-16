@@ -65,25 +65,23 @@ export function EquityExplorer({
     <section className="stack" aria-labelledby="equity-explorer-title">
       <div className="panel">
         <h2 id="equity-explorer-title">Explore district indicators</h2>
-        <label>
-          Planning indicator
-          <select
-            value={selected}
-            onChange={(event) => setSelected(Number(event.currentTarget.value))}
-          >
-            {groups.map((group) => (
-              <optgroup key={group} label={group}>
-                {lenses.map(({ group: entryGroup, title }, index) =>
-                  entryGroup === group ? (
-                    <option key={title} value={index}>
-                      {title}
-                    </option>
-                  ) : null,
-                )}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <select
+          aria-label="Planning indicator"
+          value={selected}
+          onChange={(event) => setSelected(Number(event.currentTarget.value))}
+        >
+          {groups.map((group) => (
+            <optgroup key={group} label={group}>
+              {lenses.map(({ group: entryGroup, title }, index) =>
+                entryGroup === group ? (
+                  <option key={title} value={index}>
+                    {title}
+                  </option>
+                ) : null,
+              )}
+            </optgroup>
+          ))}
+        </select>
       </div>
       <div className="equity-explorer-grid">
         {map ? (
@@ -93,11 +91,7 @@ export function EquityExplorer({
             rows={lens.rows}
             title={lens.title}
             linkToDistrict={false}
-            description={`Boundaries are simplified. ${
-              lens.rows.some((row) => row.value_status === "categorical_grade")
-                ? "Each colour shows the grade a district reported."
-                : "A darker colour means a higher value."
-            } Striped districts have no value reported.`}
+            showLegend
           />
         ) : (
           <p className="notice">
