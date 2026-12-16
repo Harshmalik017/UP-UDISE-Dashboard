@@ -14,6 +14,34 @@
 - Interactive filters use supported source combinations and source-specific
   periods; invalid selections must be visible. Unknown district IDs must not
   display another district's data.
+- Equity Planning keeps its two native section anchors and static content
+  outside a loading boundary so the introduction, initial table and focus
+  lists remain readable without JavaScript. Supporting route segments
+  reuse [route-loading.tsx](../src/components/route-loading.tsx), preserving
+  their loading message. No section rail or mobile section tabs are mounted.
+  The first panel has local Parameter/Indicator state and passes the same
+  ten ranked district IDs to its highlight map and table.
+  It reads all 120 non-ST source lists from the committed equity snapshot,
+  retaining source order and `Worse when` direction rather than recomputing
+  ranks from the indicator explorer. District values are joined by canonical ID
+  and exact source code from the referenced ranking sheet; UP references must
+  match both sheets. Source/period, unit-heading inference and cell provenance
+  are retained. The map is a read-only SVG image with all ten labels and no
+  district selection or name callout. No trends are inferred.
+  The Education gaps explorer keeps its own local selection via the dropdown
+  and map; its table and parameter maps are non-interactive.
+  The 13 parameter maps and all-75-district breakdown derive membership from
+  the union of source bottom-ten lists within each parameter, not the old
+  selected recommendation summaries. Parameter membership counts are not
+  indicator-frequency totals or severity scores.
+  The new complete district/parameter matrix reuses those same membership
+  sets, leaving both existing breakdown tables intact. Local single-row
+  selection is keyboard-operable via district-name toggle buttons and clears
+  on actual window scroll; its listener is removed on deselection/unmount.
+  A shared label layout places main-map names above/below anchors and dense
+  parameter-map names in ordered side rails. All parameter highlights use
+  the main bottom-ten red. Home dropdowns reuse the installed Base UI Select,
+  including portal popup styling rather than browser-dependent native pickers.
 
 ## Data and integrity
 
@@ -31,6 +59,18 @@
 - The illustrative SVG map uses approved local boundary data. Its vintage,
   original CRS, official equivalence and public redistribution rights remain
   unverified; see [boundary source](./Data/boundary-source.md).
+- The separate [equity extractor](../pipeline/build_equity_bottom_ten.py)
+  accepts the supplied equity workbook path, opens it read-only with cached
+  formula values and enforces the registered SHA-256 before and after reading.
+  It writes [a static snapshot](../src/data/generated/equity-bottom-ten.json)
+  with 120 source-coded indicator entries in 13 source-sheet parameters,
+  ten canonical district IDs per list, raw district/UP values, source/period,
+  header-inferred units and row/sheet/cell provenance.
+  It excludes eight `R08_ST` entries, fails on missing/duplicate/unknown district
+  names, unsupported directions, missing code/unit/source headings, incomplete
+  75-district ranking sheets or mismatched UP values. It preserves workbook ordering. `--check`
+  compares the complete generated snapshot against a fresh verified read.
+  These source codes are not new primary-observation registry IDs.
 
 ## Exports
 

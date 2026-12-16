@@ -1,29 +1,9 @@
 import {
-  Accessibility,
-  BarChart3,
-  BedDouble,
-  Building2,
-  CalendarCheck,
-  ClipboardList,
-  GraduationCap,
-  Landmark,
-  Laptop,
-  ListChecks,
-  MapPinned,
-  School,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
-import type { EquityThemeIcon } from "@/components/equity-theme-icons";
+  equityParameters,
+  equityThemeIcons,
+} from "@/components/equity-theme-icons";
 
 type District = { district_id: string; canonical_label: string };
-type PriorityGroup = { label: string; districts: string[] };
-type Recommendation = {
-  title: string;
-  icon: EquityThemeIcon;
-  action: string;
-  groups: PriorityGroup[];
-};
 
 const priorityDistricts = [
   ["Bahraich", 53, true],
@@ -43,408 +23,100 @@ const priorityDistricts = [
   ["Chitrakoot", 27, true],
 ] as const;
 
-const signals = [
-  {
-    label: "Priority districts’ share of State Government schools",
-    value: "22.8%",
-    Icon: School,
-  },
-  {
-    label: "Share of new secondary schools approved in 2026–27",
-    value: "32%",
-    Icon: Building2,
-  },
-  {
-    label: "Share of CwSN toilets approved in 2026–27",
-    value: "25%",
-    Icon: Accessibility,
-  },
-  {
-    label: "Share of elementary ICT labs approved in 2026–27",
-    value: "23%",
-    Icon: Laptop,
-  },
-  {
-    label: "Share of KGBV works approved in 2026–27",
-    value: "22%",
-    Icon: BedDouble,
-  },
-  {
-    label: "Share of dilapidated-building replacements in 2026–27",
-    value: "20%",
-    Icon: Wrench,
-  },
-  {
-    label: "Non-recurring budget utilisation",
-    value: "46.6% → 63.4%",
-    note: "2024–25 to 2025–26",
-    Icon: TrendingUp,
-  },
-  {
-    label: "Actual spill-over carried into 2026–27",
-    value: "₹1,31,240 lakh",
-    Icon: Landmark,
-  },
-] as const;
-
-const crossCuttingActions = [
-  ["Use equity evidence to weight district allocations.", MapPinned],
-  ["Complete pending works before approving new sanctions.", Wrench],
-  [
-    "Tag activities and report outcomes disaggregated by relevant groups.",
-    ClipboardList,
-  ],
-  [
-    "Target vocational education where secondary dropout is highest.",
-    GraduationCap,
-  ],
-  ["Confirm indicative targets, baselines and definitions.", ListChecks],
-  ["Conduct an annual district equity review.", CalendarCheck],
-] as const;
-
-const recommendations: Recommendation[] = [
-  {
-    title: "Learning outcomes",
-    icon: "learning",
-    action:
-      "Strengthen language and mathematics support in Grades 6–9, pair remediation with DIET and BRC mentoring, and target the reported SC learning gaps.",
-    groups: [
-      {
-        label: "Grade 9 language",
-        districts: [
-          "Bijnor",
-          "Kannauj",
-          "Shahjahanpur",
-          "Mainpuri",
-          "Pilibhit",
-          "Rae Bareli",
-          "Unnao",
-          "Amethi",
-          "Auraiya",
-          "Bahraich",
-        ],
-      },
-      {
-        label: "Grade 9 mathematics",
-        districts: [
-          "Pilibhit",
-          "Amethi",
-          "Gonda",
-          "Shahjahanpur",
-          "Siddharthnagar",
-          "Unnao",
-          "Banda",
-          "Kannauj",
-          "Mainpuri",
-          "Bara Banki",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Transition and access",
-    icon: "transition",
-    action:
-      "Prioritise secondary access in low-transition areas, prepare proposals against habitation distance norms, complete pending works, and restore transport support.",
-    groups: [
-      {
-        label: "Lowest Class 8→9 transition",
-        districts: [
-          "Balrampur",
-          "Bahraich",
-          "Chitrakoot",
-          "Sitapur",
-          "Pilibhit",
-          "Kheri",
-          "Bara Banki",
-          "Farrukhabad",
-          "Banda",
-          "Siddharthnagar",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Dropout and retention",
-    icon: "retention",
-    action:
-      "Direct out-of-school support and community mobilisation towards higher-need districts, with early-warning follow-up in Grades 6–8 and secondary bridge support.",
-    groups: [
-      {
-        label: "Highest upper-primary dropout",
-        districts: [
-          "Sitapur",
-          "Pilibhit",
-          "Banda",
-          "Chitrakoot",
-          "Farrukhabad",
-          "Unnao",
-          "Balrampur",
-          "Bahraich",
-          "Hardoi",
-          "Siddharthnagar",
-        ],
-      },
-      {
-        label: "Highest secondary dropout",
-        districts: ["Unnao", "Shrawasti", "Sonbhadra", "Sant Kabir Nagar"],
-      },
-    ],
-  },
-  {
-    title: "Gender equity",
-    icon: "gender",
-    action:
-      "Use vacant KGBV places for girls at risk of not entering Class 9 before adding capacity; complete pending hostel works and address transport barriers.",
-    groups: [
-      {
-        label: "Lowest girls’ transition",
-        districts: [
-          "Bahraich",
-          "Balrampur",
-          "Sitapur",
-          "Pilibhit",
-          "Chitrakoot",
-          "Kheri",
-          "Banda",
-          "Farrukhabad",
-          "Hardoi",
-          "Bara Banki",
-        ],
-      },
-      {
-        label: "Lower girls’ higher-secondary enrolment share",
-        districts: ["Shrawasti", "Budaun"],
-      },
-    ],
-  },
-  {
-    title: "SC, ST and Muslim children",
-    icon: "socialGroups",
-    action:
-      "Track transition and planned support by social group, converge with scholarship and hostel schemes, and address the reported gaps for ST children in Sonbhadra and Lalitpur.",
-    groups: [
-      {
-        label: "SC focus",
-        districts: [
-          "Balrampur",
-          "Bahraich",
-          "Chitrakoot",
-          "Shrawasti",
-          "Sitapur",
-        ],
-      },
-      {
-        label: "Muslim/minority focus",
-        districts: [
-          "Shrawasti",
-          "Bahraich",
-          "Kheri",
-          "Balrampur",
-          "Sitapur",
-          "Mathura",
-          "Baghpat",
-          "Bulandshahr",
-          "Etah",
-          "Hapur",
-        ],
-      },
-      { label: "ST focus", districts: ["Lalitpur", "Sonbhadra"] },
-    ],
-  },
-  {
-    title: "Children with special needs",
-    icon: "specialNeeds",
-    action:
-      "Reconcile UDISE+, PRABANDH and UDID records, prioritise accessible facilities and secondary support, and complete approved special-educator recruitment.",
-    groups: [
-      {
-        label: "Lowest secondary retention proxy",
-        districts: ["Balrampur", "Shamli", "Sitapur", "Bahraich", "Pilibhit"],
-      },
-      {
-        label: "Largest CwSN facility gaps",
-        districts: ["Jalaun", "Banda", "Balrampur", "Siddharthnagar", "Mahoba"],
-      },
-    ],
-  },
-  {
-    title: "Infrastructure and digital facilities",
-    icon: "infrastructure",
-    action:
-      "Use school-level gap lists to prioritise basic works and review progress quarterly; release ICT support where electricity and internet are available.",
-    groups: [
-      {
-        label: "Highest share of government schools without electricity",
-        districts: [
-          "Banda",
-          "Sonbhadra",
-          "Pratapgarh",
-          "Ballia",
-          "Sant Kabir Nagar",
-        ],
-      },
-      {
-        label: "Highest share without internet",
-        districts: ["Budaun", "Hardoi", "Ghaziabad", "Azamgarh", "Gonda"],
-      },
-    ],
-  },
-  {
-    title: "Teacher availability",
-    icon: "teachers",
-    action:
-      "Redeploy surplus teachers to the highest-need districts before new recruitment, and prioritise subject-teacher, BRC and female-teacher deployment gaps.",
-    groups: [
-      {
-        label: "Highest reported teacher-availability gaps",
-        districts: [
-          "Shrawasti",
-          "Bahraich",
-          "Balrampur",
-          "Sonbhadra",
-          "Kheri",
-          "Budaun",
-          "Sambhal",
-          "Shahjahanpur",
-          "Pilibhit",
-          "Siddharthnagar",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Early childhood care and education",
-    icon: "earlyChildhood",
-    action:
-      "Clear pending pre-primary works, expand school-linked provision with co-located Anganwadi centres, and target furniture and play material by reported need.",
-    groups: [
-      {
-        label: "Highest share of Grade 1 entrants without preschool experience",
-        districts: [
-          "Balrampur",
-          "Shrawasti",
-          "Budaun",
-          "Bahraich",
-          "Muzaffarnagar",
-        ],
-      },
-    ],
-  },
-];
-
-export function getEquityRecommendations(districts: District[]) {
-  const byName = new Map(
-    districts.map((district) => [
-      district.canonical_label.toLocaleLowerCase("en"),
-      district.district_id,
-    ]),
+export function EquityIntroduction() {
+  return (
+    <header className="panel equity-page-hero">
+      <div className="equity-hero-intro">
+        <p className="equity-hero-label">Equity planning</p>
+        <h1 id="equity-top" tabIndex={-1}>
+          Education equity gaps in Uttar Pradesh
+        </h1>
+        <p>
+          Explore education gaps across Uttar Pradesh through 13 equity
+          parameters covering 120 indicators.
+        </p>
+      </div>
+      <ul className="equity-hero-themes" aria-label="13 equity parameters">
+        {equityParameters.map(({ title, icon }) => {
+          const Icon = equityThemeIcons[icon];
+          return (
+            <li key={icon} className={`equity-theme-${icon}`}>
+              <Icon size={20} aria-hidden="true" />
+              {title}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="equity-hero-exclusion">
+        <em>
+          * 128 total; 120 shown. 8 limited-coverage ST indicators excluded.
+        </em>
+      </p>
+    </header>
   );
-  return recommendations.map(({ title, icon, groups }) => ({
-    title,
-    icon,
-    groups: groups.map(({ label, districts: names }) => ({
-      label,
-      districtIds: names.map((name) => {
-        const id = byName.get(name.toLocaleLowerCase("en"));
-        if (!id) throw new Error(`Unknown recommendation district: ${name}`);
-        return id;
-      }),
-    })),
-  }));
 }
 
-export function EquityPlanEvidence() {
+export function EquityPriorityEvidence({
+  districts,
+}: {
+  districts: District[];
+}) {
   return (
     <section
-      className="panel stack equity-plan"
-      aria-labelledby="equity-plan-evidence"
+      className="panel stack equity-headed-panel"
+      aria-labelledby="equity-priority-title"
     >
-      <div className="equity-section-intro">
-        <span className="equity-section-icon" aria-hidden="true">
-          <BarChart3 size={22} />
+      <div className="equity-priority-heading equity-card-heading">
+        <h3 id="equity-priority-title">
+          Districts most often in the bottom ten
+        </h3>
+        <span
+          className="equity-priority-basis"
+          title="Each district's count is the number of bottom-ten indicator lists it appears in, out of 120."
+        >
+          Bottom-ten count / 120
         </span>
-        <div>
-          <h2 id="equity-plan-evidence">
-            District priorities and AWP&amp;B 2027–28
-          </h2>
-        </div>
       </div>
-
-      <div className="stack">
-        <div>
-          <h3>PAB allocation and execution signals</h3>
-          <p className="heading-hint">
-            Source: owner-supplied equity analysis and AWP&amp;B
-            recommendations. These secondary-source summaries are not
-            independently verified operational figures. Many 2026–27 issue
-            figures use UDISE+ 2024–25, while district rankings use UDISE+
-            2025–26. Some group-specific measures are proxies; source data gaps
-            and anomalies remain. Verify PAB figures against primary minutes
-            before use.
-          </p>
-        </div>
-        <dl className="equity-plan-signals">
-          {signals.map(({ label, value, Icon, ...signal }, index) => (
-            <div
-              key={label}
-              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index % 6]}`}
-            >
-              <span className="equity-metric-icon" aria-hidden="true">
-                <Icon size={19} />
-              </span>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-              {"note" in signal && <small>{signal.note}</small>}
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="equity-plan-overview">
-        <div className="stack">
-          <div>
-            <h3>15 recurring-priority districts</h3>
-            <p className="heading-hint">
-              Number of appearances among the most disadvantaged across 120
-              indicators; not a score or composite index. The analysis covers
-              128 indicators in total.
-            </p>
-          </div>
-          <ul
-            className="equity-priority-pills"
-            aria-label="Recurring-priority districts"
+      <div className="stack equity-priority-groups">
+        {[false, true].map((aspirational) => (
+          <article
+            className="stack equity-priority-group"
+            key={String(aspirational)}
           >
-            {priorityDistricts.map(([name, count, aspirational]) => (
-              <li key={name}>
-                <strong>{name}</strong>
-                <span>{count} / 120 appearances</span>
-                {aspirational && (
-                  <span className="equity-priority-flag">
-                    Aspirational district
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="stack">
-        <h3>Cross-cutting implementation actions</h3>
-        <ol className="equity-plan-actions">
-          {crossCuttingActions.map(([action, Icon], index) => (
-            <li
-              key={action}
-              className={`equity-tone-${["blue", "teal", "violet", "amber", "rose", "green"][index]}`}
+            {aspirational && <h4>Aspirational districts</h4>}
+            <ul
+              className="equity-priority-pills"
+              aria-label={
+                aspirational
+                  ? "Aspirational priority districts"
+                  : "Other priority districts"
+              }
             >
-              <span className="equity-metric-icon" aria-hidden="true">
-                <Icon size={19} />
-              </span>
-              <span>{action}</span>
-            </li>
-          ))}
-        </ol>
+              {priorityDistricts
+                .filter(
+                  ([, , isAspirational]) => isAspirational === aspirational,
+                )
+                .map(([name, count]) => {
+                  const district = districts.find(
+                    ({ canonical_label }) => canonical_label === name,
+                  );
+                  if (!district)
+                    throw new Error(`Unknown priority district: ${name}`);
+                  return (
+                    <li key={name}>
+                      <strong>{district.canonical_label}</strong>
+                      <span
+                        className="equity-priority-count"
+                        aria-label={`${count} of 120 indicator lists`}
+                      >
+                        {count} / 120
+                      </span>
+                    </li>
+                  );
+                })}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   );

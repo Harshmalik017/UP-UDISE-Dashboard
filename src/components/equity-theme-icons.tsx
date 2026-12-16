@@ -4,6 +4,7 @@ import {
   BookOpen,
   Building2,
   GraduationCap,
+  Monitor,
   School,
   Users,
   UserRound,
@@ -33,14 +34,39 @@ function GenderUsersIcon({ size = 24, ...props }: LucideProps) {
 
 export const equityThemeIcons = {
   learning: BookOpen,
+  learningManagement: School,
+  learningSocial: Users,
   transition: School,
   retention: GraduationCap,
   gender: GenderUsersIcon,
   socialGroups: Users,
+  sc: Users,
+  minority: Users,
   specialNeeds: Accessibility,
   infrastructure: Building2,
+  digital: Monitor,
   teachers: UserRound,
   earlyChildhood: Baby,
+  access: Baby,
 };
 
 export type EquityThemeIcon = keyof typeof equityThemeIcons;
+
+export const equityParameters: {
+  title: string;
+  icon: EquityThemeIcon;
+}[] = [
+  { title: "Learning", icon: "learning" },
+  { title: "Learning Gen Loc Mgmt", icon: "learningManagement" },
+  { title: "Learning Social", icon: "learningSocial" },
+  { title: "Transition", icon: "transition" },
+  { title: "Dropout Retention", icon: "retention" },
+  { title: "Gender", icon: "gender" },
+  { title: "SC", icon: "sc" },
+  { title: "Muslim Minority", icon: "minority" },
+  { title: "CWSN", icon: "specialNeeds" },
+  { title: "Infrastructure", icon: "infrastructure" },
+  { title: "Digital", icon: "digital" },
+  { title: "Teachers", icon: "teachers" },
+  { title: "Access ECCE Poverty", icon: "access" },
+];

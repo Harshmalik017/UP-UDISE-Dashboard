@@ -1743,6 +1743,23 @@ This historical register preserves the decision IDs, approval states, alternativ
 - Removed the indicator legend's boundary label while retaining the page's
   illustrative-boundary caveat. Shortened the priority-district heading hint;
   methodological details remain in the equity module.
+
+## Entry 103: Start the approved implementation plan
+
+**Date:** 2026-12-16. **Status:** Work package 1 complete; engineering work not yet implemented.
+
+- Recorded the approved Equity Planning journey, the local About the data disclosure, and the narrowly scoped same-measure UP-versus-India benchmark exception in the [PRD](./PRD.md). The exception does not permit an India dashboard, map, general comparison or district-value fallback.
+- Completed the display inventory in [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md): analytics histories are the change target; PGI remains categorical; finance/CMS and the existing explorer are snapshots; Comparison remains same-period; factsheet CSV, navigation and disabled/unavailable PDF behavior are preserved.
+- Baseline `npm run build:vercel` passed: 124,755 observations across 104 partitions; 84 routes generated. Six production route requests returned 200. Browser spot checks verified the mobile navigation dialog and district Table/Chart tabs.
+- The two equity attachments and both original UDISE+ workbooks are absent. A prior audit recorded that the workbook hash matched but the Word fingerprint did not. Added OQ-013; attachment-derived changes remain gated on an authoritative revision, primary-source checks and release clearance. This entry does not claim data, UI or public-release acceptance.
+- No dependencies or source/generated data were changed.
+
+### DEC-063: Approved Equity Planning implementation scope
+
+- **Date / owner:** 2026-12-16; user-approved implementation plan.
+- **Decision:** Organize Equity Planning into District overview, Equity gaps and Funding & actions; use a local About the data disclosure rather than a new route. Permit only a same-measure, same-period UP-versus-India benchmark after binding, definition, unit, source precedence, reconciliation and release rights are verified.
+- **Boundary:** No India dashboard/map/general comparison, no India-to-district substitution, and no new attachment-derived claim before OQ-013 clears. Preserve district Comparison rules, exports, source observations, menu and legacy redirect. Return transition comparisons and indicative targets only within relevant details, not as summary-card rows.
+- **Status:** Scope decision recorded; implementation and data acceptance remain pending.
 - Added light-orange bordered priority pills and aspirational flags only for
   districts identified as such. Set the eight PAB signals in one row on wide
   screens and slightly reduced shared desktop content padding.
@@ -1767,3 +1784,315 @@ This historical register preserves the decision IDs, approval states, alternativ
   categorical legends, responsive UDISE+ map layout and both licence notices.
   The source-verified build and three data tests remain blocked by missing
   original workbooks; no source regeneration is claimed.
+
+## Entry 104: Implement source-aware history views
+
+**Status:** Implemented locally; final publication build and owner manual UI review pending.
+
+- Added a typed history-series model that groups verified definitions, preserves period and estimate metadata, inserts only documented annual slots, represents gaps and explicit statuses, and rejects duplicate or incompatible series. Nine focused Node tests cover the model and its edge cases.
+- Reworked analytics history charts with visible period axes, units, separate estimate/incomplete markers, null-aware tooltips, gap spans and keyboard-accessible status/value tables.
+- Added categorical district PGI history to factsheets and expandable state finance histories for the existing Tab-37, Tab-39 and Tab-40 cards. Current finance cards, CMS snapshots, comparison behavior and raw CSV observations remain unchanged.
+- Updated the implementation plan, PRD, historical-data, finance and PGI documentation. Attachment-derived content remains blocked by OQ-013; no source or generated observation data was changed.
+- Initial validation: focused history tests, lint and typecheck passed. Formatting was applied; the publication build and final checks remain pending.
+
+## Entry 105: Verify source-aware history implementation
+
+**Status:** Automated verification passed; owner manual UI acceptance remains open.
+
+- The nine focused history-series tests, lint, typecheck and Prettier check passed.
+- `npm run build:vercel` passed its publication check for 124,755 committed observations across 104 partitions and built all 84 routes.
+- Production browser checks returned HTTP 200 for `/udise-plus` and a district factsheet. Finance showed five separate eligible histories (T37; T39/T40 amounts and inferred shares), with visible axes and unit status. At 320 px each chart remained within its card width. Bahraich showed four categorical PGI periods as text.
+- No source workbooks, generated observations or dependencies were changed. Manual visual, responsive, keyboard and accessibility acceptance remains with the owner.
+
+## Entry 106: Refocus on Equity Gaps & Planning
+
+- Equity Planning is the primary product. Keep UDISE+ and district factsheets
+  as supporting references. Prioritize a district-to-gap-to-action workflow;
+  include history only where it answers a specific planning question.
+- Archived and rolled back the uncommitted history additions in Entries 104
+  and 105, restoring the affected application files to the committed baseline.
+  The earlier checks describe that archived implementation, not current
+  features. The baseline audit and attachment coverage plan remain useful.
+- Rechecked both supplied attachments outside the workspace. The workbook
+  matches the recorded fingerprint; the Word file still does not. Primary
+  PAB verification and release clearance remain open.
+- Verification: application, pipeline and data match the committed baseline.
+  Lint, format check and the publication-verified production build passed.
+  Production smoke checks passed for Equity Planning, UDISE+ and the
+  Bahraich factsheet.
+
+## Entry 107: Implement the first interactive Equity Planning slice
+
+**Date:** 2026-12-16. **Status:** Implemented locally and engineering-verified;
+the full plan, owner UI acceptance and release gates remain open.
+
+- Added native District overview, Equity gaps and Funding & actions sections,
+  a shared About the data disclosure and page-local layout/selection styles.
+  Split existing priority evidence from the unchanged, caveated PAB signals;
+  cross-cutting actions are explicitly proposals, not delivery tracking.
+- Overview controls, recurring-priority links and the indicator map/table
+  share one district selection. Added a searchable 75-district breakdown of
+  the nine existing focus lists. Its counts are not presented as per-theme
+  contributions to the 120-indicator frequency.
+- The explorer opens with Grade 8 to 9 transition and offers primary,
+  upper-primary and secondary dropout from existing registered bindings.
+  Same-binding UP references preserve period, dimensions and unit. Numeric
+  gaps use percentage points for percentages; markers/missing values never
+  become zero or inherit state values. PGI remains categorical without a
+  single statewide district grade.
+- Added viewport-aware Go to Top in a top-docked sticky row, with a real
+  heading link, restored focus, reduced-motion handling and a 44 px minimum
+  target. No main-menu, factsheet, comparison or export redesign.
+- Automated no-script verification found that the inherited root loading
+  boundary hid Home behind a streaming reveal. Moved its reusable fallback
+  to the supporting route segments, preserving their loading message while
+  making Home's static anchors, initial table and disclosure readable.
+- Verification: lint, typecheck, formatting, five new comparison tests and
+  four publication/deployment tests pass. `npm run build:vercel` verifies
+  124,755 observations across 104 partitions and builds 84 routes. Seven
+  production route requests pass. Browser checks cover shared selection,
+  named/unnamed districts, search/empty state, all 19 indicator choices,
+  categorical PGI, native back/forward anchors and no-script content; no
+  runtime/HTTP errors were observed during indicator switching. Automated
+  320/768/1280/1440 px checks found no body horizontal overflow and verified
+  the one-viewport Go to Top threshold, target size and focus restoration.
+- `npm run data:test`: 70 run, 67 pass, three error on absent original
+  workbooks. Source-verified generation/build remain blocked. No dependencies,
+  source workbooks or generated observations changed.
+- Updated the [plan](../IMPLEMENTATION_PLAN.md), [PRD](./PRD.md),
+  [TRD](./TRD.md), [design](./DESIGN.md) and
+  [Equity Planning module](./Modules/equity-planning.md). New attachment
+  claims, original ranking details, district funding links, India benchmarks
+  and eligible history/reporting-gap work remain pending their evidence
+  prerequisites, including OQ-013. No release approval is implied.
+
+## Home: make reported district outcomes easier to find
+
+**Date:** 2026-12-16. **Status:** Implemented locally; owner UI acceptance
+remains open.
+
+- Added a district overview brief for Grade 8 to 9 transition and three
+  dropout stages. Show labelled UP rates before district selection and
+  same-period district-versus-UP comparisons after selection. Real zeros
+  remain visible. Moved the nine named-focus maps into optional detail and
+  kept the main selection map and all-district focus breakdown.
+- Added registered girls' and boys' transition measures and PARAKH Language
+  proficiency for Grades 3, 6 and 9. Clarified that the Language and Mathematics
+  figures are proficiency percentages for one assessment, not average scores
+  or trends. No new attachment-derived data or funding figures were published.
+- Reviewed both attachment files read-only. The workbook still matches its
+  recorded SHA-256; the Word file does not. Cached bottom-ten lists reproduced
+  the 120-indicator frequency totals for all 75 districts; primary-source
+  verification and release permission remain open.
+- Lint, typecheck, formatting, nine targeted regression tests and the
+  publication-verified 84-route build passed. Browser checks verified selected
+  district rates and differences, all five new lenses, keyboard access to the
+  nine focus maps and no page-level horizontal overflow at 320, 768, 1280 and
+  1440 CSS pixels. The three supporting routes checked returned 200 and the
+  legacy Home redirect returned 307.
+
+## Home: focus on education gaps
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance
+remains open.
+
+- Removed Home's Funding & actions section, navigation link, and funding
+  caveats. The existing UDISE+ Finance reports remain unchanged. Simplified
+  the Home source note without adding evidence or changing source data.
+- Added spaced district labels on wide overview maps and a full district name
+  under the map on hover, keyboard focus or selection. Long names wrap at
+  word boundaries, and the labels do not block district selection.
+- Verified lint, types, formatting, nine targeted regressions and the
+  publication build. Browser checks covered label visibility and word
+  wrapping at 320, 768, 1280 and 1440 CSS pixels, district selection by
+  keyboard, and the updated source note.
+
+## Home: plan the light-orange redesign
+
+**Date:** 2026-12-17. **Status:** Documentation only; no application changes.
+
+- Updated the [implementation plan](../IMPLEMENTATION_PLAN.md) and
+  [design reference](./DESIGN.md#light-orange-home-design) for a Home-only
+  light-orange theme: clay-style finding cards, frosted navigation,
+  easy-to-scan sections, and optional explanatory SVG motion.
+- Recorded the updated scope: account for factual findings from both UNICEF
+  files, omit recommendations and targets, and show a Funding gaps section
+  only if a past gap is verified and cleared. Existing UDISE+ Finance
+  reports are not part of the redesign.
+
+## Home: light-orange dashboard and matched district evidence
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Added the light-orange Home surfaces, sticky frosted section links, button
+  controls and a Grade 8 to 9 SVG illustration that respects reduced motion.
+  Kept focus maps, the all-district breakdown and data notes visible.
+- Added 14 explorer measures and selected-district evidence for 21 distinct
+  bottom-ten measures matched to the Excel analysis, separate from the
+  existing top-15 frequency across 120 indicators. The
+  [coverage register](./Data/equity-coverage.md) accounts for all 36 sheets and
+  records the evidence withheld. No source observations or files changed.
+- Recommendations, targets, and unverified funding gaps remain out of Home.
+  Supporting routes and existing UDISE+ Finance reports are unchanged.
+- Lint, typecheck, formatting, ten focused regression tests and the
+  publication-verified 84-route build passed. Prerendered Home HTML confirms
+  three linked sections, 38 indicators and nine visible focus maps. No
+  browser UI tests were run for this redesign.
+
+## Home: introduce the nine equity themes and separate district selection
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Replaced the transition illustration with nine compact theme-name cards and
+  explained the 120-indicator recurring-priority count, the 128 indicators in
+  the analysis, and the 21 verified bottom-ten measures now shown.
+- Removed the standalone About the data section and both links. Kept short
+  interpretation notes next to the relevant evidence.
+- Scoped District priorities selection to its own controls and evidence. The
+  indicator explorer has independent selection. Theme-map shapes and names
+  are no longer selectable, and the maps show only fixed theme membership.
+- Lint, touched-file formatting and the publication-verified production build
+  (including TypeScript and 84 generated routes) passed. Static Home HTML
+  confirmed the nine exact theme labels, two section links, nine read-only
+  focus maps and no About the data section or links. No browser UI testing
+  or changes to source data.
+
+## Home: theme and district-table refresh
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Matched the introduction cards and district pills to their theme colours,
+  removed the requested overview and comparison elements, and placed the UP
+  reference above the read-only indicator table.
+- Split the searchable focus breakdown into two unscrolled tables, preserving
+  all 75 districts and explicitly distinguishing not-named entries from need.
+  Selection remains available through the maps and dropdowns, not these tables.
+- Lint, touched-file formatting, six equity comparison tests and the
+  publication-verified 84-route build passed. Automated browser checks covered
+  district counts, search, unavailable PGI reference and a 320px layout.
+  The source-verified build could not run because the original workbooks are
+  absent; no source observations or workbooks were changed.
+
+## Home: source-based bottom-ten Category and Indicator selector
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Replaced the overview district picker and selected-district evidence with
+  Category and Indicator dropdowns, a map highlighting exactly ten districts
+  and a right-hand ranked district table (stacked on smaller screens).
+  Removed the District priorities heading and section sidebar/mobile tabs.
+  Recurring-priority pills retain their existing counts as non-selection text.
+- Read the owner-supplied equity workbook without modifying it. Its registered
+  SHA-256 matched before and after generation and a fresh `--check`. Published
+  all 120 non-ST `Bottom10_Lists` rows, excluding the eight `R08_ST` rows.
+  Preserve source codes, original indicator titles, cached district order,
+  raw UP values and row/sheet provenance in a separate generated snapshot.
+  [The coverage register](./Data/equity-coverage.md) records the exact mapping
+  into the owner's nine display themes. These are source-analysis lists, not
+  newly reconciled numeric observations or newly registered indicator IDs.
+- Hero text states nine themes covering 120 indicators. The social-group label
+  is SC and Muslim children and its former ST focus list is omitted.
+  Red/green arrows with text describe the actual source `Worse when` direction;
+  they do not imply trends or UP comparisons. The district table does not
+  invent values absent from the source list.
+- Lint, TypeScript, source formatting, patch whitespace checks, four new
+  extraction/contract tests, six existing equity comparison regressions and the
+  publication-verified 84-route production build passed. Automated browser
+  checks exercised all 120 indicators and confirmed ten matching highlights
+  and rows for each, both arrow directions, all nine exact category labels and
+  requested removals. Layout checks passed at 320, 768 and 1440 px without page
+  overflow; the wide table sits to the map's right. Owner manual acceptance,
+  remaining primary numeric reconciliation and public-release rights remain
+  open. Core UDISE+ source regeneration was not performed.
+
+## Home: source values, clearer map names and priority groups
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Moved the short, star-prefixed 128/120/ST exclusion note to the hero's
+  bottom right in red italic text. Removed the selected-panel explanatory
+  hints, repeated table notes and direction legend. A yellow caution pill
+  now shows the source `Worse when` value.
+- Added district and UP values beside each source-ordered bottom-ten list,
+  with a source/period pill. The read-only extractor joins each district to
+  the exact code column of its referenced ranking sheet, checks 75 unique
+  districts and the state reference, and retains cell provenance and raw
+  missing markers. Percentages, percentage-point gaps and ratios retain
+  distinct, visibly header-inferred units. The registered workbook SHA-256
+  matched before/after generation and a fresh `--check`; no workbook changed.
+  Cached secondary-source values are not new primary numeric reconciliation.
+- Main-map labels retain all ten highlighted names, with spacing and leader
+  lines instead of dropping collisions. The animated full-name callout sits
+  above the map and supports hover, click, focus, Enter and Space, including
+  persistent selection and reduced motion. The existing top-15 priority
+  summary now uses two stacked cards: nine other priority districts and six
+  flagged aspirational districts. Count pills have a white background, red
+  border/text and no "appearances" label. Updated priority/focus headings
+  without claiming that the fixed focus maps aggregate all 120 indicators.
+- Seven extraction/contract tests, six comparison regressions, lint,
+  TypeScript, formatting and the publication-verified 84-route production
+  build passed. Automated browser checks covered all 120 choices with ten
+  matching map/table districts and ten unclipped, non-overlapping labels;
+  source-matched percentages, negative gaps, ratios and both directions;
+  hero/caution/source/priority presentation; pointer and keyboard names;
+  reduced motion; and 320/768/1440 px layouts without page overflow.
+  Owner manual acceptance and existing source/release gates remain open.
+
+## Home: source equity parameters and presentation cleanup
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Replaced the nine merged theme groups with the workbook's 13 non-ST equity
+  parameters throughout the hero, Parameter/Indicator selector, map cards and
+  all-district breakdown. Kept all 120 indicators in source order. The new
+  parameter maps and breakdown use the union of each parameter's bottom-ten
+  districts rather than the former selected recommendation summaries.
+  Membership counts remain distinct from indicator-frequency totals.
+- Matched Home dropdown options/pickers to the warm theme, added a peach
+  indicator-heading fill, placed source/caution pills inline with responsive
+  wrapping and removed their visible unit-inference suffix. Tooltip metadata,
+  numeric units, source periods and raw missing markers remain intact.
+- Made the main bottom-ten map read-only and removed its district-name
+  callout, preserving all ten map labels. Independent explorer selection is
+  unchanged. Removed the Other priority districts subheading and the
+  breakdown's introductory paragraph/search. Filled both priority cards
+  light blue and added the inline `Bottom-ten count / 120` heading pill.
+- Regenerated and checked the secondary-source snapshot read-only. Source
+  SHA-256 matched before and after; all 975 district/parameter memberships
+  reconcile to the workbook's frequency sheet. No workbook or primary
+  observation changed; remaining semantic and release gates are unchanged.
+- Seven extraction tests, six comparison regressions, lint, typecheck and
+  the publication-verified 84-route production build passed. Browser checks
+  exercised all 120 indicator choices, 13 parameter cards/maps, 75 breakdown
+  rows, removed controls, computed picker colours, card/heading fills and
+  responsive pills. No page overflow at 320, 768 or 1440 px. These checks do
+  not replace owner manual UI acceptance.
+
+## Home: edge-to-edge card headers and district parameter matrix
+
+**Date:** 2026-12-17. **Status:** Implemented locally; owner UI acceptance open.
+
+- Filled the main, indicator, priority and parameter-map headers edge to
+  edge. Source/caution pills share the indicator header with responsive
+  wrapping. Removed the repeated Direction column and filled the bottom-ten
+  table light blue. Hero cards show four per wide-screen row.
+- Reused the installed Base UI Select for all four Home dropdowns, with
+  rounded warm popups, selected-item checks and keyboard support. No new
+  dependency or source-data change.
+- Main-map names use above/below leader lines. All 13 parameter maps now
+  use the main map's red highlight, two cards per wide-screen row, and
+  label every named district on the SVG instead of listing name pills below.
+  Dense names use ordered rails outside district geometry.
+- Added the complete 75-district by 13-parameter membership matrix above
+  both retained breakdown tables. Red ticks identify named membership;
+  dashes do not assert an absence of need. A row click or district-name
+  toggle highlights one row. Actual page scrolling clears the highlight;
+  horizontal matrix scrolling remains local.
+- Lint, typecheck, seven extraction tests, six comparison tests, four
+  map-label tests and the publication-verified 84-route production build
+  passed. Label tests cover all 120 published lists and all 13 parameter
+  unions. Browser checks matched all 975 matrix cells to the source-derived
+  checksum (481 ticks), verified retained tables, header edge alignment,
+  red highlights, unclipped parameter labels, rounded popups and keyboard
+  selection/scroll clearing. No page overflow at 320, 768 or 1440 px.
+  Source/release gates and owner manual UI acceptance remain open.

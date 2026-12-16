@@ -11,11 +11,15 @@ export function DistrictMap({
   rows,
   title = "District map",
   linkToDistrict = true,
+  selectedDistrictId,
+  onDistrictSelect,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
   title?: string;
   linkToDistrict?: boolean;
+  selectedDistrictId?: string;
+  onDistrictSelect?: (id: string) => void;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -128,13 +132,25 @@ export function DistrictMap({
                   href={
                     linkToDistrict ? `/districts/${district.id}` : undefined
                   }
-                  role={linkToDistrict ? undefined : "img"}
+                  role={
+                    linkToDistrict
+                      ? undefined
+                      : onDistrictSelect
+                        ? "button"
+                        : "img"
+                  }
                   tabIndex={linkToDistrict ? undefined : 0}
                   aria-label={label}
+                  aria-pressed={
+                    !linkToDistrict && onDistrictSelect
+                      ? selectedDistrictId === district.id
+                      : undefined
+                  }
                   onClick={() => {
                     if (!linkToDistrict) {
                       setSelected(district.id);
                       setTooltip({ x: 2, y: 2 });
+                      onDistrictSelect?.(district.id);
                     }
                   }}
                   onFocus={() => {
@@ -169,6 +185,14 @@ export function DistrictMap({
                     setTooltip(null);
                   }}
                   onKeyDown={(event) => {
+                    if (
+                      !linkToDistrict &&
+                      onDistrictSelect &&
+                      (event.key === "Enter" || event.key === " ")
+                    ) {
+                      event.preventDefault();
+                      onDistrictSelect(district.id);
+                    }
                     if (event.key === "Escape") {
                       setSelected(null);
                       setTooltip(null);
@@ -179,8 +203,18 @@ export function DistrictMap({
                     d={district.path}
                     fill={districtFill}
                     fillRule="evenodd"
-                    stroke={selected === district.id ? "#0f1e33" : "#ffffff"}
-                    strokeWidth={selected === district.id ? 2 : 1}
+                    stroke={
+                      selected === district.id ||
+                      selectedDistrictId === district.id
+                        ? "#0f1e33"
+                        : "#ffffff"
+                    }
+                    strokeWidth={
+                      selected === district.id ||
+                      selectedDistrictId === district.id
+                        ? 2
+                        : 1
+                    }
                   >
                     <title>{label}</title>
                   </path>

@@ -40,6 +40,20 @@ through an authorised channel before source-verified generation or local build.
 
 The unchanged NFHS geometry at [up-districts.source.geojson](../../data/boundaries/up-districts.source.geojson) is served only as derived SVG paths after hash/diagnostic/approval checks for illustrative local use under DEC-024. [Boundary evidence](./boundary-source.md) retains the source chain, both conflicting notices and unknown vintage/original CRS. This is not an official-boundary or public-release acceptance claim; no source workbook is offered for download.
 
+## Additional equity-analysis source
+
+The separate
+`Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_9th_Dec_2026.xlsx`
+contains 36 worksheets. Its SHA-256 is
+`8BA5F1CC4B0EAEA55FE2B833008AB264CD0FC0FC8EACFA1C1001CA5FCA093A26`.
+On 2026-12-17, the owner supplied its location outside the repository and
+authorised the `Bottom10_Lists` view. Read-only extraction and a subsequent
+`--check` both verified this hash before and after processing.
+The source is neither copied into the project nor offered for download.
+The [coverage register](./equity-coverage.md) documents the 120 non-ST
+source-list snapshot, source-matched cached district/UP values and their
+distinction from verified primary observations.
+
 ## Workbook file-level caveats
 
 - Formula cells: 27 cached formula cells in WB-IN (14 in `Tab-45a`, 13 in `Tab-45c`). WB-UP has no formula cells. See [data-validation.md](data-validation.md) (RISK-013).

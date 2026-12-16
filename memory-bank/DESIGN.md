@@ -6,12 +6,96 @@ education data. Use the existing components and styles in `src/components` and
 
 ## Pages
 
-- Home (`/`): Equity Planning district selector, theme maps, evidence and
+- Home (`/`): Equity Planning bottom-ten indicator selector, parameter maps, evidence and
   indicator explorer.
 - UDISE+ (`/udise-plus`): district map, state summaries and charts.
 - District (`/districts/[district_id]`): district factsheet and topic views.
 - Comparison (`/comparison`): up to four districts and an optional UP reference.
 - `/equity-planning` redirects to Home; see [module](./Modules/equity-planning.md).
+
+### Equity Planning local journey
+
+Home opens with 13 icon-led equity-parameter cards, four per row on wide screens.
+The section sidebar, compact mobile tabs and District priorities heading are
+removed. Keep
+interpretation notes beside their evidence instead of in a separate section.
+The first panel has Parameter and Indicator dropdowns, a map highlighting the
+ten districts with the greatest gap, and a table card on the right at wide
+widths, stacked below on smaller screens. There is no district picker or
+selected-district evidence table. A yellow caution pill shows `Worse when`.
+The table omits the repeated Direction column; the caution pill retains the
+source direction, not a time trend or UP comparison.
+All 120 non-ST lists retain source order and indicator codes,
+grouped by the 13 source ranking sheets, excluding ST. The table shows ranks, names, source-matched
+district values and UP references. A source pill identifies the source/period
+with unit inference retained in its tooltip; the source and caution pills sit
+inline and wrap on narrow screens. Do not render ratios or percentage-point gaps as
+percentages. Main, indicator, priority and parameter-map card headings have
+edge-to-edge peach backgrounds. Source and caution pills share the indicator
+header, wrapping when necessary. The bottom-ten table has a light-blue fill.
+The four Home selectors use the existing Base UI Select dependency, with
+rounded warm popups, selected-item checks, grouped explorer options and
+keyboard navigation.
+The hero states **13 equity parameters covering 120 indicators**. Its short,
+star-prefixed bottom-right note is red and italic, explaining 128 total,
+120 displayed and eight limited-coverage ST exclusions.
+The Education gaps dropdown and map share their own independent selection;
+the indicator table is read-only and highlights the selected district.
+
+The 13 parameter maps are visible below the reported outcomes and
+recurring-priority summary. Each highlights the union of districts in that
+parameter's source bottom-ten lists, not the former selected recommendation
+summaries. Neither their
+shapes nor their district labels are selection controls. Cards show two per
+row on wide screens, use the same red highlight as the main bottom-ten map
+and label every named district on the SVG with ordered side-rail callouts,
+not name pills below it.
+The all-district parameter breakdown has no search field. A complete
+75-district by 13-parameter membership matrix precedes the existing two
+unscrolled tables. Red ticks identify membership; a dash means not named,
+not an absence of need. A district-name toggle button or row click highlights
+one row; actual page scrolling clears it. The matrix scrolls horizontally
+within its own region on narrow screens and keeps district names sticky.
+The original two tables retain a green dash
+for districts not named and darker red for more named parameters. The counts
+remain visible and do not establish an absence of need or a severity score.
+The indicator table displays its same-measure UP reference above the rows.
+The main bottom-ten map shows all ten highlighted names, spacing labels with
+leader lines above and below their anchors rather than omitting collisions.
+This map is a read-only image:
+no district selection or name callout above it. The separate explorer retains
+its interactive map and dropdown.
+Two stacked light-blue priority cards separate the existing six aspirational districts
+from nine other priority districts. Count pills have a red border/text and
+white background; omit the word "appearances". Remove the Other priority
+districts subheading, retaining the aspirational heading. The section heading
+has a right-aligned inline `Bottom-ten count / 120` pill.
+
+The stable `equity-planning-page` wrapper scopes Home styles.
+The former section navigation and its Go to Top control are not mounted.
+Owner manual UI acceptance
+remains separate from automated engineering verification.
+
+### Light-orange Home design
+
+The light-orange theme is for Home only. Use warm off-white for the canvas,
+pale peach for grouped surfaces, dark charcoal for text, and deep burnt
+orange for primary controls. Use subtle clay-style rounded cards and soft
+shadows for findings. Reserve frosted glass for the navigation, with a solid
+fallback. Charts and tables remain opaque. Keep related topics
+the same accent colour with clear labels; colour is not a ranking or status
+on its own.
+
+Home uses the full content width without a section side rail or mobile
+section bar. Keep all section content in the page without accordions.
+Preserve the independent indicator explorer, responsive map names, visible
+keyboard focus and deep links.
+
+Use short headings and one source note for cards that share a source; show
+different periods and sources where they matter. A small SVG animation may
+explain a relationship such as the move from Grade 8 to Grade 9. The static
+version carries the same meaning and reduced motion disables animation.
+See the [implementation plan](../IMPLEMENTATION_PLAN.md) for acceptance checks.
 
 ## Shared rules
 
