@@ -8,6 +8,7 @@ import { loadApprovedDistrictMap } from "@/lib/boundary-data";
 import { districts } from "@/lib/dashboard-data";
 import { loadEquitySeries, type EquitySeriesSpec } from "@/lib/equity-data";
 import { loadEquityBottomTen } from "@/lib/equity-bottom-ten";
+import { DistrictDiscovery } from "@/components/district-discovery";
 
 export const metadata = { title: "Equity planning | UP Education" };
 
@@ -360,6 +361,7 @@ export default function EquityPlanningPage() {
   return (
     <div className="stack equity-planning-page">
       <EquityIntroduction />
+      <DistrictDiscovery map={map} />
       <div className="equity-dashboard-layout">
         <div className="stack equity-dashboard-content">
           <noscript>

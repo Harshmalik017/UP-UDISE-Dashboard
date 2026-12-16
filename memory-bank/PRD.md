@@ -167,6 +167,25 @@ Planning explorer includes state-government-school counterparts where the
 existing all-schools indicators have corresponding published district data.
 The footer links to a licence page retaining both boundary notices.
 
+Home now places a labeled, linked 75-district map immediately after its
+introduction. Source-flagged aspirational districts have an orange fill,
+starred labels and an explicit legend; a district selector is also available.
+Each district factsheet uses the Home light-orange theme, beginning with
+its large district name, individual map outline, aspirational status and
+source school-count subdetails. All 13 equity parameters and 120 non-ST
+indicators appear as cards, each retaining the district value and source,
+`Worse when` and UP-value pills. Ratios, percentage points and percentages
+remain distinct. The complete 9,000-cell district matrix is a read-only,
+hash-verified extraction from the secondary equity workbook, not new primary
+numeric reconciliation. Existing published topic reports and CSV exports are
+retained below the new equity cards. Manual UI acceptance remains owner-led.
+Verification for this change: lint, typecheck, source formatting, 11 focused
+Python extraction/integrity tests, 13 Node data/comparison/map-label tests and
+the publication-verified 84-route production build passed. A fresh equity
+extraction `--check` matched all 9,000 district values with the source hash
+unchanged. No UI testing was performed at the owner's request. The original
+core workbooks remain absent; primary source regeneration was not performed.
+
 The owner has not completed manual visual, responsive, keyboard or accessibility review. Data-semantic, source-conflict, map-boundary, PDF, redistribution-rights and hosting gates remain open; see [Open gates](#open-gates). No public deployment or official-boundary certification is claimed.
 
 The [implementation plan](../IMPLEMENTATION_PLAN.md) prioritizes district

@@ -78,6 +78,17 @@ distinct. These are cached secondary-analysis values, not newly reconciled
 primary observations; the independent explorer and its verified subset are
 unchanged.
 
+The same source-checked extraction now retains all 75 district values for
+each of the 120 indicators, keyed by canonical district ID with original cell
+addresses. District factsheets consume this 9,000-cell secondary-source
+matrix, not only districts named in bottom-ten lists. The ordered ten-member
+lists are unchanged, and no value is imputed or copied from UP. Every district
+factsheet displays all 13 parameters and 120 non-ST indicators with their own
+source, direction and UP-reference pills, plus an explicit secondary-source
+and inferred-unit note. This extends extraction coverage, not the previously
+reconciled 21-measure primary-observation subset. The historical table above
+continues to describe that subset's reconciliation gaps.
+
 The sheet has `Sheet`, `Code`, `Indicator`, `Worse when`, `UP value` and
 `#1` to `#10` columns, not a Parameter column. Display parameters now match
 the 13 non-ST ranking sheets and `Vulnerability_Frequency` headings:

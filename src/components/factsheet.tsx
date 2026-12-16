@@ -1,6 +1,5 @@
 import {
   areaNames,
-  districts,
   loadHighlights,
   loadManifest,
   loadPartition,
@@ -10,9 +9,12 @@ import { omissionStatements, TOPICS } from "@/lib/catalogue";
 import type { Query } from "@/lib/dashboard-types";
 import { ExportControls } from "./export-controls";
 import { SummaryBand } from "./summary-band";
-import { DistrictJump } from "./district-jump";
 import { InlineIndicators } from "./inline-indicators";
 import { Landmark, MapPinned } from "lucide-react";
+import {
+  DistrictEquityHeader,
+  DistrictEquityIndicators,
+} from "./district-equity-factsheet";
 
 export function Factsheet({
   area,
@@ -94,22 +96,26 @@ export function Factsheet({
   const indicatorsQuery = view === "indicators" ? query : {};
 
   return (
-    <div className="stack">
+    <div
+      className={`stack${area !== "up" ? " equity-planning-page district-equity-page" : ""}`}
+    >
+      {area !== "up" && (
+        <>
+          <DistrictEquityHeader districtId={area} />
+          <DistrictEquityIndicators districtId={area} />
+        </>
+      )}
       <header className="district-header-card">
         <div className="heading-actions">
           <div>
-            <TitleTag>
-              <AreaIcon size={26} aria-hidden="true" /> {title}
-            </TitleTag>
+            {area === "up" ? (
+              <TitleTag>
+                <AreaIcon size={26} aria-hidden="true" /> {title}
+              </TitleTag>
+            ) : (
+              <h2>Published source reports</h2>
+            )}
           </div>
-          {area !== "up" && (
-            <DistrictJump
-              districts={districts}
-              currentId={area}
-              label="Switch district"
-              buttonLabel="Switch"
-            />
-          )}
         </div>
         <ExportControls report={report} filename={`${area}-factsheet`} />
       </header>

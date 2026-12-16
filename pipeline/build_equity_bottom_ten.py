@@ -146,6 +146,10 @@ def enrich_indicator(indicator, rows, aliases):
         "unit": unit,
         "unit_status": "inferred_from_source_heading",
         "up_value_cell": state_values[0][1],
+        "district_values": {
+            district_id: {"value": value, "value_cell": cell}
+            for district_id, (value, cell) in values.items()
+        },
     })
     for district in indicator["districts"]:
         value, cell = values[district["district_id"]]
@@ -214,7 +218,7 @@ def main():
     except (OSError, ValueError, KeyError, RuntimeError) as error:
         print(f"Equity bottom-ten publication failed: {error}", file=sys.stderr)
         return 1
-    print("Verified 120 indicators, 13 parameters, ten districts per list; source hash unchanged.")
+    print("Verified 120 indicators, 13 parameters, 75 district values per indicator and ten districts per list; source hash unchanged.")
     return 0
 
 

@@ -100,6 +100,19 @@ test("all 120 published lists and 13 parameter maps keep every label in bounds",
   );
   const map = loadApprovedDistrictMap();
   assert.equal(map.length, 75);
+  const discoveryLabels = equityMapLabels(map, true);
+  assert.equal(new Set(discoveryLabels.map(({ id }) => id)).size, 75);
+  assertNoOverlap(discoveryLabels);
+  for (const label of discoveryLabels) {
+    assert.ok(
+      label.textAnchor === "end"
+        ? label.x - label.width - 12 >= -150
+        : label.x + label.width + 12 <= 660,
+      `Full district label and aspirational marker: ${label.id}`,
+    );
+    assert.ok(label.y - label.height / 2 >= -20);
+    assert.ok(label.y + label.height / 2 <= 510);
+  }
   const publication = JSON.parse(
     fs.readFileSync(
       new URL("../src/data/generated/equity-bottom-ten.json", import.meta.url),

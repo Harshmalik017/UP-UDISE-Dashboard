@@ -31,6 +31,7 @@ export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
   ) {
     throw new Error("Invalid equity Bottom10_Lists publication.");
   }
+
   const districtById = new Map(
     districts.map((district) => [district.district_id, district]),
   );
@@ -80,6 +81,35 @@ export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
           value,
         };
       }),
+    };
+  });
+}
+
+export function loadDistrictEquityIndicators(districtId: string) {
+  if (!districts.some(({ district_id }) => district_id === districtId)) {
+    throw new Error(`Unknown equity factsheet district: ${districtId}.`);
+  }
+  return loadEquityBottomTen().map((indicator, index) => {
+    const values: Record<
+      string,
+      { value: number | string | null; value_cell: string }
+    > = publication.indicators[index].district_values;
+    const entry = values[districtId];
+    if (
+      Object.keys(values).length !== districts.length ||
+      districts.some(({ district_id }) => !values[district_id]) ||
+      !entry ||
+      !/^[A-Z]+[1-9]\d*$/.test(entry.value_cell)
+    ) {
+      throw new Error(`Invalid district equity values: ${indicator.code}.`);
+    }
+    const { districts: bottomTen, ...metadata } = indicator;
+    return {
+      ...metadata,
+      ...entry,
+      bottomTen: bottomTen.some(
+        ({ district_id }) => district_id === districtId,
+      ),
     };
   });
 }

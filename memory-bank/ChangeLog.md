@@ -2096,3 +2096,38 @@ remains open.
   red highlights, unclipped parameter labels, rounded popups and keyboard
   selection/scroll clearing. No page overflow at 320, 768 or 1440 px.
   Source/release gates and owner manual UI acceptance remain open.
+
+## Home district discovery and complete district equity factsheets
+
+**Date:** 2026-12-17. **Status:** Implemented; owner manual UI acceptance open.
+
+- Added the labeled 75-district UP map immediately after the Home hero.
+  District shapes and names link to their existing factsheet routes.
+  Aspirational districts use the existing Tab-1 flags, orange fills, starred
+  labels and an explicit count legend. A district selector remains available;
+  the labeled map scrolls locally on narrow screens.
+- District factsheets share the warm Home theme. Their first card places a
+  large district name alongside its individual, cropped illustrative map,
+  aspirational status and source school-count subdetails. All 13 parameters
+  and 120 non-ST indicators appear as cards with district values and source,
+  `Worse when` and UP-value pills. Parameter anchors and district switching
+  remain available. Existing published topic reports and CSV exports are
+  preserved below the equity cards.
+- Extended the existing read-only equity extractor to retain all 75 district
+  values and cell addresses for each indicator (9,000 values), without
+  changing the ordered bottom-ten lists. Generation and a fresh `--check`
+  verified the registered workbook SHA-256 before and after reading. No
+  source workbook changed. The complete matrix stays server-side; Home's
+  client data remains limited to ranked lists. Source codes are not new
+  primary indicator IDs.
+- Shared value formatting preserves raw markers, zero, signed percentage
+  points and ratios. Factsheets explicitly identify secondary-source values,
+  header-inferred units and the eight excluded ST indicators; extraction
+  coverage does not claim new primary numeric reconciliation.
+- Lint, typecheck, source formatting, 11 Python extraction/integrity tests,
+  13 Node data/comparison/map-label tests and the publication-verified
+  84-route production build passed. Tests cover all 75 factsheet data joins,
+  all 120 indicators, source flags and all 75 map labels without overlaps.
+  No UI testing was performed, as requested. Original core workbooks remain
+  absent; their source regeneration, boundary/release gates and owner manual
+  acceptance remain open.

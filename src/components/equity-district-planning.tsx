@@ -8,7 +8,7 @@ import {
 } from "@/components/equity-theme-icons";
 import type { MapDistrict } from "@/lib/dashboard-types";
 import type { EquityBottomTenIndicator } from "@/lib/equity-bottom-ten";
-import { formatValue } from "@/lib/catalogue";
+import { equitySourceValue as sourceValue } from "@/lib/equity-value";
 import { equityMapLabels } from "@/lib/equity-map-labels";
 import { EquitySelect } from "@/components/equity-select";
 
@@ -51,15 +51,6 @@ function MapLabels({
       ))}
     </g>
   );
-}
-
-function sourceValue(
-  value: number | string | null,
-  unit: EquityBottomTenIndicator["unit"],
-) {
-  if (typeof value !== "number")
-    return `Not available (${value === null || value === "" ? "blank" : value})`;
-  return `${formatValue(value)}${unit === "percent" ? "%" : unit === "percentage points" ? " pp" : ""}`;
 }
 
 export function EquityDistrictPlanning({

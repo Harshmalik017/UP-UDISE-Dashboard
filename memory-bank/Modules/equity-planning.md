@@ -11,8 +11,23 @@ explicit.
 
 ## Interactive planning sections
 
+Immediately after the introduction, a 75-district UP map links every district
+shape and side-rail name label to its existing factsheet route. Aspirational
+fills, starred labels and legend counts use the existing Tab-1 flags. The map
+scrolls locally on narrow screens and the district selector offers another
+entry point. Boundary limitations remain explicit.
+
+District factsheets now share the warm Home theme. Their first card shows a
+large district name beside its individual outline, aspirational status and
+source school counts. Thirteen parameter cards display all 120 non-ST
+indicators, with district values and source/period, `Worse when` and UP-value
+pills. Source-sheet cell provenance remains in tooltips. Percentages, gaps
+and ratios keep their own units; raw markers remain explicit. A visible
+secondary-source/inferred-unit note accompanies these cards. The existing
+published source reports, CSV controls and topic query views are retained.
+
 The page opens with 13 icon-led cards matching the parameter maps. There is no
-section sidebar, mobile section bar or District priorities heading. The first
+section sidebar, mobile section bar or District priorities heading. The bottom-ten
 panel uses Parameter and Indicator dropdowns, a map highlighting the
 selected measure's ten greatest-gap districts, and their ranked values in a
 table card to the right on wide screens (stacked on smaller screens).

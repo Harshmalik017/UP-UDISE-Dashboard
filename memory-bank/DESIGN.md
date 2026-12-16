@@ -16,10 +16,16 @@ education data. Use the existing components and styles in `src/components` and
 ### Equity Planning local journey
 
 Home opens with 13 icon-led equity-parameter cards, four per row on wide screens.
+A labeled, linked 75-district UP map immediately follows the hero. All shapes
+and name labels open the corresponding district factsheet. Orange fills and
+starred labels identify source-flagged aspirational districts; the legend gives
+both group counts. Names use ordered side rails. On narrow screens the map
+scrolls locally; the district selector provides an alternative to the map.
+Boundary limitations remain visible.
 The section sidebar, compact mobile tabs and District priorities heading are
 removed. Keep
 interpretation notes beside their evidence instead of in a separate section.
-The first panel has Parameter and Indicator dropdowns, a map highlighting the
+The bottom-ten panel has Parameter and Indicator dropdowns, a map highlighting the
 ten districts with the greatest gap, and a table card on the right at wide
 widths, stacked below on smaller screens. There is no district picker or
 selected-district evidence table. A yellow caution pill shows `Worse when`.
@@ -78,7 +84,7 @@ remains separate from automated engineering verification.
 
 ### Light-orange Home design
 
-The light-orange theme is for Home only. Use warm off-white for the canvas,
+The light-orange theme is shared by Home and district factsheets. Use warm off-white for the canvas,
 pale peach for grouped surfaces, dark charcoal for text, and deep burnt
 orange for primary controls. Use subtle clay-style rounded cards and soft
 shadows for findings. Reserve frosted glass for the navigation, with a solid
@@ -96,6 +102,24 @@ different periods and sources where they matter. A small SVG animation may
 explain a relationship such as the move from Grade 8 to Grade 9. The static
 version carries the same meaning and reduced motion disables animation.
 See the [implementation plan](../IMPLEMENTATION_PLAN.md) for acceptance checks.
+
+### District equity factsheets
+
+The first card places the district name in large type beside only that
+district's cropped SVG outline. Subdetails identify Uttar Pradesh, the source
+aspirational flag, all-school/state-government-school counts and the 13/120
+parameter/indicator coverage. Counts and flags come from the existing Tab-1
+publication, not a new geographic classification.
+
+Thirteen parameter cards contain all 120 non-ST indicator cards. Each shows
+the exact district value, a source/period pill, a `Worse when` pill and a
+same-measure UP-value pill. Only percentages receive `%`; gaps use `pp` and
+ratios remain ratios. Raw missing markers remain explicit. A visible note
+distinguishes cached secondary-analysis values and header-inferred units
+from primary reconciliation. No trend or composite score is inferred.
+Parameter anchors and the district switcher aid navigation. The existing
+published source reports, CSV exports and query-driven topic views remain
+below the equity cards.
 
 ## Shared rules
 

@@ -74,6 +74,16 @@ class EquityBottomTenTests(unittest.TestCase):
             row_index = int(district["value_cell"][1:])
             self.assertEqual(rows[row_index - 1][2], district["value"])
             self.assertEqual(self.aliases[rows[row_index - 1][0]], district["district_id"])
+        self.assertEqual(set(indicator["district_values"]), set(self.aliases.values()))
+        for district_id, entry in indicator["district_values"].items():
+            row_index = int(entry["value_cell"][1:])
+            self.assertEqual(rows[row_index - 1][2], entry["value"])
+            self.assertEqual(self.aliases[rows[row_index - 1][0]], district_id)
+        for district in indicator["districts"]:
+            self.assertEqual(
+                indicator["district_values"][district["district_id"]],
+                {"value": district["value"], "value_cell": district["value_cell"]},
+            )
 
     def test_preserves_percentage_point_and_ratio_units_and_variable_state_row(self):
         for header, unit in (
@@ -127,6 +137,9 @@ class EquityBottomTenTests(unittest.TestCase):
             self.assertEqual(len(row["districts"]), 10)
             self.assertEqual(len({entry["district_id"] for entry in row["districts"]}), 10)
             self.assertTrue(all(entry["district_id"] in self.aliases.values() for entry in row["districts"]))
+            self.assertEqual(set(row["district_values"]), set(self.aliases.values()))
+            for entry in row["districts"]:
+                self.assertEqual(row["district_values"][entry["district_id"]]["value"], entry["value"])
 
 
 if __name__ == "__main__":

@@ -14,6 +14,13 @@
 - Interactive filters use supported source combinations and source-specific
   periods; invalid selections must be visible. Unknown district IDs must not
   display another district's data.
+- Home renders a server-generated 75-district discovery SVG immediately after
+  the equity hero. Shapes and side-rail labels use native links to the existing
+  district routes. Aspirational fills/labels and district hero subdetails share
+  a canonical-ID-to-Tab-1 profile join that fails on a missing district.
+  Factsheets reuse the warm Home wrapper and retain published source reports,
+  CSV exports and existing query-driven topic views below the equity cards.
+  Their first card crops the approved path to the individual district outline.
 - Equity Planning keeps its two native section anchors and static content
   outside a loading boundary so the introduction, initial table and focus
   lists remain readable without JavaScript. Supporting route segments
@@ -64,13 +71,19 @@
   formula values and enforces the registered SHA-256 before and after reading.
   It writes [a static snapshot](../src/data/generated/equity-bottom-ten.json)
   with 120 source-coded indicator entries in 13 source-sheet parameters,
-  ten canonical district IDs per list, raw district/UP values, source/period,
+  ten canonical district IDs per list, all 75 district values per indicator,
+  raw district/UP values, source/period,
   header-inferred units and row/sheet/cell provenance.
   It excludes eight `R08_ST` entries, fails on missing/duplicate/unknown district
   names, unsupported directions, missing code/unit/source headings, incomplete
   75-district ranking sheets or mismatched UP values. It preserves workbook ordering. `--check`
   compares the complete generated snapshot against a fresh verified read.
   These source codes are not new primary-observation registry IDs.
+  District factsheets join all 9,000 cached values by canonical district ID,
+  showing source, direction and UP-reference pills on every indicator card.
+  The Home client still receives only the ten ranked districts per indicator;
+  the complete value matrix stays on the server. Units inferred from source
+  headings and secondary-source limitations remain visible.
 
 ## Exports
 
