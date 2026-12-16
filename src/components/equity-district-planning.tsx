@@ -183,6 +183,11 @@ export function EquityDistrictPlanning({
           >
             <Target size={22} aria-hidden="true" /> Districts with Equity Gaps
           </h2>
+          <p className="heading-hint">
+            These maps show only districts named in the displayed focus lists;
+            other districts are not assessed. Boundaries are illustrative and
+            not certified official.
+          </p>
         </div>
         <div className="equity-theme-maps">
           {recommendations.map((recommendation) => {

@@ -1,6 +1,12 @@
 # District Map
 
-**Status:** Native SVG enabled for illustrative local use under DEC-024. DEC-027 simplifies Home to a full-card-width map below Overview's charts. All 75 keyboard-focusable district links, source periods, labels, no-data hatching and focus/hover values remain. Map dropdowns, legend, count, value list and explanatory paragraph are removed. Licence notices are displayed in a collapsible global footer section; limitations remain in the canonical [boundary evidence](../Data/boundary-source.md). Manual review, official-boundary certification and public rights remain open.
+**Status:** Native SVG enabled for illustrative local use under DEC-024. All
+75 keyboard-focusable district links, source periods, labels, no-data hatching
+and focus/hover values remain. District indicator maps show a light-to-dark
+numeric legend, or the appropriate categorical and no-data labels. The global
+footer links to the required licence notices; limitations remain in the
+canonical [boundary evidence](../Data/boundary-source.md). Manual review,
+official-boundary certification and public rights remain open.
 
 **Current route overlay:** The former Home map is on `/udise-plus`. Equity
 Planning is Home and adds a selectable district map plus one map per

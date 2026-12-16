@@ -18,15 +18,15 @@ function GenderUsersIcon({ size = 24, ...props }: LucideProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <circle cx="7" cy="6" r="3" />
-      <path d="M1 21v-2a6 6 0 0 1 12 0v2" />
-      <circle cx="17" cy="6" r="3" />
-      <path d="m13.5 21 3.5-8 3.5 8z" />
+      <circle cx="6" cy="4" r="2.5" />
+      <path d="M2.5 13v-2a3.5 3.5 0 0 1 7 0v2M4 10v5l-1 6m5-11v5l1 6m-5-6h4" />
+      <circle cx="18" cy="4" r="2.5" />
+      <path d="M14.5 12v-1a3.5 3.5 0 0 1 7 0v1M16 10l-2 7h8l-2-7m-4 7v4m4-4v4" />
     </svg>
   );
 }

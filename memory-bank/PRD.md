@@ -161,6 +161,11 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 The application is implemented locally with partial data acceptance: Equity Planning is the home route, and the former Home is now the UDISE+ dashboard at `/udise-plus`. The existing `/equity-planning` route redirects to Home. One dynamic district-factsheet route serves the 75 canonical districts; Comparison and inline district topic reports remain. The UDISE+ dashboard retains state Inclusion and Finance reports above Data Sources. Equity Planning provides district selection and nine illustrative theme maps based on districts named in the existing recommendation summaries, alongside its explorer and evidence. The selected-district panel displays named equity gaps rather than recommendations; theme-map cards also omit recommendation text. A district not named in those summaries is explicitly identified as such; this does not assert an absence of need. This remains a secondary-source planning summary, not a new observation feed. These changes do not alter source observations or resolve data acceptance.
 
+Indicator maps show an appropriate numeric or categorical legend. The Equity
+Planning explorer includes state-government-school counterparts where the
+existing all-schools indicators have corresponding published district data.
+The footer links to a licence page retaining both boundary notices.
+
 The owner has not completed manual visual, responsive, keyboard or accessibility review. Data-semantic, source-conflict, map-boundary, PDF, redistribution-rights and hosting gates remain open; see [Open gates](#open-gates). No public deployment or official-boundary certification is claimed.
 
 ### Task tracking

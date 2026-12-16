@@ -91,7 +91,6 @@ export function EquityExplorer({
             rows={lens.rows}
             title={lens.title}
             linkToDistrict={false}
-            showLegend
           />
         ) : (
           <p className="notice">

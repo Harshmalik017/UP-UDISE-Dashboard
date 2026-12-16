@@ -5,7 +5,7 @@ import type { MapObservation, Observation } from "@/lib/dashboard-types";
 export type EquitySeriesSpec = {
   table: number;
   column: string;
-  allManagement?: true;
+  management?: "All Management" | "State Government";
   workbook?: "WB-IN";
 };
 
@@ -25,8 +25,8 @@ export function loadEquitySeries(
       row.provenance.binding_key === key &&
       row.geography.type === grain &&
       (grain === "district" || row.geography.id === "up") &&
-      (spec.allManagement
-        ? row.dimensions["Magagement [A]"] === "All Management"
+      (spec.management
+        ? row.dimensions["Magagement [A]"] === spec.management
         : Object.keys(row.dimensions).length === 0),
   );
   const first = observations[0];

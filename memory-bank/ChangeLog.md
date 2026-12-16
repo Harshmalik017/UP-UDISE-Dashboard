@@ -1735,3 +1735,35 @@ This historical register preserves the decision IDs, approval states, alternativ
   passed. Browser checks covered numeric and categorical legends, all 15
   district counts and statuses, district selection and the nine theme cards.
   Source regeneration and owner manual UI review remain open.
+
+## Entry 102: Refine equity evidence layout
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Removed the indicator legend's boundary label while retaining the page's
+  illustrative-boundary caveat. Shortened the priority-district heading hint;
+  methodological details remain in the equity module.
+- Added light-orange bordered priority pills and aspirational flags only for
+  districts identified as such. Set the eight PAB signals in one row on wide
+  screens and slightly reduced shared desktop content padding.
+- Verification: lint, typecheck, formatting and the publication-verified build
+  passed. Browser checks at 320, 768, 1280 and 1440 pixels covered responsive
+  layout, district flags and the retained caveat. The source-verified build
+  and three data tests remain blocked by the missing original workbooks.
+
+## Entry 103: Extend indicator maps and school management choices
+
+**Status:** Implemented locally; owner manual UI review remains open.
+
+- Enabled the numeric, categorical and no-data legend on shared district
+  indicator maps, and corrected the two-person gender theme icon.
+- Added five state-government-school explorer choices using registered source
+  columns or published management rows. Removed the requested evidence footer
+  paragraph while keeping source and limitations beside the relevant content.
+- Replaced the footer credits disclosure with a compact link to a licence page
+  retaining both boundary notices, as agreed with the owner.
+- Verification: lint, typecheck, formatting and the publication-verified
+  build passed. Browser checks covered the five new Agra values, numeric and
+  categorical legends, responsive UDISE+ map layout and both licence notices.
+  The source-verified build and three data tests remain blocked by missing
+  original workbooks; no source regeneration is claimed.

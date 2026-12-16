@@ -36,7 +36,16 @@ const lensSpecs: (EquitySeriesSpec &
     group: access,
     table: 24,
     column: "AB",
-    allManagement: true,
+    management: "All Management",
+    order: "high",
+  },
+  {
+    title:
+      "Grade 1 students without preschool experience (state government schools)",
+    group: access,
+    table: 24,
+    column: "AB",
+    management: "State Government",
     order: "high",
   },
   {
@@ -45,6 +54,14 @@ const lensSpecs: (EquitySeriesSpec &
     group: access,
     table: 23,
     column: "AD",
+    order: "name",
+  },
+  {
+    title:
+      "Enrolment share of children with special needs (Grades 6–8, state government schools)",
+    group: access,
+    table: 23,
+    column: "AG",
     order: "name",
   },
   {
@@ -84,11 +101,26 @@ const lensSpecs: (EquitySeriesSpec &
     order: "high",
   },
   {
+    title: "Pupil–teacher ratio in Grades 1–5 (state government schools)",
+    group: resources,
+    table: 14,
+    column: "M",
+    order: "high",
+  },
+  {
     title: "Schools with functional drinking water (all schools)",
     group: resources,
     table: 3,
     column: "AZ",
-    allManagement: true,
+    management: "All Management",
+    order: "low",
+  },
+  {
+    title: "Schools with functional drinking water (state government schools)",
+    group: resources,
+    table: 3,
+    column: "AZ",
+    management: "State Government",
     order: "low",
   },
   {
@@ -96,7 +128,15 @@ const lensSpecs: (EquitySeriesSpec &
     group: resources,
     table: 3,
     column: "BH",
-    allManagement: true,
+    management: "All Management",
+    order: "low",
+  },
+  {
+    title: "Schools with electricity (state government schools)",
+    group: resources,
+    table: 3,
+    column: "BH",
+    management: "State Government",
     order: "low",
   },
   {

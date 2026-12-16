@@ -5,7 +5,6 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { AppNavigation } from "@/components/app-navigation";
-import { BoundaryNotices } from "@/components/boundary-notices";
 import { ATTRIBUTION, DISCLAIMER } from "@/lib/catalogue";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -50,7 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Official portal:{" "}
                 <a href="https://udiseplus.gov.in/">udiseplus.gov.in</a>.
               </p>
-              <BoundaryNotices />
+              <p>
+                <Link href="/licences">Licences</Link>
+              </p>
               <p>
                 {ATTRIBUTION}{" "}
                 <a href="https://www.linkedin.com/in/harshmalik017">

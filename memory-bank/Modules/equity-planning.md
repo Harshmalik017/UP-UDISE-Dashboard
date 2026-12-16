@@ -22,8 +22,8 @@ published observations remain unchanged (DEC-056). Finance keeps its first
 row's responsive grid and stacks each additional CMS report on its own row
 (DEC-060).
 The eight PAB allocation and execution signals follow their introduction in a
-responsive grid with up to six cards per row; remaining cards wrap rather than
-scroll horizontally (DEC-059 supersedes DEC-058's layout).
+responsive grid with eight cards per row on wide screens; cards wrap on narrower
+screens rather than scroll horizontally.
 The selection map and district dropdown show the specific displayed focus groups
 as equity gaps for a district, without theme-level recommendations in the
 selected-district panel. The selector sits alongside the section heading when
@@ -48,11 +48,17 @@ The page also summarises a top-15 district frequency count across 120 indicators
 selected reported PAB allocation/utilisation context. The analysis covers 128
 indicators; language and mathematics are ranked separately. The frequency is a
 count, not a weighted score or composite index. The priority districts appear as
-non-link pills retaining their appearance counts and aspirational status. The
-indicator map uses a light-to-dark legend for numeric values and separate
+light-orange, bordered non-link pills retaining their appearance counts and
+flagging aspirational districts where identified. The indicator map uses a
+light-to-dark legend for numeric values and separate
 labels for categorical grades and missing data. The page also presents six
 cross-cutting implementation actions. Transition rate comparisons and
 indicative planning targets are omitted from the current presentation.
+
+The explorer also offers state-government-school counterparts for preschool
+experience, upper-primary CwSN enrolment, primary pupil–teacher ratio, drinking
+water and electricity alongside the existing all-schools indicators. These use
+the corresponding published management rows or registered source columns.
 
 PAB figures are secondary-source summaries and need primary-source
 verification before operational use. Many 2026–27 issue figures use UDISE+

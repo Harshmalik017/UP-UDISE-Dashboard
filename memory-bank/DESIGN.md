@@ -21,6 +21,9 @@ education data. Use the existing components and styles in `src/components` and
   never invent values or substitute zero for missing data.
 - District boundaries are illustrative, not certified official boundaries.
   Keep the existing attribution and boundary notices.
+- Shared district indicator maps show a light-to-dark numeric legend, or
+  categorical and no-data labels when applicable. The footer links to a
+  licence page retaining both boundary notices.
 - CSV exports retain provenance, omissions and the disclaimer. Equity
   Planning exposes no XLSX download actions (DEC-053). PDF downloads are not
   currently exposed.

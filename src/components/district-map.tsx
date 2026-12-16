@@ -11,13 +11,11 @@ export function DistrictMap({
   rows,
   title = "District map",
   linkToDistrict = true,
-  showLegend = false,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
   title?: string;
   linkToDistrict?: boolean;
-  showLegend?: boolean;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -63,49 +61,46 @@ export function DistrictMap({
   const current = districts.find((district) => district.id === selected);
   return (
     <section
-      className={`panel stack${showLegend ? " equity-map-card" : ""}`}
+      className="panel stack equity-map-card"
       aria-label="District indicator map"
     >
-      {showLegend && (
-        <div className="equity-map-legend" aria-label="Map legend">
-          {numeric.length > 0 &&
-            (step ? (
-              <div className="equity-map-scale">
-                <span>Lower</span>
-                <span className="equity-map-scale-swatches" aria-hidden="true">
-                  {colours.map((colour) => (
-                    <span key={colour} style={{ backgroundColor: colour }} />
-                  ))}
-                </span>
-                <span>Higher</span>
-              </div>
-            ) : (
-              <span className="equity-map-legend-item">
-                <span
-                  className="equity-map-legend-swatch"
-                  style={{ backgroundColor: colours[2] }}
-                  aria-hidden="true"
-                />
-                Reported value
+      <div className="equity-map-legend" aria-label="Map legend">
+        {numeric.length > 0 &&
+          (step ? (
+            <div className="equity-map-scale">
+              <span>Lower</span>
+              <span className="equity-map-scale-swatches" aria-hidden="true">
+                {colours.map((colour) => (
+                  <span key={colour} style={{ backgroundColor: colour }} />
+                ))}
               </span>
-            ))}
-          {hasGrades && (
+              <span>Higher</span>
+            </div>
+          ) : (
             <span className="equity-map-legend-item">
               <span
                 className="equity-map-legend-swatch"
-                style={{ backgroundColor: "#ddf3f0" }}
+                style={{ backgroundColor: colours[2] }}
                 aria-hidden="true"
               />
-              Grade reported
+              Reported value
             </span>
-          )}
+          ))}
+        {hasGrades && (
           <span className="equity-map-legend-item">
-            <span className="equity-map-no-data" aria-hidden="true" />
-            No data
+            <span
+              className="equity-map-legend-swatch"
+              style={{ backgroundColor: "#ddf3f0" }}
+              aria-hidden="true"
+            />
+            Grade reported
           </span>
-          <span>Illustrative boundaries</span>
-        </div>
-      )}
+        )}
+        <span className="equity-map-legend-item">
+          <span className="equity-map-no-data" aria-hidden="true" />
+          No data
+        </span>
+      </div>
       <div className="district-map-frame">
         <svg
           viewBox="0 0 510 490"

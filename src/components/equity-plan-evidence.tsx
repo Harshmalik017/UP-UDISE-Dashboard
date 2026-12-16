@@ -375,9 +375,13 @@ export function EquityPlanEvidence() {
         <div>
           <h3>PAB allocation and execution signals</h3>
           <p className="heading-hint">
-            These are reported secondary-source summaries, not independently
-            verified operational figures. Many 2026–27 issue figures use UDISE+
-            2024–25, while district rankings use UDISE+ 2025–26.
+            Source: owner-supplied equity analysis and AWP&amp;B
+            recommendations. These secondary-source summaries are not
+            independently verified operational figures. Many 2026–27 issue
+            figures use UDISE+ 2024–25, while district rankings use UDISE+
+            2025–26. Some group-specific measures are proxies; source data gaps
+            and anomalies remain. Verify PAB figures against primary minutes
+            before use.
           </p>
         </div>
         <dl className="equity-plan-signals">
@@ -404,9 +408,7 @@ export function EquityPlanEvidence() {
             <p className="heading-hint">
               Number of appearances among the most disadvantaged across 120
               indicators; not a score or composite index. The analysis covers
-              128 indicators in total. Language and mathematics are ranked
-              separately, and ST indicators are excluded from this count because
-              they rank only 17 districts.
+              128 indicators in total.
             </p>
           </div>
           <ul
@@ -417,7 +419,11 @@ export function EquityPlanEvidence() {
               <li key={name}>
                 <strong>{name}</strong>
                 <span>{count} / 120 appearances</span>
-                <span>Aspirational district: {aspirational ? "Yes" : "—"}</span>
+                {aspirational && (
+                  <span className="equity-priority-flag">
+                    Aspirational district
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -440,22 +446,6 @@ export function EquityPlanEvidence() {
           ))}
         </ol>
       </div>
-
-      <p className="heading-hint">
-        Source: owner-supplied{" "}
-        <em>
-          Uttar Pradesh District Equity Analysis and PAB 2025–26 / 2026–27
-        </em>{" "}
-        workbook and{" "}
-        <em>Uttar Pradesh AWP&amp;B 2027–28 Equity Recommendations</em>. Some
-        group-specific district measures are proxies, and the source notes data
-        gaps and anomalies; verify PAB figures against primary minutes before
-        operational use. Theme maps highlight districts named in the displayed
-        focus lists; other districts are not assessed by this display.
-        Boundaries are illustrative and not certified official. This page
-        summarizes the source material and does not reproduce every workbook row
-        or create a new observation feed.
-      </p>
     </section>
   );
 }

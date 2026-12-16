@@ -18,8 +18,8 @@ SOFTWARE.`;
 
 export function BoundaryNotices() {
   return (
-    <details className="boundary-notices">
-      <summary>Map credits and licence</summary>
+    <section className="boundary-notices">
+      <h2>Map credits and licence</h2>
       <div>
         <p>MIT License</p>
         <p>Copyright (c) 2022</p>
@@ -41,6 +41,6 @@ export function BoundaryNotices() {
         <p>Copyright (c) 2021 Datta Kumawat</p>
         <p>{licence}</p>
       </div>
-    </details>
+    </section>
   );
 }
