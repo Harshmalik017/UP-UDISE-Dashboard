@@ -179,6 +179,19 @@ remain distinct. The complete 9,000-cell district matrix is a read-only,
 hash-verified extraction from the secondary equity workbook, not new primary
 numeric reconciliation. Existing published topic reports and CSV exports are
 retained below the new equity cards. Manual UI acceptance remains owner-led.
+The district switcher is an inline, immediately navigating dropdown above
+the hero, without a submit button. Indicator cards use a compact 2/4/6-column
+mobile/tablet/desktop grid (640px and 1200px breakpoints), smaller responsive
+text and green source, blue UP-reference and red direction pills. Home and
+factsheets share orange-yellow gradients and matching parameter accents
+across hero pills, district anchors/cards and Home map headers. The shared
+site header/footer have rounded glass styling with opaque fallbacks. The
+profile source note omits the technical table name without removing provenance.
+This presentation follow-up passed lint, typecheck, source formatting, 13 Node
+data/comparison/map-label regressions and the publication-verified 84-route
+production build. A static CSS check confirmed 2/4/6 columns at 320, 639, 640,
+768, 1199, 1200 and 1440px. No browser/UI testing was performed; manual review
+and existing source/release gates remain open.
 Verification for this change: lint, typecheck, source formatting, 11 focused
 Python extraction/integrity tests, 13 Node data/comparison/map-label tests and
 the publication-verified 84-route production build passed. A fresh equity

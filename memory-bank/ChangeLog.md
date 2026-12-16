@@ -2131,3 +2131,32 @@ remains open.
   No UI testing was performed, as requested. Original core workbooks remain
   absent; their source regeneration, boundary/release gates and owner manual
   acceptance remain open.
+
+## Compact district cards, coordinated accents and warm glass chrome
+
+**Date:** 2026-12-17. **Status:** Implemented; owner manual UI acceptance open.
+
+- Moved the district switcher above the profile hero as an inline label and
+  dropdown, without a Switch button. Its opt-in automatic-navigation mode
+  follows the current route; existing submit-based district pickers are
+  unchanged.
+- Compacted district indicator cards and text into two columns on mobile,
+  four from 640px and six from 1200px. Metadata pills are inline and wrap
+  within cards: green source, blue UP reference and red direction with a red
+  caution icon. Short captions retain expanded screen-reader wording, full
+  source periods and provenance tooltips.
+- Applied orange-yellow gradients to Home and factsheet canvases/heroes.
+  Corrected the district hero's background cascade so the generic panel rule
+  no longer masks its gradient. Shared header/footer now have rounded glass
+  surfaces, backdrop blur and opaque/forced-colors fallbacks. Data tables and
+  charts remain opaque.
+- Matched existing parameter accents across Home hero pills, Home map-card
+  headings, district parameter anchors and district cards. Kept red map
+  highlights and all source observations unchanged. Removed the technical
+  table label from the district profile's visible source note, retaining
+  source provenance in data and documentation.
+- Lint, typecheck, source formatting, 13 Node data/comparison/map-label tests
+  and the publication-verified 84-route production build passed. A static
+  CSS breakpoint check confirmed the exact 2/4/6-column contract at 320,
+  639, 640, 768, 1199, 1200 and 1440px. No UI testing was performed; owner
+  manual review and existing source/release gates remain open.

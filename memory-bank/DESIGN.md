@@ -36,8 +36,9 @@ grouped by the 13 source ranking sheets, excluding ST. The table shows ranks, na
 district values and UP references. A source pill identifies the source/period
 with unit inference retained in its tooltip; the source and caution pills sit
 inline and wrap on narrow screens. Do not render ratios or percentage-point gaps as
-percentages. Main, indicator, priority and parameter-map card headings have
-edge-to-edge peach backgrounds. Source and caution pills share the indicator
+percentages. Main, indicator and priority card headings have
+edge-to-edge peach backgrounds. Parameter-map headings instead share their
+parameter accent with the hero pills and district cards. Source and caution pills share the indicator
 header, wrapping when necessary. The bottom-ten table has a light-blue fill.
 The four Home selectors use the existing Base UI Select dependency, with
 rounded warm popups, selected-item checks, grouped explorer options and
@@ -82,13 +83,15 @@ The former section navigation and its Go to Top control are not mounted.
 Owner manual UI acceptance
 remains separate from automated engineering verification.
 
-### Light-orange Home design
+### Orange-yellow Home and factsheet design
 
-The light-orange theme is shared by Home and district factsheets. Use warm off-white for the canvas,
-pale peach for grouped surfaces, dark charcoal for text, and deep burnt
+The orange-yellow gradient theme is shared by Home and district factsheets.
+Use warm off-white for data surfaces, peach/yellow gradients for the canvas
+and heroes, dark charcoal for text, and deep burnt
 orange for primary controls. Use subtle clay-style rounded cards and soft
-shadows for findings. Reserve frosted glass for the navigation, with a solid
-fallback. Charts and tables remain opaque. Keep related topics
+shadows for findings. The shared site header and footer have rounded glass
+surfaces, warm translucent gradients and backdrop blur, with opaque and
+forced-colors fallbacks. Charts and tables remain opaque. Keep related topics
 the same accent colour with clear labels; colour is not a ranking or status
 on its own.
 
@@ -120,6 +123,21 @@ from primary reconciliation. No trend or composite score is inferred.
 Parameter anchors and the district switcher aid navigation. The existing
 published source reports, CSV exports and query-driven topic views remain
 below the equity cards.
+
+The inline district label/dropdown sits above the first card and navigates on
+selection without a Switch button. Other district pickers retain their submit
+buttons. The district indicator grid uses two columns below 640px, four from
+640px and six from 1200px. Compact cards use smaller fluid headings/values and
+inline metadata pills that wrap rather than overflow. Source pills are green,
+UP pills blue and direction pills red with a red caution icon. Abbreviated
+visible labels retain expanded screen-reader wording and full source/period
+metadata. The profile source note omits the technical table label; provenance
+remains in data and documentation.
+
+Home hero parameter pills, district parameter anchors, district parameter
+cards and Home parameter-map headers use the same existing
+`equity-theme-*` accent variables and tinted fills. Their named labels remain
+the meaning; these colors do not encode indicator severity or district rank.
 
 ## Shared rules
 

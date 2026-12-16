@@ -21,6 +21,13 @@
   Factsheets reuse the warm Home wrapper and retain published source reports,
   CSV exports and existing query-driven topic views below the equity cards.
   Their first card crops the approved path to the individual district outline.
+  DistrictJump's opt-in automatic-navigation mode renders a label and dropdown
+  above the factsheet hero, without a submit button. Its selection follows the
+  current route; existing submit-based pickers remain unchanged. Shared
+  `equity-theme-*` CSS classes coordinate Home parameter pills/maps and district
+  parameter anchors/cards. Indicator grids use 2/4/6 columns at below-640px,
+  640px and 1200px viewports. Shared site header/footer glass styles have opaque
+  and forced-colors fallbacks; data surfaces remain opaque.
 - Equity Planning keeps its two native section anchors and static content
   outside a loading boundary so the introduction, initial table and focus
   lists remain readable without JavaScript. Supporting route segments

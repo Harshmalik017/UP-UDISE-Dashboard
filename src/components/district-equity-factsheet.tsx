@@ -30,54 +30,62 @@ export function DistrictEquityHeader({ districtId }: { districtId: string }) {
     viewBox = `${minX - padding} ${minY - padding} ${width + padding * 2} ${height + padding * 2}`;
   }
   return (
-    <header className="panel district-equity-hero">
-      <div>
-        <p className="equity-hero-label">District equity factsheet</p>
-        <h1>{district.canonical_label}</h1>
-        <p className="district-equity-location">Uttar Pradesh</p>
-        <p
-          className={`district-status-pill${district.aspirational ? " is-aspirational" : ""}`}
-        >
-          {district.aspirational
-            ? "Aspirational district"
-            : "Not an aspirational district"}
-        </p>
-        <dl className="district-profile-details">
-          <div>
-            <dt>All schools</dt>
-            <dd>{formatCount(district.allManagement.total)}</dd>
-          </div>
-          <div>
-            <dt>State government schools</dt>
-            <dd>{formatCount(district.stateGovernment.total)}</dd>
-          </div>
-          <div>
-            <dt>Equity parameters</dt>
-            <dd>13</dd>
-          </div>
-          <div>
-            <dt>Indicators</dt>
-            <dd>120</dd>
-          </div>
-        </dl>
-        <p className="muted">
-          School counts and aspirational flag: UDISE+ 2025–26, Tab-1.
-        </p>
-      </div>
-      <div className="district-outline">
-        {shape ? (
-          <svg
-            viewBox={viewBox}
-            role="img"
-            aria-label={`${district.canonical_label} district outline; illustrative boundary`}
+    <>
+      <DistrictJump
+        districts={districts}
+        currentId={districtId}
+        label="District"
+        autoNavigate
+      />
+      <header className="panel district-equity-hero">
+        <div>
+          <p className="equity-hero-label">District equity factsheet</p>
+          <h1>{district.canonical_label}</h1>
+          <p className="district-equity-location">Uttar Pradesh</p>
+          <p
+            className={`district-status-pill${district.aspirational ? " is-aspirational" : ""}`}
           >
-            <path d={shape.path} fillRule="evenodd" />
-          </svg>
-        ) : (
-          <p className="notice">District map unavailable.</p>
-        )}
-      </div>
-    </header>
+            {district.aspirational
+              ? "Aspirational district"
+              : "Not an aspirational district"}
+          </p>
+          <dl className="district-profile-details">
+            <div>
+              <dt>All schools</dt>
+              <dd>{formatCount(district.allManagement.total)}</dd>
+            </div>
+            <div>
+              <dt>State government schools</dt>
+              <dd>{formatCount(district.stateGovernment.total)}</dd>
+            </div>
+            <div>
+              <dt>Equity parameters</dt>
+              <dd>13</dd>
+            </div>
+            <div>
+              <dt>Indicators</dt>
+              <dd>120</dd>
+            </div>
+          </dl>
+          <p className="muted">
+            School counts and aspirational flag: UDISE+ 2025–26.
+          </p>
+        </div>
+        <div className="district-outline">
+          {shape ? (
+            <svg
+              viewBox={viewBox}
+              role="img"
+              aria-label={`${district.canonical_label} district outline; illustrative boundary`}
+            >
+              <path d={shape.path} fillRule="evenodd" />
+            </svg>
+          ) : (
+            <p className="notice">District map unavailable.</p>
+          )}
+        </div>
+      </header>
+    </>
   );
 }
 
@@ -92,15 +100,7 @@ export function DistrictEquityIndicators({
       className="stack district-equity-parameters"
       aria-labelledby="district-equity-title"
     >
-      <div className="heading-actions">
-        <h2 id="district-equity-title">Equity parameters and indicators</h2>
-        <DistrictJump
-          districts={districts}
-          currentId={districtId}
-          label="Switch district"
-          buttonLabel="Switch"
-        />
-      </div>
+      <h2 id="district-equity-title">Equity parameters and indicators</h2>
       <p className="notice">
         Cached secondary-source equity analysis, not newly reconciled primary
         observations. Units are inferred from source headings. Ratios and
@@ -113,7 +113,11 @@ export function DistrictEquityIndicators({
         aria-label="Factsheet parameters"
       >
         {equityParameters.map(({ title, icon }) => (
-          <a key={icon} href={`#parameter-${icon}`}>
+          <a
+            key={icon}
+            href={`#parameter-${icon}`}
+            className={`equity-theme-${icon}`}
+          >
             {title}
           </a>
         ))}
@@ -125,7 +129,7 @@ export function DistrictEquityIndicators({
           <section
             key={icon}
             id={`parameter-${icon}`}
-            className="panel stack equity-headed-panel district-parameter-card"
+            className={`panel stack equity-headed-panel district-parameter-card equity-theme-${icon}`}
             aria-labelledby={`parameter-title-${icon}`}
           >
             <h2 id={`parameter-title-${icon}`} className="equity-card-heading">
@@ -152,14 +156,18 @@ export function DistrictEquityIndicators({
                       className="source-pill"
                       title={`Equity analysis: ${indicator.sourceSheet}!${indicator.value_cell}; Bottom10_Lists row ${indicator.sourceRow}. Unit: ${indicator.unit}, inferred from source heading.`}
                     >
-                      <strong>Source: {indicator.sourceLabel}</strong>
+                      <span className="sr-only">Source: </span>
+                      {indicator.sourceLabel}
                     </p>
                     <p className="equity-caution-pill">
-                      <TriangleAlert size={16} aria-hidden="true" />
-                      <strong>Worse when:</strong> {indicator.worseWhen}
+                      <TriangleAlert size={12} aria-hidden="true" />
+                      <span className="sr-only">Worse when: </span>
+                      <span aria-hidden="true">Worse:</span>{" "}
+                      {indicator.worseWhen}
                     </p>
                     <p className="district-up-pill">
-                      <strong>UP value:</strong>{" "}
+                      <span className="sr-only">Uttar Pradesh value: </span>
+                      <span aria-hidden="true">UP</span>{" "}
                       {equitySourceValue(indicator.upValue, indicator.unit)}
                     </p>
                   </div>

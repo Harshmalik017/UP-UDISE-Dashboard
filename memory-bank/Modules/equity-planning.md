@@ -26,6 +26,16 @@ and ratios keep their own units; raw markers remain explicit. A visible
 secondary-source/inferred-unit note accompanies these cards. The existing
 published source reports, CSV controls and topic query views are retained.
 
+The district switcher now sits above the profile as an inline label/dropdown
+and navigates immediately, without a Switch button. Compact indicator cards
+use two columns on mobile, four from 640px and six from 1200px. Source,
+UP-reference and direction pills are green, blue and red respectively, with
+short visible captions and preserved metadata. Home and factsheets share
+orange-yellow gradient backgrounds; their parameter pills, anchors and card
+headings reuse matching existing theme accents. The shared site header/footer
+use rounded glass surfaces with opaque fallbacks. The district profile's
+visible source note no longer includes the technical table label.
+
 The page opens with 13 icon-led cards matching the parameter maps. There is no
 section sidebar, mobile section bar or District priorities heading. The bottom-ten
 panel uses Parameter and Indicator dropdowns, a map highlighting the
