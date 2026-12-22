@@ -22,6 +22,19 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Equity layout and focus-map polish (2026-12-23)
+
+- Removed the header `Menu` button and retired the mobile drawer component.
+  Navigation now uses the sidebar with refreshed link styling and a tighter
+  shell content fit to reduce right-side empty space.
+- Updated the district-frequency map panel to use a slightly smaller map
+  footprint (about 10% zoom-out), shifted upward for better on-screen label
+  legibility, and a smoother five-step colour ramp.
+- Districts with more than 25 source-list memberships now render in a strong
+  red shade, and the `section.equity-focus-priorities` card is removed.
+- Login form now prefetches `/district-wise-gaps` so post-sign-in navigation is
+  faster after credentials are accepted.
+
 ## UI, structure and speed audit (2026-12-23)
 
 - Speed: data, boundary and equity loaders now memoise per process instead of

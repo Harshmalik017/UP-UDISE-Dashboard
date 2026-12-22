@@ -1,12 +1,18 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
 import { signIn } from "@/app/login/actions";
 import { LoadingIndicator } from "./loading-indicator";
 
 export function LoginForm() {
+  const router = useRouter();
   const [message, action, pending] = useActionState(signIn, "");
+  useEffect(() => {
+    router.prefetch("/district-wise-gaps");
+  }, [router]);
+
   return (
     <form action={action} className="login-form">
       <div className="login-input">

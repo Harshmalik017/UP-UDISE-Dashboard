@@ -427,12 +427,12 @@
 }
 .equity-focus-map-layout {
   --equity-focus-map-height: min(100vw, max(18rem, calc(100dvh - 11rem)));
-  --equity-focus-map-width: 60rem;
+  --equity-focus-map-width: 64rem;
   --equity-focus-evidence-width: 24rem;
   --equity-focus-toolbar-height: 3rem;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 27%);
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
   grid-template-rows: auto auto auto;
   align-items: start;
   gap: 0.5rem;
@@ -546,17 +546,6 @@
 .equity-planning-page #districts {
   border-width: 2px;
 }
-.equity-focus-priorities {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 0.75rem;
-  min-width: 0;
-}
-.equity-focus-priorities > .equity-priority-heading {
-  border-bottom-color: #fecaca;
-  background: var(--palette-danger-wash);
-  color: var(--palette-danger-strong);
-}
 .equity-focus-map-scroll {
   grid-column: 1;
   grid-row: 2;
@@ -568,9 +557,10 @@
   overflow: visible;
 }
 .equity-focus-map-scroll .equity-focus-value-map {
-  width: 100%;
+  width: 90%;
   min-width: 0;
-  max-width: 100%;
+  max-width: 90%;
+  margin: -0.75rem auto 0;
 }
 .equity-focus-evidence-connector {
   position: absolute;
@@ -610,6 +600,11 @@
   .equity-focus-map-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
+  }
+  .equity-focus-map-scroll .equity-focus-value-map {
+    width: 96%;
+    max-width: 96%;
+    margin-top: -0.4rem;
   }
   .equity-focus-select-notice {
     grid-column: 1;

@@ -40,11 +40,8 @@
   align-items: center;
   gap: 0.5rem;
 }
-.app-header-actions .mobile-menu {
-  order: 1;
-}
 .app-header-actions .nav-signout {
-  order: 2;
+  order: 1;
 }
 .brand {
   display: flex;
@@ -100,7 +97,7 @@
 .app-sidebar {
   position: sticky;
   top: var(--header-height);
-  display: none;
+  display: block;
   width: var(--sidebar-width);
   height: calc(100dvh - var(--header-height));
   flex-shrink: 0;
@@ -155,18 +152,30 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem;
+  border: 1px solid transparent;
   border-radius: 0.75rem;
+  background: color-mix(in srgb, white 92%, var(--palette-orange-100));
   color: var(--palette-nav-ink);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--motion-duration-fast) ease;
+  transition:
+    background-color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease,
+    box-shadow var(--motion-duration-fast) ease;
 }
 .nav-link:hover {
   background: var(--palette-orange-100);
+  border-color: var(--palette-orange-200);
+  box-shadow: 0 2px 8px rgb(135 56 20 / 10%);
 }
 .nav-link[aria-current="page"] {
-  background: var(--palette-brand-700);
+  border-color: var(--palette-brand-700);
+  background: linear-gradient(
+    135deg,
+    var(--palette-brand-800),
+    var(--palette-brand-700)
+  );
   color: white;
 }
 .nav-bottom-pill {
@@ -180,22 +189,6 @@
   font-weight: 700;
 }
 
-.mobile-menu {
-  display: none;
-}
-.mobile-drawer {
-  position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 21;
-  width: min(320px, 95vw);
-  overflow: auto;
-  padding: 1rem;
-  background: white;
-}
-.mobile-drawer .top-nav-links {
-  margin-top: 0.75rem;
-}
-
 .content-column {
   display: flex;
   min-width: 0;
@@ -207,11 +200,11 @@
   max-width: none;
   flex: 1;
   margin-inline: 0;
-  padding: 1.5rem 1rem 3rem;
+  padding: 1.25rem 0.75rem 2.5rem 0.5rem;
 }
 .app-content:has(> .equity-planning-page) {
   max-width: none;
-  padding: 0.6rem;
+  padding: 0.45rem 0.35rem 0.9rem 0.25rem;
 }
 .app-content:has(> .login-page) {
   display: flex;
@@ -248,14 +241,6 @@
 @media (min-width: 64rem) {
   .app-header {
     padding-inline: 1.75rem;
-  }
-  .app-sidebar {
-    display: block;
-  }
-}
-@media (max-width: 63.99rem) {
-  .mobile-menu {
-    display: inline-flex;
   }
 }
 @media (max-width: 29.99rem) {

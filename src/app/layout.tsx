@@ -7,7 +7,6 @@ import { Geist } from "next/font/google";
 import { AppNavigation } from "@/components/app-navigation";
 import { HeaderSignOut } from "@/components/header-signout";
 import { InactivitySignOut } from "@/components/inactivity-signout";
-import { MobileNavigation } from "@/components/mobile-navigation";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <div className="app-header-actions">
             <Suspense fallback={null}>
-              <MobileNavigation />
               <HeaderSignOut />
             </Suspense>
           </div>

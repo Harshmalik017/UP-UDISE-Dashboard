@@ -19,7 +19,7 @@ import {
   getDistrictBottomTenParameters,
 } from "@/lib/equity-district-membership";
 import { EquitySelect } from "@/components/equity-select";
-import { AspirationalFlag, MapLegend } from "@/components/equity-map-legend";
+import { MapLegend } from "@/components/equity-map-legend";
 import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";
 import { EquityIndicatorsDialog } from "@/components/equity-indicators-dialog";
 import { MapLabels, MapValueTooltip } from "@/components/equity-map-svg";
@@ -31,24 +31,6 @@ import { useDistrictDialog } from "@/components/district-dialog";
 import { LoadingIndicator } from "@/components/loading-indicator";
 
 type District = { district_id: string; canonical_label: string };
-
-const priorityDistrictNames = [
-  "Bahraich",
-  "Siddharthnagar",
-  "Pilibhit",
-  "Balrampur",
-  "Kannauj",
-  "Kheri",
-  "Sitapur",
-  "Banda",
-  "Shrawasti",
-  "Amethi",
-  "Bara Banki",
-  "Sonbhadra",
-  "Budaun",
-  "Farrukhabad",
-  "Chitrakoot",
-] as const;
 
 export function EquityDistrictPlanning({
   districts,
@@ -120,7 +102,11 @@ export function EquityDistrictPlanning({
     focusRows.map((row) => [row.district_id, row.value]),
   );
   const focusScale = equityIndicatorMap(focusRows, "Higher");
-  const focusScaleDescription = `Red indicates districts named in more of the ${indicators.length} source Bottom 10 lists; this count is not a composite score.`;
+  const focusColour = (value: number) => {
+    if (value > 25) return "#991b1b";
+    return focusScale.colour(value) ?? "#fffbeb";
+  };
+  const focusScaleDescription = `Districts above 25 source-list memberships are highlighted red. This count is not a composite score.`;
   const selectedFocusDistrictDetails = selectedFocusDistrict
     ? districtById.get(selectedFocusDistrict)
     : undefined;
@@ -319,9 +305,7 @@ export function EquityDistrictPlanning({
                           href={`#${pathId(district.id)}`}
                           className="equity-map-district"
                           style={{
-                            fill:
-                              focusScale.colour(value) ??
-                              `url(#${prefix}-no-data)`,
+                            fill: focusColour(value),
                           }}
                         />
                       </g>
@@ -547,52 +531,10 @@ export function EquityDistrictPlanning({
                 </section>
               ) : (
                 <p className="equity-map-notice equity-focus-select-notice">
-                  Select a district on the map or below to view its vulnerable
+                  Select a district on the map to view its vulnerable
                   indicators.
                 </p>
               )}
-              <section
-                className="equity-focus-priorities"
-                aria-labelledby="equity-priority-title"
-              >
-                <div className="equity-priority-heading equity-card-heading">
-                  <h3 id="equity-priority-title">
-                    Districts most often in the bottom ten
-                  </h3>
-                </div>
-                <ul
-                  className="equity-priority-pills"
-                  aria-label="Priority districts"
-                >
-                  {priorityDistrictNames.map((name) => {
-                    const district = districts.find(
-                      ({ canonical_label }) => canonical_label === name,
-                    );
-                    if (!district)
-                      throw new Error(`Unknown priority district: ${name}`);
-                    const isAspirational = aspirational.has(
-                      district.district_id,
-                    );
-                    return (
-                      <li key={district.district_id}>
-                        <button
-                          type="button"
-                          aria-label={`${district.canonical_label}${isAspirational ? "; aspirational district" : ""}; show its parameter memberships`}
-                          aria-pressed={
-                            selectedFocusDistrict === district.district_id
-                          }
-                          onClick={() =>
-                            setSelectedFocusDistrict(district.district_id)
-                          }
-                        >
-                          {district.canonical_label}
-                          {isAspirational && <AspirationalFlag />}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
             </div>
           ) : (
             <p className="notice">Map unavailable.</p>

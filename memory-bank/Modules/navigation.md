@@ -10,18 +10,18 @@ factsheets retain their inline topic reports; standalone Indicators category
 pages and their main navigation link are removed.
 
 ## Purpose
-Defines a compact desktop sidebar and mobile menu for District-wise Gaps,
-Indicator-Wise (Bottom-15), and UDISE+. Sign-out is in the top bar; the
-disclaimer footer is rendered by the login page (sticky to the viewport
-bottom), not authenticated pages. Manual sign-out
-requires confirmation; inactivity sign-out remains automatic. Page transitions
-and sign-in/sign-out show a centered circular loading indicator.
+Defines a compact sidebar for District-wise Gaps, Indicator-Wise (Bottom-15),
+and UDISE+. Sign-out is in the top bar; the disclaimer footer is rendered by
+the login page (sticky to the viewport bottom), not authenticated pages.
+Manual sign-out requires confirmation; inactivity sign-out remains automatic.
+Page transitions and sign-in/sign-out show a centered circular loading
+indicator.
 
 ## Implementation map
 - Shell: [layout](../../src/app/layout.tsx) with styles in [shell.css](../../src/app/styles/shell.css). Header height, sidebar widths and brand colours are tokens in [tokens.css](../../src/app/styles/tokens.css).
-- Sidebar (from 1024px): [AppNavigation](../../src/components/app-navigation.tsx). Mobile drawer and Menu trigger (below 1024px, in the header): [MobileNavigation](../../src/components/mobile-navigation.tsx). Shared links and pending state: [nav-links](../../src/components/nav-links.tsx).
+- Sidebar: [AppNavigation](../../src/components/app-navigation.tsx). Shared links and pending state: [nav-links](../../src/components/nav-links.tsx).
 - Sign-out dialog: [HeaderSignOut](../../src/components/header-signout.tsx). Automatic sign-out after one hour: [InactivitySignOut](../../src/components/inactivity-signout.tsx) with [inactivity](../../src/lib/inactivity.ts).
-- Every dialog and drawer uses [AppDialogPopup](../../src/components/app-dialog.tsx) (`.dialog-backdrop`, `.app-dialog`).
+- Every dialog uses [AppDialogPopup](../../src/components/app-dialog.tsx) (`.dialog-backdrop`, `.app-dialog`).
 - Footer: [AppFooter](../../src/components/app-footer.tsx), rendered only by the login page.
 
 ## In scope

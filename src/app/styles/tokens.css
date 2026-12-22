@@ -96,7 +96,7 @@
   --motion-duration-fast: 150ms;
   --motion-duration-reduced: 0ms;
   --header-height: 4.5rem;
-  --sidebar-width: 13rem;
+  --sidebar-width: 11.5rem;
   --sidebar-width-collapsed: 4rem;
   --border-soft: color-mix(in srgb, currentColor 22%, transparent);
   --palette-canvas: #f5f7fb;
