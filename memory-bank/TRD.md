@@ -9,11 +9,14 @@
   is no application database or live data ingestion. Supabase Auth provides
   email/password sessions for existing users; the server validates users on
   protected requests, refreshes cookies and prevents shared response caching.
+  The dashboard signs users out after one hour without interaction.
   The login page and static framework assets remain public. No roles or
   registration UI are implemented.
-- Main routes are Equity Planning Home (`/`), the UDISE+ dashboard
-  (`/udise-plus`) and district factsheets (`/districts/[district_id]`).
-  `/equity-planning` redirects to Home. The standalone Comparison and
+- The default route (`/`) sends unauthenticated visitors through `/login` and
+  authenticated visitors to the UDISE+ dashboard (`/udise-plus`). Sign-in
+  defaults to that dashboard while preserving protected return destinations.
+  Equity Planning is available at `/equity-planning`, and district factsheets
+  use `/districts/[district_id]`. The standalone Comparison and
   Indicators category routes are removed; factsheet topic reports
   remain. See [design](./DESIGN.md) and [modules](./Modules/).
 - Interactive filters use supported source combinations and source-specific

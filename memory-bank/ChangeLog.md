@@ -3097,3 +3097,38 @@ acceptance remains open.
 
 - Replaced the `UP` header brand mark with an open-book icon and added matching
   SVG, ICO and Apple-touch icon assets.
+
+## Routing: sign-in landing and dashboard
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- The default route now sends an unauthenticated visitor through sign-in and
+  sends an authenticated visitor to `/udise-plus`. A sign-in without an
+  explicit return destination defaults to `/udise-plus`.
+- Preserved the existing Equity Planning page at `/equity-planning` and
+  updated the shared navigation and route documentation.
+- Added authentication regression coverage for the default redirect target
+  and sign-in fallback.
+
+## Authentication: separate sign-out and inactivity timeout
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Styled Sign out as a red, white-text control in its own card, separated from
+  the dashboard navigation on desktop and in the mobile menu.
+- Added automatic sign-out after one hour without pointer, keyboard, touch or
+  scrolling activity. Visibility changes recheck elapsed inactivity when
+  background timers are throttled.
+- Added a boundary test for the one-hour timeout.
+
+## Equity Planning: split Access, ECCE and Poverty display groups
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Replaced the combined R14 display label with separate Access (A1-A3), ECCE
+  (A4-A6) and Poverty Indicators (A7) groups in the hero, selectors,
+  selected-district evidence, all-indicators dialog and district factsheets.
+- Kept the published source parameter, indicator IDs, values and ordering
+  unchanged. A7 remains identified by its source title as a poverty proxy.
+- Added regression coverage ensuring every published indicator maps to
+  exactly one display group.

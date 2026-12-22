@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowDown, ArrowUp, ChevronDown, TriangleAlert } from "lucide-react";
 import {
+  equityParameterMatches,
   equityParameters,
   equityThemeIcons,
 } from "@/components/equity-theme-icons";
@@ -300,6 +301,14 @@ export function EquityDistrictPlanning({
   if (!indicator) {
     throw new Error("The selected Bottom10_Lists indicator is unavailable.");
   }
+  const selectedParameter = equityParameters.find((parameter) =>
+    equityParameterMatches(parameter, indicator),
+  );
+  if (!selectedParameter) {
+    throw new Error(
+      `Unknown equity parameter for indicator: ${indicator.code}.`,
+    );
+  }
   const districtById = new Map(
     districts.map((district) => [district.district_id, district]),
   );
@@ -313,8 +322,8 @@ export function EquityDistrictPlanning({
   const firstFocusIndicator = indicators[0];
   if (!firstFocusIndicator)
     throw new Error("The selected parameter map indicator is unavailable.");
-  const focusParameter = equityParameters.find(
-    ({ title }) => title === firstFocusIndicator.parameter,
+  const focusParameter = equityParameters.find((parameter) =>
+    equityParameterMatches(parameter, firstFocusIndicator),
   );
   if (!focusParameter)
     throw new Error(
@@ -347,8 +356,26 @@ export function EquityDistrictPlanning({
   if (selectedFocusDistrict && !selectedFocusColour) {
     throw new Error(`Missing equity map colour: ${selectedFocusDistrict}.`);
   }
-  const focusDistrictParameters = selectedFocusDistrict
+  const sourceFocusDistrictParameters = selectedFocusDistrict
     ? getDistrictBottomTenParameters(indicators, selectedFocusDistrict)
+    : [];
+  const focusDistrictParameters = selectedFocusDistrict
+    ? equityParameters.flatMap((parameter) => {
+        const sourceGroup = sourceFocusDistrictParameters.find(
+          ({ parameter: sourceParameter }) =>
+            sourceParameter === (parameter.sourceParameter ?? parameter.title),
+        );
+        if (!sourceGroup) return [];
+        const entries = sourceGroup.indicators.filter((entry) =>
+          equityParameterMatches(parameter, {
+            parameter: sourceGroup.parameter,
+            code: entry.code,
+          }),
+        );
+        return entries.length
+          ? [{ parameter: parameter.title, indicators: entries }]
+          : [];
+      })
     : [];
   const focusDistrictMembershipCount = focusDistrictParameters.reduce(
     (total, { indicators: entries }) => total + entries.length,
@@ -381,6 +408,21 @@ export function EquityDistrictPlanning({
   const pathId = (id: string) => `${prefix}-${id}`;
   const selectIndicator = (index: number) => {
     setSelected(index);
+  };
+  const selectParameter = (title: string) => {
+    const parameter = equityParameters.find(
+      (candidate) => candidate.title === title,
+    );
+    if (!parameter) {
+      throw new Error(`Unknown equity parameter: ${title}.`);
+    }
+    const index = indicators.findIndex((entry) =>
+      equityParameterMatches(parameter, entry),
+    );
+    if (index < 0) {
+      throw new Error(`No indicators are available for ${title}.`);
+    }
+    selectIndicator(index);
   };
   const toggleFocusParameter = (parameter: string) => {
     setExpandedFocusParameters((current) => {
@@ -459,9 +501,10 @@ export function EquityDistrictPlanning({
                         Close
                       </Dialog.Close>
                     </div>
-                    {equityParameters.map(({ title, displayTitle, icon }) => {
-                      const entries = indicators.filter(
-                        (entry) => entry.parameter === title,
+                    {equityParameters.map((parameter) => {
+                      const { title, displayTitle, icon } = parameter;
+                      const entries = indicators.filter((entry) =>
+                        equityParameterMatches(parameter, entry),
                       );
                       const Icon = equityThemeIcons[icon];
                       const sources = [
@@ -872,12 +915,8 @@ export function EquityDistrictPlanning({
         <div className="equity-bottom-ten-filters">
           <EquitySelect
             label="Select parameter"
-            value={indicator.parameter}
-            onValueChange={(value) =>
-              selectIndicator(
-                indicators.findIndex(({ parameter }) => parameter === value),
-              )
-            }
+            value={selectedParameter.title}
+            onValueChange={selectParameter}
             options={equityParameters.map(({ title, displayTitle }) => ({
               value: title,
               label: displayTitle,
@@ -888,7 +927,7 @@ export function EquityDistrictPlanning({
             value={String(selected)}
             onValueChange={(value) => selectIndicator(Number(value))}
             options={indicators.flatMap((entry, index) =>
-              entry.parameter === indicator.parameter
+              equityParameterMatches(selectedParameter, entry)
                 ? [
                     {
                       value: String(index),

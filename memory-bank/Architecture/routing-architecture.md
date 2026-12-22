@@ -11,8 +11,9 @@ Related: [frontend-architecture](frontend-architecture.md), [component-architect
 
 | Route | Purpose | Requirements | Data scope | Status |
 |---|---|---|---|---|
-| `/login` | Email/password sign-in for existing Supabase users | Owner-requested access gate | No dashboard data | Implemented locally; real-project sign-in unverified |
-| `/` | Source/year pills, Overview, district filters/map and State factsheet | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
+| `/login` | Email/password sign-in for existing Supabase users; defaults to `/udise-plus` after success | Owner-requested access gate | No dashboard data | Implemented locally; real-project sign-in unverified |
+| `/` | Redirect unauthenticated visitors to sign-in; send authenticated visitors to `/udise-plus` | Owner-requested access gate | No dashboard data | Implemented locally |
+| `/equity-planning` | Equity Planning indicators, district-frequency map and evidence | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
 | `/state-overview` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/state-factsheet` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/districts` | Temporary redirect to `/#districts` | FR-004, FR-015 | 75 districts | 307 |
@@ -21,11 +22,12 @@ Related: [frontend-architecture](frontend-architecture.md), [component-architect
 | `/reports` | Temporary redirect to `/#state-factsheet`; no hub implementation | FR-018, FR-019 | UP | 307 |
 | `/methodology` | Temporary redirect to `/`; technical/definition UI removed under DEC-026 | FR-020 | Context in docs/exports | 307 |
 
-Home mounts every section in document order without view-query selection or tab buttons. Legacy view queries do not hide content. Redirects are declared in [next.config.ts](../../next.config.ts); `/districts/:path*` is never redirected. Removed source/boundary/indicator-definition anchors have no remaining internal links.
+Equity Planning mounts its sections in document order without view-query selection or tab buttons. Legacy view queries do not hide content. Redirects are declared in [next.config.ts](../../next.config.ts); `/districts/:path*` is never redirected. Removed source/boundary/indicator-definition anchors have no remaining internal links.
 
 Other application routes require a verified Supabase user. Unauthenticated
 requests go to `/login` with an internal return path; sign-out returns to
-login. Static framework assets remain public.
+login. Requests to `/` return to `/udise-plus` after authentication. Static
+framework assets remain public.
 
 ## Factsheet topic modules
 

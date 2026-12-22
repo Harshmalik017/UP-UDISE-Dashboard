@@ -160,19 +160,23 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 ### Current implementation
 
-The application is implemented locally with partial data acceptance: Equity
-Planning is the home route, and the former Home is now the UDISE+ dashboard at
-`/udise-plus`. The existing `/equity-planning` route redirects to Home. One
-dynamic district-factsheet route serves the 75 canonical districts, with
-inline district topic reports. The standalone Comparison route and navigation
-link are removed. The UDISE+ dashboard retains state Inclusion and Finance
-reports above Data Sources.
+The application is implemented locally with partial data acceptance: the
+default route sends unauthenticated visitors to sign in and authenticated
+visitors to the UDISE+ dashboard at `/udise-plus`. Equity Planning is available
+at `/equity-planning`. One dynamic district-factsheet route serves the 75
+canonical districts, with inline district topic reports. The standalone
+Comparison route and navigation link are removed. The UDISE+ dashboard retains
+state Inclusion and Finance reports above Data Sources.
 
 Dashboard routes now require a verified Supabase session. Existing users sign
-in with email and password through a responsive orange-themed page. The
-equity-planning introduction, theme carousel and exclusion note appear directly
+in with email and password through a responsive orange-themed page; successful
+sign-in defaults to `/udise-plus` and preserves requested protected
+destinations. The equity-planning introduction, theme carousel and exclusion
+note appear directly
 on the orange background beside the form, without a nested card; the
 district-frequency map is the first visible section after login.
+The shared navigation presents sign-out as a separate red control and signs
+out after one hour without pointer, keyboard, touch or scrolling activity.
 The sign-in introduction places a non-interactive illustrative district map
 above the heading, with source-labelled pills.
 The compact form is headed "Sign in"; the shared header and dark footer extend
@@ -399,14 +403,16 @@ education gaps and allows past funding evidence only when it documents a
 verified gap in targeting, spending or delivery. Recommendations, proposed
 actions and 2027–28 targets are excluded. The light-orange Home redesign is
 implemented locally. An evidence-only Funding gaps section remains gated.
-The Home introduction presents 13 icon-led theme pills, while the analysis
+The Home introduction presents 15 icon-led display pills, while the analysis
 retains 13 source parameters and 120 indicators, excluding the eight
 limited-coverage ST indicators.
 Learning, Learning Gen Loc Mgmt, Learning Social, Transition, Dropout Retention,
 Gender, SC, Muslim Minority, CWSN, Infrastructure, Digital, Teachers and
 Access ECCE Poverty remain the source-frequency parameter headings in the
-analysis, rather than the hero pill labels. The section
-sidebar/mobile tabs and District priorities heading are removed. The
+analysis, rather than the hero pill labels. The R14 source group is split for
+display into Access (A1-A3), ECCE (A4-A6) and Poverty Indicators (A7, a
+source-labelled poverty proxy). These display categories do not alter source
+IDs. The section sidebar/mobile tabs and District priorities heading are removed. The
 selected-district evidence table shows the labelled district value alongside
 UP and India benchmark pills for each matching indicator.
 The All 120 indicators dialog uses the same pills regardless of district
@@ -443,9 +449,9 @@ light-yellow, orange and red bands, with red at the worse end of the source
 direction, not a composite severity score. The repeated Direction column is
 removed; the caution pill retains source direction. Home selectors use
 rounded, warm-themed Base UI Select popups and preserve independent selections.
-The hero shows all 13 parameter pills in two continuously moving horizontal
-rows. The rows move in opposite directions; reduced-motion mode disables the
-animation and preserves manual horizontal scrolling. The factsheet parameter
+The hero shows all 15 display-group pills in two continuously moving
+horizontal rows. The rows move in opposite directions; reduced-motion mode
+disables the animation and preserves manual horizontal scrolling. The factsheet parameter
 links remain static.
 The hero's short exclusion note is red, italic and bottom-right aligned.
 All district names remain labelled and linked to factsheets. On the
@@ -456,8 +462,9 @@ The 15 priority district names appear as clickable pills at the bottom of the
 frequency-map layout. Aspirational districts have blue flags; priority-pill
 frequency counts and separate priority cards are omitted. The separate reported-district-indicator
 explorer is removed from Home. The
-75-district list describes memberships in the 13 parameters, not the
-120-indicator frequency. Its search bar is removed.
+75-district list describes memberships in source parameters and their
+display-only subgroups, not the 120-indicator frequency. Its search bar is
+removed.
 Interpretation notes appear beside the relevant
 evidence, without a standalone About the data section or links to it.
 The former section navigation and its Go to Top control are not mounted.

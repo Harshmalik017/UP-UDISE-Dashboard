@@ -1,10 +1,10 @@
 # Equity Planning
 
-Equity Planning is the landing page at `/`; `/equity-planning` redirects there.
-It combines a bottom-ten indicator map, a district-frequency map and
-supporting evidence. The former Home is now the UDISE+ dashboard
-at `/udise-plus`, with state-level Inclusion and Finance reports above Data
-Sources. They use published
+The default route sends unauthenticated visitors to sign in and authenticated
+visitors to the UDISE+ dashboard at `/udise-plus`. Equity Planning is available
+at `/equity-planning`, where it combines a bottom-ten indicator map, a
+district-frequency map and supporting evidence. The dashboard has state-level
+Inclusion and Finance reports above Data Sources. They use published
 observations and do not create a composite equity score. State-only measures
 are not presented as district observations. Individual missing values remain
 explicit.
@@ -54,11 +54,13 @@ visible source note no longer includes the technical table label.
 
 The login introduction shows an unlabelled, non-interactive illustrative
 district map with a boundary caveat and source pills derived from the equity
-snapshot. It shows 13 icon-led theme pills, including Transition and Dropout
-Retention with their original labels, in two continuously moving horizontal
-rows. Reduced-motion mode stops the animation and allows manual horizontal
-scrolling. The selectors, district-frequency map and
-district factsheets retain all 13 source parameters. There is no
+snapshot. It shows 15 icon-led theme pills, including separate Access, ECCE
+and Poverty Indicators pills, in two continuously moving horizontal rows.
+Reduced-motion mode stops the animation and allows manual horizontal
+scrolling. The 13 source parameter groups remain intact in the published
+snapshot; selectors, selected-district evidence, the all-indicators dialog
+and factsheets display the combined R14 group as three code-mapped categories.
+There is no
 section sidebar, mobile section bar or District priorities heading. The combined
 panel uses Parameter and Indicator dropdowns, a linked district map and a
 bottom-15 table in the map canvas's upper-right corner. Its legend fits its content
@@ -71,11 +73,14 @@ Interactive filters require JavaScript; the initial list remains server-rendered
 The panel displays all 120 non-ST rows extracted from `Bottom10_Lists`.
 Eight `R08_ST` rows are excluded; the original codes, indicator titles,
 `Worse when` values and ordered ten district names are preserved. Parameter
-keeps the 13 source ranking-sheet groups separate, matching the workbook's
-frequency headings except ST. See the [mapping and source evidence](../Data/equity-coverage.md).
+keeps the 13 source ranking-sheet groups in the source snapshot, matching the
+workbook's frequency headings except ST. The R14 display groups map A1-A3 to
+Access, A4-A6 to ECCE, and A7 to Poverty Indicators; A7 remains explicitly a
+poverty proxy, not a direct measure. See the
+[mapping and source evidence](../Data/equity-coverage.md).
 The analysis retains 120 indicators; SC and Muslim Minority, Infrastructure
-and Digital, and all three Learning groups are separate. Access ECCE Poverty
-retains all seven A-coded indicators.
+and Digital, all three Learning groups and the three R14 display groups remain
+separate in the interface.
 The red italic exclusion note sits at the hero's bottom right. The selected
 source direction appears in a yellow warning pill; the separate direction
 legend and repeated explanatory paragraphs are removed.

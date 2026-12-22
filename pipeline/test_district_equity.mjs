@@ -64,11 +64,11 @@ const { MapLegend } = await import(
     "test.tsx",
   )
 );
-const { equityParameters } = await import(
+const { equityParameters, equityParameterMatches } = await import(
   moduleUrl(
     read("src/components/equity-theme-icons.tsx").replace(
       /import \{[\s\S]*?\} from "lucide-react";/,
-      "const Accessibility = 0, Baby = 0, BookOpen = 0, Building2 = 0, GraduationCap = 0, Monitor = 0, School = 0, Users = 0, UserRound = 0;",
+      "const Accessibility = 0, Baby = 0, BookOpen = 0, Building2 = 0, GraduationCap = 0, HandCoins = 0, Monitor = 0, School = 0, Users = 0, UserRound = 0;",
     ),
     "test.tsx",
   )
@@ -145,10 +145,10 @@ test("all 75 factsheets join all 120 source-coded values, units and provenance",
   );
 });
 
-test("theme display labels retain a one-to-one mapping to source parameters", () => {
+test("theme display groups preserve and split the source parameters accurately", () => {
   assert.deepEqual(
-    equityParameters.map(({ title }) => title),
-    publication.parameters,
+    equityParameters.slice(0, 12).map(({ title }) => title),
+    publication.parameters.slice(0, 12),
   );
   assert.deepEqual(
     equityParameters.map(({ displayTitle }) => displayTitle),
@@ -165,9 +165,46 @@ test("theme display labels retain a one-to-one mapping to source parameters", ()
       "Infrastructure Priorities",
       "Digital Priorities",
       "Teacher Availability",
-      "Additional Gaps: Access, ECCE and Poverty Indicators",
+      "Access",
+      "ECCE",
+      "Poverty Indicators",
     ],
   );
+  assert.deepEqual(
+    equityParameters
+      .slice(-3)
+      .map(({ title, sourceParameter, indicatorCodes }) => ({
+        title,
+        sourceParameter,
+        indicatorCodes,
+      })),
+    [
+      {
+        title: "Access",
+        sourceParameter: "Access ECCE Poverty",
+        indicatorCodes: ["A1", "A2", "A3"],
+      },
+      {
+        title: "ECCE",
+        sourceParameter: "Access ECCE Poverty",
+        indicatorCodes: ["A4", "A5", "A6"],
+      },
+      {
+        title: "Poverty Indicators",
+        sourceParameter: "Access ECCE Poverty",
+        indicatorCodes: ["A7"],
+      },
+    ],
+  );
+  for (const indicator of publication.indicators) {
+    assert.equal(
+      equityParameters.filter((parameter) =>
+        equityParameterMatches(parameter, indicator),
+      ).length,
+      1,
+      `Indicator ${indicator.code} must map to exactly one display group`,
+    );
+  }
 });
 
 test("aspirational status and profile counts join every canonical source district", () => {

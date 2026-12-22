@@ -33,6 +33,17 @@ const { proxy } = await import(
 const { safeAuthRedirect } = await import(
   moduleUrl(read("src/lib/auth-redirect.ts"))
 );
+const { INACTIVITY_TIMEOUT_MS, inactivityTimeRemaining } = await import(
+  moduleUrl(read("src/lib/inactivity.ts"))
+);
+const { default: IndexPage } = await import(
+  moduleUrl(
+    read("src/app/page.tsx").replace(
+      'import { redirect } from "next/navigation";',
+      "const redirect = (path) => { throw new Error(`redirect:${path}`); };",
+    ),
+  )
+);
 const { signIn, signOut } = await import(
   moduleUrl(
     read("src/app/login/actions.ts")
@@ -164,6 +175,8 @@ test("sign-in reports invalid credentials and sign-out clears the session", asyn
     assert.match(await signIn("", form), /check your email and password/i);
     form.set("password", "fixture-password");
     await assert.rejects(signIn("", form), /redirect:\/districts\/dist-agra/);
+    form.delete("next");
+    await assert.rejects(signIn("", form), /redirect:\/udise-plus/);
     assert.equal((await client.auth.getUser()).data.user.id, user.id);
     await assert.rejects(signOut(), /redirect:\/login/);
     assert.equal((await client.auth.getUser()).data.user, null);
@@ -179,11 +192,12 @@ test("verified sessions pass; invalid or forged sessions do not", async () => {
   );
   assert.equal(valid.status, 200);
   assert.match(valid.headers.get("cache-control"), /no-store/);
+  assert.throws(() => IndexPage(), /redirect:\/udise-plus/);
   const forged = cookie.replace(/=base64-[^;]+/, "=invalid");
   assert.equal(
     (
       await proxy(
-        new NextRequest("http://localhost:3000/", {
+        new NextRequest("http://localhost:3000/udise-plus", {
           headers: { cookie: forged },
         }),
       )
@@ -196,7 +210,9 @@ test("expired sessions refresh cookies and authentication outages fail closed", 
   expireNextLogin = true;
   const cookie = await loginCookies();
   const refreshed = await proxy(
-    new NextRequest("http://localhost:3000/", { headers: { cookie } }),
+    new NextRequest("http://localhost:3000/udise-plus", {
+      headers: { cookie },
+    }),
   );
   assert.equal(refreshed.status, 200);
   assert.ok(refreshed.cookies.getAll().length > 0);
@@ -204,7 +220,7 @@ test("expired sessions refresh cookies and authentication outages fail closed", 
   outage = true;
   try {
     const result = await proxy(
-      new NextRequest("http://localhost:3000/", {
+      new NextRequest("http://localhost:3000/udise-plus", {
         headers: { cookie: await loginCookiesFrom(refreshed) },
       }),
     );
@@ -226,6 +242,7 @@ test("post-login destinations cannot redirect to another origin", () => {
     safeAuthRedirect("/districts/dist-agra?topic=pgi"),
     "/districts/dist-agra?topic=pgi",
   );
+  assert.equal(safeAuthRedirect(null), "/udise-plus");
   for (const value of [
     "https://example.test",
     "//example.test",
@@ -233,6 +250,23 @@ test("post-login destinations cannot redirect to another origin", () => {
     "/\nexample.test",
     null,
   ]) {
-    assert.equal(safeAuthRedirect(value), "/");
+    assert.equal(safeAuthRedirect(value), "/udise-plus");
   }
+});
+
+test("inactivity sign-out begins after one hour", () => {
+  const lastActivityAt = 1000;
+  assert.equal(INACTIVITY_TIMEOUT_MS, 60 * 60 * 1000);
+  assert.equal(
+    inactivityTimeRemaining(lastActivityAt, lastActivityAt + 3599999),
+    1,
+  );
+  assert.equal(
+    inactivityTimeRemaining(lastActivityAt, lastActivityAt + 3600000),
+    0,
+  );
+  assert.equal(
+    inactivityTimeRemaining(lastActivityAt, lastActivityAt + 3600001),
+    0,
+  );
 });

@@ -89,10 +89,11 @@ each of the 120 indicators, keyed by canonical district ID with original cell
 addresses. District factsheets consume this 9,000-cell secondary-source
 matrix, not only districts named in bottom-ten lists. The ordered ten-member
 lists are unchanged, and no value is imputed or copied from UP. Every district
-factsheet displays all 13 parameters and 120 non-ST indicators with their own
-source, direction and UP-reference pills, plus an explicit secondary-source
-and inferred-unit note. This extends extraction coverage, not automatically numeric reconciliation
-of every indicator. The source-checked India benchmark extraction separately
+factsheet displays 15 UI groups over the 13 source parameters and 120 non-ST
+indicators with their own source, direction and UP-reference
+pills, plus an explicit secondary-source and inferred-unit note. This extends
+extraction coverage, not automatically numeric reconciliation of every
+indicator. The source-checked India benchmark extraction separately
 reconciles all 47 PARAKH entries and the 14 transition/dropout entries across
 all districts. The table above describes the remaining reconciliation gaps.
 
@@ -103,8 +104,9 @@ source list for all 120 indicators; this does not independently verify the
 remaining primary-source claims or make the additional five a source list.
 
 The sheet has `Sheet`, `Code`, `Indicator`, `Worse when`, `UP value` and
-`#1` to `#10` columns, not a Parameter column. Display parameters now match
-the 13 non-ST ranking sheets and `Vulnerability_Frequency` headings:
+`#1` to `#10` columns, not a Parameter column. The source snapshot retains
+the 13 non-ST ranking-sheet groups matching `Vulnerability_Frequency`
+headings:
 
 | Parameter | Source sheets/codes | Indicator rows |
 | --- | --- | ---: |
@@ -127,6 +129,10 @@ A7 remains explicitly labelled as a poverty proxy in its original title;
 its grouping under Access ECCE Poverty does not make it a direct poverty measure.
 The original source codes are not substitutes for primary-observation IDs.
 The table above describes source-sheet grouping, not new observation categories.
+For display, R14 is partitioned by its source codes: A1-A3 under Access, A4-A6
+under ECCE, and A7 under Poverty Indicators. A7 is still a poverty proxy, not
+a direct poverty measure; the generated snapshot retains the original
+`Access ECCE Poverty` source parameter for all seven rows.
 The 75-district breakdown shows the union of bottom-ten membership within
 each parameter. The parameter map displays one indicator's cached values at a
 time, not an aggregate of incompatible units; selecting a district shows its

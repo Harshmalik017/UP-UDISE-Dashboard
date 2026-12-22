@@ -335,6 +335,15 @@
   flex-wrap: wrap;
   gap: 0.35rem;
 }
+.nav-signout-card {
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.2rem;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 999px;
+  background: #ffffffb3;
+}
 .desktop-nav a,
 .mobile-drawer nav a,
 .nav-signout {
@@ -349,11 +358,15 @@
   font-weight: 600;
 }
 .nav-signout {
-  color: var(--palette-text-primary);
+  border: 1px solid var(--palette-status-error);
+  background: var(--palette-status-error);
+  color: white;
   cursor: pointer;
+  margin-bottom: 0;
 }
 .nav-signout:hover {
-  background: var(--palette-surface-tint-blue);
+  border-color: #991b1b;
+  background: #991b1b;
 }
 .app-header .desktop-nav a {
   color: var(--palette-text-primary);
@@ -1659,6 +1672,9 @@ select:open {
 }
 .equity-theme-access {
   --theme-map-color: #854d0e;
+}
+.equity-theme-poverty {
+  --theme-map-color: #7f1d1d;
 }
 .equity-theme-transition,
 .equity-planning-page [data-equity-topic="Progression"] {
@@ -3425,11 +3441,18 @@ body:has(.factsheet-in-dialog) :is(.app-header, .app-footer) {
   .desktop-nav {
     display: none;
   }
+  .desktop-signout {
+    display: none;
+  }
   .mobile-menu {
     display: inline-flex;
   }
   .mobile-drawer .top-nav-links {
     flex-direction: column;
+  }
+  .mobile-drawer .nav-signout-card {
+    width: fit-content;
+    margin: 0.75rem 0 0;
   }
   .app-content {
     padding: 1rem 1rem 2rem;

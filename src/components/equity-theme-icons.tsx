@@ -4,6 +4,7 @@ import {
   BookOpen,
   Building2,
   GraduationCap,
+  HandCoins,
   Monitor,
   School,
   Users,
@@ -47,16 +48,21 @@ export const equityThemeIcons = {
   digital: Monitor,
   teachers: UserRound,
   earlyChildhood: Baby,
-  access: Baby,
+  access: School,
+  poverty: HandCoins,
 };
 
 export type EquityThemeIcon = keyof typeof equityThemeIcons;
 
-export const equityParameters: {
+export type EquityParameter = {
   title: string;
   displayTitle: string;
   icon: EquityThemeIcon;
-}[] = [
+  sourceParameter?: string;
+  indicatorCodes?: readonly string[];
+};
+
+export const equityParameters: EquityParameter[] = [
   { title: "Learning", displayTitle: "Learning Levels", icon: "learning" },
   {
     title: "Learning Gen Loc Mgmt",
@@ -94,8 +100,35 @@ export const equityParameters: {
   { title: "Digital", displayTitle: "Digital Priorities", icon: "digital" },
   { title: "Teachers", displayTitle: "Teacher Availability", icon: "teachers" },
   {
-    title: "Access ECCE Poverty",
-    displayTitle: "Additional Gaps: Access, ECCE and Poverty Indicators",
+    title: "Access",
+    displayTitle: "Access",
     icon: "access",
+    sourceParameter: "Access ECCE Poverty",
+    indicatorCodes: ["A1", "A2", "A3"],
+  },
+  {
+    title: "ECCE",
+    displayTitle: "ECCE",
+    icon: "earlyChildhood",
+    sourceParameter: "Access ECCE Poverty",
+    indicatorCodes: ["A4", "A5", "A6"],
+  },
+  {
+    title: "Poverty Indicators",
+    displayTitle: "Poverty Indicators",
+    icon: "poverty",
+    sourceParameter: "Access ECCE Poverty",
+    indicatorCodes: ["A7"],
   },
 ];
+
+export function equityParameterMatches(
+  parameter: EquityParameter,
+  indicator: { parameter: string; code: string },
+) {
+  return (
+    indicator.parameter === (parameter.sourceParameter ?? parameter.title) &&
+    (!parameter.indicatorCodes ||
+      parameter.indicatorCodes.includes(indicator.code))
+  );
+}

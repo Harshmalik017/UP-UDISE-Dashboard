@@ -12,21 +12,31 @@ education data. Use the existing components and styles in `src/components` and
   static, unlabelled district map sits above its text,
   source pills and theme carousel, directly on the background without a nested
   card. The form is compact and headed "Sign in".
-  Errors remain explicit; the header offers sign-out after login.
-- Home (`/`): Equity Planning bottom-ten indicator selector, district-frequency map and evidence.
+  Errors remain explicit; the header offers an isolated red sign-out control
+  after login. The session ends after one hour without pointer, keyboard,
+  touch or scrolling activity.
+- Default (`/`): unauthenticated visitors are sent to sign in; authenticated
+  visitors are sent to the UDISE+ dashboard (`/udise-plus`).
+- Sign-in (`/login`): successful sign-in defaults to `/udise-plus`; a protected
+  destination requested before sign-in is retained.
+- Equity Planning (`/equity-planning`): bottom-ten indicator selector,
+  district-frequency map and evidence.
 - UDISE+ (`/udise-plus`): district map, state summaries and charts.
 - District (`/districts/[district_id]`): district factsheet and topic views.
-- `/equity-planning` redirects to Home; see [module](./Modules/equity-planning.md).
+- See the [Equity Planning module](./Modules/equity-planning.md).
 
 ### Equity Planning local journey
 
-The sign-in introduction shows 13 icon-led theme pills moving continuously in
-two horizontal rows in opposite directions. Reduced-motion mode stops the animation and
+The sign-in introduction shows 15 icon-led theme pills moving continuously in
+two horizontal rows in opposite directions, including separate Access, ECCE
+and Poverty Indicators pills. Reduced-motion mode stops the animation and
 allows manual horizontal scrolling.
 Transition retains its original label; Dropout Retention is displayed as
-"Dropout & Retention". Home parameter selectors and map headings use the pill
-labels while retaining all 13 source parameter keys; district factsheets retain
-the display labels while filtering against the unchanged source parameter keys.
+"Dropout & Retention". The Home parameter selector, evidence groups, all-120
+dialog and factsheets use the 15 display labels while retaining the 13 source
+parameter groups. R14 codes A1-A3 map to Access, A4-A6 to ECCE, and A7 to
+Poverty Indicators; the A7 title remains explicitly qualified as a poverty
+proxy.
 Home starts with the district-frequency map and recurring-priority summary;
 both precede the linked 75-district indicator map and selector/ranking panel.
 District shapes open a scrollable factsheet dialog; direct links remain.

@@ -55,7 +55,7 @@ async function Login({
             </form>
           </div>
         )}
-        <LoginForm next={safeAuthRedirect(params.next ?? null)} />
+        <LoginForm next={safeAuthRedirect(params.next ?? "/udise-plus")} />
       </div>
     </section>
   );

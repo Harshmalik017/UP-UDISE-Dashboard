@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { DistrictJump } from "@/components/district-jump";
 import { EquityIndiaPill } from "@/components/equity-benchmark-pills";
 import {
+  equityParameterMatches,
   equityParameters,
   equityThemeIcons,
 } from "@/components/equity-theme-icons";
@@ -111,9 +112,12 @@ export function DistrictEquityIndicators({
           );
         })}
       </nav>
-      {equityParameters.map(({ title, displayTitle, icon }) => {
+      {equityParameters.map((parameter) => {
+        const { displayTitle, icon } = parameter;
         const Icon = equityThemeIcons[icon];
-        const entries = indicators.filter((entry) => entry.parameter === title);
+        const entries = indicators.filter((entry) =>
+          equityParameterMatches(parameter, entry),
+        );
         return (
           <section
             key={icon}

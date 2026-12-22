@@ -6,7 +6,7 @@ export function safeAuthRedirect(value: FormDataEntryValue | null) {
     value.includes("\\") ||
     /[\u0000-\u001f\u007f]/.test(value)
   ) {
-    return "/";
+    return "/udise-plus";
   }
   return value;
 }
