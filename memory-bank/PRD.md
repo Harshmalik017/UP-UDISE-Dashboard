@@ -177,8 +177,9 @@ requested. The equity-planning introduction, theme carousel and exclusion
 note appear directly
 on the orange background beside the form, without a nested card; the
 district-frequency map is the first visible section after login.
-The shared navigation uses a compact, viewport-height sticky left sidebar and
-a mobile drawer; the top bar stays pinned while scrolling, sign-out is in the
+The shared navigation and content frame spans the viewport without outer side
+gaps. Navigation uses a collapsible, viewport-height sticky left sidebar and
+a mobile drawer; the top bar stays pinned flush with the top while scrolling, sign-out is in the
 top bar and the footer is hidden on authenticated pages. Manual sign-out
 requires confirmation; inactivity sign-out occurs after one hour without
 pointer, keyboard, touch or scrolling activity. Page changes, sign-in and

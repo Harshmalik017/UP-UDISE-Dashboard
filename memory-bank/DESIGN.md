@@ -692,7 +692,7 @@ These match the Tailwind CSS defaults, which are a proposal and not yet confirme
 | md | 768 | Filters in a panel, two-column factsheet sections |
 | lg | 1024 | Horizontal top navigation, two to three column grid |
 | xl | 1280 | Full-width content without sidebar reservation |
-| 2xl | 1536 | Content capped at 1440 px |
+| 2xl | 1536 | Shared navigation and content frame spans the viewport |
 
 ### Test widths (NFR-005, PROPOSED)
 

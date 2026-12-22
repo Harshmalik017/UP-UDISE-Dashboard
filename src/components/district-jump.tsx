@@ -36,12 +36,13 @@ export function DistrictJump({
   return (
     <>
       <form
-        className={`district-jump-form${autoNavigate ? " district-jump-inline" : ""}`}
+        className={`district-jump-form flex flex-wrap items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-3 ${autoNavigate ? "justify-end" : ""}`}
         onSubmit={handleSubmit}
       >
-        <label>
-          {label}
+        <label className="flex min-w-0 flex-[1_1_15rem] flex-wrap items-center gap-2 !text-sm font-semibold text-orange-950">
+          <span className="shrink-0">{label}</span>
           <select
+            className="!mt-0 !w-auto min-w-32 flex-1 !border-orange-300 !bg-white !text-orange-950"
             value={autoNavigate ? (currentId ?? selected) : selected}
             onChange={(event) => {
               if (autoNavigate) {
@@ -59,7 +60,10 @@ export function DistrictJump({
           </select>
         </label>
         {!autoNavigate && (
-          <button type="submit" className="control primary">
+          <button
+            type="submit"
+            className="control !border-orange-800 !bg-orange-800 !text-white hover:!bg-orange-900"
+          >
             {buttonLabel} <ArrowRight size={16} aria-hidden="true" />
           </button>
         )}

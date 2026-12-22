@@ -31,7 +31,10 @@ export function HeroBandSection() {
 
   return (
     <section className="hero-band" aria-label="Uttar Pradesh overview and map">
-      <div className="map-discovery-card" id="districts">
+      <div
+        className="map-discovery-card [&_.district-map]:mx-auto [&_.district-map]:max-h-[850px]"
+        id="districts"
+      >
         <div className="district-discovery-header">
           <DistrictJump
             districts={districts}
@@ -74,7 +77,9 @@ export function OverviewChartsSection() {
       aria-label="School counts overview"
     >
       <div className="heading-actions">
-        <h2>School counts by management and level</h2>
+        <h2 className="!m-0 border-l-4 border-orange-700 pl-3 !text-xl !font-bold text-orange-950">
+          School counts by management and level
+        </h2>
       </div>
       <div className="school-charts" aria-label="School counts by management">
         {(

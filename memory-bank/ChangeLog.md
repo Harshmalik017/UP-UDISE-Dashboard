@@ -22,6 +22,20 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Dashboard layout and navigation (2026-12-23)
+
+- Added a compact desktop sidebar toggle, aligned the sticky sidebar below the
+  flush top bar, and extended the combined navigation and content frame to
+  both viewport edges.
+- Updated the district selector and section headings to match the orange
+  theme, increased the dashboard map height limit, and moved the touched
+  layout and navigation styling to Tailwind utilities.
+- Existing shared and data-dependent CSS remains in place. Owner visual,
+  keyboard and responsive review remains open.
+- Lint, type checking, formatting, 28 focused tests and the
+  publication-verified build passed. Three source-integrity tests and the
+  source-gated build remain blocked by missing original workbooks.
+
 ## Full-height dashboard navigation (2026-12-23)
 
 - Pinned the header and desktop navigation card while scrolling, sized the

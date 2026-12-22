@@ -81,7 +81,9 @@ export function SummaryBand({
       </section>
 
       <section aria-label="Key education indicators" className="stack">
-        <h2>Key education indicators</h2>
+        <h2 className="!m-0 border-l-4 border-orange-700 pl-3 !text-xl !font-bold text-orange-950">
+          Key education indicators
+        </h2>
         <div className="key-indicators-grid">
           {indicators.map((item) => {
             const Icon =

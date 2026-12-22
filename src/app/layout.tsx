@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <header className="app-header">
+        <header className="app-header sticky top-0 z-20 flex h-18 shrink-0 items-center justify-between gap-4 border-b border-orange-200 bg-orange-50 px-4 shadow-sm lg:px-7">
           <Link href="/" className="brand">
             <span className="brand-mark" aria-hidden="true">
               <BookOpen size={22} strokeWidth={2} />
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <HeaderSignOut />
           </Suspense>
         </header>
-        <div className="app-frame">
+        <div className="app-frame flex w-full flex-1 items-stretch gap-3 pt-3">
           <Suspense fallback={null}>
             <AppNavigation />
           </Suspense>

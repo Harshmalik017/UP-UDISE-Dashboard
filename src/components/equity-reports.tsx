@@ -320,7 +320,12 @@ export function EquityReports() {
   return (
     <section className="stack" aria-labelledby="equity-context">
       <div>
-        <h2 id="equity-context">Inclusion and finance</h2>
+        <h2
+          id="equity-context"
+          className="!m-0 border-l-4 border-orange-700 pl-3 !text-xl !font-bold text-orange-950"
+        >
+          Inclusion and finance
+        </h2>
       </div>
       <section
         id="inclusion"

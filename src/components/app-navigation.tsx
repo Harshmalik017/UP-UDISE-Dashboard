@@ -4,7 +4,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { Menu, X, House, BarChart3, ListFilter } from "lucide-react";
+import {
+  Menu,
+  X,
+  House,
+  BarChart3,
+  ListFilter,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 import { signOut } from "@/app/login/actions";
 import { inactivityTimeRemaining } from "@/lib/inactivity";
 import { SignOutPending } from "./signout-pending";
@@ -28,6 +36,7 @@ export function AppNavigation() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [navigating, startNavigation] = useTransition();
   const trigger = useRef<HTMLButtonElement>(null);
   const signOutForm = useRef<HTMLFormElement>(null);
@@ -80,8 +89,8 @@ export function AppNavigation() {
   }, [pathname]);
 
   if (pathname === "/login") return null;
-  const links = (
-    <nav aria-label="Main navigation" className="top-nav-links">
+  const links = (compact = false) => (
+    <nav aria-label="Main navigation" className="top-nav-links flex-col">
       {primaryLinks.map(({ href, label, Icon }) => {
         const isCurrent = pathname === href;
         return (
@@ -89,6 +98,8 @@ export function AppNavigation() {
             key={href}
             href={href}
             aria-current={isCurrent ? "page" : undefined}
+            title={compact ? label : undefined}
+            className="flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold !text-orange-950 !no-underline hover:bg-orange-100 aria-[current=page]:bg-orange-800 aria-[current=page]:!text-white"
             onClick={(event) => {
               if (
                 event.button !== 0 ||
@@ -103,9 +114,12 @@ export function AppNavigation() {
               if (pathname !== href) startNavigation(() => router.push(href));
             }}
           >
-            <Icon size={16} aria-hidden="true" /> {label}
+            <Icon size={18} className="shrink-0" aria-hidden="true" />
+            <span className={compact ? "sr-only" : undefined}>{label}</span>
             {href === "/indicator-wise" && (
-              <span className="nav-bottom-pill">(Bottom-15)</span>
+              <span className={compact ? "sr-only" : "nav-bottom-pill"}>
+                (Bottom-15)
+              </span>
             )}
           </Link>
         );
@@ -118,9 +132,29 @@ export function AppNavigation() {
         <SignOutPending />
       </form>
       {navigating && <LoadingIndicator label="Loading page..." />}
-      <aside className="app-sidebar">
-        <h2 className="app-sidebar-heading">Menu</h2>
-        {links}
+      <aside
+        className={`app-sidebar sticky top-21 hidden h-[calc(100dvh-6rem)] shrink-0 self-start overflow-y-auto rounded-2xl border border-orange-200 bg-orange-50 p-2 shadow-sm lg:block ${collapsed ? "w-16" : "w-52"}`}
+      >
+        <div className="mb-2 flex min-h-11 items-center justify-between gap-2 border-b border-orange-200 px-1 pb-2">
+          {!collapsed && (
+            <h2 className="!m-0 !text-sm !font-bold text-orange-950">Menu</h2>
+          )}
+          <button
+            type="button"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-orange-900 hover:bg-orange-100"
+            aria-label="Compact sidebar"
+            aria-pressed={collapsed}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => setCollapsed((value) => !value)}
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={19} aria-hidden="true" />
+            ) : (
+              <PanelLeftClose size={19} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        {links(collapsed)}
       </aside>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger ref={trigger} className="mobile-menu control">
@@ -135,7 +169,7 @@ export function AppNavigation() {
             <Dialog.Close className="control dialog-close">
               <X size={18} /> Close menu
             </Dialog.Close>
-            {links}
+            {links()}
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
