@@ -20,10 +20,14 @@ export function Factsheet({
   area,
   query = {},
   embedded = false,
+  dashboardPath,
+  dashboardParams = [],
 }: {
   area: string;
   query?: Query;
   embedded?: boolean;
+  dashboardPath?: string;
+  dashboardParams?: [string, string][];
 }) {
   const TitleTag = embedded ? "h2" : "h1";
   const AreaIcon = area === "up" ? Landmark : MapPinned;
@@ -129,8 +133,9 @@ export function Factsheet({
       <InlineIndicators
         activeTopic={activeTopic}
         query={indicatorsQuery}
-        actionPath={area === "up" ? "/" : `/districts/${area}`}
+        actionPath={area === "up" ? "/" : (dashboardPath ?? "/udise-plus")}
         lockedArea={area === "up" ? undefined : area}
+        preservedParams={dashboardParams}
       />
     </div>
   );

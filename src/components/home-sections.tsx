@@ -1,4 +1,4 @@
-import { School, MapPinned } from "lucide-react";
+import { School } from "lucide-react";
 import { tab1, LEVELS } from "@/lib/tab1";
 import {
   districts,
@@ -84,9 +84,6 @@ export function HeroBandSection() {
     <section className="hero-band" aria-label="Uttar Pradesh overview and map">
       <div className="map-discovery-card" id="districts">
         <div className="district-discovery-header">
-          <h2>
-            <MapPinned size={20} aria-hidden="true" /> Explore your district
-          </h2>
           <DistrictJump
             districts={districts}
             label="Select a district"
@@ -98,13 +95,14 @@ export function HeroBandSection() {
             districts={map}
             rows={rows}
             title="Uttar Pradesh district map"
+            orange
           />
         ) : (
           <section className="notice">
             <h3>District map not yet available</h3>
             <p>
               Boundary approval is still pending. Use the district selector
-              above to open a district page.
+              above to open a district factsheet.
             </p>
           </section>
         )}

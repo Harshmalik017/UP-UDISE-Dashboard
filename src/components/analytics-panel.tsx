@@ -36,6 +36,7 @@ export function AnalyticsPanel({
   lockedArea,
   reportAnchor,
   chartOnly = false,
+  preservedParams = [],
 }: {
   domain: string;
   query: Query;
@@ -43,6 +44,7 @@ export function AnalyticsPanel({
   lockedArea?: string;
   reportAnchor?: string;
   chartOnly?: boolean;
+  preservedParams?: [string, string][];
 }) {
   const manifest = loadManifest();
   const tables = manifest.tables.filter((table) => table.domain === domain);
@@ -272,14 +274,20 @@ export function AnalyticsPanel({
     : reportAnchor
       ? { topic: domain }
       : {};
-  const resetParams = new URLSearchParams(formParams).toString();
-  const corrected = new URLSearchParams({
-    ...formParams,
-    table: tableId,
-    report: reportType,
-    period,
-    area,
-  });
+  const resetParams = new URLSearchParams([
+    ...preservedParams,
+    ...Object.entries(formParams),
+  ]).toString();
+  const corrected = new URLSearchParams([
+    ...preservedParams,
+    ...Object.entries({
+      ...formParams,
+      table: tableId,
+      report: reportType,
+      period,
+      area,
+    }),
+  ]);
   const dataNotes: Record<string, string> = {
     enrolment:
       "Enrolment for the Other schools management category is not reported for Lalitpur. It is not zero.",
@@ -312,6 +320,7 @@ export function AnalyticsPanel({
         actionPath={`${resolvedActionPath}${anchor}`}
         resetHref={`${resolvedActionPath}${resetParams ? `?${resetParams}` : ""}${anchor}`}
         formParams={formParams}
+        preservedParams={preservedParams}
         lockedArea={lockedArea}
       />
       {!rows.length ? (

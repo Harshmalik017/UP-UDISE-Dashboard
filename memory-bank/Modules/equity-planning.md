@@ -1,9 +1,11 @@
 # Equity Planning
 
 The default route sends unauthenticated visitors to sign in and authenticated
-visitors to the UDISE+ dashboard at `/udise-plus`. Equity Planning is available
-at `/equity-planning`, where it combines a bottom-ten indicator map, a
-district-frequency map and supporting evidence. The dashboard has state-level
+visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps at
+`/district-wise-gaps` shows the district-frequency map and evidence;
+Indicator-Wise (Bottom-15) at `/indicator-wise` shows the indicator map and
+ranking. `/equity-planning` redirects to District-wise Gaps, preserving query
+parameters. The dashboard has state-level
 Inclusion and Finance reports above Data Sources. They use published
 observations and do not create a composite equity score. State-only measures
 are not presented as district observations. Individual missing values remain
@@ -11,10 +13,10 @@ explicit.
 
 ## Interactive planning sections
 
-The district-frequency map and recurring-priority
-summary appear before the 75-district indicator map and selector/ranking panel.
-The district map links every shape to its existing factsheet route in a
-scrollable dialog; direct routes remain available. Names appear over their districts. Aspirational
+The district-frequency map and recurring-priority summary have their own page,
+separate from the 75-district indicator map and selector/ranking panel.
+The district map opens each factsheet in a scrollable dashboard dialog;
+standalone district routes are removed. Names appear over their districts. Aspirational
 blue flag markers centered above district names and hover/focus tooltips use the existing Tab-1 flags on
 both Home maps.
 Selected-indicator values use shared direction-aware light-yellow, orange and red bands for
@@ -37,9 +39,8 @@ Percentages, gaps and ratios keep their own units; raw markers remain explicit. 
 navigation uses the Home hero's icon-led pills. Indicator codes remain
 internal identifiers and are omitted from visible titles and selector labels.
 The separate secondary-source/inferred-unit notice is removed; source
-qualifications remain in indicator metadata. Embedded factsheets use a
-dedicated route with a static head marker, hiding the global header and footer
-before first paint. The existing published source reports, CSV controls and
+qualifications remain in indicator metadata. Factsheets render as server-side
+content inside the dashboard dialog, without a separate endpoint. The existing published source reports, CSV controls and
 topic query views are retained.
 
 The district switcher now sits above the profile as an inline label/dropdown
@@ -48,7 +49,7 @@ use two columns on mobile, four from 640px and six from 1200px. Source,
 UP-reference and direction pills are green, blue and red respectively, with
 short visible captions and preserved metadata. Home and factsheets share
 orange-yellow gradient backgrounds; their parameter pills, anchors and card
-headings reuse matching existing theme accents. The shared header has a warm glass surface, while the compact footer is dark;
+headings reuse matching existing theme accents. The shared header has a warm glass surface, while the login footer is dark;
 both retain forced-colors fallbacks. The district profile's
 visible source note no longer includes the technical table label.
 

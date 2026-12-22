@@ -162,21 +162,30 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 The application is implemented locally with partial data acceptance: the
 default route sends unauthenticated visitors to sign in and authenticated
-visitors to the UDISE+ dashboard at `/udise-plus`. Equity Planning is available
-at `/equity-planning`. One dynamic district-factsheet route serves the 75
-canonical districts, with inline district topic reports. The standalone
+visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps is at
+`/district-wise-gaps` and the indicator ranking is at `/indicator-wise`;
+`/equity-planning` redirects to the former. Dashboard dialogs serve factsheets for the 75 canonical
+districts, with inline district topic reports; separate district routes are
+removed. The standalone
 Comparison route and navigation link are removed. The UDISE+ dashboard retains
 state Inclusion and Finance reports above Data Sources.
 
 Dashboard routes now require a verified Supabase session. Existing users sign
 in with email and password through a responsive orange-themed page; successful
-sign-in defaults to `/udise-plus` and preserves requested protected
-destinations. The equity-planning introduction, theme carousel and exclusion
+sign-in goes to `/district-wise-gaps` even when another protected page was
+requested. The equity-planning introduction, theme carousel and exclusion
 note appear directly
 on the orange background beside the form, without a nested card; the
 district-frequency map is the first visible section after login.
-The shared navigation presents sign-out as a separate red control and signs
-out after one hour without pointer, keyboard, touch or scrolling activity.
+The shared navigation uses a compact left sidebar and a mobile drawer; sign-out
+is in the top bar and the footer is hidden on authenticated pages. Manual sign-out
+requires confirmation; inactivity sign-out occurs after one hour without
+pointer, keyboard, touch or scrolling activity. Page changes, sign-in and
+sign-out show centered loading feedback.
+The dashboard dialog and navigation changes passed focused tests, lint,
+type checking, formatting and the publication-verified build. Three source
+pipeline tests and the source-gated build remain blocked by missing original
+workbooks; owner visual, keyboard and responsive review remains open.
 The sign-in introduction places a non-interactive illustrative district map
 above the heading, with source-labelled pills.
 The compact form is headed "Sign in"; the shared header and dark footer extend
@@ -188,8 +197,8 @@ tests; the configured real Supabase project and hosted operation remain
 unverified. Authentication does not restrict access to data committed in the
 repository.
 
-Equity Planning provides an indicator selector, a district-frequency map and
-supporting evidence. The map counts each district's membership in the 120
+District-wise Gaps provides a district-frequency map and supporting evidence;
+Indicator-Wise provides the indicator selector and ranking. The frequency map counts each district's membership in the 120
 source Bottom 10 lists; its tooltip labels the count `vulnerable out of 120
 indicators` and higher counts use the red `More frequent` end of the scale.
 The map legend is followed by a scrollable dialog listing all 120 indicators
@@ -365,9 +374,8 @@ headings and selector labels. Parameter links use the same icon-led pills as
 the Home hero. Ratios, percentage points and percentages remain distinct. The
 complete 9,000-cell district matrix is a read-only, hash-verified extraction
 from the secondary equity workbook, not new primary numeric reconciliation.
-The embedded factsheet dialog uses a dedicated route with a static head marker
-and a marked server-rendered fallback, suppressing the global header and footer
-before the shell can paint. Existing published topic reports and CSV exports
+The factsheet dialog renders selected district content on the dashboard
+without an iframe or separate district route. Existing published topic reports and CSV exports
 remain below the equity cards. Manual UI acceptance remains owner-led.
 The combined discovery and indicator panel passed lint, typecheck, source
 formatting, 15 focused district/equity/map regressions and the

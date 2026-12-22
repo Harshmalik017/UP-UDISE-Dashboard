@@ -30,15 +30,20 @@ const { proxy } = await import(
       ),
   )
 );
-const { safeAuthRedirect } = await import(
-  moduleUrl(read("src/lib/auth-redirect.ts"))
-);
 const { INACTIVITY_TIMEOUT_MS, inactivityTimeRemaining } = await import(
   moduleUrl(read("src/lib/inactivity.ts"))
 );
 const { default: IndexPage } = await import(
   moduleUrl(
     read("src/app/page.tsx").replace(
+      'import { redirect } from "next/navigation";',
+      "const redirect = (path) => { throw new Error(`redirect:${path}`); };",
+    ),
+  )
+);
+const { default: LegacyEquityPlanning } = await import(
+  moduleUrl(
+    read("src/app/equity-planning/page.tsx").replace(
       'import { redirect } from "next/navigation";',
       "const redirect = (path) => { throw new Error(`redirect:${path}`); };",
     ),
@@ -54,10 +59,6 @@ const { signIn, signOut } = await import(
       .replace(
         'import { createActionClient } from "@/lib/supabase";',
         "const createActionClient = async () => globalThis.authTestClient;",
-      )
-      .replace(
-        '"@/lib/auth-redirect"',
-        JSON.stringify(moduleUrl(read("src/lib/auth-redirect.ts"))),
       ),
   )
 );
@@ -66,6 +67,21 @@ const originalKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 let outage = false;
 let expireNextLogin = false;
 const user = { id: "fixture-user", email: "fixture@example.test" };
+test("legacy equity URL preserves query parameters when redirecting", async () => {
+  await assert.rejects(
+    LegacyEquityPlanning({
+      searchParams: Promise.resolve({
+        district: "dist-agra",
+        topic: ["schools", "teachers"],
+      }),
+    }),
+    /redirect:\/district-wise-gaps\?district=dist-agra&topic=schools&topic=teachers$/,
+  );
+  await assert.rejects(
+    LegacyEquityPlanning({ searchParams: Promise.resolve({}) }),
+    /redirect:\/district-wise-gaps$/,
+  );
+});
 const mock = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
   if (outage) {
@@ -150,12 +166,17 @@ async function loginCookies() {
 }
 
 test("unauthenticated dashboard and factsheet requests redirect to login", async () => {
-  for (const path of ["/", "/udise-plus", "/districts/dist-agra/dialog?x=1"]) {
+  for (const path of [
+    "/",
+    "/udise-plus",
+    "/equity-planning",
+    "/districts/dist-agra/dialog?x=1",
+  ]) {
     const result = await proxy(new NextRequest(`http://localhost:3000${path}`));
     assert.equal(result.status, 307);
     const location = new URL(result.headers.get("location"));
     assert.equal(location.pathname, "/login");
-    assert.equal(location.searchParams.get("next"), path);
+    assert.equal(location.search, "");
     assert.match(result.headers.get("cache-control"), /no-store/);
   }
   assert.equal(
@@ -174,9 +195,11 @@ test("sign-in reports invalid credentials and sign-out clears the session", asyn
     form.set("next", "/districts/dist-agra");
     assert.match(await signIn("", form), /check your email and password/i);
     form.set("password", "fixture-password");
-    await assert.rejects(signIn("", form), /redirect:\/districts\/dist-agra/);
+    await assert.rejects(signIn("", form), /redirect:\/district-wise-gaps$/);
+    form.set("next", "https://example.test");
+    await assert.rejects(signIn("", form), /redirect:\/district-wise-gaps$/);
     form.delete("next");
-    await assert.rejects(signIn("", form), /redirect:\/udise-plus/);
+    await assert.rejects(signIn("", form), /redirect:\/district-wise-gaps$/);
     assert.equal((await client.auth.getUser()).data.user.id, user.id);
     await assert.rejects(signOut(), /redirect:\/login/);
     assert.equal((await client.auth.getUser()).data.user, null);
@@ -236,23 +259,6 @@ function loginCookiesFrom(response) {
     .map(({ name, value }) => `${name}=${value}`)
     .join("; ");
 }
-
-test("post-login destinations cannot redirect to another origin", () => {
-  assert.equal(
-    safeAuthRedirect("/districts/dist-agra?topic=pgi"),
-    "/districts/dist-agra?topic=pgi",
-  );
-  assert.equal(safeAuthRedirect(null), "/udise-plus");
-  for (const value of [
-    "https://example.test",
-    "//example.test",
-    "/\\example.test",
-    "/\nexample.test",
-    null,
-  ]) {
-    assert.equal(safeAuthRedirect(value), "/udise-plus");
-  }
-});
 
 test("inactivity sign-out begins after one hour", () => {
   const lastActivityAt = 1000;

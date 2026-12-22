@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { createActionClient } from "@/lib/supabase";
-import { safeAuthRedirect } from "@/lib/auth-redirect";
 
 export async function signIn(_state: string, formData: FormData) {
   const email = formData.get("email");
@@ -28,7 +27,7 @@ export async function signIn(_state: string, formData: FormData) {
     console.error("Supabase sign-in failed.", error.status, error.code);
     return "Sign-in is unavailable. Please try again later.";
   }
-  redirect(safeAuthRedirect(formData.get("next")));
+  redirect("/district-wise-gaps");
 }
 
 export async function signOut() {

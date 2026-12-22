@@ -2,8 +2,13 @@
 
 import { useId, useState } from "react";
 import { formatValue, unitLabel } from "@/lib/catalogue";
-import { districtMapColours as colours } from "@/lib/equity-indicator-map";
+import {
+  districtMapColours,
+  districtMapOrangeColours,
+} from "@/lib/equity-indicator-map";
 import type { MapDistrict, MapObservation } from "@/lib/dashboard-types";
+import { useDistrictDialog } from "./district-dialog";
+import { LoadingIndicator } from "./loading-indicator";
 
 export function DistrictMap({
   districts,
@@ -12,6 +17,7 @@ export function DistrictMap({
   linkToDistrict = true,
   selectedDistrictId,
   onDistrictSelect,
+  orange = false,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
@@ -19,8 +25,11 @@ export function DistrictMap({
   linkToDistrict?: boolean;
   selectedDistrictId?: string;
   onDistrictSelect?: (id: string) => void;
+  orange?: boolean;
 }) {
+  const colours = orange ? districtMapOrangeColours : districtMapColours;
   const [selected, setSelected] = useState<string | null>(null);
+  const dialog = useDistrictDialog();
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
   const patternId = useId();
   const values = new Map(
@@ -128,9 +137,7 @@ export function DistrictMap({
             return (
               <g key={district.id}>
                 <a
-                  href={
-                    linkToDistrict ? `/districts/${district.id}` : undefined
-                  }
+                  href={linkToDistrict ? dialog.href(district.id) : undefined}
                   role={
                     linkToDistrict
                       ? undefined
@@ -145,8 +152,20 @@ export function DistrictMap({
                       ? selectedDistrictId === district.id
                       : undefined
                   }
-                  onClick={() => {
-                    if (!linkToDistrict) {
+                  onClick={(event) => {
+                    if (linkToDistrict) {
+                      if (
+                        event.button !== 0 ||
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                        return;
+                      event.preventDefault();
+                      event.currentTarget.focus();
+                      dialog.open(district.id);
+                    } else {
                       setSelected(district.id);
                       setTooltip({ x: 2, y: 2 });
                       onDistrictSelect?.(district.id);
@@ -184,6 +203,10 @@ export function DistrictMap({
                     setTooltip(null);
                   }}
                   onKeyDown={(event) => {
+                    if (linkToDistrict && event.key === " ") {
+                      event.preventDefault();
+                      dialog.open(district.id);
+                    }
                     if (
                       !linkToDistrict &&
                       onDistrictSelect &&
@@ -253,6 +276,9 @@ export function DistrictMap({
           ? `${current.name}: ${valueLabel(values.get(current.id))}`
           : ""}
       </p>
+      {dialog.pending && (
+        <LoadingIndicator label="Loading district factsheet..." />
+      )}
     </section>
   );
 }

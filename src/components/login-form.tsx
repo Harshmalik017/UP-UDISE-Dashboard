@@ -3,12 +3,12 @@
 import { useActionState } from "react";
 import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
 import { signIn } from "@/app/login/actions";
+import { LoadingIndicator } from "./loading-indicator";
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm() {
   const [message, action, pending] = useActionState(signIn, "");
   return (
     <form action={action} className="login-form">
-      <input type="hidden" name="next" value={next} />
       <div className="login-input">
         <Mail size={18} aria-hidden="true" />
         <input
@@ -38,6 +38,7 @@ export function LoginForm({ next }: { next: string }) {
           {message}
         </p>
       )}
+      {pending && <LoadingIndicator label="Signing in..." />}
       <button
         className="control primary login-submit"
         type="submit"

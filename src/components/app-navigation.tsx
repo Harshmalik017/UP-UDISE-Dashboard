@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { Menu, X, House, BarChart3 } from "lucide-react";
+import { Menu, X, House, BarChart3, ListFilter } from "lucide-react";
 import { signOut } from "@/app/login/actions";
 import { inactivityTimeRemaining } from "@/lib/inactivity";
+import { SignOutPending } from "./signout-pending";
+import { LoadingIndicator } from "./loading-indicator";
 
 const primaryLinks = [
-  { href: "/equity-planning", label: "Equity Planning", Icon: House },
+  { href: "/district-wise-gaps", label: "District-wise Gaps", Icon: House },
+  { href: "/indicator-wise", label: "Indicator-Wise", Icon: ListFilter },
   { href: "/udise-plus", label: "UDISE+", Icon: BarChart3 },
 ];
 
@@ -23,7 +26,9 @@ const activityEvents: (keyof WindowEventMap)[] = [
 
 export function AppNavigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [navigating, startNavigation] = useTransition();
   const trigger = useRef<HTMLButtonElement>(null);
   const signOutForm = useRef<HTMLFormElement>(null);
 
@@ -84,26 +89,36 @@ export function AppNavigation() {
             key={href}
             href={href}
             aria-current={isCurrent ? "page" : undefined}
-            onClick={() => setOpen(false)}
+            onClick={(event) => {
+              if (
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
+              event.preventDefault();
+              setOpen(false);
+              if (pathname !== href) startNavigation(() => router.push(href));
+            }}
           >
-            <Icon size={17} aria-hidden="true" /> {label}
+            <Icon size={16} aria-hidden="true" /> {label}
+            {href === "/indicator-wise" && (
+              <span className="nav-bottom-pill">(Bottom-15)</span>
+            )}
           </Link>
         );
       })}
     </nav>
   );
-  const signOutControl = (className = "nav-signout-card") => (
-    <form action={signOut} className={className}>
-      <button className="nav-signout" type="submit">
-        Sign out
-      </button>
-    </form>
-  );
   return (
     <>
-      <form ref={signOutForm} action={signOut} hidden />
-      <div className="desktop-nav">{links}</div>
-      {signOutControl("nav-signout-card desktop-signout")}
+      <form ref={signOutForm} action={signOut}>
+        <SignOutPending />
+      </form>
+      {navigating && <LoadingIndicator label="Loading page..." />}
+      <aside className="app-sidebar">{links}</aside>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger ref={trigger} className="mobile-menu control">
           <Menu size={18} /> Menu
@@ -118,7 +133,6 @@ export function AppNavigation() {
               <X size={18} /> Close menu
             </Dialog.Close>
             {links}
-            {signOutControl()}
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>

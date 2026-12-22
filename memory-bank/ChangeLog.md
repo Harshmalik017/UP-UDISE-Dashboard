@@ -22,6 +22,36 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## District and indicator navigation (2026-12-23)
+
+- Split district-frequency evidence and indicator rankings into District-wise
+  Gaps and Indicator-Wise pages; the old equity URL redirects with its query.
+- Compacted navigation and map layout, moved sign-out to the header, hid the
+  authenticated footer, and unified UDISE+ headers, pills and chart buttons.
+- Route and equity tests, lint, type checking, formatting and the
+  publication-verified production build passed.
+- Original workbook inputs remain unavailable, so the source-gated build is
+  blocked; owner visual, keyboard and responsive review remains open.
+
+## Dashboard navigation and district dialogs (2026-12-22)
+
+- Added a responsive left navigation, manual sign-out confirmation and
+  centered circular loading feedback. Inactivity sign-out remains automatic.
+- Replaced standalone and embedded district routes with server-rendered
+  dashboard factsheet dialogs, preserving topic filters and exports.
+- Preserved UDISE+ content while flattening cards other than the map and hero,
+  and changed its map to an orange numeric scale.
+- Focused tests, lint, type checking and the publication-verified build passed.
+  Three of 80 pipeline tests and the source-gated build remain blocked by the
+  missing original workbooks; owner UI review remains open.
+
+## Equity Planning after sign-in (2026-12-22)
+
+- Successful sign-in now opens Equity Planning, including when another
+  protected page was requested. The authenticated `/` route remains unchanged.
+- Auth tests, lint, type checking and the publication-verified build passed.
+  The source-gated build remains blocked by the missing original workbooks.
+
 ## Route-first context and leaner map payloads (2026-12-22)
 
 - Made the [index](./index.md) the default reading entry. All active pages have

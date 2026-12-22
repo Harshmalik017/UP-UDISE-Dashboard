@@ -22,6 +22,8 @@ import {
 import { EquitySelect } from "@/components/equity-select";
 import { AspirationalFlag, MapLegend } from "@/components/equity-map-legend";
 import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";
+import { useDistrictDialog } from "@/components/district-dialog";
+import { LoadingIndicator } from "@/components/loading-indicator";
 
 type District = { district_id: string; canonical_label: string };
 type FocusEvidenceConnector = {
@@ -183,11 +185,13 @@ export function EquityDistrictPlanning({
   map,
   indicators,
   aspirationalIds,
+  view,
 }: {
   districts: District[];
   map: MapDistrict[] | null;
   indicators: EquityPlanningIndicator[];
   aspirationalIds: string[];
+  view: "district" | "indicator";
 }) {
   const [selected, setSelected] = useState(0);
   const [selectedFocusDistrict, setSelectedFocusDistrict] = useState<
@@ -206,10 +210,7 @@ export function EquityDistrictPlanning({
     map: "discovery" | "focus";
     id: string;
   } | null>(null);
-  const [factsheet, setFactsheet] = useState<{
-    id: string;
-  } | null>(null);
-  const factsheetTrigger = useRef<HTMLElement | null>(null);
+  const factsheet = useDistrictDialog();
   const focusMapLayout = useRef<HTMLDivElement>(null);
   const focusEvidence = useRef<HTMLElement>(null);
 
@@ -438,7 +439,9 @@ export function EquityDistrictPlanning({
   return (
     <section
       className="stack equity-district-planning"
-      aria-labelledby="district-planning-title"
+      aria-label={
+        view === "district" ? "District-wise gaps" : "Indicator-wise bottom 15"
+      }
     >
       {map && (
         <svg className="equity-map-definitions" aria-hidden="true">
@@ -463,702 +466,663 @@ export function EquityDistrictPlanning({
           </defs>
         </svg>
       )}
-      <section
-        className={`panel stack equity-focus-maps equity-headed-panel equity-theme-${focusParameter.icon}`}
-        id="equity-recommendations"
-        aria-labelledby="equity-focus-title"
-      >
-        <h3 id="equity-focus-title" className="equity-card-heading">
-          District frequency across {indicators.length} Bottom 10 lists
-        </h3>
-        {map ? (
-          <div className="equity-focus-map-layout" ref={focusMapLayout}>
-            <div className="equity-map-toolbar">
-              <MapLegend
-                scale={focusScale}
-                showAspirational
-                redEndLabel="More frequent"
-                redEndDescription={focusScaleDescription}
-                legendLabel="Bottom 10 list frequency legend"
-              />
-              <Dialog.Root>
-                <Dialog.Trigger className="control equity-focus-indicators-trigger">
-                  View all {indicators.length} indicators
-                </Dialog.Trigger>
-                <Dialog.Portal>
-                  <Dialog.Backdrop className="drawer-backdrop" />
-                  <Dialog.Popup className="indicator-dialog stack equity-focus-indicators-dialog">
-                    <div className="equity-focus-indicators-header">
-                      <div>
-                        <Dialog.Title className="text-panel-heading">
-                          All {indicators.length} indicators
-                        </Dialog.Title>
-                        <Dialog.Description>
-                          Units inferred from source headings
-                        </Dialog.Description>
+      {view === "district" && (
+        <section
+          className={`panel stack equity-focus-maps equity-headed-panel equity-theme-${focusParameter.icon}`}
+          id="equity-recommendations"
+          aria-label={`District frequency across ${indicators.length} Bottom 10 lists`}
+        >
+          {map ? (
+            <div className="equity-focus-map-layout" ref={focusMapLayout}>
+              <div className="equity-map-toolbar">
+                <MapLegend
+                  scale={focusScale}
+                  showAspirational
+                  redEndLabel="More frequent"
+                  redEndDescription={focusScaleDescription}
+                  legendLabel="Bottom 10 list frequency legend"
+                />
+                <Dialog.Root>
+                  <Dialog.Trigger className="control equity-focus-indicators-trigger">
+                    View all {indicators.length} indicators
+                  </Dialog.Trigger>
+                  <Dialog.Portal>
+                    <Dialog.Backdrop className="drawer-backdrop" />
+                    <Dialog.Popup className="indicator-dialog stack equity-focus-indicators-dialog">
+                      <div className="equity-focus-indicators-header">
+                        <div>
+                          <Dialog.Title className="text-panel-heading">
+                            All {indicators.length} indicators
+                          </Dialog.Title>
+                          <Dialog.Description>
+                            Units inferred from source headings
+                          </Dialog.Description>
+                        </div>
+                        <Dialog.Close className="control dialog-close">
+                          Close
+                        </Dialog.Close>
                       </div>
-                      <Dialog.Close className="control dialog-close">
-                        Close
-                      </Dialog.Close>
-                    </div>
-                    {equityParameters.map((parameter) => {
-                      const { title, displayTitle, icon } = parameter;
-                      const entries = indicators.filter((entry) =>
-                        equityParameterMatches(parameter, entry),
-                      );
-                      const Icon = equityThemeIcons[icon];
-                      const sources = [
-                        ...new Set(entries.map((entry) => entry.sourceLabel)),
-                      ];
-                      return (
-                        <section
-                          key={title}
-                          className={`equity-focus-indicators-group equity-theme-${icon}`}
-                          aria-labelledby={`${prefix}-all-${icon}`}
-                        >
-                          <div className="equity-focus-indicators-group-heading">
-                            <div className="equity-focus-section-title">
-                              <h3
-                                id={`${prefix}-all-${icon}`}
-                                className="equity-focus-parameter-name"
-                              >
-                                <Icon size={18} aria-hidden="true" />
-                                {displayTitle}
-                              </h3>
-                              <span className="equity-focus-sources">
-                                Source{sources.length > 1 ? "s" : ""}:{" "}
-                                {sources.join(" · ")}
+                      {equityParameters.map((parameter) => {
+                        const { title, displayTitle, icon } = parameter;
+                        const entries = indicators.filter((entry) =>
+                          equityParameterMatches(parameter, entry),
+                        );
+                        const Icon = equityThemeIcons[icon];
+                        const sources = [
+                          ...new Set(entries.map((entry) => entry.sourceLabel)),
+                        ];
+                        return (
+                          <section
+                            key={title}
+                            className={`equity-focus-indicators-group equity-theme-${icon}`}
+                            aria-labelledby={`${prefix}-all-${icon}`}
+                          >
+                            <div className="equity-focus-indicators-group-heading">
+                              <div className="equity-focus-section-title">
+                                <h3
+                                  id={`${prefix}-all-${icon}`}
+                                  className="equity-focus-parameter-name"
+                                >
+                                  <Icon size={18} aria-hidden="true" />
+                                  {displayTitle}
+                                </h3>
+                                <span className="equity-focus-sources">
+                                  Source{sources.length > 1 ? "s" : ""}:{" "}
+                                  {sources.join(" · ")}
+                                </span>
+                              </div>
+                              <span className="equity-focus-indicator-count">
+                                {entries.length}{" "}
+                                {entries.length === 1
+                                  ? "indicator"
+                                  : "indicators"}
                               </span>
                             </div>
-                            <span className="equity-focus-indicator-count">
-                              {entries.length}{" "}
-                              {entries.length === 1
-                                ? "indicator"
-                                : "indicators"}
-                            </span>
-                          </div>
-                          <ul className="equity-focus-indicators-list">
-                            {entries.map((entry) => {
-                              const DirectionIcon =
-                                entry.worseWhen === "Higher"
-                                  ? ArrowUp
-                                  : ArrowDown;
-                              return (
-                                <li
-                                  key={entry.code}
-                                  data-indicator-code={entry.code}
-                                >
-                                  <div className="equity-focus-indicator-heading">
-                                    <strong>{entry.title}</strong>
-                                    {sources.length > 1 && (
-                                      <span className="equity-focus-sources">
-                                        Source: {entry.sourceLabel}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <EquityBenchmarkPills
-                                    indicator={entry}
-                                    compact
-                                  />
-                                  <div className="equity-focus-indicator-pills">
-                                    <span className="equity-focus-worse-pill">
-                                      <DirectionIcon
-                                        size={12}
-                                        aria-hidden="true"
-                                      />
-                                      Worse when: {entry.worseWhen}
-                                    </span>
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </section>
-                      );
-                    })}
-                  </Dialog.Popup>
-                </Dialog.Portal>
-              </Dialog.Root>
-            </div>
-            <div
-              className="equity-focus-map-scroll"
-              role="region"
-              aria-label="Bottom 10 list frequency map; scroll horizontally on smaller screens"
-              tabIndex={0}
-            >
-              <svg
-                viewBox="0 0 510 490"
-                className="equity-theme-map equity-focus-value-map"
-                role="group"
-                aria-label={`District counts across ${indicators.length} source Bottom 10 lists. Select a district to show its list memberships.`}
-              >
-                {map.map((district) => {
-                  if (!focusValueById.has(district.id))
-                    throw new Error(`Missing equity district: ${district.id}.`);
-                  const value = focusValueById.get(district.id)!;
-                  const description = `${district.name}: ${focusValueLabel(district.id)}${aspirational.has(district.id) ? "; aspirational district" : ""}`;
-                  return (
-                    <g
-                      key={district.id}
-                      className="equity-focus-map-district"
-                      data-district-id={district.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={selectedFocusDistrict === district.id}
-                      aria-label={`${description}; select to show this district's source-listed most vulnerable indicators`}
-                      onClick={() => setSelectedFocusDistrict(district.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          setSelectedFocusDistrict(district.id);
-                        }
-                      }}
-                      onMouseEnter={() =>
-                        setHoveredDistrict({ map: "focus", id: district.id })
-                      }
-                      onMouseLeave={() => setHoveredDistrict(null)}
-                      onFocus={() =>
-                        setFocusedDistrict({ map: "focus", id: district.id })
-                      }
-                      onBlur={() => setFocusedDistrict(null)}
-                    >
-                      <use
-                        href={`#${pathId(district.id)}`}
-                        className="equity-map-district"
-                        style={{
-                          fill:
-                            focusScale.colour(value) ??
-                            `url(#${prefix}-no-data)`,
-                        }}
-                      />
-                    </g>
-                  );
-                })}
-                <MapLabels districts={map} aspirational={aspirational} />
-                {activeFocusDistrict &&
-                  activeFocusDistrict.id !== selectedFocusDistrict && (
-                    <MapValueTooltip
-                      district={activeFocusDistrict}
-                      value={focusValueLabel(activeFocusDistrict.id)}
-                      aspirational={aspirational.has(activeFocusDistrict.id)}
-                    />
-                  )}
-              </svg>
-            </div>
-            {focusEvidenceConnector &&
-              selectedFocusColour &&
-              selectedFocusMapDistrict && (
-                <>
-                  <svg
-                    className="equity-focus-evidence-connector"
-                    viewBox={`0 0 ${focusEvidenceConnector.width} ${focusEvidenceConnector.height}`}
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={focusEvidenceConnector.path}
-                      style={{ fill: selectedFocusColour }}
-                    />
-                  </svg>
-                  <span
-                    className={`equity-focus-evidence-label${focusEvidenceConnector.stacked ? " is-stacked" : ""}`}
-                    style={{
-                      left: focusEvidenceConnector.labelX,
-                      top: focusEvidenceConnector.labelY,
-                    }}
-                    aria-hidden="true"
-                  >
-                    {selectedFocusMapDistrict.name}:{" "}
-                    {focusValueLabel(selectedFocusMapDistrict.id)}
-                  </span>
-                </>
-              )}
-            {selectedFocusDistrictDetails ? (
-              <section
-                className="equity-focus-district-evidence"
-                ref={focusEvidence}
-                aria-labelledby="equity-focus-district-title"
-                tabIndex={0}
-                onKeyDown={handleEvidenceScrollKeyDown}
-              >
-                <h5
-                  id="equity-focus-district-title"
-                  aria-live="polite"
-                  aria-atomic="true"
-                >
-                  <span className="equity-focus-district-title-text">
-                    <strong>
-                      {selectedFocusDistrictDetails.canonical_label}
-                    </strong>
-                    <button
-                      type="button"
-                      className="equity-focus-factsheet-button"
-                      aria-label={`Open ${selectedFocusDistrictDetails.canonical_label} factsheet dialog`}
-                      onClick={(event) => {
-                        factsheetTrigger.current = event.currentTarget;
-                        setFactsheet({
-                          id: selectedFocusDistrictDetails.district_id,
-                        });
-                      }}
-                    >
-                      Open Factsheet
-                    </button>
-                  </span>
-                  <span className="equity-focus-district-subtitle">
-                    Most vulnerable indicators
-                  </span>
-                  <span
-                    className="equity-focus-district-count"
-                    title="Source Bottom 10 list memberships"
-                  >
-                    {focusDistrictMembershipCount} of {indicators.length}
-                  </span>
-                </h5>
-                {focusDistrictParameters.length > 0 ? (
-                  <div
-                    className="table-scroll equity-focus-district-table"
-                    role="region"
-                    aria-label={`${selectedFocusDistrictDetails.canonical_label} vulnerable indicators`}
-                    tabIndex={0}
-                    onKeyDown={handleEvidenceScrollKeyDown}
-                  >
-                    <table>
-                      <thead>
-                        <tr>
-                          <th scope="col">Parameter</th>
-                          <th scope="col">Most vulnerable indicators</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {focusDistrictParameters.map(
-                          ({ parameter, indicators: entries }) => {
-                            const parameterDetails = equityParameters.find(
-                              ({ title }) => title === parameter,
-                            );
-                            if (!parameterDetails) {
-                              throw new Error(
-                                `Unknown equity parameter: ${parameter}.`,
-                              );
-                            }
-                            const Icon =
-                              equityThemeIcons[parameterDetails.icon];
-                            const cardsId = pathId(
-                              `focus-cards-${parameterDetails.icon}`,
-                            );
-                            const isExpanded =
-                              expandedFocusParameters.has(parameter);
-                            const sources = [
-                              ...new Set(
-                                entries.map(({ sourceLabel }) =>
-                                  sourceLabel.replace(/ \(derived\)$/, ""),
-                                ),
-                              ),
-                            ];
-                            return (
-                              <tr
-                                key={parameter}
-                                className={`equity-theme-${parameterDetails.icon}`}
-                              >
-                                <th scope="row">
-                                  <button
-                                    type="button"
-                                    className="equity-focus-group-toggle"
-                                    aria-expanded={isExpanded}
-                                    aria-controls={cardsId}
-                                    onClick={() =>
-                                      toggleFocusParameter(parameter)
-                                    }
+                            <ul className="equity-focus-indicators-list">
+                              {entries.map((entry) => {
+                                const DirectionIcon =
+                                  entry.worseWhen === "Higher"
+                                    ? ArrowUp
+                                    : ArrowDown;
+                                return (
+                                  <li
+                                    key={entry.code}
+                                    data-indicator-code={entry.code}
                                   >
-                                    <span className="equity-focus-parameter-name">
-                                      <Icon size={16} aria-hidden="true" />
-                                      <span>
-                                        {parameterDetails.displayTitle}
-                                      </span>
-                                    </span>
-                                    <span className="equity-focus-group-actions">
-                                      <span className="equity-focus-indicator-count">
-                                        {entries.length}{" "}
-                                        {entries.length === 1
-                                          ? "indicator"
-                                          : "indicators"}
-                                      </span>
-                                      <span className="equity-focus-sources">
-                                        Source{sources.length > 1 ? "s" : ""}:{" "}
-                                        {sources.map((source, index) => (
-                                          <span key={source}>
-                                            {index > 0 && " · "}
-                                            {source}
-                                          </span>
-                                        ))}
-                                      </span>
-                                      <span className="equity-focus-group-chevron-circle">
-                                        <ChevronDown
-                                          className="equity-focus-group-chevron"
-                                          size={16}
+                                    <div className="equity-focus-indicator-heading">
+                                      <strong>{entry.title}</strong>
+                                      {sources.length > 1 && (
+                                        <span className="equity-focus-sources">
+                                          Source: {entry.sourceLabel}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <EquityBenchmarkPills
+                                      indicator={entry}
+                                      compact
+                                    />
+                                    <div className="equity-focus-indicator-pills">
+                                      <span className="equity-focus-worse-pill">
+                                        <DirectionIcon
+                                          size={12}
                                           aria-hidden="true"
                                         />
+                                        Worse when: {entry.worseWhen}
                                       </span>
-                                    </span>
-                                  </button>
-                                </th>
-                                <td id={cardsId} hidden={!isExpanded}>
-                                  <ul>
-                                    {entries.map((entry) => {
-                                      const DirectionIcon =
-                                        entry.worseWhen === "Higher"
-                                          ? ArrowUp
-                                          : ArrowDown;
-                                      return (
-                                        <li key={entry.code}>
-                                          <strong
-                                            className="equity-focus-indicator-title"
-                                            title={entry.title}
-                                          >
-                                            {entry.title}
-                                          </strong>
-                                          <EquityBenchmarkPills
-                                            indicator={entry}
-                                            compact
-                                            district={{
-                                              name: selectedFocusDistrictDetails.canonical_label,
-                                              value: entry.value,
-                                            }}
-                                          />
-                                          <div className="equity-focus-indicator-pills">
-                                            <span className="equity-focus-worse-pill">
-                                              <DirectionIcon
-                                                size={12}
-                                                aria-hidden="true"
-                                              />
-                                              Worse when: {entry.worseWhen}
-                                            </span>
-                                          </div>
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </td>
-                              </tr>
-                            );
-                          },
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <p>
-                    This district is not named in the displayed parameter Bottom
-                    10 lists; this does not establish an absence of need.
-                  </p>
-                )}
-              </section>
-            ) : (
-              <p className="equity-map-notice equity-focus-select-notice">
-                Select a district on the map or below to view its vulnerable
-                indicators.
-              </p>
-            )}
-            <section
-              className="equity-focus-priorities"
-              aria-labelledby="equity-priority-title"
-            >
-              <div className="equity-priority-heading equity-card-heading">
-                <h3 id="equity-priority-title">
-                  Districts most often in the bottom ten
-                </h3>
+                                    </div>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </section>
+                        );
+                      })}
+                    </Dialog.Popup>
+                  </Dialog.Portal>
+                </Dialog.Root>
               </div>
-              <ul
-                className="equity-priority-pills"
-                aria-label="Priority districts"
+              <div
+                className="equity-focus-map-scroll"
+                role="region"
+                aria-label="Bottom 10 list frequency map"
               >
-                {priorityDistrictNames.map((name) => {
-                  const district = districts.find(
-                    ({ canonical_label }) => canonical_label === name,
-                  );
-                  if (!district)
-                    throw new Error(`Unknown priority district: ${name}`);
-                  const isAspirational = aspirational.has(district.district_id);
-                  return (
-                    <li key={district.district_id}>
-                      <button
-                        type="button"
-                        aria-label={`${district.canonical_label}${isAspirational ? "; aspirational district" : ""}; show its parameter memberships`}
-                        aria-pressed={
-                          selectedFocusDistrict === district.district_id
-                        }
-                        onClick={() =>
-                          setSelectedFocusDistrict(district.district_id)
-                        }
-                      >
-                        {district.canonical_label}
-                        {isAspirational && <AspirationalFlag />}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          </div>
-        ) : (
-          <p className="notice">Map unavailable.</p>
-        )}
-        {map && (
-          <p className="equity-map-scroll-hint">
-            Scroll horizontally to see the full map.
-          </p>
-        )}
-      </section>
-      <div id="districts" className="panel stack equity-headed-panel">
-        <h2 id="district-planning-title" className="equity-card-heading">
-          Explore Uttar Pradesh districts
-        </h2>
-        <div className="equity-bottom-ten-filters">
-          <EquitySelect
-            label="Select parameter"
-            value={selectedParameter.title}
-            onValueChange={selectParameter}
-            options={equityParameters.map(({ title, displayTitle }) => ({
-              value: title,
-              label: displayTitle,
-            }))}
-          />
-          <EquitySelect
-            label="Select indicator"
-            value={String(selected)}
-            onValueChange={(value) => selectIndicator(Number(value))}
-            options={indicators.flatMap((entry, index) =>
-              equityParameterMatches(selectedParameter, entry)
-                ? [
-                    {
-                      value: String(index),
-                      label: entry.title,
-                    },
-                  ]
-                : [],
-            )}
-          />
-        </div>
-        <article className="equity-bottom-ten-card">
-          <div className="equity-map-toolbar">
-            <p className="equity-map-notice">
-              Select a district on the map to open its factsheet, or select a
-              parameter and indicator to update the map and ranking.
-            </p>
-            <MapLegend scale={scale} showAspirational />
-          </div>
-          <div
-            className="district-discovery-scroll"
-            role="region"
-            aria-label="District map and ranking; scroll horizontally on smaller screens"
-            tabIndex={0}
-          >
-            <div className={`equity-map-canvas${map ? "" : " is-unavailable"}`}>
-              {map ? (
                 <svg
-                  viewBox="0 0 680 490"
-                  className="district-discovery-map"
+                  viewBox="0 0 510 490"
+                  className="equity-theme-map equity-focus-value-map"
                   role="group"
-                  aria-label={`Uttar Pradesh district values for ${indicator.title}. Select a district to open its factsheet.`}
+                  aria-label={`District counts across ${indicators.length} source Bottom 10 lists. Select a district to show its list memberships.`}
                 >
                   {map.map((district) => {
-                    if (!valueById.has(district.id))
+                    if (!focusValueById.has(district.id))
                       throw new Error(
                         `Missing equity district: ${district.id}.`,
                       );
-                    const value = valueById.get(district.id)!;
-                    const isAspirational = aspirational.has(district.id);
-                    const description = `${district.name}: ${sourceValue(value, indicator.unit)}${isAspirational ? "; aspirational district" : ""}; open factsheet`;
+                    const value = focusValueById.get(district.id)!;
+                    const description = `${district.name}: ${focusValueLabel(district.id)}${aspirational.has(district.id) ? "; aspirational district" : ""}`;
                     return (
-                      <a
+                      <g
                         key={district.id}
-                        href={`/districts/${district.id}`}
-                        className="district-map-link equity-discovery-link"
-                        aria-label={description}
-                        onClick={(event) => {
-                          if (
-                            event.button !== 0 ||
-                            event.metaKey ||
-                            event.ctrlKey ||
-                            event.shiftKey ||
-                            event.altKey
-                          )
-                            return;
-                          event.preventDefault();
-                          factsheetTrigger.current = event.currentTarget;
-                          setFactsheet({
-                            id: district.id,
-                          });
+                        className="equity-focus-map-district"
+                        data-district-id={district.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={selectedFocusDistrict === district.id}
+                        aria-label={`${description}; select to show this district's source-listed most vulnerable indicators`}
+                        onClick={() => setSelectedFocusDistrict(district.id)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setSelectedFocusDistrict(district.id);
+                          }
                         }}
                         onMouseEnter={() =>
-                          setHoveredDistrict({
-                            map: "discovery",
-                            id: district.id,
-                          })
+                          setHoveredDistrict({ map: "focus", id: district.id })
                         }
                         onMouseLeave={() => setHoveredDistrict(null)}
                         onFocus={() =>
-                          setFocusedDistrict({
-                            map: "discovery",
-                            id: district.id,
-                          })
+                          setFocusedDistrict({ map: "focus", id: district.id })
                         }
                         onBlur={() => setFocusedDistrict(null)}
                       >
                         <use
                           href={`#${pathId(district.id)}`}
+                          className="equity-map-district"
                           style={{
                             fill:
-                              scale.colour(value) ?? `url(#${prefix}-no-data)`,
+                              focusScale.colour(value) ??
+                              `url(#${prefix}-no-data)`,
                           }}
                         />
-                      </a>
+                      </g>
                     );
                   })}
                   <MapLabels districts={map} aspirational={aspirational} />
-                  {activeDiscoveryDistrict && (
-                    <MapValueTooltip
-                      district={activeDiscoveryDistrict}
-                      value={sourceValue(
-                        valueById.get(activeDiscoveryDistrict.id)!,
-                        indicator.unit,
-                      )}
-                      aspirational={aspirational.has(
-                        activeDiscoveryDistrict.id,
-                      )}
-                    />
-                  )}
+                  {activeFocusDistrict &&
+                    activeFocusDistrict.id !== selectedFocusDistrict && (
+                      <MapValueTooltip
+                        district={activeFocusDistrict}
+                        value={focusValueLabel(activeFocusDistrict.id)}
+                        aspirational={aspirational.has(activeFocusDistrict.id)}
+                      />
+                    )}
                 </svg>
-              ) : (
-                <p className="notice">The district map is unavailable.</p>
-              )}
-              <div
-                className="equity-map-overlay"
-                role="region"
-                aria-label="District ranking"
-                tabIndex={0}
-              >
+              </div>
+              {focusEvidenceConnector &&
+                selectedFocusColour &&
+                selectedFocusMapDistrict && (
+                  <>
+                    <svg
+                      className="equity-focus-evidence-connector"
+                      viewBox={`0 0 ${focusEvidenceConnector.width} ${focusEvidenceConnector.height}`}
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d={focusEvidenceConnector.path}
+                        style={{ fill: selectedFocusColour }}
+                      />
+                    </svg>
+                    <span
+                      className={`equity-focus-evidence-label${focusEvidenceConnector.stacked ? " is-stacked" : ""}`}
+                      style={{
+                        left: focusEvidenceConnector.labelX,
+                        top: focusEvidenceConnector.labelY,
+                      }}
+                      aria-hidden="true"
+                    >
+                      {selectedFocusMapDistrict.name}:{" "}
+                      {focusValueLabel(selectedFocusMapDistrict.id)}
+                    </span>
+                  </>
+                )}
+              {selectedFocusDistrictDetails ? (
                 <section
-                  className="stack equity-bottom-ten-ranking"
-                  aria-labelledby="equity-bottom-ten-title"
+                  className="equity-focus-district-evidence"
+                  ref={focusEvidence}
+                  aria-labelledby="equity-focus-district-title"
+                  tabIndex={0}
+                  onKeyDown={handleEvidenceScrollKeyDown}
                 >
-                  <div className="equity-card-heading equity-bottom-ten-heading">
-                    <h3 id="equity-bottom-ten-title">
-                      Bottom 15 districts: {indicator.title}
-                    </h3>
-                    <div className="equity-bottom-ten-pills">
-                      <p
-                        className="source-pill"
-                        title={`Equity analysis: Bottom10_Lists row ${indicator.sourceRow}; values: ${indicator.sourceSheet}. Cached secondary-source values; units inferred from source headings, not all independently reconciled. Ranking excludes missing values and orders ties by district name.`}
-                      >
-                        <strong>
-                          Source: {indicator.sourceLabel} · inferred units
-                        </strong>
-                        <span className="sr-only">
-                          {" "}
-                          Units are inferred from source headings; values are
-                          cached secondary-source values and not all
-                          independently reconciled. Ranking excludes missing
-                          values and orders ties by district name.
-                        </span>
-                      </p>
-                      <p className="equity-caution-pill">
-                        <TriangleAlert size={18} aria-hidden="true" />
-                        <strong>Worse when:</strong> {indicator.worseWhen}
-                      </p>
-                      <EquityBenchmarkPills indicator={indicator} />
-                    </div>
-                  </div>
-                  <div
-                    className="table-scroll"
-                    role="region"
-                    aria-labelledby="equity-bottom-ten-title"
-                    tabIndex={0}
+                  <h5
+                    id="equity-focus-district-title"
+                    aria-live="polite"
+                    aria-atomic="true"
                   >
-                    <table>
-                      <thead>
-                        <tr>
-                          <th scope="col">Rank</th>
-                          <th scope="col">District</th>
-                          <th scope="col">Value</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {scale.bottomFifteen.map(
-                          ({ district_id, canonical_label, value }, index) => (
-                            <tr
-                              key={district_id}
-                              style={{
-                                backgroundColor:
-                                  scale.colour(value) ?? undefined,
-                                color:
-                                  scale.colour(value) ===
-                                  equityIndicatorColours[2]
-                                    ? "#fff"
-                                    : "#2d211c",
-                              }}
-                            >
-                              <td>{index + 1}</td>
-                              <th scope="row">{canonical_label}</th>
-                              <td>{sourceValue(value, indicator.unit)}</td>
-                            </tr>
-                          ),
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
+                    <span className="equity-focus-district-title-text">
+                      <strong>
+                        {selectedFocusDistrictDetails.canonical_label}
+                      </strong>
+                      <button
+                        type="button"
+                        className="equity-focus-factsheet-button"
+                        aria-label={`Open ${selectedFocusDistrictDetails.canonical_label} factsheet dialog`}
+                        onClick={() =>
+                          factsheet.open(
+                            selectedFocusDistrictDetails.district_id,
+                          )
+                        }
+                      >
+                        Open Factsheet
+                      </button>
+                    </span>
+                    <span className="equity-focus-district-subtitle">
+                      Most vulnerable indicators
+                    </span>
+                    <span
+                      className="equity-focus-district-count"
+                      title="Source Bottom 10 list memberships"
+                    >
+                      {focusDistrictMembershipCount} of {indicators.length}
+                    </span>
+                  </h5>
+                  {focusDistrictParameters.length > 0 ? (
+                    <div
+                      className="table-scroll equity-focus-district-table"
+                      role="region"
+                      aria-label={`${selectedFocusDistrictDetails.canonical_label} vulnerable indicators`}
+                      tabIndex={0}
+                      onKeyDown={handleEvidenceScrollKeyDown}
+                    >
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">Parameter</th>
+                            <th scope="col">Most vulnerable indicators</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {focusDistrictParameters.map(
+                            ({ parameter, indicators: entries }) => {
+                              const parameterDetails = equityParameters.find(
+                                ({ title }) => title === parameter,
+                              );
+                              if (!parameterDetails) {
+                                throw new Error(
+                                  `Unknown equity parameter: ${parameter}.`,
+                                );
+                              }
+                              const Icon =
+                                equityThemeIcons[parameterDetails.icon];
+                              const cardsId = pathId(
+                                `focus-cards-${parameterDetails.icon}`,
+                              );
+                              const isExpanded =
+                                expandedFocusParameters.has(parameter);
+                              const sources = [
+                                ...new Set(
+                                  entries.map(({ sourceLabel }) =>
+                                    sourceLabel.replace(/ \(derived\)$/, ""),
+                                  ),
+                                ),
+                              ];
+                              return (
+                                <tr
+                                  key={parameter}
+                                  className={`equity-theme-${parameterDetails.icon}`}
+                                >
+                                  <th scope="row">
+                                    <button
+                                      type="button"
+                                      className="equity-focus-group-toggle"
+                                      aria-expanded={isExpanded}
+                                      aria-controls={cardsId}
+                                      onClick={() =>
+                                        toggleFocusParameter(parameter)
+                                      }
+                                    >
+                                      <span className="equity-focus-parameter-name">
+                                        <Icon size={16} aria-hidden="true" />
+                                        <span>
+                                          {parameterDetails.displayTitle}
+                                        </span>
+                                      </span>
+                                      <span className="equity-focus-group-actions">
+                                        <span className="equity-focus-indicator-count">
+                                          {entries.length}{" "}
+                                          {entries.length === 1
+                                            ? "indicator"
+                                            : "indicators"}
+                                        </span>
+                                        <span className="equity-focus-sources">
+                                          Source{sources.length > 1 ? "s" : ""}:{" "}
+                                          {sources.map((source, index) => (
+                                            <span key={source}>
+                                              {index > 0 && " · "}
+                                              {source}
+                                            </span>
+                                          ))}
+                                        </span>
+                                        <span className="equity-focus-group-chevron-circle">
+                                          <ChevronDown
+                                            className="equity-focus-group-chevron"
+                                            size={16}
+                                            aria-hidden="true"
+                                          />
+                                        </span>
+                                      </span>
+                                    </button>
+                                  </th>
+                                  <td id={cardsId} hidden={!isExpanded}>
+                                    <ul>
+                                      {entries.map((entry) => {
+                                        const DirectionIcon =
+                                          entry.worseWhen === "Higher"
+                                            ? ArrowUp
+                                            : ArrowDown;
+                                        return (
+                                          <li key={entry.code}>
+                                            <strong
+                                              className="equity-focus-indicator-title"
+                                              title={entry.title}
+                                            >
+                                              {entry.title}
+                                            </strong>
+                                            <EquityBenchmarkPills
+                                              indicator={entry}
+                                              compact
+                                              district={{
+                                                name: selectedFocusDistrictDetails.canonical_label,
+                                                value: entry.value,
+                                              }}
+                                            />
+                                            <div className="equity-focus-indicator-pills">
+                                              <span className="equity-focus-worse-pill">
+                                                <DirectionIcon
+                                                  size={12}
+                                                  aria-hidden="true"
+                                                />
+                                                Worse when: {entry.worseWhen}
+                                              </span>
+                                            </div>
+                                          </li>
+                                        );
+                                      })}
+                                    </ul>
+                                  </td>
+                                </tr>
+                              );
+                            },
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p>
+                      This district is not named in the displayed parameter
+                      Bottom 10 lists; this does not establish an absence of
+                      need.
+                    </p>
+                  )}
                 </section>
+              ) : (
+                <p className="equity-map-notice equity-focus-select-notice">
+                  Select a district on the map or below to view its vulnerable
+                  indicators.
+                </p>
+              )}
+              <section
+                className="equity-focus-priorities"
+                aria-labelledby="equity-priority-title"
+              >
+                <div className="equity-priority-heading equity-card-heading">
+                  <h3 id="equity-priority-title">
+                    Districts most often in the bottom ten
+                  </h3>
+                </div>
+                <ul
+                  className="equity-priority-pills"
+                  aria-label="Priority districts"
+                >
+                  {priorityDistrictNames.map((name) => {
+                    const district = districts.find(
+                      ({ canonical_label }) => canonical_label === name,
+                    );
+                    if (!district)
+                      throw new Error(`Unknown priority district: ${name}`);
+                    const isAspirational = aspirational.has(
+                      district.district_id,
+                    );
+                    return (
+                      <li key={district.district_id}>
+                        <button
+                          type="button"
+                          aria-label={`${district.canonical_label}${isAspirational ? "; aspirational district" : ""}; show its parameter memberships`}
+                          aria-pressed={
+                            selectedFocusDistrict === district.district_id
+                          }
+                          onClick={() =>
+                            setSelectedFocusDistrict(district.district_id)
+                          }
+                        >
+                          {district.canonical_label}
+                          {isAspirational && <AspirationalFlag />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </div>
+          ) : (
+            <p className="notice">Map unavailable.</p>
+          )}
+        </section>
+      )}
+      {view === "indicator" && (
+        <div id="districts" className="panel stack equity-headed-panel">
+          <div className="equity-bottom-ten-filters">
+            <EquitySelect
+              label="Select parameter"
+              value={selectedParameter.title}
+              onValueChange={selectParameter}
+              options={equityParameters.map(({ title, displayTitle }) => ({
+                value: title,
+                label: displayTitle,
+              }))}
+            />
+            <EquitySelect
+              label="Select indicator"
+              value={String(selected)}
+              onValueChange={(value) => selectIndicator(Number(value))}
+              options={indicators.flatMap((entry, index) =>
+                equityParameterMatches(selectedParameter, entry)
+                  ? [
+                      {
+                        value: String(index),
+                        label: entry.title,
+                      },
+                    ]
+                  : [],
+              )}
+            />
+          </div>
+          <article className="equity-bottom-ten-card">
+            <div className="equity-map-toolbar">
+              <p className="equity-map-notice">
+                Select a district on the map to open its factsheet, or select a
+                parameter and indicator to update the map and ranking.
+              </p>
+              <MapLegend scale={scale} showAspirational />
+            </div>
+            <div
+              className="district-discovery-scroll"
+              role="region"
+              aria-label="District map and ranking; scroll horizontally on smaller screens"
+              tabIndex={0}
+            >
+              <div
+                className={`equity-map-canvas${map ? "" : " is-unavailable"}`}
+              >
+                {map ? (
+                  <svg
+                    viewBox="0 0 680 490"
+                    className="district-discovery-map"
+                    role="group"
+                    aria-label={`Uttar Pradesh district values for ${indicator.title}. Select a district to open its factsheet.`}
+                  >
+                    {map.map((district) => {
+                      if (!valueById.has(district.id))
+                        throw new Error(
+                          `Missing equity district: ${district.id}.`,
+                        );
+                      const value = valueById.get(district.id)!;
+                      const isAspirational = aspirational.has(district.id);
+                      const description = `${district.name}: ${sourceValue(value, indicator.unit)}${isAspirational ? "; aspirational district" : ""}; open factsheet`;
+                      return (
+                        <a
+                          key={district.id}
+                          href={factsheet.href(district.id)}
+                          className="district-map-link equity-discovery-link"
+                          aria-label={description}
+                          onClick={(event) => {
+                            if (
+                              event.button !== 0 ||
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey ||
+                              event.altKey
+                            )
+                              return;
+                            event.preventDefault();
+                            event.currentTarget.focus();
+                            factsheet.open(district.id);
+                          }}
+                          onMouseEnter={() =>
+                            setHoveredDistrict({
+                              map: "discovery",
+                              id: district.id,
+                            })
+                          }
+                          onMouseLeave={() => setHoveredDistrict(null)}
+                          onFocus={() =>
+                            setFocusedDistrict({
+                              map: "discovery",
+                              id: district.id,
+                            })
+                          }
+                          onBlur={() => setFocusedDistrict(null)}
+                        >
+                          <use
+                            href={`#${pathId(district.id)}`}
+                            style={{
+                              fill:
+                                scale.colour(value) ??
+                                `url(#${prefix}-no-data)`,
+                            }}
+                          />
+                        </a>
+                      );
+                    })}
+                    <MapLabels districts={map} aspirational={aspirational} />
+                    {activeDiscoveryDistrict && (
+                      <MapValueTooltip
+                        district={activeDiscoveryDistrict}
+                        value={sourceValue(
+                          valueById.get(activeDiscoveryDistrict.id)!,
+                          indicator.unit,
+                        )}
+                        aspirational={aspirational.has(
+                          activeDiscoveryDistrict.id,
+                        )}
+                      />
+                    )}
+                  </svg>
+                ) : (
+                  <p className="notice">The district map is unavailable.</p>
+                )}
+                <div
+                  className="equity-map-overlay"
+                  role="region"
+                  aria-label="District ranking"
+                  tabIndex={0}
+                >
+                  <section
+                    className="stack equity-bottom-ten-ranking"
+                    aria-labelledby="equity-bottom-ten-title"
+                  >
+                    <div className="equity-card-heading equity-bottom-ten-heading">
+                      <h3 id="equity-bottom-ten-title">
+                        Bottom 15 districts: {indicator.title}
+                      </h3>
+                      <div className="equity-bottom-ten-pills">
+                        <p
+                          className="source-pill"
+                          title={`Equity analysis: Bottom10_Lists row ${indicator.sourceRow}; values: ${indicator.sourceSheet}. Cached secondary-source values; units inferred from source headings, not all independently reconciled. Ranking excludes missing values and orders ties by district name.`}
+                        >
+                          <strong>
+                            Source: {indicator.sourceLabel} · inferred units
+                          </strong>
+                          <span className="sr-only">
+                            {" "}
+                            Units are inferred from source headings; values are
+                            cached secondary-source values and not all
+                            independently reconciled. Ranking excludes missing
+                            values and orders ties by district name.
+                          </span>
+                        </p>
+                        <p className="equity-caution-pill">
+                          <TriangleAlert size={18} aria-hidden="true" />
+                          <strong>Worse when:</strong> {indicator.worseWhen}
+                        </p>
+                        <EquityBenchmarkPills indicator={indicator} />
+                      </div>
+                    </div>
+                    <div
+                      className="table-scroll"
+                      role="region"
+                      aria-labelledby="equity-bottom-ten-title"
+                      tabIndex={0}
+                    >
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">District</th>
+                            <th scope="col">Value</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {scale.bottomFifteen.map(
+                            (
+                              { district_id, canonical_label, value },
+                              index,
+                            ) => (
+                              <tr
+                                key={district_id}
+                                style={{
+                                  backgroundColor:
+                                    scale.colour(value) ?? undefined,
+                                  color:
+                                    scale.colour(value) ===
+                                    equityIndicatorColours[2]
+                                      ? "#fff"
+                                      : "#2d211c",
+                                }}
+                              >
+                                <td>{index + 1}</td>
+                                <th scope="row">{canonical_label}</th>
+                                <td>{sourceValue(value, indicator.unit)}</td>
+                              </tr>
+                            ),
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                </div>
               </div>
             </div>
-          </div>
-          {map && (
-            <p className="equity-map-scroll-hint">
-              Scroll the map horizontally to see the ranking.
-            </p>
-          )}
-        </article>
-      </div>
-      <Dialog.Root
-        open={factsheet !== null}
-        onOpenChange={(open) => {
-          if (!open) setFactsheet(null);
-        }}
-      >
-        <Dialog.Portal>
-          <Dialog.Backdrop className="drawer-backdrop" />
-          <Dialog.Popup
-            className="district-factsheet-dialog"
-            finalFocus={() => {
-              factsheetTrigger.current?.focus();
-              return false;
-            }}
-          >
-            <header className="district-factsheet-dialog-header">
-              <Dialog.Title>District factsheet</Dialog.Title>
-              <Dialog.Close className="control dialog-close">
-                Close
-              </Dialog.Close>
-            </header>
-            {factsheet && (
-              <iframe
-                title="District factsheet"
-                src={`/districts/${factsheet.id}/dialog`}
-                onLoad={(event) => {
-                  const frameDocument = event.currentTarget.contentDocument;
-                  if (!frameDocument) return;
-                  frameDocument.addEventListener("keydown", (keyEvent) => {
-                    if (
-                      keyEvent.key === "Escape" &&
-                      !keyEvent.defaultPrevented &&
-                      !frameDocument.querySelector('[role="dialog"]')
-                    )
-                      setFactsheet(null);
-                  });
-                }}
-              />
+            {map && (
+              <p className="equity-map-scroll-hint">
+                Scroll the map horizontally to see the ranking.
+              </p>
             )}
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+          </article>
+        </div>
+      )}
+      {factsheet.pending && (
+        <LoadingIndicator label="Loading district factsheet..." />
+      )}
     </section>
   );
 }

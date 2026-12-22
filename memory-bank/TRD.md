@@ -13,37 +13,37 @@
   The login page and static framework assets remain public. No roles or
   registration UI are implemented.
 - The default route (`/`) sends unauthenticated visitors through `/login` and
-  authenticated visitors to the UDISE+ dashboard (`/udise-plus`). Sign-in
-  defaults to that dashboard while preserving protected return destinations.
-  Equity Planning is available at `/equity-planning`, and district factsheets
-  use `/districts/[district_id]`. The standalone Comparison and
+  authenticated visitors to the UDISE+ dashboard (`/udise-plus`). Successful
+  sign-in always opens District-wise Gaps at `/district-wise-gaps`, without retaining
+  protected return destinations. District factsheets render in dashboard
+  dialogs selected by query state; standalone and embedded district routes
+  are removed. The standalone Comparison and
   Indicators category routes are removed; factsheet topic reports
   remain. See [design](./DESIGN.md) and [modules](./Modules/).
 - Interactive filters use supported source combinations and source-specific
   periods; invalid selections must be visible. Unknown district IDs must not
   display another district's data.
-- Home renders its district-frequency map and priority summary before the 75-district
-  discovery panel. Shapes use native links to the existing district
-  routes, opening them in a scrollable modal on Home; district names are drawn over their shapes. Aspirational labels and district hero subdetails share
+- District-wise Gaps renders the frequency map and priority summary; Indicator-Wise
+  renders the 75-district discovery panel. Shapes use native links to the existing district
+  dashboard dialogs; district names are drawn over their shapes. Aspirational labels and district hero subdetails share
   a canonical-ID-to-Tab-1 profile join that fails on a missing district.
   Factsheets reuse the warm Home wrapper and retain published source reports,
   CSV exports and existing query-driven topic views below the equity cards.
   Their first card crops the approved path to the individual district outline.
   DistrictJump's opt-in automatic-navigation mode renders a label and dropdown
   above the factsheet hero, without a submit button. Its selection follows the
-  current route; existing submit-based pickers remain unchanged. Shared
+  dialog selection; submit-based pickers open the same dialog. Shared
   `equity-theme-*` CSS classes coordinate Home parameter pills/maps and district
   parameter anchors/cards. Indicator grids use 2/4/6 columns at below-640px,
   640px and 1200px viewports. The shared glass header and dark footer have
   forced-colors fallbacks; data surfaces remain opaque.
-- Equity Planning keeps its static content
-  outside a loading boundary so the initial table and focus lists remain
-  readable without JavaScript. The equity introduction and its animated
+- The equity introduction and its animated
   theme rows appear directly on the login introduction without a nested card;
   a non-interactive, unlabelled district map uses the same approval-gated
   paths. Source pills use the
   equity snapshot's validated source labels. The shared header and compact
-  dark footer extend beyond the main content's horizontal inset.
+  dark login footer extend beyond the main content's horizontal inset. The desktop
+  sidebar and mobile drawer contain the main navigation; sign-out is in the header.
   Home begins with the frequency map and
   retains a visually hidden page heading. The login panel fills the available
   main content area and stacks on narrow screens. Supporting route segments
@@ -132,13 +132,11 @@
   panel.
   Source-flagged aspirational districts have inline name badges.
   Home has no district picker; its map links open factsheets in a modal capped
-  at 1120px wide,
-  while direct district routes remain available. The Home
+  at 1120px wide. The Home
   parameter/indicator dropdowns reuse the installed Base UI Select,
   including portal popup styling rather than browser-dependent native pickers.
-  Embedded district factsheets use a dedicated route with a static head
-  marker and marked loading fallback, hiding the global header and footer
-  before first paint.
+  Factsheet content is rendered inside the dashboard dialog, without a separate
+  district route.
 
 ## Data and integrity
 

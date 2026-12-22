@@ -11,23 +11,25 @@ Related: [frontend-architecture](frontend-architecture.md), [component-architect
 
 | Route | Purpose | Requirements | Data scope | Status |
 |---|---|---|---|---|
-| `/login` | Email/password sign-in for existing Supabase users; defaults to `/udise-plus` after success | Owner-requested access gate | No dashboard data | Implemented locally; real-project sign-in unverified |
+| `/login` | Email/password sign-in for existing Supabase users; sends every successful sign-in to `/district-wise-gaps` | Owner-requested access gate | No dashboard data | Implemented locally; real-project sign-in unverified |
 | `/` | Redirect unauthenticated visitors to sign-in; send authenticated visitors to `/udise-plus` | Owner-requested access gate | No dashboard data | Implemented locally |
-| `/equity-planning` | Equity Planning indicators, district-frequency map and evidence | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
+| `/district-wise-gaps` | District-frequency map and evidence | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
+| `/indicator-wise` | Indicator selector, district map and Bottom 15 ranking | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
+| `/equity-planning` | Redirect to `/district-wise-gaps`, preserving query parameters | FR-002 | No dashboard data | Implemented locally |
 | `/state-overview` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/state-factsheet` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/districts` | Temporary redirect to `/#districts` | FR-004, FR-015 | 75 districts | 307 |
-| `/districts/[district_id]` | Individual factsheet, matching UP reference, omissions and exports | FR-004, FR-005, FR-021, FR-022 | One canonical district | 75 generated params |
+| `/districts/[district_id]` and `/districts/[district_id]/dialog` | Retired district factsheet routes | FR-004, FR-005, FR-021, FR-022 | None | Not found |
 | `/comparison` | Retired standalone comparison page | FR-017, DEC-014 | Districts and UP | Not found |
 | `/reports` | Temporary redirect to `/#state-factsheet`; no hub implementation | FR-018, FR-019 | UP | 307 |
 | `/methodology` | Temporary redirect to `/`; technical/definition UI removed under DEC-026 | FR-020 | Context in docs/exports | 307 |
 
-Equity Planning mounts its sections in document order without view-query selection or tab buttons. Legacy view queries do not hide content. Redirects are declared in [next.config.ts](../../next.config.ts); `/districts/:path*` is never redirected. Removed source/boundary/indicator-definition anchors have no remaining internal links.
+The two equity views use separate routes without view-query selection or tab buttons. Dashboard query state can open a district factsheet dialog and select its report filters. Legacy redirects are declared in [next.config.ts](../../next.config.ts) except for the query-preserving equity redirect; `/districts/:path*` is never redirected.
 
 Other application routes require a verified Supabase user. Unauthenticated
-requests go to `/login` with an internal return path; sign-out returns to
-login. Requests to `/` return to `/udise-plus` after authentication. Static
-framework assets remain public.
+requests go to `/login` without retaining the requested destination; sign-out
+returns to login. Once authenticated, requests to `/` redirect to
+`/udise-plus`. Static framework assets remain public.
 
 ## Factsheet topic modules
 
@@ -56,11 +58,11 @@ removed.
 - Values are validated against registry-supported combinations. Invalid values show visible feedback and fall back to an explicit state, not a silent default.
 - For state-only pages, district-only selectors are disabled or omitted with a coverage explanation (plan section 7).
 - A district with an unsupported category omits the category and lists the reason in the availability summary (DEC-006, FR-021).
-- Invalid `districtId` values (anything not `dist-<slug>` for the 75 canonical districts) show not-found with navigation context.
+- Invalid or repeated `district` selections show an explicit error in the dialog.
 
 ## Identifiers
 
-- District route parameter: `dist-<slug>` (DEC-009). Official LGD or UDISE codes are not used in URLs (OQ-003).
+- District dialog selection: `dist-<slug>` (DEC-009). Official LGD or UDISE codes are not used in URLs (OQ-003).
 - PARAKH variant spellings are never valid route parameters. The alias table maps them to canonical IDs before routing (DEC-010).
 
 ## Navigation context
@@ -72,4 +74,4 @@ removed.
 
 - Route segments are server-rendered from static JSON selectors.
 - URL-state validation and interactive filters run in client islands.
-- District routes generate all 75 canonical params; params-dependent rendering remains below Suspense. Home is a synchronous server composition; map/list/chart/export interactivity stays in client islands.
+- Dashboard pages render selected factsheet content on the server inside a client dialog; map/list/chart/export interactivity stays in client islands.

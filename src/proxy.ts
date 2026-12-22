@@ -55,10 +55,6 @@ export async function proxy(request: NextRequest) {
   }
   if (!user) {
     const login = new URL("/login", request.url);
-    login.searchParams.set(
-      "next",
-      `${request.nextUrl.pathname}${request.nextUrl.search}`,
-    );
     const redirect = NextResponse.redirect(login);
     response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
     redirect.headers.set("Cache-Control", "private, no-store");

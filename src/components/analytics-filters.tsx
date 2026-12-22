@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Form from "next/form";
 import { useState } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 
@@ -24,6 +25,7 @@ export function AnalyticsFilters({
   actionPath,
   resetHref,
   formParams,
+  preservedParams = [],
   lockedArea,
 }: {
   categories: AnalyticsCategory[];
@@ -35,6 +37,7 @@ export function AnalyticsFilters({
   actionPath: string;
   resetHref: string;
   formParams: Record<string, string>;
+  preservedParams?: [string, string][];
   lockedArea?: string;
 }) {
   const [tableId, setTableId] = useState(initialTable);
@@ -175,7 +178,15 @@ export function AnalyticsFilters({
   );
 
   return (
-    <form action={actionPath} method="get" className="panel filter-grid">
+    <Form action={actionPath} scroll={false} className="panel filter-grid">
+      {preservedParams.map(([name, value], index) => (
+        <input
+          key={`${name}-${index}`}
+          type="hidden"
+          name={name}
+          value={value}
+        />
+      ))}
       {Object.entries(formParams).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
@@ -189,6 +200,6 @@ export function AnalyticsFilters({
       <Link href={resetHref} className="control">
         <RotateCcw size={16} aria-hidden="true" /> Reset
       </Link>
-    </form>
+    </Form>
   );
 }

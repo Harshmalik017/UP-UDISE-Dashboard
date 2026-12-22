@@ -10,11 +10,13 @@ export function InlineIndicators({
   query,
   actionPath = "/",
   lockedArea,
+  preservedParams = [],
 }: {
   activeTopic: string;
   query: Query;
   actionPath?: string;
   lockedArea?: string;
+  preservedParams?: [string, string][];
 }) {
   return (
     <section
@@ -48,7 +50,7 @@ export function InlineIndicators({
           return (
             <Link
               key={slug}
-              href={`${actionPath}?view=indicators&topic=${slug}#indicators`}
+              href={`${actionPath}?${new URLSearchParams([...preservedParams, ["view", "indicators"], ["topic", slug]])}#indicators`}
               scroll={false}
               className="topic-tab"
               aria-current={isActive ? "true" : undefined}
@@ -64,6 +66,7 @@ export function InlineIndicators({
         query={query}
         actionPath={actionPath}
         lockedArea={lockedArea}
+        preservedParams={preservedParams}
       />
     </section>
   );

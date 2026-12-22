@@ -12,17 +12,18 @@ education data. Use the existing components and styles in `src/components` and
   static, unlabelled district map sits above its text,
   source pills and theme carousel, directly on the background without a nested
   card. The form is compact and headed "Sign in".
-  Errors remain explicit; the header offers an isolated red sign-out control
-  after login. The session ends after one hour without pointer, keyboard,
+  Errors remain explicit; the header offers a red sign-out control
+  with confirmation after login. The session ends after one hour without pointer, keyboard,
   touch or scrolling activity.
 - Default (`/`): unauthenticated visitors are sent to sign in; authenticated
   visitors are sent to the UDISE+ dashboard (`/udise-plus`).
-- Sign-in (`/login`): successful sign-in defaults to `/udise-plus`; a protected
-  destination requested before sign-in is retained.
-- Equity Planning (`/equity-planning`): bottom-ten indicator selector,
-  district-frequency map and evidence.
+- Sign-in (`/login`): successful sign-in goes to `/district-wise-gaps`, even if a
+  different protected destination was requested.
+- District-wise Gaps (`/district-wise-gaps`): district-frequency map and evidence.
+- Indicator-Wise (`/indicator-wise`): indicator selector and Bottom 15 ranking.
 - UDISE+ (`/udise-plus`): district map, state summaries and charts.
-- District (`/districts/[district_id]`): district factsheet and topic views.
+- District factsheets and topic views open in dashboard dialogs; standalone
+  district routes are removed.
 - See the [Equity Planning module](./Modules/equity-planning.md).
 
 ### Equity Planning local journey
@@ -39,7 +40,7 @@ Poverty Indicators; the A7 title remains explicitly qualified as a poverty
 proxy.
 Home starts with the district-frequency map and recurring-priority summary;
 both precede the linked 75-district indicator map and selector/ranking panel.
-District shapes open a scrollable factsheet dialog; direct links remain.
+District shapes open a scrollable factsheet dialog on the dashboard.
 The linked district indicator map uses direction-aware light-yellow, orange
 and red bands with `Poor` next to the red end and a hatched no-data class; blue flags centered above
 names identify source-flagged aspirational districts on both Home maps.
@@ -179,7 +180,7 @@ Use warm off-white for data surfaces, peach/yellow gradients for the canvas
 and heroes, dark charcoal for text, and deep burnt
 orange for primary controls. Use subtle clay-style rounded cards and soft
 shadows for findings. The shared site header has a rounded warm glass surface;
-the compact footer uses a dark surface and white text. Both extend beyond the
+the compact login footer uses a dark surface and white text. Both extend beyond the
 main content's inset and retain forced-colors fallbacks. Charts and tables remain opaque. Keep related topics
 the same accent colour with clear labels; colour is not a ranking or status
 on its own.
@@ -223,9 +224,8 @@ viewport-constrained. The district indicator grid uses two columns below 640px, 
 inline metadata pills that wrap rather than overflow. Source pills are green,
 UP pills blue and direction pills red with a red caution icon. Abbreviated
 visible labels retain expanded screen-reader wording and full source/period
-metadata. Embedded factsheets use a dedicated route with a static head marker
-and a marked loading fallback, hiding the global header and footer before
-first paint. Source and cell provenance remain in the data and indicator
+metadata. Factsheets render as server-side content inside the dashboard dialog;
+there is no separate district endpoint. Source and cell provenance remain in the data and indicator
 metadata.
 
 Home hero parameter pills, district parameter anchors, district parameter
@@ -749,18 +749,22 @@ PDF reports use a fixed A4 landscape grid ([report-layouts.md](#report-layouts))
 
 ## Navigation design
 
-**Status:** Implemented locally; owner manual review pending. [DEC-042](./ChangeLog.md#dec-042-analytics-category-dropdown-and-navigation-cleanup) supersedes the older navigation baseline below: the masthead retains Home, Indicators, Compare districts and Equity planning. Analytics has eight Category choices before Indicators instead of topic tabs; district inline tabs are unchanged. See [routing architecture](./Architecture/routing-architecture.md) for active routes and legacy redirects.
+**Status:** Implemented locally; owner manual review pending. The left
+navigation contains Equity Planning, UDISE+ and sign-out, with a mobile drawer.
+The older destination table below is historical; see
+[routing architecture](./Architecture/routing-architecture.md) for active routes.
 
 ### Primary navigation (FR-002)
 
-FR-002 now requires exactly Home and Comparison in the top bar. The table below lists content destinations, not additional primary menu entries.
+The following historical table lists earlier proposed destinations, not the
+current primary menu.
 
 | Order | Label | Proposed route | Purpose | Requirement |
 |---|---|---|---|---|
 | 1 | Home / Overview | `/#overview` | Source-backed KPIs and labelled charts; first-section topic buttons | [FR-001](./PRD.md) |
 | 2 | District map | `/#districts` | Full-width map with keyboard-focusable district factsheet links | [FR-015](./PRD.md) |
 | 3 | State factsheet | `/#state-factsheet` | Complete UP factsheet and exports after district content | [FR-003](./PRD.md) |
-| 4 | District factsheet | `/districts/[district_id]` | One of 75 canonical districts, reached directly from the map | [FR-004](./PRD.md), [FR-005](./PRD.md) |
+| 4 | District factsheet | Dashboard dialog | One of 75 canonical districts, selected from a map or picker | [FR-004](./PRD.md), [FR-005](./PRD.md) |
 | 5 | Analytics (10 topics) | `/analytics/[topic]` | Home's first-section icon buttons, not a menu group | [FR-006](./PRD.md) to [FR-014](./PRD.md) |
 | 6 | Comparison | `/comparison` | District vs district and district vs UP only | [FR-017](./PRD.md), [DEC-014](./ChangeLog.md#decision-register-consolidated) |
 | 7 | Downloads | factsheet and comparison pages | PDF and CSV per geography; no separate hub | [FR-018](./PRD.md), [FR-019](./PRD.md) |
@@ -784,15 +788,15 @@ Digital facilities and inclusion are retained separate topics under the shared t
 ### Global elements
 
 - **Skip link** to main content, first focusable element.
-- **Header:** dashboard title, primary navigation, and the current geography (Uttar Pradesh or a district name).
+- **Header:** dashboard title. Primary navigation is in the left sidebar.
 - **Breadcrumbs / Back:** Removed from every page (DEC-042). The masthead and page headings provide navigation and context.
-- **Footer:** disclaimer text and attribution on every page ([FR-020](./PRD.md)). See [methodology](./Modules/methodology.md).
+- **Footer:** disclaimer text and attribution on login; exports retain their disclaimer. See [methodology](./Modules/methodology.md).
 - **Current page:** `aria-current="page"` on the active item.
 
 ### Responsive navigation
 
-- Desktop: horizontal Home and Comparison links in the header; no sidebar or reserved sidebar column.
-- Narrow viewports: header Menu opens the existing Base UI dialog with those same links. Labelled close controls and focus return are retained.
+- Desktop: District-wise Gaps, Indicator-Wise and UDISE+ links in a compact sidebar; sign-out is in the header.
+- Narrow viewports: Menu opens a Base UI drawer with the same links. Sign-out stays in the header. Labelled close controls and focus return are retained.
 - Ten analytics links wrap in Home's first section, not in either menu.
 
 ### URL state and filters

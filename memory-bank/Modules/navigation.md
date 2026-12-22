@@ -3,15 +3,18 @@
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
 **Current scope:** Unauthenticated visits to `/` go to `/login`; successful
-sign-in defaults to the UDISE+ dashboard (`/udise-plus`). Equity Planning is
-available at `/equity-planning`, alongside the UDISE+ dashboard. District
+sign-in goes to District-wise Gaps (`/district-wise-gaps`), even when a different
+protected page was requested. Authenticated visits to `/` go to the UDISE+
+dashboard (`/udise-plus`). District
 factsheets retain their inline topic reports; standalone Indicators category
 pages and their main navigation link are removed.
 
 ## Purpose
-Defines the shared header with Equity Planning and UDISE+ links, mobile dialog,
-breadcrumbs, skip link and disclaimer footer. Individual district factsheets
-remain. No standalone download/context page or sidebar remains (DEC-025).
+Defines a compact desktop sidebar and mobile menu for District-wise Gaps,
+Indicator-Wise (Bottom-15), and UDISE+. Sign-out is in the top bar; the
+disclaimer footer remains on the login page, not authenticated pages. Manual sign-out
+requires confirmation; inactivity sign-out remains automatic. Page transitions
+and sign-in/sign-out show a centered circular loading indicator.
 
 ## In scope
 - Global navigation entries (FR-002).

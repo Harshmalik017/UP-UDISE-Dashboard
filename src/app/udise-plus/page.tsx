@@ -5,12 +5,19 @@ import {
   OverviewChartsSection,
 } from "@/components/home-sections";
 import { EquityReports } from "@/components/equity-reports";
+import { DistrictDialogContent } from "@/components/district-dialog-content";
+import type { Query } from "@/lib/dashboard-types";
 
 export const metadata = { title: "UDISE+ | UP Education" };
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
+  const query = await searchParams;
   return (
-    <div className="stack">
+    <div className="stack udise-dashboard">
       <header className="panel hero">
         <h1>
           <HomeIcon size={26} aria-hidden="true" /> UDISE+: A closer view of
@@ -24,6 +31,7 @@ export default function Home() {
         <h2>Data sources</h2>
         <DataSources />
       </section>
+      <DistrictDialogContent query={query} dashboardPath="/udise-plus" />
     </div>
   );
 }

@@ -14,3 +14,8 @@ Start at the [route](../../src/app/udise-plus/page.tsx); shared styling is in
 For a map-only visual change, check the legend at narrow and wide widths and
 trace other consumers of the shared styles and map component. Follow the
 [verification policy](../PRD.md#verification-policy).
+
+The map and selector open a district factsheet dialog using dashboard query
+state. The orange numeric scale is specific to this map; existing data,
+legend meaning and no-data hatching are unchanged. Summary, chart, report and
+source content remains, without outer card treatments.

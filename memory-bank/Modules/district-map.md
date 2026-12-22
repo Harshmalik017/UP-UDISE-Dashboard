@@ -1,7 +1,7 @@
 # District Map
 
 **Status:** Native SVG enabled for illustrative local use under DEC-024. All
-75 keyboard-focusable district links, source periods, labels, no-data hatching
+75 keyboard-focusable district controls, source periods, labels, no-data hatching
 and focus/hover values remain. District indicator maps show a light-to-dark
 numeric legend, or the appropriate categorical and no-data labels. The global
 footer opens the required licence notices in a dialog; limitations remain in the
@@ -15,11 +15,15 @@ indicator values or a comprehensive ranking; a district selector and named
 lists provide alternatives to map interaction.
 
 ## Purpose
-A map of the 75 UP districts. On Home and analytics, users open a district factsheet directly by clicking or keyboard-activating its map link. The Equity Planning explorer keeps district interactions on the same page while retaining focus and hover values. Home fills use the verified all-management school-count series; analytics maps retain the selected source series. Missing values retain hatching and explicit text in accessible labels and focus/hover values.
+A map of the 75 UP districts. District factsheet selections open a dialog on
+the current dashboard. UDISE+ uses an orange numeric scale for its verified
+all-management school-count series; other maps retain their own scales.
+Missing values retain hatching and explicit text in accessible labels and
+focus/hover values.
 
 ## In scope
 - Data-backed fills, hover/focus values, click, keyboard selection and no-data state (FR-015, presentation override DEC-027).
-- Routing to the district factsheet on selection (FR-004).
+- Opening the district factsheet dialog on selection (FR-004).
 
 ## Out of scope
 - Boundary joins that depend on unverified GeoJSON (RISK-001).

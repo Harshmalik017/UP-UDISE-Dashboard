@@ -6,6 +6,14 @@ export const districtMapColours = [
   "#4a2f9e",
 ];
 
+export const districtMapOrangeColours = [
+  "#fff1d6",
+  "#fed7aa",
+  "#fb923c",
+  "#9a3412",
+  "#7c2d12",
+];
+
 export const equityIndicatorColours = ["#fffbeb", "#fdc68a", "#b91c1c"];
 
 export function equityIndicatorMap(

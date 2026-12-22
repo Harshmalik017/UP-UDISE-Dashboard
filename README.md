@@ -4,7 +4,7 @@
 
 ## Status
 
-**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** Equity Planning is Home, with a separate UDISE+ dashboard and one dynamic route serving 75 district factsheets. The Compare District page and standalone Indicators category pages have been removed; district factsheets retain their inline topic reports. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
+**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** Sign-in opens District-wise Gaps, with separate Indicator-Wise and UDISE+ pages and dialogs serving 75 district factsheets. The Compare District page and standalone Indicators category pages have been removed; district factsheets retain their inline topic reports. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
 
 ## What this project is
 
@@ -18,11 +18,11 @@ The local application includes:
 
 - Supabase email/password sign-in for existing accounts and sign-out; dashboard
   routes require a verified session.
-- An Equity Planning Home with district discovery and an indicator explorer; the separate UDISE+ dashboard provides state reports.
+- District-wise Gaps and Indicator-Wise pages, plus a separate UDISE+ dashboard with state reports.
 - Direct map-link discovery and factsheets for all 75 canonical districts, with categorical PGI records in indicator dialogs and matching UP references in equity cards.
 - District factsheets with inline source-aware topic reports, sortable tables and chart/table tabs.
 - UTF-8 CSV downloads with full provenance; PDF downloads temporarily disabled and dictionary downloads retired.
-- Responsive top-bar navigation, explicit no-data states and export omission records.
+- Responsive sidebar navigation, explicit no-data states and export omission records.
 
 The publisher emits 124,755 UP-only observations across 104 content-addressed table partitions. It withholds 274 bindings because source mapping, denominators, proficiency scales or formula meanings are unresolved. Header-inferred unit statuses remain in canonical metadata and exports, not repeated card notes. This is not complete semantic certification. The illustrative local map retains keyboard-focusable district links; map vintage, original CRS provenance and official-boundary equivalence are not certified.
 

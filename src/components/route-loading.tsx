@@ -1,7 +1,5 @@
+import { LoadingIndicator } from "./loading-indicator";
+
 export default function RouteLoading() {
-  return (
-    <p role="status" className="panel">
-      Loading source-labelled education indicators...
-    </p>
-  );
+  return <LoadingIndicator label="Loading page..." />;
 }

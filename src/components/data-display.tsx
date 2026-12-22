@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowDownAZ, ArrowUpAZ, ArrowRight } from "lucide-react";
 import {
@@ -27,6 +26,7 @@ import {
   indicatorTableSections,
 } from "@/lib/observation-layout";
 import { CopyChartButton } from "./copy-chart-button";
+import { DistrictFactsheetLink } from "./district-factsheet-link";
 
 export function ValidationMessages({
   messages,
@@ -295,13 +295,13 @@ export function ObservationTable({
               {districtActions && (
                 <td>
                   {row.geography.type === "district" && (
-                    <Link
+                    <DistrictFactsheetLink
                       className="control icon-button"
-                      href={`/districts/${row.geography.id}`}
+                      districtId={row.geography.id}
                       aria-label={`Open Factsheet for ${names[row.geography.id]}`}
                     >
                       Open Factsheet <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
+                    </DistrictFactsheetLink>
                   )}
                 </td>
               )}

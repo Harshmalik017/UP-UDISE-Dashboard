@@ -6,6 +6,7 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { AppNavigation } from "@/components/app-navigation";
+import { HeaderSignOut } from "@/components/header-signout";
 import { BoundaryNotices } from "@/components/boundary-notices";
 import { LicencesDialog } from "@/components/licences-dialog";
 import { ATTRIBUTION, DISCLAIMER } from "@/lib/catalogue";
@@ -40,10 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>Education insights</span>
           </Link>
           <Suspense fallback={null}>
-            <AppNavigation />
+            <HeaderSignOut />
           </Suspense>
         </header>
         <div className="app-frame">
+          <Suspense fallback={null}>
+            <AppNavigation />
+          </Suspense>
           <div className="content-column">
             <main id="main-content" className="app-content" tabIndex={-1}>
               {children}

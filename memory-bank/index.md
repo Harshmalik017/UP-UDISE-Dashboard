@@ -13,9 +13,8 @@ historical files for a page-level change.
 | `/` (landing) | [page](../src/app/page.tsx), [proxy](../src/proxy.ts) | [Navigation](./Modules/navigation.md) |
 | `/login` (Sign in) | [page](../src/app/login/page.tsx), [form](../src/components/login-form.tsx), [actions](../src/app/login/actions.ts) | [Sign-in setup](../README.md#supabase-sign-in) |
 | `/udise-plus` (UDISE+, district map, school counts, equity reports, data sources) | [page](../src/app/udise-plus/page.tsx) | [Element lookup](./Routes/udise-plus.md) |
-| `/equity-planning` (Equity Planning, district frequency, Parameter, Indicator, Bottom 15, UP/India) | [page](../src/app/equity-planning/page.tsx) | [Element lookup](./Routes/equity-planning.md) |
-| `/districts/[district_id]` (district factsheet and topic views) | [page](../src/app/districts/%5Bdistrict_id%5D/page.tsx), [factsheet](../src/components/factsheet.tsx) | [District factsheet](./Modules/district-factsheet.md) |
-| `/districts/[district_id]/dialog` (embedded factsheet) | [page](../src/app/districts/%5Bdistrict_id%5D/dialog/page.tsx), [factsheet](../src/components/factsheet.tsx) | [Equity Planning interactions](./Modules/equity-planning.md#interactive-planning-sections) |
+| `/district-wise-gaps` and `/indicator-wise` (district frequency, Parameter, Indicator, Bottom 15, UP/India) | [shared page](../src/components/equity-planning-page.tsx) | [Element lookup](./Routes/equity-planning.md) |
+| District factsheet dialog | [dialog content](../src/components/district-dialog-content.tsx), [factsheet](../src/components/factsheet.tsx) | [District factsheet](./Modules/district-factsheet.md) |
 | `/licences` (Licences and notices) | [page](../src/app/licences/page.tsx), [footer dialog](../src/components/licences-dialog.tsx) | [Boundary provenance](./Data/boundary-source.md#files-and-provenance) |
 
 ## Read on demand

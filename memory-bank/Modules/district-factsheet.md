@@ -1,6 +1,9 @@
 # District Factsheet
 
-Phase Three retains all 75 individual routes at `/districts/[district_id]` and their downloads. Only the district landing page moved into scrolling Home (`/#districts`). Heading/action icons, period pills and card fills share the State factsheet implementation; no district detail is replaced by a state value.
+All 75 district factsheets open in dashboard dialogs, with downloads and topic
+reports retained. Standalone and embedded district routes have been removed;
+dashboard query state selects the district without leaving the page. No
+district detail is replaced by a state value.
 
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
@@ -12,8 +15,7 @@ A one-page factsheet for each of the 75 canonical UP districts. It shows a distr
 Each factsheet includes all published observations for that exact district in dialog topic tables and its PDF/CSV export, with a school-level count table, categorical PGI history strip and matching UP reference highlights. DEC-028 uses four desktop highlight columns with inline heading/icon period pills and three-column topic cards with used-source pills and Explore Indicators dialogs. Missing markers and unsupported topics remain explicit. No state-only record is copied into district content. This is a multi-section factsheet, not a one-page-all-values promise; full source semantics, PDF chart fidelity and owner manual review remain open.
 
 The current equity indicator cards keep the district's own value, followed
-inline by the UP pill and then an INDIA pill with the flag. Both direct
-factsheets and `/districts/[district_id]/dialog` use the same component.
+inline by the UP pill and then an INDIA pill with the flag.
 The [source-matched national benchmarks](../Data/equity-coverage.md#same-measure-india-benchmarks)
 cover 61 of the 120 entries; the other 59 say `Unavailable`. Benchmark
 periods, source cells, percentage-point differences and inferred-unit notes
@@ -22,7 +24,7 @@ substitutes for missing district data, and do not change exports or source
 observations.
 
 ## In scope
-- District routes for all 75 canonical districts, using internal IDs `dist-<slug>` (FR-004, DEC-009).
+- District dialogs for all 75 canonical districts, using internal IDs `dist-<slug>` (FR-004, DEC-009).
 - District profile and supported KPIs (FR-005).
 - UP comparison (FR-017, DEC-014).
 - History only where the coverage matrix supports it (FR-025).
