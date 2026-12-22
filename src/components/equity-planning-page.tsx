@@ -44,15 +44,7 @@ export async function EquityPlanningPage({
               view={view}
               districts={districts}
               map={map}
-              // Only the indicator view maps per-district values.
-              indicators={
-                view === "indicator"
-                  ? indicators
-                  : indicators.map((indicator) => ({
-                      ...indicator,
-                      districtValues: {},
-                    }))
-              }
+              indicators={indicators}
               aspirationalIds={districts
                 .filter(
                   ({ district_id }) =>

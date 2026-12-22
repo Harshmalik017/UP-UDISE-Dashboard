@@ -279,6 +279,25 @@
   border-radius: 0.4rem;
   overflow-wrap: anywhere;
 }
+.notice[role="alert"] {
+  max-width: 62rem;
+  margin: 0.5rem auto;
+  border: 1px solid var(--palette-brand-300);
+  border-left: 4px solid var(--palette-action-primary);
+  background: color-mix(
+    in srgb,
+    var(--palette-surface) 82%,
+    var(--palette-surface-tint-blue)
+  );
+  box-shadow: var(--shadow-clay-panel);
+}
+.notice[role="alert"] h1,
+.notice[role="alert"] h2 {
+  margin-bottom: 0.35rem;
+}
+.notice[role="alert"] .control {
+  margin-top: 0.75rem;
+}
 .notice ul,
 .omissions ul {
   list-style: disc;

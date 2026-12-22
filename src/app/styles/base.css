@@ -7,6 +7,7 @@
   }
   html {
     @apply font-sans;
+    font-size: 15px;
   }
   a:focus-visible {
     outline: 2px solid var(--palette-focus-ring);
