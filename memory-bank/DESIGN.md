@@ -6,6 +6,13 @@ education data. Use the existing components and styles in `src/components` and
 
 ## Pages
 
+- Sign in (`/login`): the equity-planning introduction and accessible
+  email/password form for existing Supabase users in a warm orange panel that
+  fills the main content area and stacks on narrow screens. The introduction's
+  static, unlabelled district map sits above its text,
+  source pills and theme carousel, directly on the background without a nested
+  card. The form is compact and headed "Sign in".
+  Errors remain explicit; the header offers sign-out after login.
 - Home (`/`): Equity Planning bottom-ten indicator selector, district-frequency map and evidence.
 - UDISE+ (`/udise-plus`): district map, state summaries and charts.
 - District (`/districts/[district_id]`): district factsheet and topic views.
@@ -13,14 +20,14 @@ education data. Use the existing components and styles in `src/components` and
 
 ### Equity Planning local journey
 
-Home opens with 13 icon-led theme pills moving continuously in two horizontal
-rows in opposite directions. Reduced-motion mode stops the animation and
+The sign-in introduction shows 13 icon-led theme pills moving continuously in
+two horizontal rows in opposite directions. Reduced-motion mode stops the animation and
 allows manual horizontal scrolling.
 Transition retains its original label; Dropout Retention is displayed as
 "Dropout & Retention". Home parameter selectors and map headings use the pill
 labels while retaining all 13 source parameter keys; district factsheets retain
 the display labels while filtering against the unchanged source parameter keys.
-The district-frequency map and recurring-priority summary follow the hero;
+Home starts with the district-frequency map and recurring-priority summary;
 both precede the linked 75-district indicator map and selector/ranking panel.
 District shapes open a scrollable factsheet dialog; direct links remain.
 The linked district indicator map uses direction-aware light-yellow, orange
@@ -65,7 +72,7 @@ edge-to-edge peach backgrounds. Source and caution pills share the indicator
 header, wrapping when necessary.
 The Home selectors use the existing Base UI Select dependency, with
 rounded warm popups, selected-item checks and keyboard navigation.
-The hero uses the requested equity-planning heading and subtitle. Its short,
+The sign-in introduction uses the requested equity-planning heading and subtitle. Its short,
 star-prefixed bottom-right note is red and italic, explaining 128 total and
 eight limited-coverage ST indicators excluded from state-wide indicators.
 The separate reported-district-indicator explorer is not shown on Home.
@@ -85,7 +92,7 @@ mixed-source groups retain each indicator's source. A notice
 prompts district selection in place of the evidence panel until selected;
 clicking or keyboard-activating a district displays its source-list
 memberships and the corresponding Bottom 10 indicators beside the map, with
-UP and India benchmark pills only; each parameter
+a labelled district value and UP and India benchmark pills; each parameter
 group shows one source label without a derived suffix and omits source-rank
 labels. A bordered,
 parameter-coloured evidence
@@ -116,8 +123,8 @@ Every indicator shows its source-specific "Worse when" direction in a
 red-bordered pill. Selected-district cards place it below the value row.
 In selected-district evidence, indicators instead appear as equal-height,
 centered cards in three columns on wide screens and one column on narrow
-screens. Full headings wrap without ellipses. Each card places the bold
-UP and India pills only, followed by a centered `Worse when` pill
+screens. Full headings wrap without ellipses. Each card places labelled
+district, UP and India values together, followed by a centered `Worse when` pill
 with an up/down arrow and compact vertical spacing. The View all 120
 indicators dialog shows five cards per row on wide screens and keeps complete
 titles with labelled UP and India pills, including the India flag. District factsheets keep their responsive
@@ -149,8 +156,8 @@ frequency counts and separate priority cards are omitted.
 
 The stable `equity-planning-page` wrapper scopes Home styles.
 It is a layout-only wrapper, not an outer card: it does not add a page-level
-gradient, radius or padding. Keep the hero and evidence sections as separate
-surface cards.
+gradient, radius or padding. The evidence sections remain separate surface
+cards.
 The former section navigation and its Go to Top control are not mounted.
 Owner manual UI acceptance
 remains separate from automated engineering verification.
@@ -161,9 +168,9 @@ The orange-yellow gradient theme is shared by Home and district factsheets.
 Use warm off-white for data surfaces, peach/yellow gradients for the canvas
 and heroes, dark charcoal for text, and deep burnt
 orange for primary controls. Use subtle clay-style rounded cards and soft
-shadows for findings. The shared site header and footer have rounded glass
-surfaces, warm translucent gradients and backdrop blur, with opaque and
-forced-colors fallbacks. Charts and tables remain opaque. Keep related topics
+shadows for findings. The shared site header has a rounded warm glass surface;
+the compact footer uses a dark surface and white text. Both extend beyond the
+main content's inset and retain forced-colors fallbacks. Charts and tables remain opaque. Keep related topics
 the same accent colour with clear labels; colour is not a ranking or status
 on its own.
 

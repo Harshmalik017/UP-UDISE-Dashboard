@@ -38,7 +38,7 @@ Out of scope (Phase One and the initial product):
 - Any India-level or other-state dashboard, map or general comparison. The India/states workbook is state/UT grain; its UP rows are eligible for state-level use only after binding, period, unit, definition and source-precedence verification (DEC-003). They are never district observations. The sole exception is a clearly labelled UP-versus-India benchmark in Equity Planning for the identical measure, and only after source semantics, period, unit, source precedence, reconciliation and release rights are verified. It is not an India dashboard or a substitute for missing district data (DEC-063, OQ-013).
 - Hindi or any other language (DEC-002, NFR-014).
 - Individual school records or school-level identifiers (FR-006).
-- Database server, authentication, live ingestion or runtime browser/server services (DEC-005, DEC-008).
+- Database server, live ingestion or runtime data ingestion services (DEC-005, DEC-008). The owner subsequently requested Supabase authentication for dashboard access.
 - LGD or UDISE official-code joins (DEC-009, OQ-003).
 - Estimates, imputation, state values or other-year values in place of missing district observations (FR-022).
 - Dashboard implementation in Phase One (DEC-001).
@@ -168,6 +168,22 @@ inline district topic reports. The standalone Comparison route and navigation
 link are removed. The UDISE+ dashboard retains state Inclusion and Finance
 reports above Data Sources.
 
+Dashboard routes now require a verified Supabase session. Existing users sign
+in with email and password through a responsive orange-themed page. The
+equity-planning introduction, theme carousel and exclusion note appear directly
+on the orange background beside the form, without a nested card; the
+district-frequency map is the first visible section after login.
+The sign-in introduction places a non-interactive illustrative district map
+above the heading, with source-labelled pills.
+The compact form is headed "Sign in"; the shared header and dark footer extend
+wider than the content, and the footer retains the disclaimer and links.
+The login panel fills the available main content area with compact vertical
+spacing and stacks on narrow screens. There is no public registration UI or role-based
+access. Sign-in, sign-out, route gating and refresh passed local mock-service
+tests; the configured real Supabase project and hosted operation remain
+unverified. Authentication does not restrict access to data committed in the
+repository.
+
 Equity Planning provides an indicator selector, a district-frequency map and
 supporting evidence. The map counts each district's membership in the 120
 source Bottom 10 lists; its tooltip labels the count `vulnerable out of 120
@@ -182,7 +198,8 @@ matching Bottom 10 indicators with district values and corresponding UP
 references, without source-rank labels. Each parameter group presents its
 indicators as centered, equal-height cards in three columns on wide screens
 and one column on narrow screens. Full indicator titles wrap without
-truncation; the bold district value sits beside its UP pill, with a centered
+truncation; the labelled district value sits beside UP and India pills, with
+consistent spacing between each label and its value, and a centered
 source-direction pill and up/down arrow below. The View all 120 indicators
 dialog uses five columns on wide screens and also keeps full titles, an inline
 UP value and a direction arrow. District factsheet cards retain their
@@ -192,7 +209,7 @@ keyboard-operable header toggle left-aligns the parameter and right-aligns
 the indicator count and source(s), followed by a downward chevron inside a
 red-bordered circle. Activating it reveals or hides that parameter's card
 cell.
-selected-district evidence panel has a themed header with its membership count
+The selected-district evidence panel has a themed header with its membership count
 out of 120; at wide widths it starts alongside the map toolbar and uses half
 the available space beyond the map canvas to widen the card. It grows with its
 content up to the map-height limit, then scrolls beneath a sticky heading. A
@@ -257,8 +274,8 @@ the helper's current type does not include ranks. Owner manual UI acceptance
 remains open.
 
 Selected-district cards use three columns on wide screens and one on narrow
-screens. Full headings wrap without ellipses; the bold district value and UP
-pill share a row, with the source-direction arrow pill below and reduced
+screens. Full headings wrap without ellipses; labelled district, UP and India
+values share a wrapping row, with the source-direction arrow pill below and reduced
 vertical spacing. The dialog displays five cards per row on wide screens;
 district factsheets keep their responsive card grid. Lint, typecheck,
 formatting and the publication-verified production build passed. Browser
@@ -390,8 +407,8 @@ Gender, SC, Muslim Minority, CWSN, Infrastructure, Digital, Teachers and
 Access ECCE Poverty remain the source-frequency parameter headings in the
 analysis, rather than the hero pill labels. The section
 sidebar/mobile tabs and District priorities heading are removed. The
-selected-district evidence table remains and shows only labelled UP and
-India benchmark pills for each matching indicator, not district numeric values.
+selected-district evidence table shows the labelled district value alongside
+UP and India benchmark pills for each matching indicator.
 The All 120 indicators dialog uses the same pills regardless of district
 selection, with an India flag and explicit unavailable state for unmatched
 benchmarks.
@@ -406,10 +423,14 @@ Missing values are excluded from ranking. These are computed rankings of
 cached secondary-source values, not newly reconciled primary observations.
 The benchmark-pill follow-up passed 12 focused Node tests, lint, typecheck,
 source formatting and the publication-verified 159-page production build.
-Automated browser checks found 120 UP pills, 120 India pills and 120 flags,
-with no standalone values, both without a selected district and with Agra
-selected; Agra's 24 evidence cards also retained only UP/India benchmark pills.
+Earlier automated browser checks found 120 UP pills, 120 India pills and 120
+flags in the dialog, both without a selected district and with Agra selected.
 Owner manual UI acceptance remains open.
+The district-value restoration passed 13 focused Node tests, lint, typecheck,
+formatting and the publication-verified production build. Browser checks
+confirmed source-matched district values after selecting Bahraich and Sitapur,
+and no district values in the 120-indicator dialog. Source regeneration and
+owner manual UI acceptance remain open.
 The table includes district values from the exact code column of each referenced
 ranking sheet; its heading shows the UP reference checked against both sheets. Source/period
 pills retain unit inference in their tooltip, without the former visible
@@ -736,6 +757,12 @@ Every criterion below uses the same ID as the requirement it verifies, with a su
 ## Open gates
 
 The following registers retain the existing risk, issue and question records. Their historic evidence and status are preserved; resolve or update an item only when its acceptance evidence is verified.
+
+**Authentication gate:** The owner must verify real-project email/password
+sign-in and decide Supabase sign-up policy and account provisioning. All
+authenticated project users currently have the same access; hosted session
+handling and production abuse controls remain unverified. Repository access
+still grants access to committed generated data.
 
 ### Risk and issue register
 

@@ -16,6 +16,8 @@ A local analytics dashboard for Uttar Pradesh school education, being built from
 
 The local application includes:
 
+- Supabase email/password sign-in for existing accounts and sign-out; dashboard
+  routes require a verified session.
 - An Equity Planning Home with district discovery and an indicator explorer; the separate UDISE+ dashboard provides state reports.
 - Direct map-link discovery and factsheets for all 75 canonical districts, with categorical PGI records in indicator dialogs and matching UP references in equity cards.
 - District factsheets with inline source-aware topic reports, sortable tables and chart/table tabs.
@@ -60,6 +62,21 @@ npm run build
 npm run start -- --hostname 127.0.0.1 --port 3000
 ```
 
+### Supabase sign-in
+
+Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the ignored `.env.local`
+file and restart the server. Enable email/password authentication in the
+Supabase project and create a confirmed user there, then sign in with that
+account at `/login`. There is no sign-up page; disable public sign-ups in
+Supabase if access should be limited to provisioned users. Every authenticated
+Supabase user currently has the same dashboard access.
+
+The app does not use `SUPABASE_SECRET_KEY` or `SUPABASE_JWKS_URL`; never expose
+the secret key in browser code or commit environment files. Authentication
+requires the Supabase Auth service. The route gate does not make the committed
+generated data private from anyone who can access the repository.
+Real-project sign-in and hosted operation have not yet been verified.
+
 `prebuild` checks source integrity and byte-for-byte data reproducibility. Regenerate data before building when catalogues or extraction logic change. The latest local handoff, when available, is recorded in [local-handoff.json](data/reports/local-handoff.json); its process identity applies only to that recorded run.
 
 ### Vercel builds
@@ -79,9 +96,10 @@ rights. See [Vercel deployment](memory-bank/Deployment/vercel-deployment.md).
 Run the deployment integrity regressions with
 `node --test pipeline/test_dashboard_deployment.mjs`.
 
-The owner tests the UI manually. Application tests, Vitest, browser outputs and
-testing documentation have been removed. Pipeline integrity validators are
-retained; static data does not remove the need for source validation.
+The owner tests the UI manually. Pipeline integrity validators are retained;
+static data does not remove the need for source validation. Run the local
+authentication regressions with `node --test pipeline\test_auth.mjs`; they use
+a mock service and do not access the configured Supabase project.
 
 Non-browser quality gates:
 

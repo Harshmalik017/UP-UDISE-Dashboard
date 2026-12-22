@@ -7,13 +7,24 @@ type Props = {
     "upValue" | "unit" | "indiaBenchmark"
   >;
   compact?: boolean;
+  district?: { name: string; value: number | string | null };
 };
 
-export function EquityBenchmarkPills({ indicator, compact = false }: Props) {
+export function EquityBenchmarkPills({
+  indicator,
+  compact = false,
+  district,
+}: Props) {
   return (
     <div
       className={`equity-benchmark-pills${compact ? " equity-focus-value-row" : ""}`}
     >
+      {district && (
+        <p className="equity-district-pill" title={`${district.name} value`}>
+          <strong>District</strong>{" "}
+          {sourceValue(district.value, indicator.unit)}
+        </p>
+      )}
       <p className="equity-up-pill">
         <strong>UP</strong> {sourceValue(indicator.upValue, indicator.unit)}
       </p>

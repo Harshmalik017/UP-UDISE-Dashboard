@@ -1,8 +1,6 @@
 # Environment variables
 
-**Status: No required variables identified.**
-
-No environment variable is currently required by the design. No `.env` file, configuration loader or secret exists in the project. This is stated explicitly rather than inventing variables (DEC-008, plan section 7).
+**Status: Supabase authentication variables required at runtime.**
 
 Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-deployment.md), [security-architecture](../Architecture/security-architecture.md), [production-checklist](production-checklist.md).
 
@@ -10,16 +8,21 @@ Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-d
 
 | Name | Required | Purpose | Status |
 |---|---|---|---|
-| none identified | - | - | - |
+| `SUPABASE_URL` | Yes | Supabase project URL, read on the server | Required locally and when hosted |
+| `SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase publishable key, read on the server | Required locally and when hosted |
+| `SUPABASE_SECRET_KEY` | No | Privileged key | Not used by the application; keep private |
+| `SUPABASE_JWKS_URL` | No | Project key endpoint | Not used; user verification uses Supabase Auth |
 
-The static dashboard needs no runtime configuration. Source workbooks, derived JSON and boundary files are read from the project tree at build time, not from environment variables.
+Source workbooks, derived JSON and boundary files are read from the project
+tree at build time. Store local runtime values in the ignored `.env.local`;
+do not record their values in documentation.
 
 ## Rules
 
 - Never commit secrets, tokens, credentials or hosting account details (NFR-013).
 - If a variable becomes necessary, add a row to the table above with its name, purpose, environment and whether it is public. Record the name only, never a value.
 - Public browser variables are visible to every visitor. Do not use them for anything secret.
-- Add `.env*` files to `.gitignore` when the repository is initialised. Git is available but not initialised; that is outside Phase One.
+- `.env*` files are ignored, except the optional example file.
 
 ## Local tooling notes (Windows)
 

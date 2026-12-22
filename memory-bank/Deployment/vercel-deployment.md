@@ -34,7 +34,7 @@ The [project configuration](../../vercel.json) sets the install and build comman
 | Output directory | Next.js default; do not override | Framework-managed |
 | Root directory | Project root | Required |
 | Node.js version | Use a supported Next.js runtime; local validation uses Node 24 | Hosting setting not pinned |
-| Application environment variables | None required | Static data; no credentials needed |
+| Application environment variables | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Required at runtime; hosted authentication unverified |
 
 ## Commands
 

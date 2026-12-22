@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BookOpen } from "lucide-react";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
   title: "UP UDISE+ Education Dashboard",
   description:
     "Uttar Pradesh school education indicators from UDISE+ 2025-26, for demonstration and analysis.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,11 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="app-header">
           <Link href="/" className="brand">
             <span className="brand-mark" aria-hidden="true">
-              UP
+              <BookOpen size={22} strokeWidth={2} />
             </span>
-            <span>
-              Education insights<small>Uttar Pradesh · UDISE+</small>
-            </span>
+            <span>Education insights</span>
           </Link>
           <Suspense fallback={null}>
             <AppNavigation />
@@ -46,9 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <footer className="app-footer">
-              <p>{DISCLAIMER}</p>
               <p>
-                Official portal:{" "}
+                {DISCLAIMER} Official portal:{" "}
                 <a href="https://udiseplus.gov.in/">udiseplus.gov.in</a>.{" "}
                 <LicencesDialog>
                   <BoundaryNotices />

@@ -1,0 +1,238 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { after, before, test } from "node:test";
+import { pathToFileURL } from "node:url";
+import { createServerClient } from "@supabase/ssr";
+import { NextRequest } from "next/server.js";
+import ts from "typescript";
+
+const read = (file) =>
+  readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+const moduleUrl = (source) => {
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext },
+  });
+  return `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`;
+};
+const require = createRequire(import.meta.url);
+const serverUrl = pathToFileURL(require.resolve("next/server")).href;
+const ssrUrl = pathToFileURL(require.resolve("@supabase/ssr")).href;
+const { proxy } = await import(
+  moduleUrl(
+    read("src/proxy.ts")
+      .replace('"next/server"', JSON.stringify(serverUrl))
+      .replace('"@supabase/ssr"', JSON.stringify(ssrUrl))
+      .replace(
+        'import { supabaseConfig } from "@/lib/supabase";',
+        "const supabaseConfig = () => ({ url: process.env.SUPABASE_URL, key: process.env.SUPABASE_PUBLISHABLE_KEY });",
+      ),
+  )
+);
+const { safeAuthRedirect } = await import(
+  moduleUrl(read("src/lib/auth-redirect.ts"))
+);
+const { signIn, signOut } = await import(
+  moduleUrl(
+    read("src/app/login/actions.ts")
+      .replace(
+        'import { redirect } from "next/navigation";',
+        "const redirect = (path) => { throw new Error(`redirect:${path}`); };",
+      )
+      .replace(
+        'import { createActionClient } from "@/lib/supabase";',
+        "const createActionClient = async () => globalThis.authTestClient;",
+      )
+      .replace(
+        '"@/lib/auth-redirect"',
+        JSON.stringify(moduleUrl(read("src/lib/auth-redirect.ts"))),
+      ),
+  )
+);
+const originalUrl = process.env.SUPABASE_URL;
+const originalKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+let outage = false;
+let expireNextLogin = false;
+const user = { id: "fixture-user", email: "fixture@example.test" };
+const mock = createServer(async (req, res) => {
+  res.setHeader("Content-Type", "application/json");
+  if (outage) {
+    res.writeHead(503).end(JSON.stringify({ msg: "Unavailable" }));
+    return;
+  }
+  if (req.url.startsWith("/auth/v1/token")) {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const data = JSON.parse(body);
+    if (
+      data.refresh_token !== "fixture-refresh" &&
+      (data.email !== user.email || data.password !== "fixture-password")
+    ) {
+      res.writeHead(400).end(JSON.stringify({ msg: "Invalid credentials" }));
+      return;
+    }
+    const expiresIn = expireNextLogin ? 1 : 3600;
+    expireNextLogin = false;
+    res.end(
+      JSON.stringify({
+        access_token: "fixture-access",
+        refresh_token: "fixture-refresh",
+        token_type: "bearer",
+        expires_in: expiresIn,
+        user,
+      }),
+    );
+    return;
+  }
+  if (
+    req.url === "/auth/v1/user" &&
+    req.headers.authorization === "Bearer fixture-access"
+  ) {
+    res.end(JSON.stringify(user));
+    return;
+  }
+  if (req.url.startsWith("/auth/v1/logout")) {
+    res.writeHead(204).end();
+    return;
+  }
+  res.writeHead(401).end(JSON.stringify({ msg: "Invalid session" }));
+});
+
+before(async () => {
+  await new Promise((resolve) => mock.listen(0, "127.0.0.1", resolve));
+  process.env.SUPABASE_URL = `http://127.0.0.1:${mock.address().port}`;
+  process.env.SUPABASE_PUBLISHABLE_KEY = "fixture-key";
+});
+after(async () => {
+  if (originalUrl === undefined) delete process.env.SUPABASE_URL;
+  else process.env.SUPABASE_URL = originalUrl;
+  if (originalKey === undefined) delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  else process.env.SUPABASE_PUBLISHABLE_KEY = originalKey;
+  await new Promise((resolve) => mock.close(resolve));
+});
+
+function createFixtureClient() {
+  const jar = new Map();
+  const client = createServerClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_PUBLISHABLE_KEY,
+    {
+      cookies: {
+        getAll: () => Array.from(jar, ([name, value]) => ({ name, value })),
+        setAll: (cookies) =>
+          cookies.forEach(({ name, value }) => jar.set(name, value)),
+      },
+    },
+  );
+  return { client, jar };
+}
+
+async function loginCookies() {
+  const { client, jar } = createFixtureClient();
+  const { error } = await client.auth.signInWithPassword({
+    email: user.email,
+    password: "fixture-password",
+  });
+  assert.equal(error, null);
+  return Array.from(jar, ([name, value]) => `${name}=${value}`).join("; ");
+}
+
+test("unauthenticated dashboard and factsheet requests redirect to login", async () => {
+  for (const path of ["/", "/udise-plus", "/districts/dist-agra/dialog?x=1"]) {
+    const result = await proxy(new NextRequest(`http://localhost:3000${path}`));
+    assert.equal(result.status, 307);
+    const location = new URL(result.headers.get("location"));
+    assert.equal(location.pathname, "/login");
+    assert.equal(location.searchParams.get("next"), path);
+    assert.match(result.headers.get("cache-control"), /no-store/);
+  }
+  assert.equal(
+    (await proxy(new NextRequest("http://localhost:3000/login"))).status,
+    200,
+  );
+});
+
+test("sign-in reports invalid credentials and sign-out clears the session", async () => {
+  const { client } = createFixtureClient();
+  globalThis.authTestClient = client;
+  try {
+    const form = new FormData();
+    form.set("email", user.email);
+    form.set("password", "wrong");
+    form.set("next", "/districts/dist-agra");
+    assert.match(await signIn("", form), /check your email and password/i);
+    form.set("password", "fixture-password");
+    await assert.rejects(signIn("", form), /redirect:\/districts\/dist-agra/);
+    assert.equal((await client.auth.getUser()).data.user.id, user.id);
+    await assert.rejects(signOut(), /redirect:\/login/);
+    assert.equal((await client.auth.getUser()).data.user, null);
+  } finally {
+    delete globalThis.authTestClient;
+  }
+});
+
+test("verified sessions pass; invalid or forged sessions do not", async () => {
+  const cookie = await loginCookies();
+  const valid = await proxy(
+    new NextRequest("http://localhost:3000/", { headers: { cookie } }),
+  );
+  assert.equal(valid.status, 200);
+  assert.match(valid.headers.get("cache-control"), /no-store/);
+  const forged = cookie.replace(/=base64-[^;]+/, "=invalid");
+  assert.equal(
+    (
+      await proxy(
+        new NextRequest("http://localhost:3000/", {
+          headers: { cookie: forged },
+        }),
+      )
+    ).status,
+    307,
+  );
+});
+
+test("expired sessions refresh cookies and authentication outages fail closed", async () => {
+  expireNextLogin = true;
+  const cookie = await loginCookies();
+  const refreshed = await proxy(
+    new NextRequest("http://localhost:3000/", { headers: { cookie } }),
+  );
+  assert.equal(refreshed.status, 200);
+  assert.ok(refreshed.cookies.getAll().length > 0);
+  assert.match(refreshed.headers.get("cache-control"), /no-store/);
+  outage = true;
+  try {
+    const result = await proxy(
+      new NextRequest("http://localhost:3000/", {
+        headers: { cookie: await loginCookiesFrom(refreshed) },
+      }),
+    );
+    assert.equal(result.status, 503);
+  } finally {
+    outage = false;
+  }
+});
+
+function loginCookiesFrom(response) {
+  return response.cookies
+    .getAll()
+    .map(({ name, value }) => `${name}=${value}`)
+    .join("; ");
+}
+
+test("post-login destinations cannot redirect to another origin", () => {
+  assert.equal(
+    safeAuthRedirect("/districts/dist-agra?topic=pgi"),
+    "/districts/dist-agra?topic=pgi",
+  );
+  for (const value of [
+    "https://example.test",
+    "//example.test",
+    "/\\example.test",
+    "/\nexample.test",
+    null,
+  ]) {
+    assert.equal(safeAuthRedirect(value), "/");
+  }
+});

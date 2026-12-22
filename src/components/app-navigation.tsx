@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X, House, BarChart3 } from "lucide-react";
+import { signOut } from "@/app/login/actions";
 
 const primaryLinks = [
   { href: "/", label: "Home", Icon: House },
@@ -15,6 +16,7 @@ export function AppNavigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  if (pathname === "/login") return null;
   const links = (
     <nav aria-label="Main navigation" className="top-nav-links">
       {primaryLinks.map(({ href, label, Icon }) => {
@@ -30,6 +32,11 @@ export function AppNavigation() {
           </Link>
         );
       })}
+      <form action={signOut}>
+        <button className="nav-signout" type="submit">
+          Sign out
+        </button>
+      </form>
     </nav>
   );
   return (

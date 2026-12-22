@@ -2960,3 +2960,140 @@ acceptance remains open.
   verification and the 159-page production build. Browser checks of Sitapur's
   dialog verified 120 retained district values, 120 India flags immediately
   after UP, 59 unavailable states and inline placement for all 61 matched pairs.
+
+## Home: restore selected-district indicator values
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI
+acceptance remains open.
+
+- Restored the selected district's source-list value in a labelled pill beside
+  UP and India in its evidence cards. Values retain their source units and
+  explicit missing markers. The all-120-indicators dialog remains unchanged.
+- Thirteen focused Node tests, lint, typecheck, formatting, publication
+  verification and the 159-page production build passed. Browser checks
+  confirmed source-matched values for Bahraich and Sitapur and no district
+  pills in the 120-indicator dialog. Source regeneration remains a separate
+  open gate; no source data was changed.
+
+## Home: space district and UP pill labels
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI
+acceptance remains open.
+
+- Matched the spacing between district and UP labels and their values to the
+  India pill in selected-district evidence. Browser inspection confirmed
+  5.6px gaps in all three pills; lint, typecheck, formatting and the
+  publication-verified production build passed.
+
+## Dashboard: Supabase sign-in
+
+**Date:** 2026-12-22. **Status:** Implemented locally; real-project sign-in,
+hosted operation and owner manual UI acceptance remain open.
+
+- Added email/password sign-in for existing Supabase users, sign-out and a
+  server-side gate for dashboard routes. Verified sessions refresh through
+  HTTP-only cookies; authenticated responses are private and non-cacheable.
+  The application uses the configured URL and publishable key, not the secret key.
+- No registration UI or roles were added. The Supabase project's account
+  provisioning and sign-up policy remain owner decisions; repository access
+  still grants access to the committed data.
+- Five mock-service authentication tests and 13 equity regressions passed,
+  along with lint, typecheck, formatting and the publication-verified
+  160-page build. Browser tests against a local mock confirmed rejected
+  credentials, return to a protected factsheet, dashboard access, sign-out,
+  and a `private, no-store` authenticated response. No real account or
+  Supabase project was used in testing.
+
+## Sign-in: warm dashboard styling
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI
+acceptance remains open.
+
+- Restyled the sign-in page with an orange introduction, labelled inputs and
+  a matching action button. The two-panel layout stacks on narrow screens;
+  authentication and sign-out error handling are unchanged.
+- Five mock-service authentication tests, lint, typecheck, formatting and
+  the publication-verified production build passed. Browser checks at 320,
+  375, 768 and 1440 pixels confirmed responsive layout, visible focus,
+  the return path and the sign-out error retry control.
+
+## Sign-in: equity introduction and full-width panel
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Moved the equity-planning hero, theme carousel and exclusion note to the
+  sign-in introduction. The dashboard now starts with the district-frequency
+  map and retains an accessible page heading. The sign-in panel fills the
+  available main area with reduced vertical spacing and stacks on narrow screens.
+- Authentication and equity regression tests, lint, typecheck, formatting and
+  the publication-verified production build passed. Production markup checks
+  confirmed the relocated introduction, sign-in form and dashboard map order.
+
+## Sign-in: remove nested introduction card
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Placed the equity introduction text, theme carousel and exclusion note
+  directly on the orange login background, without the former hero card.
+- Authentication tests, lint, typecheck, formatting and the publication-verified
+  production build passed. Production markup confirms the introduction and
+  carousel remain present without the nested card.
+
+## Sign-in: illustrative map and compact layout
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Added a static, unlabelled district map using the existing approval-gated
+  boundaries, with its illustrative caveat and an explicit unavailable state.
+  The introduction shows validated equity source labels and retains the theme
+  carousel. The sign-in form is more compact and removes the requested copy.
+- Widened the shared header and footer relative to the main content, removed
+  the header subtitle and made the footer compact and dark while preserving
+  its disclaimer, attribution and links.
+- Lint, typecheck, formatting, 18 authentication/equity tests, publication
+  verification and the production publication build passed. A production
+  response check found 75 non-interactive district paths and the caveat.
+  The source-verified build and three of 80 pipeline tests remain blocked by
+  the absent original workbooks; no source integrity checks were bypassed.
+
+## Sign-in: remove map caption
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Removed the `District boundaries are illustrative, not certified official.`
+  caption and its login-only CSS rule from the sign-in district map.
+
+## Sign-in: remove map borders and left-align SVG
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Removed district path strokes from the sign-in map and left-aligned the
+  map figure in the login introduction.
+
+## Sign-in: restyle the exclusion note
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Changed the sign-in exclusion note to a white pill, left-aligned in the
+  lower-left area of the login introduction.
+
+## Sign-in: remove visible field labels
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Removed the visible Email and Password labels from the sign-in form while
+  retaining accessible names and existing placeholders on both inputs.
+
+## Sign-in: match header brand color
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Aligned the header brand text color with the warm brown text used by the
+  sign-in introduction.
+
+## Brand: open-book icon and app icons
+
+**Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Replaced the `UP` header brand mark with an open-book icon and added matching
+  SVG, ICO and Apple-touch icon assets.

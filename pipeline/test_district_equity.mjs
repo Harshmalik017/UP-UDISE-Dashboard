@@ -279,6 +279,29 @@ test("benchmark pills label only UP and India values, including gaps and missing
   }
 });
 
+test("district evidence values are labelled and preserve source units and missing markers", () => {
+  const indicator = loadEquityPlanningIndicators()[0];
+  for (const [value, unit, expected] of [
+    [0, "percent", "0%"],
+    [-2.5, "percentage points", "-2.5 pp"],
+    [1.25, "ratio/index", "1.25"],
+    ["NA", "percent", "Not available (NA)"],
+    [null, "percent", "Not available (blank)"],
+  ]) {
+    const html = renderToStaticMarkup(
+      React.createElement(EquityBenchmarkPills, {
+        indicator: { ...indicator, unit },
+        compact: true,
+        district: { name: "Agra", value },
+      }),
+    );
+    assert.match(html, /title="Agra value"/);
+    assert.ok(html.includes(`<strong>District</strong> ${expected}`));
+    assert.match(html, /<strong>UP<\/strong>/);
+    assert.match(html, /<strong>INDIA<\/strong>/);
+  }
+});
+
 test("district parameter evidence retains checked memberships, directions and national benchmarks", () => {
   const indicators = loadEquityPlanningIndicators();
   const districtId = "dist-amroha";

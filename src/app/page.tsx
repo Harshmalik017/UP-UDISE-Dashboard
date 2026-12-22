@@ -1,4 +1,3 @@
-import { EquityIntroduction } from "@/components/equity-plan-evidence";
 import { EquityDistrictPlanning } from "@/components/equity-district-planning";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
 import { districts } from "@/lib/dashboard-data";
@@ -11,7 +10,9 @@ export default function EquityPlanningPage() {
   const map = loadApprovedDistrictMap();
   return (
     <div className="stack equity-planning-page">
-      <EquityIntroduction />
+      <h1 id="equity-top" className="sr-only" tabIndex={-1}>
+        Equity planning
+      </h1>
       <div className="equity-dashboard-layout">
         <div className="stack equity-dashboard-content">
           <noscript>

@@ -11,7 +11,7 @@ explicit.
 
 ## Interactive planning sections
 
-After the introduction, the district-frequency map and recurring-priority
+The district-frequency map and recurring-priority
 summary appear before the 75-district indicator map and selector/ranking panel.
 The district map links every shape to its existing factsheet route in a
 scrollable dialog; direct routes remain available. Names appear over their districts. Aspirational
@@ -48,11 +48,13 @@ use two columns on mobile, four from 640px and six from 1200px. Source,
 UP-reference and direction pills are green, blue and red respectively, with
 short visible captions and preserved metadata. Home and factsheets share
 orange-yellow gradient backgrounds; their parameter pills, anchors and card
-headings reuse matching existing theme accents. The shared site header/footer
-use rounded glass surfaces with opaque fallbacks. The district profile's
+headings reuse matching existing theme accents. The shared header has a warm glass surface, while the compact footer is dark;
+both retain forced-colors fallbacks. The district profile's
 visible source note no longer includes the technical table label.
 
-The page opens with 13 icon-led theme pills, including Transition and Dropout
+The login introduction shows an unlabelled, non-interactive illustrative
+district map with a boundary caveat and source pills derived from the equity
+snapshot. It shows 13 icon-led theme pills, including Transition and Dropout
 Retention with their original labels, in two continuously moving horizontal
 rows. Reduced-motion mode stops the animation and allows manual horizontal
 scrolling. The selectors, district-frequency map and
@@ -95,7 +97,7 @@ reuse Base UI Select with rounded, warm-themed popups and keyboard support.
 Percentages, percentage-point gaps and ratios
 are not interchanged. Raw missing markers remain explicit.
 The page wrapper is layout-only: it has no outer card padding, radius or
-gradient. The hero and evidence sections remain separate cards on the page.
+gradient. The evidence sections remain separate cards on the page.
 
 The indicator filter group uses explicit selection labels and prominent controls.
 The existing 15 recurring-priority district names appear as clickable pills
@@ -122,9 +124,9 @@ headings. Its orange trigger and header frame parameter-coloured cards with
 sources inline in each heading; mixed-source groups retain per-indicator source
 labels. Selecting a district by
 click or keyboard displays the parameter groups where the source
-Bottom 10 lists name it, with each matching indicator's UP and India
-benchmark pills in a compact, parameter-coloured table beside the map.
-District values are not rendered in these cards. Each parameter group
+Bottom 10 lists name it, with each matching indicator's labelled district value
+and UP and India benchmark pills in a compact, parameter-coloured table beside
+the map. Each parameter group
 shows one source label without a derived suffix, and source-rank labels are
 omitted. The bordered evidence panel shows the district name in bold, an
 "Open Factsheet" button that opens the factsheet in a dialog, the "Most
@@ -143,7 +145,7 @@ Indicator cards use parameter-tinted fills; each parameter heading uses the
 matching hero-pill icon, includes its indicator count and lists one source
 label; repeated per-indicator source references are omitted. Full titles wrap
 without truncation. Wide screens show three equal-height cards per row; narrow
-screens show one column. Only the labelled UP and India pills share a value row,
+screens show one column. Labelled district, UP and India values share a wrapping row,
 followed by a centered `Worse when` pill with an up/down arrow and compact
 vertical spacing. The View all 120 indicators dialog shows five cards per row
 on wide screens and retains complete titles, UP/India benchmark pills and direction

@@ -1,24 +1,29 @@
 # Security architecture
 
-**Status: Planned.** No application, server endpoint or dependency exists yet. This document defines the boundaries the implementation must respect.
+**Status: Partially implemented locally.** Supabase authentication is implemented;
+real-project sign-in, hosting, manual review and broader security acceptance
+remain open.
 
 Related: [system-architecture](system-architecture.md), [export-architecture](export-architecture.md), [deployment-architecture](deployment-architecture.md), [../Deployment/environment-variables.md](../Deployment/environment-variables.md).
 
 ## Trust boundary
 
-The dashboard is static and client-side (DEC-008, DEC-005):
+Dashboard routes are checked against Supabase Auth on the server. Session
+cookies are HTTP-only, same-site and secure in production; authenticated
+responses are private and non-cacheable. The login page and framework assets
+are public. All authenticated users have equal access; the Supabase project's
+sign-up policy determines who can obtain an account. No application database
+or privileged Supabase key is used.
 
-- No authentication, accounts, sessions or cookies are required by the current design.
-- No backend data service or external API is required.
-- No runtime secret is identified. No environment variables are currently required (NFR-013).
-
-Because nothing is authenticated, the main risks are data integrity, privacy, licence compliance and input handling in the browser.
+The source-derived data remains committed to the repository; route
+authentication is not repository access control. Data integrity, privacy,
+licence compliance and browser input handling remain independent risks.
 
 ## Secrets
 
 - No credentials, tokens or keys may be committed to the repository (NFR-013).
 - Hosting account access is unverified (RISK-012). Account details must never appear in docs or the repository.
-- If a secret is needed later, it is recorded in [environment-variables](../Deployment/environment-variables.md) by name only, never by value.
+- Runtime configuration is recorded in [environment-variables](../Deployment/environment-variables.md) by name only, never by value.
 
 ## Source integrity
 
@@ -48,7 +53,7 @@ Because nothing is authenticated, the main risks are data integrity, privacy, li
 
 ## Dependencies
 
-- No dependency versions are pinned yet. Versions, lock files and licence checks are required once the manifest exists.
+- Dependencies and their locked versions are recorded in the npm manifest and lockfile.
 - The PDF library is loaded lazily and must be checked for licence and maintenance status during the spike (OQ-005).
 - The map library is not selected (OQ-004); its licence is checked with the ADR.
 
@@ -60,4 +65,4 @@ Because nothing is authenticated, the main risks are data integrity, privacy, li
 
 - Vulnerability reporting contact and process. No security contact has been verified.
 - Content Security Policy headers. They must be defined with the deployment target.
-- Rate limiting or abuse controls. These are unnecessary for static hosting but must be re-assessed if an API is later added.
+- Rate limiting and abuse controls for sign-in require Supabase and hosting review.

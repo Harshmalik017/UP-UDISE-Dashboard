@@ -5,8 +5,12 @@
 - Next.js App Router, React, TypeScript, Tailwind CSS, Lucide and Recharts.
   Installed versions and commands are in [package.json](../package.json).
 - The application reads generated JSON for UP and a same-measure India
-  benchmark snapshot used in Home and district-factsheet benchmark pills. There is no database,
-  authentication service or live data ingestion.
+  benchmark snapshot used in Home and district-factsheet benchmark pills. There
+  is no application database or live data ingestion. Supabase Auth provides
+  email/password sessions for existing users; the server validates users on
+  protected requests, refreshes cookies and prevents shared response caching.
+  The login page and static framework assets remain public. No roles or
+  registration UI are implemented.
 - Main routes are Equity Planning Home (`/`), the UDISE+ dashboard
   (`/udise-plus`) and district factsheets (`/districts/[district_id]`).
   `/equity-planning` redirects to Home. The standalone Comparison and
@@ -27,11 +31,19 @@
   current route; existing submit-based pickers remain unchanged. Shared
   `equity-theme-*` CSS classes coordinate Home parameter pills/maps and district
   parameter anchors/cards. Indicator grids use 2/4/6 columns at below-640px,
-  640px and 1200px viewports. Shared site header/footer glass styles have opaque
-  and forced-colors fallbacks; data surfaces remain opaque.
+  640px and 1200px viewports. The shared glass header and dark footer have
+  forced-colors fallbacks; data surfaces remain opaque.
 - Equity Planning keeps its static content
-  outside a loading boundary so the introduction, initial table and focus
-  lists remain readable without JavaScript. Supporting route segments
+  outside a loading boundary so the initial table and focus lists remain
+  readable without JavaScript. The equity introduction and its animated
+  theme rows appear directly on the login introduction without a nested card;
+  a non-interactive, unlabelled district map uses the same approval-gated
+  paths. Source pills use the
+  equity snapshot's validated source labels. The shared header and compact
+  dark footer extend beyond the main content's horizontal inset.
+  Home begins with the frequency map and
+  retains a visually hidden page heading. The login panel fills the available
+  main content area and stacks on narrow screens. Supporting route segments
   reuse [route-loading.tsx](../src/components/route-loading.tsx), preserving
   their loading message. No section rail or mobile section tabs are mounted.
   The district discovery panel has local Parameter/Indicator state. Its linked map uses
@@ -87,8 +99,8 @@
   Compact parameter groups use tinted indicator cards, reuse their hero-pill
   icons and show indicator counts. Full indicator titles wrap without
   truncation. Wide selected-district evidence uses three equal-height cards
-  per row; narrow screens use one column. The bold district value and UP pill
-  share a row, with a centered source-specific "Worse when" arrow pill below
+  per row; narrow screens use one column. Labelled district, UP and India
+  values share a wrapping row, with a centered source-specific "Worse when" arrow pill below
   and reduced vertical spacing. The 120-indicator dialog uses five cards per
   row on wide screens and responsive fewer-column layouts on narrower screens.
   Selected-district parameter rows start collapsed; their keyboard-operable
@@ -174,9 +186,9 @@
   rights or add national data to district observations or exports.
   Home reuses one benchmark-pill component in the ranking heading, all-indicator
   dialog and selected-district evidence. Membership grouping retains the
-  optional national benchmark; district selection controls the evidence subset,
-  not the displayed UP/India values. Standalone district values are omitted
-  from those evidence cards, while maps, rankings and factsheets retain them.
+  optional national benchmark; district selection controls the evidence subset
+  and district value, not the displayed UP/India values. The all-indicator
+  dialog does not display district values.
   District factsheets reuse the same India pill after their existing UP pill,
   with the district value retained. Their loader attaches the same validated
   optional benchmark, without adding national values to district observations.

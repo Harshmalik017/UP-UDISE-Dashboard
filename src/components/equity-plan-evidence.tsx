@@ -3,7 +3,7 @@ import {
   equityThemeIcons,
 } from "@/components/equity-theme-icons";
 
-export function EquityIntroduction() {
+export function EquityIntroduction({ sources }: { sources: string[] }) {
   const midpoint = Math.ceil(equityParameters.length / 2);
   const themeRows = [
     equityParameters.slice(0, midpoint),
@@ -21,15 +21,22 @@ export function EquityIntroduction() {
     });
 
   return (
-    <header className="panel equity-page-hero">
+    <>
       <div className="equity-hero-intro">
-        <p className="equity-hero-label">Equity planning</p>
-        <h1 id="equity-top" tabIndex={-1}>
-          Equity-focused Evidence Based Planning
-        </h1>
+        <h1>Equity-focused Evidence Based Planning</h1>
         <p>
           Evidence-based Equity Gaps for Education Planning in Uttar Pradesh
         </p>
+        <div
+          className="source-pills login-source-pills"
+          aria-label="Data sources"
+        >
+          {sources.map((source) => (
+            <span className="source-pill" key={source}>
+              {source}
+            </span>
+          ))}
+        </div>
       </div>
       <div
         className="equity-hero-theme-carousel"
@@ -56,6 +63,6 @@ export function EquityIntroduction() {
           indicators.
         </em>
       </p>
-    </header>
+    </>
   );
 }

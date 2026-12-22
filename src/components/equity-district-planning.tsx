@@ -776,6 +776,10 @@ export function EquityDistrictPlanning({
                                           <EquityBenchmarkPills
                                             indicator={entry}
                                             compact
+                                            district={{
+                                              name: selectedFocusDistrictDetails.canonical_label,
+                                              value: entry.value,
+                                            }}
                                           />
                                           <div className="equity-focus-indicator-pills">
                                             <span className="equity-focus-worse-pill">
