@@ -3,7 +3,6 @@ import {
   loadHighlights,
   loadManifest,
   loadPartition,
-  reportRows,
 } from "@/lib/dashboard-data";
 import { omissionStatements, TOPICS } from "@/lib/catalogue";
 import type { Query } from "@/lib/dashboard-types";
@@ -44,52 +43,11 @@ export function Factsheet({
     ([slug, label]) =>
       `${label}: no comparable source observation at ${area === "up" ? "state" : "district"} grain for the documented default indicator (${manifest.default_tables[slug]}).`,
   );
-  const tab1 = loadPartition("WB-UP-T1");
-  const sections = manifest.tables
-    .filter(
-      (table) =>
-        table.binding_count > 0 &&
-        (area === "up" ? table.state_count > 0 : table.district_count > 0),
-    )
-    .map((table) => {
-      const partition = loadPartition(table.table_id);
-      return {
-        table,
-        rows: reportRows(
-          partition.observations.filter((row) => row.geography.id === area),
-          partition,
-        ),
-      };
-    })
-    .filter((section) => section.rows.length > 0);
-  const rows = sections.flatMap((section) => section.rows);
-  const schoolRows = tab1.observations.filter(
-    (row) => row.geography.id === area,
-  );
-  const report = {
-    title,
-    filters: `${areaNames[area]}; all published observations and categories; source-specific periods; UP and national report series kept separate`,
-    rows,
-    chart: {
-      title: "All schools by education level",
-      rows: reportRows(
-        schoolRows.filter((row) =>
-          [
-            "IND-T1-ALL-MANAGEMENT-LEVEL-OF-SCHOOL-EDUCATION-PRIMARY",
-            "IND-T1-ALL-MANAGEMENT-LEVEL-OF-SCHOOL-EDUCATION-UPPER-PRIMARY",
-            "IND-T1-ALL-MANAGEMENT-LEVEL-OF-SCHOOL-EDUCATION-SECONDARY",
-            "IND-T1-ALL-MANAGEMENT-LEVEL-OF-SCHOOL-EDUCATION-HIGHER-SECONDARY",
-          ].includes(row.indicator_id),
-        ),
-        tab1,
-      ),
-    },
-    omissions: [
-      ...manifest.limitations,
-      ...missing,
-      ...omissionStatements(manifest.omissions),
-    ],
-  };
+  const exportNotes = [
+    ...manifest.limitations,
+    ...missing,
+    ...omissionStatements(manifest.omissions),
+  ].join("\n");
 
   const view = typeof query.view === "string" ? query.view : undefined;
   const requestedTopic =
@@ -121,7 +79,11 @@ export function Factsheet({
             )}
           </div>
         </div>
-        <ExportControls report={report} filename={`${area}-factsheet`} />
+        <ExportControls
+          filename={`${area}-factsheet`}
+          notes={exportNotes}
+          downloadHref={`/api/factsheet-csv?area=${encodeURIComponent(area)}`}
+        />
       </header>
       {area === "dist-lalitpur" && (
         <p className="notice">

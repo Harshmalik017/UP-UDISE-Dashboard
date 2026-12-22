@@ -34,7 +34,7 @@ export const loadManifest = once((): Manifest => {
   return manifest;
 });
 
-const PARTITION_CACHE_LIMIT = 24;
+const PARTITION_CACHE_LIMIT = 128;
 
 export const loadPartition = memoizeByKey((tableId: string): Partition => {
   const info = loadManifest().tables.find(

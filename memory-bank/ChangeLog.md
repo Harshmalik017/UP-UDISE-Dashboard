@@ -52,6 +52,16 @@ records current requirements and [open gates](./PRD.md#open-gates).
   and the source-gated `npm run build` need the original workbooks, which are not
   in this workspace.
 
+## Factsheet load-time follow-up (2026-12-23)
+
+- District factsheet dialogs no longer build and serialize the full 104-table
+  CSV payload during view render. CSV is now generated on demand through
+  `/api/factsheet-csv?area=...`, while notes remain available in the same export
+  control.
+- Added memoized factsheet report assembly (`loadFactsheetReport`) for export
+  requests and raised partition cache capacity to reduce repeated file re-reads.
+- Kept the district failure case in-dialog with a dedicated error card.
+
 ## Dashboard layout and navigation (2026-12-23)
 
 - Added a compact desktop sidebar toggle, aligned the sticky sidebar below the

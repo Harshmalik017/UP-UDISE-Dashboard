@@ -23,16 +23,19 @@ export function ExportControls({
   filename,
   notes,
   downloads = true,
+  downloadHref,
 }: {
-  report: Report;
+  report?: Report;
   filename: string;
   notes?: string;
   downloads?: boolean;
+  downloadHref?: string;
 }) {
   const [error, setError] = useState("");
   if (!downloads && !notes?.trim()) return null;
 
   function downloadCsv() {
+    if (!report) return;
     setError("");
     try {
       saveDownload(
@@ -72,14 +75,22 @@ export function ExportControls({
         </Dialog.Root>
       )}
       {downloads && (
-        <button
-          className="control"
-          type="button"
-          disabled={!report.rows.length}
-          onClick={downloadCsv}
-        >
-          <Download size={16} aria-hidden="true" /> Download CSV
-        </button>
+        <>
+          {downloadHref ? (
+            <a className="control" href={downloadHref}>
+              <Download size={16} aria-hidden="true" /> Download CSV
+            </a>
+          ) : (
+            <button
+              className="control"
+              type="button"
+              disabled={!report || !report.rows.length}
+              onClick={downloadCsv}
+            >
+              <Download size={16} aria-hidden="true" /> Download CSV
+            </button>
+          )}
+        </>
       )}
       {error && (
         <p role="alert" className="notice">
