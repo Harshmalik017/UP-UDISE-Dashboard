@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Factsheet } from "./factsheet";
 import { DistrictDialog } from "./district-dialog";
 import { districts } from "@/lib/dashboard-data";
@@ -27,21 +28,60 @@ export function DistrictDialogContent({
     }
   }
 
+  let content: ReactNode = null;
+  if (valid) {
+    content = renderFactsheetSafely({
+      selected,
+      reportQuery,
+      dashboardPath,
+      dashboardParams,
+    });
+  } else if (selected !== undefined) {
+    content = (
+      <p className="notice" role="alert">
+        The selected district is not available.
+      </p>
+    );
+  }
+
   return (
-    <DistrictDialog open={selected !== undefined}>
-      {valid ? (
-        <Factsheet
-          area={selected}
-          query={reportQuery}
-          embedded
-          dashboardPath={dashboardPath}
-          dashboardParams={dashboardParams}
-        />
-      ) : selected !== undefined ? (
-        <p className="notice" role="alert">
-          The selected district is not available.
-        </p>
-      ) : null}
-    </DistrictDialog>
+    <DistrictDialog open={selected !== undefined}>{content}</DistrictDialog>
   );
+}
+
+function renderFactsheetSafely({
+  selected,
+  reportQuery,
+  dashboardPath,
+  dashboardParams,
+}: {
+  selected: string;
+  reportQuery: Query;
+  dashboardPath: string;
+  dashboardParams: [string, string][];
+}) {
+  try {
+    return Factsheet({
+      area: selected,
+      query: reportQuery,
+      embedded: true,
+      dashboardPath,
+      dashboardParams,
+    });
+  } catch (error) {
+    console.error("District factsheet failed", selected, error);
+    return (
+      <section className="district-dialog-error" role="alert">
+        <h2>Unable to load district factsheet</h2>
+        <p>
+          This district view could not be verified or loaded. No substitute
+          values are shown.
+        </p>
+        <p className="district-dialog-error-id">
+          District: <strong>{selected}</strong>
+        </p>
+        <p>Try a different district or reload the page.</p>
+      </section>
+    );
+  }
 }

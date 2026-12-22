@@ -6,6 +6,7 @@
   gap: 0.75rem;
 }
 .login-panel {
+  display: grid;
   flex: 1;
   min-width: 0;
   grid-template-columns: minmax(0, 3fr) minmax(18rem, 1.5fr);

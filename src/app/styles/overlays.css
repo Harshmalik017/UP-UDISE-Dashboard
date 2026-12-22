@@ -50,6 +50,28 @@
   padding: 1rem;
   overscroll-behavior: contain;
 }
+.district-dialog-error {
+  max-width: 44rem;
+  margin: 0.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--palette-danger-strong);
+  border-radius: 0.75rem;
+  background: var(--palette-danger-wash);
+  color: var(--palette-danger-strong);
+}
+.district-dialog-error h2 {
+  margin: 0 0 0.5rem;
+  color: inherit;
+}
+.district-dialog-error p {
+  margin: 0;
+}
+.district-dialog-error p + p {
+  margin-top: 0.5rem;
+}
+.district-dialog-error-id {
+  color: var(--palette-brand-950);
+}
 
 .signout-dialog {
   width: min(440px, calc(100vw - 2rem));

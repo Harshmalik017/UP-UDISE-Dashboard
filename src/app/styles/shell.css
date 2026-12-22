@@ -40,6 +40,12 @@
   align-items: center;
   gap: 0.5rem;
 }
+.app-header-actions .mobile-menu {
+  order: 1;
+}
+.app-header-actions .nav-signout {
+  order: 2;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -198,10 +204,10 @@
 }
 .app-content {
   width: 100%;
-  max-width: 1728px;
+  max-width: none;
   flex: 1;
-  margin-inline: auto;
-  padding: 1.5rem 1.25rem 3rem;
+  margin-inline: 0;
+  padding: 1.5rem 1rem 3rem;
 }
 .app-content:has(> .equity-planning-page) {
   max-width: none;
@@ -209,7 +215,8 @@
 }
 .app-content:has(> .login-page) {
   display: flex;
-  padding: 0.6rem 1.25rem;
+  align-items: stretch;
+  padding: 0.6rem 1rem;
 }
 
 .app-footer {
