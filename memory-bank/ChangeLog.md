@@ -32,6 +32,8 @@ records current requirements and [open gates](./PRD.md#open-gates).
   layout and navigation styling to Tailwind utilities.
 - Existing shared and data-dependent CSS remains in place. Owner visual,
   keyboard and responsive review remains open.
+- Removed the remaining shared frame offsets and aligned the sticky sidebar
+  exactly beneath the header so it does not shift upward when the page scrolls.
 - Lint, type checking, formatting, 28 focused tests and the
   publication-verified build passed. Three source-integrity tests and the
   source-gated build remain blocked by missing original workbooks.

@@ -133,7 +133,7 @@ export function AppNavigation() {
       </form>
       {navigating && <LoadingIndicator label="Loading page..." />}
       <aside
-        className={`app-sidebar sticky top-21 hidden h-[calc(100dvh-6rem)] shrink-0 self-start overflow-y-auto rounded-2xl border border-orange-200 bg-orange-50 p-2 shadow-sm lg:block ${collapsed ? "w-16" : "w-52"}`}
+        className={`app-sidebar sticky top-[4.5rem] hidden h-[calc(100dvh-4.5rem)] shrink-0 self-start overflow-y-auto rounded-2xl border border-orange-200 bg-orange-50 p-2 shadow-sm lg:block ${collapsed ? "w-16" : "w-52"}`}
       >
         <div className="mb-2 flex min-h-11 items-center justify-between gap-2 border-b border-orange-200 px-1 pb-2">
           {!collapsed && (

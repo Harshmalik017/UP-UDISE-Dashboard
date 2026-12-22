@@ -377,25 +377,6 @@
   color: var(--palette-text-on-navy);
   font-weight: 700;
 }
-.content-column {
-  min-width: 0;
-  flex: 1;
-}
-.app-content {
-  padding: 1.5rem 1.25rem 3rem;
-  max-width: 1728px;
-  margin: auto;
-}
-.content-column:has(.login-panel) {
-  display: flex;
-  flex-direction: column;
-}
-.app-content:has(.login-panel) {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  padding: 0.6rem 1.25rem 0.75rem;
-}
 .login-panel {
   display: grid;
   flex: 1;
@@ -3424,9 +3405,6 @@ td {
     width: fit-content;
     margin: 0.75rem 0 0;
   }
-  .app-content {
-    padding: 1rem 1rem 2rem;
-  }
   .panel {
     padding: 1rem;
   }
@@ -3817,13 +3795,6 @@ td {
 }
 .app-header > .nav-signout {
   margin-left: auto;
-}
-.content-column:not(:has(.login-panel)) > .app-footer {
-  display: none;
-}
-.app-content:has(.equity-planning-page) {
-  max-width: none;
-  padding: 0.6rem;
 }
 .equity-planning-page #equity-recommendations {
   min-height: calc(100dvh - 7rem);

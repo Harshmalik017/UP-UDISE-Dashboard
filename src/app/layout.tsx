@@ -44,12 +44,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <HeaderSignOut />
           </Suspense>
         </header>
-        <div className="app-frame flex w-full flex-1 items-stretch gap-3 pt-3">
+        <div className="app-frame flex w-full flex-1 items-stretch gap-0">
           <Suspense fallback={null}>
             <AppNavigation />
           </Suspense>
-          <div className="content-column">
-            <main id="main-content" className="app-content" tabIndex={-1}>
+          <div className="content-column min-w-0 flex-1 [&:not(:has(.login-panel))_.app-footer]:hidden">
+            <main
+              id="main-content"
+              className="app-content mx-auto w-full max-w-[1728px] px-5 py-6 pb-12 [&:has(.equity-planning-page)]:max-w-none [&:has(.equity-planning-page)]:p-[0.6rem] [&:has(.login-panel)]:flex [&:has(.login-panel)]:flex-1 [&:has(.login-panel)]:px-5 [&:has(.login-panel)]:py-[0.6rem]"
+              tabIndex={-1}
+            >
               {children}
             </main>
             <footer className="app-footer">
