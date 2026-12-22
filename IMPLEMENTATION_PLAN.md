@@ -33,7 +33,9 @@ and edge-to-edge card headers match the warm theme. A complete district/paramete
 matrix with red membership ticks, single-row selection and scroll clearing
 appears above both retained breakdown tables.
 The existing top-15 summary is split into stacked aspirational/other cards.
-The 21 numerically reconciled measures remain a separate verification subset.
+The numerically reconciled measures remain a separate verification subset;
+61 matched selector entries now have fetched same-measure India values in
+the heading for the owner's local inspection.
 This current-status note supersedes the older navigation and subset-only
 implementation descriptions below. The [coverage register](./memory-bank/Data/equity-coverage.md)
 accounts for all 36 sheets and records what's displayed or still withheld.
@@ -172,12 +174,13 @@ by primary, upper-primary and secondary dropout. Numeric comparisons use the
 same registered binding, dimensions, period and unit for district and UP;
 percentage differences are percentage points. PGI stays categorical, without a
 statewide district grade. Added 14 explorer measures and selected-district
-results for 21 matched bottom-ten measures. Existing priority summaries are not newly verified
+results for 22 matched bottom-ten measures. Existing priority summaries are not newly verified
 evidence; Home currently has no funding section.
 
 Still pending: per-theme contributions to the 120-indicator count,
 remaining bottom-ten lists, full attachment verification,
-additional learning/group detail panels and any India benchmark. The searchable
+additional learning/group detail panels and India benchmarks beyond the 61
+source-matched entries. The searchable
 theme breakdown is not a substitute for the original frequency/ranking tables.
 
 **Inspect/modify:** the Home route, its district planning, explorer and priority

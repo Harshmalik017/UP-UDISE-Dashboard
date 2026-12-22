@@ -11,6 +11,16 @@ A one-page factsheet for each of the 75 canonical UP districts. It shows a distr
 
 Each factsheet includes all published observations for that exact district in dialog topic tables and its PDF/CSV export, with a school-level count table, categorical PGI history strip and matching UP reference highlights. DEC-028 uses four desktop highlight columns with inline heading/icon period pills and three-column topic cards with used-source pills and Explore Indicators dialogs. Missing markers and unsupported topics remain explicit. No state-only record is copied into district content. This is a multi-section factsheet, not a one-page-all-values promise; full source semantics, PDF chart fidelity and owner manual review remain open.
 
+The current equity indicator cards keep the district's own value, followed
+inline by the UP pill and then an INDIA pill with the flag. Both direct
+factsheets and `/districts/[district_id]/dialog` use the same component.
+The [source-matched national benchmarks](../Data/equity-coverage.md#same-measure-india-benchmarks)
+cover 61 of the 120 entries; the other 59 say `Unavailable`. Benchmark
+periods, source cells, percentage-point differences and inferred-unit notes
+remain in the tooltip. National values are separate comparisons, never
+substitutes for missing district data, and do not change exports or source
+observations.
+
 ## In scope
 - District routes for all 75 canonical districts, using internal IDs `dist-<slug>` (FR-004, DEC-009).
 - District profile and supported KPIs (FR-005).

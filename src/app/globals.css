@@ -1314,6 +1314,15 @@ select:open {
 .equity-bottom-ten-heading .equity-bottom-ten-pills {
   gap: 0.25rem;
 }
+.equity-benchmark-pills {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+.equity-benchmark-pills > p {
+  white-space: nowrap;
+}
 .equity-bottom-ten-heading
   :is(.source-pill, .equity-caution-pill, .equity-up-pill) {
   padding: 0.2rem 0.4rem;
@@ -1333,6 +1342,29 @@ select:open {
 }
 .equity-bottom-ten-ranking table {
   font-size: 0.75rem;
+}
+.equity-india-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #a7c3a2;
+  border-radius: 999px;
+  background: #f0f7ed;
+  color: #285d32;
+  font-size: 0.85rem;
+}
+.equity-bottom-ten-heading .equity-india-pill {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+}
+.equity-india-flag {
+  display: block;
+  width: 0.95rem;
+  height: 0.63rem;
+  flex: none;
+  border: 1px solid #d5deea;
+  border-radius: 0.08rem;
 }
 .equity-bottom-ten-ranking thead {
   background: #ffe4e1;
@@ -2071,19 +2103,11 @@ select:open {
 }
 .equity-focus-value-row {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
   max-width: 100%;
-}
-.equity-focus-value {
-  margin: 0;
-  color: var(--equity-ink);
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1.1;
-  text-align: center;
 }
 .equity-focus-indicator-pills {
   display: flex;
@@ -2094,17 +2118,13 @@ select:open {
   gap: 0.2rem;
   min-width: 0;
 }
-.equity-focus-up-value {
+.equity-focus-value-row :is(.equity-up-pill, .equity-india-pill) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   max-width: 100%;
   margin: 0;
   padding: 0.05rem 0.3rem;
-  border: 1px solid #93b4db;
-  border-radius: 999px;
-  background: #e7f2ff;
-  color: #174a80;
   font-size: 0.62rem;
   font-weight: 650;
   line-height: 1.2;
@@ -2456,11 +2476,16 @@ select:open {
   font-weight: 750;
   color: var(--theme-map-color);
 }
-.district-indicator-value-row .district-up-pill {
+.district-indicator-value-row :is(.district-up-pill, .equity-india-pill) {
   margin: 0;
   padding: 0.2rem 0.35rem;
   font-size: 0.625rem;
   line-height: 1.4;
+}
+.district-indicator-value-row .equity-benchmark-pills {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
 }
 .district-indicator-pills {
   display: flex;

@@ -2849,3 +2849,114 @@ remains open.
   keyboard scrolling at desktop and narrow widths. Lint, typecheck,
   formatting, 11 district-equity tests and the publication-verified build
   passed; source regeneration remains a separate gate.
+
+## Home: show the Grade 3 Language India benchmark
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI acceptance remains open.
+
+- Verified WB-IN and WB-UP Tab-41 are the same Assessment 2024 PARAKH
+  Grade 3 Language total-percent measure. India is 64% (`WB-IN!Tab-41!B5`);
+  the UP value is 68% in WB-IN, WB-UP and the equity snapshot. All 75
+  district values match WB-UP Tab-41 after applying the registered PARAKH
+  spelling aliases. Both workbook hashes matched the values in
+  [source-files](./Data/source-files.md) before and after read-only inspection.
+- Added only this verified benchmark to the Grade 3 Language heading as
+  adjacent `UP 68%` and India-flagged `India 64%` pills. Removed the visible
+  “value” labels and kept the district ranking table at its original three
+  columns. Other indicators do not show an India benchmark.
+- Updated the current implementation status, equity coverage and module
+  documentation. Public redistribution rights remain open under OQ-006;
+  broader attachment clearance remains open under OQ-013.
+- Validation passed: 11 focused district-equity tests, lint, typecheck,
+  formatting, publication verification and the 159-page production build.
+  Browser checks confirmed both pills appear inline, the Grade 3 Language
+  India figure is 64%, and the ranking table still has three columns. Owner
+  manual UI acceptance remains open.
+
+## Home: make missing India benchmarks explicit
+
+**Date:** 2026-12-22. **Status:** Implemented locally; additional India
+benchmarks remain gated on verification and display clearance.
+
+- Kept the India pill visible for every indicator; when no matching benchmark
+  has been verified and cleared, it says `Unavailable` instead of disappearing.
+  The existing Grade 3 Language benchmark is unchanged.
+- Reconciled the Grade 3 Mathematics candidate: India 60% in WB-IN Tab-41
+  `O5`, UP 64% in both workbooks and the equity snapshot, and all 75 district
+  values in WB-UP Tab-41 `P` after applying registered aliases. The
+  lowest-first top ten matches the source list. Both workbooks matched their
+  registered hashes before and after read-only inspection. The national
+  candidate remains withheld pending display clearance under OQ-006/OQ-013.
+- Browser checks confirmed the unavailable state for Grade 3 Mathematics,
+  the retained 64% Language value, and the original three table columns.
+  Eleven district-equity tests, lint, typecheck, formatting, publication
+  verification and the production build passed. Owner UI acceptance remains
+  open.
+
+## Home: display fetched same-measure India benchmarks
+
+**Date:** 2026-12-22. **Status:** Implemented locally at the owner's explicit
+request; owner manual UI acceptance and public-release rights remain open.
+
+- Replaced the single-indicator benchmark with a generated snapshot for 61
+  matching selector entries: 47 PARAKH entries (including repeated measures)
+  for Assessment 2024 and 14 UDISE+ transition/dropout entries for 2025-26.
+  The selected heading now shows those India values beside UP with the flag,
+  not in another table column; the other 59 remain explicitly unavailable.
+- Added a read-only extractor following Table Index titles and registered
+  national/district measure bindings. Both UP aggregates and all 75 district
+  values reconcile for every mapped entry. Both source hashes pass before
+  and after extraction; deterministic `--check` reproduces the snapshot.
+  Source workbooks are unchanged.
+- Retained full numeric precision, periods, India cells, subtraction operands
+  and inferred units in provenance. Gaps use percentage points. Tab-45's
+  registry count classification remains explicit alongside the heading's
+  inferred-percent interpretation; no broad registry correction was made.
+- Validation passed: 10 Python extraction tests, 21 focused Node tests,
+  lint, typecheck, formatting, publication verification and the 159-page
+  production build. Browser selector checks confirmed Mathematics 60%,
+  below-basic 33%, signed gaps (-10/4 pp), transition 93.81%, dropout 3.63%,
+  correct periods and the unavailable state. Pill bounds confirm inline
+  placement and the ranking table still has three columns.
+- This supersedes the earlier local single-indicator display restriction,
+  not OQ-006 public redistribution rights or the remaining OQ-013 gates.
+
+## Home: label all-indicator and district-evidence benchmarks
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI
+acceptance remains open.
+
+- Clarified that the dialog's former standalone number was UP's reference,
+  whereas selected-district evidence cards displayed district values.
+  Removed those standalone displays. Both now show only labelled UP and
+  INDIA value pills, with the India flag, irrespective of district selection.
+- Reused one benchmark component across the dialog, district-evidence cards
+  and ranking heading. Membership grouping retains each matched national
+  benchmark. Periods, provenance, inferred units and unavailable values are
+  unchanged; district selection still filters source-list memberships.
+  District numeric values remain available in maps, rankings and factsheets.
+- Validation passed: 12 focused Node tests, lint, typecheck, source formatting,
+  publication verification and the 159-page production build. Rendering tests
+  cover all 120 benchmark pairs, including gaps and unmatched indicators.
+  Browser checks verified 120 UP/India pairs and flags with and without Agra
+  selected, no standalone values, and the same benchmark-only presentation
+  in Agra's 24 evidence cards. No source data was changed.
+
+## District factsheets: add the India benchmark beside UP
+
+**Date:** 2026-12-22. **Status:** Implemented locally; owner manual UI
+acceptance remains open.
+
+- Added the shared flag-marked INDIA pill immediately after the existing UP
+  pill in district indicator value rows, retaining the district's own value
+  and the UP pill's accessible label. The comparison pills stay grouped
+  inline and wrap responsively when space is insufficient.
+- Both direct factsheets and their dialog routes receive the same validated
+  national benchmark metadata: 61 matched values with periods/cells/unit notes,
+  and 59 explicit unavailable states. National comparisons do not replace
+  district observations or alter exports and source data.
+- Validation passed: 12 focused Node tests (including benchmark joins across
+  all 75 factsheets), lint, typecheck, source formatting, publication
+  verification and the 159-page production build. Browser checks of Sitapur's
+  dialog verified 120 retained district values, 120 India flags immediately
+  after UP, 59 unavailable states and inline placement for all 61 matched pairs.

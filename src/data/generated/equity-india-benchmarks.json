@@ -1,0 +1,1295 @@
+{
+  "sources": [
+    {
+      "workbook": "WB-IN",
+      "filename": "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx",
+      "sha256": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F"
+    },
+    {
+      "workbook": "WB-UP",
+      "filename": "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx",
+      "sha256": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+    }
+  ],
+  "benchmarks": [
+    {
+      "code": "L1",
+      "title": "Grade 3 Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 68,
+      "value": 64,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!B",
+          "cell": "Tab-41!B5",
+          "value": 64,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L2",
+      "title": "Grade 3 Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 64,
+      "value": 60,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!O",
+          "cell": "Tab-41!O5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L3",
+      "title": "Grade 6 Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 55,
+      "value": 57,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!B",
+          "cell": "Tab-42!B5",
+          "value": 57,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L4",
+      "title": "Grade 6 Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 45,
+      "value": 46,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!O",
+          "cell": "Tab-42!O5",
+          "value": 46,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L5",
+      "title": "Grade 9 Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 48,
+      "value": 54,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!B",
+          "cell": "Tab-43!B5",
+          "value": 54,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L6",
+      "title": "Grade 9 Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 34,
+      "value": 37,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!O",
+          "cell": "Tab-43!O5",
+          "value": 37,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L7",
+      "title": "Grade 3 Maths: % below basic",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 26,
+      "value": 33,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-45!F",
+          "cell": "Tab-45!F5",
+          "value": 33,
+          "registry_unit": "count"
+        }
+      ]
+    },
+    {
+      "code": "L8",
+      "title": "Grade 6 Maths: % below basic",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 50,
+      "value": 47,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-45!N",
+          "cell": "Tab-45!N5",
+          "value": 47,
+          "registry_unit": "count"
+        }
+      ]
+    },
+    {
+      "code": "L9",
+      "title": "Grade 9 Maths: % below basic",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 87,
+      "value": 84,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-45!Z",
+          "cell": "Tab-45!Z5",
+          "value": 84,
+          "registry_unit": "count"
+        }
+      ]
+    },
+    {
+      "code": "L10",
+      "title": "Language slide: Grade 9 minus Grade 3 score (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -20,
+      "value": -10,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!B",
+          "cell": "Tab-43!B5",
+          "value": 54,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-41!B",
+          "cell": "Tab-41!B5",
+          "value": 64,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "L11",
+      "title": "Mathematics slide: Grade 9 minus Grade 3 score (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -30,
+      "value": -23,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!O",
+          "cell": "Tab-43!O5",
+          "value": 37,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-41!O",
+          "cell": "Tab-41!O5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G1",
+      "title": "Grade 6 girls – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 57,
+      "value": 59,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!D",
+          "cell": "Tab-42!D5",
+          "value": 59,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G2",
+      "title": "Grade 6 girls – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 45,
+      "value": 46,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!Q",
+          "cell": "Tab-42!Q5",
+          "value": 46,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G3",
+      "title": "Grade 9 girls – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 48,
+      "value": 56,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!D",
+          "cell": "Tab-43!D5",
+          "value": 56,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G4",
+      "title": "Grade 9 girls – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 33,
+      "value": 36,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!Q",
+          "cell": "Tab-43!Q5",
+          "value": 36,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G5",
+      "title": "Grade 6 gap, Language: girls − boys (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 3,
+      "value": 4,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!D",
+          "cell": "Tab-42!D5",
+          "value": 59,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-42!C",
+          "cell": "Tab-42!C5",
+          "value": 55,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G6",
+      "title": "Grade 6 gap, Mathematics: girls − boys (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -1,
+      "value": -1,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!Q",
+          "cell": "Tab-42!Q5",
+          "value": 46,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-42!P",
+          "cell": "Tab-42!P5",
+          "value": 47,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G7",
+      "title": "Grade 9 gap, Language: girls − boys (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 1,
+      "value": 4,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!D",
+          "cell": "Tab-43!D5",
+          "value": 56,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!C",
+          "cell": "Tab-43!C5",
+          "value": 52,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G8",
+      "title": "Grade 9 gap, Mathematics: girls − boys (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -3,
+      "value": -1,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!Q",
+          "cell": "Tab-43!Q5",
+          "value": 36,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!P",
+          "cell": "Tab-43!P5",
+          "value": 37,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G9",
+      "title": "Grade 9 rural – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 46,
+      "value": 51,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!E",
+          "cell": "Tab-43!E5",
+          "value": 51,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G10",
+      "title": "Grade 9 rural – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 34,
+      "value": 36,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!R",
+          "cell": "Tab-43!R5",
+          "value": 36,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G11",
+      "title": "Grade 9 gap, Language: rural − urban (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -6,
+      "value": -7,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!E",
+          "cell": "Tab-43!E5",
+          "value": 51,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!F",
+          "cell": "Tab-43!F5",
+          "value": 58,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G12",
+      "title": "Grade 9 gap, Mathematics: rural − urban (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -2,
+      "value": -2,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!R",
+          "cell": "Tab-43!R5",
+          "value": 36,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!S",
+          "cell": "Tab-43!S5",
+          "value": 38,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G13",
+      "title": "Grade 6 State Govt schools – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 58,
+      "value": 52,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!L",
+          "cell": "Tab-42!L5",
+          "value": 52,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G14",
+      "title": "Grade 6 State Govt schools – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 50,
+      "value": 43,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!Y",
+          "cell": "Tab-42!Y5",
+          "value": 43,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G15",
+      "title": "Grade 9 State Govt schools – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 44,
+      "value": 48,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!L",
+          "cell": "Tab-43!L5",
+          "value": 48,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G16",
+      "title": "Grade 9 State Govt schools – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 31,
+      "value": 33,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!Y",
+          "cell": "Tab-43!Y5",
+          "value": 33,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G17",
+      "title": "Grade 9 gap, Language: State Govt − private (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -7,
+      "value": -11,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!L",
+          "cell": "Tab-43!L5",
+          "value": 48,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!N",
+          "cell": "Tab-43!N5",
+          "value": 59,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "G18",
+      "title": "Grade 9 gap, Mathematics: State Govt − private (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -4,
+      "value": -6,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!Y",
+          "cell": "Tab-43!Y5",
+          "value": 33,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!AA",
+          "cell": "Tab-43!AA5",
+          "value": 39,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Grade 3 SC – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 69,
+      "value": 64,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!G",
+          "cell": "Tab-41!G5",
+          "value": 64,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S2",
+      "title": "Grade 3 SC – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 65,
+      "value": 60,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!T",
+          "cell": "Tab-41!T5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S3",
+      "title": "Grade 6 SC – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 53,
+      "value": 54,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!G",
+          "cell": "Tab-42!G5",
+          "value": 54,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S4",
+      "title": "Grade 6 SC – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 44,
+      "value": 44,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!T",
+          "cell": "Tab-42!T5",
+          "value": 44,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S5",
+      "title": "Grade 9 SC – Language score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 44,
+      "value": 50,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!G",
+          "cell": "Tab-43!G5",
+          "value": 50,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S6",
+      "title": "Grade 9 SC – Mathematics score (%)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 32,
+      "value": 35,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!T",
+          "cell": "Tab-43!T5",
+          "value": 35,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S7",
+      "title": "Grade 3 gap, Language: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 0,
+      "value": -2,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!G",
+          "cell": "Tab-41!G5",
+          "value": 64,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-41!J",
+          "cell": "Tab-41!J5",
+          "value": 66,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S8",
+      "title": "Grade 3 gap, Mathematics: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 1,
+      "value": -1,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-41!T",
+          "cell": "Tab-41!T5",
+          "value": 60,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-41!W",
+          "cell": "Tab-41!W5",
+          "value": 61,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S9",
+      "title": "Grade 6 gap, Language: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -7,
+      "value": -7,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!G",
+          "cell": "Tab-42!G5",
+          "value": 54,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-42!J",
+          "cell": "Tab-42!J5",
+          "value": 61,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S10",
+      "title": "Grade 6 gap, Mathematics: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -4,
+      "value": -6,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-42!T",
+          "cell": "Tab-42!T5",
+          "value": 44,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-42!W",
+          "cell": "Tab-42!W5",
+          "value": 50,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S11",
+      "title": "Grade 9 gap, Language: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -10,
+      "value": -10,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!G",
+          "cell": "Tab-43!G5",
+          "value": 50,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!J",
+          "cell": "Tab-43!J5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S12",
+      "title": "Grade 9 gap, Mathematics: SC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -6,
+      "value": -5,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!T",
+          "cell": "Tab-43!T5",
+          "value": 35,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!W",
+          "cell": "Tab-43!W5",
+          "value": 40,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S13",
+      "title": "Grade 9 gap, Language: OBC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -7,
+      "value": -7,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!I",
+          "cell": "Tab-43!I5",
+          "value": 53,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!J",
+          "cell": "Tab-43!J5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "S14",
+      "title": "Grade 9 gap, Mathematics: OBC − Others (pts)",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -4,
+      "value": -3,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!V",
+          "cell": "Tab-43!V5",
+          "value": 37,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!W",
+          "cell": "Tab-43!W5",
+          "value": 40,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T1",
+      "title": "Class 5→6 transition – total (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 92.20926753995364,
+      "value": 93.8117134704321,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!D",
+          "cell": "Tab-31!D6",
+          "value": 93.8117134704321,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T2",
+      "title": "Class 5→6 transition – girls (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 92.94829581034585,
+      "value": 94.30261771695379,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!C",
+          "cell": "Tab-31!C6",
+          "value": 94.30261771695379,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T3",
+      "title": "Class 8→9 transition – total (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 78.71692304560064,
+      "value": 88.29233785391413,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!V",
+          "cell": "Tab-31!V6",
+          "value": 88.29233785391413,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T4",
+      "title": "Class 8→9 transition – boys (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 79.12017331754457,
+      "value": 87.9048841823019,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!T",
+          "cell": "Tab-31!T6",
+          "value": 87.9048841823019,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T5",
+      "title": "Class 8→9 transition – girls (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 78.28423233058072,
+      "value": 88.70584881983014,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!U",
+          "cell": "Tab-31!U6",
+          "value": 88.70584881983014,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T6",
+      "title": "Class 10→11 transition – total (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 79.17036125259919,
+      "value": 78.05121330014492,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!AN",
+          "cell": "Tab-31!AN6",
+          "value": 78.05121330014492,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T7",
+      "title": "Class 10→11 transition – boys (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 76.48628597077585,
+      "value": 75.51119457208927,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!AL",
+          "cell": "Tab-31!AL6",
+          "value": 75.51119457208927,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "T8",
+      "title": "Class 10→11 transition – girls (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 82.24734148679123,
+      "value": 80.71814720387034,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-31!AM",
+          "cell": "Tab-31!AM6",
+          "value": 80.71814720387034,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D1",
+      "title": "Upper-primary dropout – total (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 6.678563979448944,
+      "value": 3.6266494596915564,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!V",
+          "cell": "Tab-30!V6",
+          "value": 3.6266494596915564,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D2",
+      "title": "Upper-primary dropout – boys (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 6.590128143421395,
+      "value": 3.795079966978558,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!T",
+          "cell": "Tab-30!T6",
+          "value": 3.795079966978558,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D3",
+      "title": "Upper-primary dropout – girls (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 6.773994483897416,
+      "value": 3.447009409476488,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!U",
+          "cell": "Tab-30!U6",
+          "value": 3.447009409476488,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D4",
+      "title": "Secondary dropout – total (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 8.385284139843904,
+      "value": 9.469656161170835,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!BF",
+          "cell": "Tab-30!BF6",
+          "value": 9.469656161170835,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D5",
+      "title": "Secondary dropout – boys (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 9.353025123054332,
+      "value": 10.862218871081062,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!BD",
+          "cell": "Tab-30!BD6",
+          "value": 10.862218871081062,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "D6",
+      "title": "Secondary dropout – girls (%)",
+      "source_label": "UDISE+ 2025-26",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 7.302180629840929,
+      "value": 7.995983131945347,
+      "period": "2025-26",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-30!BE",
+          "cell": "Tab-30!BE6",
+          "value": 7.995983131945347,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "C5",
+      "title": "Grade 9 SC – Language score (%) [direct]",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 44,
+      "value": 50,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!G",
+          "cell": "Tab-43!G5",
+          "value": 50,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "C6",
+      "title": "Grade 9 SC – Mathematics score (%) [direct]",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percent",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": 32,
+      "value": 35,
+      "period": "Assessment 2024",
+      "calculation": "reported",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!T",
+          "cell": "Tab-43!T5",
+          "value": 35,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "C7",
+      "title": "Grade 9 gap, Language: SC − Others (pts) [direct]",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -10,
+      "value": -10,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!G",
+          "cell": "Tab-43!G5",
+          "value": 50,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!J",
+          "cell": "Tab-43!J5",
+          "value": 60,
+          "registry_unit": "percent"
+        }
+      ]
+    },
+    {
+      "code": "C8",
+      "title": "Grade 9 gap, Mathematics: SC − Others (pts) [direct]",
+      "source_label": "PARAKH RS 2024",
+      "unit": "percentage points",
+      "unit_status": "inferred_from_source_heading",
+      "up_value": -6,
+      "value": -5,
+      "period": "Assessment 2024",
+      "calculation": "difference",
+      "sources": [
+        {
+          "binding_key": "WB-IN!Tab-43!T",
+          "cell": "Tab-43!T5",
+          "value": 35,
+          "registry_unit": "percent"
+        },
+        {
+          "binding_key": "WB-IN!Tab-43!W",
+          "cell": "Tab-43!W5",
+          "value": 40,
+          "registry_unit": "percent"
+        }
+      ]
+    }
+  ]
+}

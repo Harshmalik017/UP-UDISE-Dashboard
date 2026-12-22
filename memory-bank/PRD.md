@@ -390,13 +390,26 @@ Gender, SC, Muslim Minority, CWSN, Infrastructure, Digital, Teachers and
 Access ECCE Poverty remain the source-frequency parameter headings in the
 analysis, rather than the hero pill labels. The section
 sidebar/mobile tabs and District priorities heading are removed. The
-selected-district evidence table remains and shows district and corresponding
-UP values for each matching indicator. A Parameter/Indicator panel reads
+selected-district evidence table remains and shows only labelled UP and
+India benchmark pills for each matching indicator, not district numeric values.
+The All 120 indicators dialog uses the same pills regardless of district
+selection, with an India flag and explicit unavailable state for unmatched
+benchmarks.
+The district factsheet and its dialog retain the district's own value, with UP
+and flag-marked INDIA pills inline after it; the same 61 matched national
+benchmarks and 59 explicit unavailable states apply.
+The Parameter/Indicator panel reads
 all 120 non-ST lists from a hash-verified `Bottom10_Lists` snapshot. Its map
 shades reported district values and its right-hand table ranks up to 15
 districts using the source direction; equal values sort by district name.
 Missing values are excluded from ranking. These are computed rankings of
 cached secondary-source values, not newly reconciled primary observations.
+The benchmark-pill follow-up passed 12 focused Node tests, lint, typecheck,
+source formatting and the publication-verified 159-page production build.
+Automated browser checks found 120 UP pills, 120 India pills and 120 flags,
+with no standalone values, both without a selected district and with Agra
+selected; Agra's 24 evidence cards also retained only UP/India benchmark pills.
+Owner manual UI acceptance remains open.
 The table includes district values from the exact code column of each referenced
 ranking sheet; its heading shows the UP reference checked against both sheets. Source/period
 pills retain unit inference in their tooltip, without the former visible
@@ -429,24 +442,34 @@ evidence, without a standalone About the data section or links to it.
 The former section navigation and its Go to Top control are not mounted.
 The uncommitted analytics, district PGI and UDISE+ finance
 history additions were rolled back without changing the existing committed
-experience. Attachment-derived additions remain gated on primary-source
-verification and release permission under OQ-013.
+experience. The owner explicitly requested local display of fetched,
+same-measure India values on 2026-12-22. The heading now uses 61 source-matched
+entries; other attachment-derived additions and public release remain gated
+on evidence and permission under OQ-013 and OQ-006.
 
 The district-frequency map shows each of the 75 districts' counts across the
 120 source Bottom 10 lists, with a `More frequent` red end and hover/focus
 count out of 120. Home parameter labels match the hero pills; original keys
 remain intact.
 The 120-row source-list
-view is separate from the [21 numerically reconciled measures](./Data/equity-coverage.md);
+view is separate from the [numerically reconciled subset](./Data/equity-coverage.md);
 matching cached values/rank order does not independently verify every
 underlying numeric claim.
 
 Home does not yet implement full attachment coverage, per-parameter frequency
-contributions, primary numeric reconciliation of the remaining indicators,
-an India benchmark, or the
-reporting-gap/history journey. Home no longer shows PAB funding summaries or
-proposed implementation actions. Supporting routes (including the existing
-UDISE+ Finance reports), source observations and export contracts are unchanged.
+contributions, primary numeric reconciliation of the remaining indicators, or
+the reporting-gap/history journey. Its heading now displays fetched India
+values for 47 PARAKH entries (Assessment 2024, including repeated measures)
+and 14 UDISE+ transition/dropout entries (2025-26). Every matched entry's UP
+references and all 75 district values reconcile to the source workbooks.
+The other 59 indicators explicitly show India as unavailable rather than a
+substitute measure. Cells, subtraction order and inferred units remain in
+provenance. This is the owner's requested local inspection, not a general
+India comparison or public-release permission; redistribution rights remain
+open under OQ-006. Home no longer shows PAB funding summaries or
+proposed implementation actions. Apart from district benchmark pills, supporting
+routes (including the existing UDISE+ Finance reports), source observations
+and export contracts are unchanged.
 
 Card/matrix refresh verification (2026-12-17): lint, typecheck, seven
 extraction tests, six comparison regressions, four map-label tests and the
@@ -504,8 +527,8 @@ Home redesign verification: lint, typecheck, formatting, ten focused
 regressions and the publication-verified 84-route production build passed.
 The built Home HTML contains three valid section links, 38 indicator choices
 and nine focus maps without collapsed or unverified funding sections. The
-21 matched measures were checked against all 75 district values, the UP
-references and exact ordered bottom tens. No browser UI testing was run for
+22 matched measures, including L1 Grade 3 Language, were checked against all
+75 district values and their UP references. No browser UI testing was run for
 the redesign; owner acceptance remains open.
 
 Home orientation and selection follow-up: lint, touched-file formatting and
@@ -1060,5 +1083,12 @@ The preview preserves the literal categorical label without an invented numeric 
   `Worse when` and ordered district names are displayed as secondary-source
   analysis, not newly verified primary observations. Exact nine-theme display
   grouping is recorded in [equity coverage](./Data/equity-coverage.md).
-  Public redistribution, primary numeric verification beyond the 21 matched
-  measures and the authoritative Word revision remain open.
+  Public redistribution, remaining primary numeric verification and the
+  authoritative Word revision remain open.
+- **Local benchmark request (2026-12-22):** The owner explicitly requested
+  displaying fetched India values beside UP in the selected indicator's
+  heading. The 61 entries in the [benchmark snapshot](../src/data/generated/equity-india-benchmarks.json)
+  reconcile by registered measure, period, both UP aggregates and all 75
+  district values; derived differences retain their national operands.
+  Units inferred from headings remain qualified. This local display does
+  not establish rights-holder permission for public hosting or close OQ-006.

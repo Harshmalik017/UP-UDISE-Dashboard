@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { DistrictJump } from "@/components/district-jump";
+import { EquityIndiaPill } from "@/components/equity-benchmark-pills";
 import {
   equityParameters,
   equityThemeIcons,
@@ -143,11 +144,14 @@ export function DistrictEquityIndicators({
                       <p className="district-indicator-value">
                         {equitySourceValue(indicator.value, indicator.unit)}
                       </p>
-                      <p className="district-up-pill">
-                        <span className="sr-only">Uttar Pradesh value: </span>
-                        <span aria-hidden="true">UP</span>{" "}
-                        {equitySourceValue(indicator.upValue, indicator.unit)}
-                      </p>
+                      <div className="equity-benchmark-pills">
+                        <p className="district-up-pill">
+                          <span className="sr-only">Uttar Pradesh value: </span>
+                          <span aria-hidden="true">UP</span>{" "}
+                          {equitySourceValue(indicator.upValue, indicator.unit)}
+                        </p>
+                        <EquityIndiaPill indicator={indicator} />
+                      </div>
                     </div>
                     <div className="district-indicator-pills">
                       <p

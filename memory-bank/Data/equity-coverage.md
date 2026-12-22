@@ -4,9 +4,15 @@ This register accounts for all 36 sheets and the factual themes in the
 December 2026 UNICEF note. “Matched” means the measure is computed from the
 existing dashboard publication and reconciled to the Excel analysis.
 The bottom-ten selector additionally publishes a read-only snapshot of all
-120 non-ST source lists. Extraction verification is distinct from primary
-numeric reconciliation: only the previously matched 21 measures have the
-latter evidence. No new Word claims or funding figures are published.
+120 non-ST source lists. Extraction verification is distinct from numeric
+reconciliation. In addition to the previously matched 21 distinct UDISE+
+measures, all 47 PARAKH selector entries (including four repeated measures)
+now reconcile to matching source cells and all 75 district values. The
+owner requested local display of fetched India values: 61 eligible selector
+entries have national benchmarks, comprising those 47 PARAKH entries plus
+14 transition/dropout entries. The other 59 remain unavailable.
+This does not certify every indicator's semantics or close public-release
+rights. No new Word claims or funding figures are published.
 See the [module](../Modules/equity-planning.md#equity-analysis-and-recommendations)
 for the recorded source hashes and [OQ-013](../PRD.md#oq-013-equity-attachment-revision-evidence-and-release-clearance)
 for what is still needed to release additional evidence.
@@ -14,16 +20,16 @@ for what is still needed to release additional evidence.
 | Sheet | Home coverage or reason withheld |
 | --- | --- |
 | `Overview` | The recurring-priority summary and indicator-led bottom-ten panel distinguish the full workbook frequency count from the checked subset. |
-| `State_Context` | Only same-measure UP references from published observations. UP–India and historical comparisons await matching definitions and periods. |
+| `State_Context` | Same-measure UP references from published observations; the selected-indicator heading shows fetched India values for 61 matching entries. Remaining national and historical comparisons await verification. |
 | `PGI_2025-26` | The former Home explorer showed published district grades as categories. Score, domains, grade distribution and links to the frequency count await reconciliation. |
 | `Data_Gaps_Proxies` | Notes beside the district breakdown and indicator table explain indirect and missing measures. The detailed group availability matrix awaits verification. |
-| `R01_Learning` (11 indicators) | The former Home explorer showed published Language and Mathematics proficiency. Workbook average scores and below-basic measures are different and not substituted. |
-| `R02_Learning_Gen_Loc_Mgmt` (18) | Gender, location and school-management assessment findings await subgroup/source reconciliation. |
-| `R03_Learning_Social` (14) | Assessment findings by social group await subgroup/source reconciliation. |
+| `R01_Learning` (11 indicators) | All 11 entries match registered WB-IN/WB-UP cells, UP aggregates and 75 district values. Average scores, below-basic distributions and cross-grade differences stay distinct; national differences are derived from matching India cells, not trends. Units remain heading-inferred; Tab-45 retains its registry count classification in provenance. |
+| `R02_Learning_Gen_Loc_Mgmt` (18) | All 18 scores and gaps match subgroup-specific cells and all 75 districts; national gaps use the corresponding national operands, retaining subtraction order. |
+| `R03_Learning_Social` (14) | All 14 scores and gaps match social-group cells and all 75 districts; national gaps do not substitute another social group. |
 | `R04_Transition` (8) | All eight measures and their bottom-ten lists matched. |
 | `R05_Dropout_Retention` (10) | `D1–D6` matched. `D7–D10`: verify promotion, repetition and indirect retention separately. |
 | `R06_Gender` (9) | `F1`, `F3`, `F4` duplicate matched measures in `R04`/`R05`; counted only once in the Home subset. Verify `F2`, `F5–F9` before adding. |
-| `R07_SC` (8) | No new district proxy or learning claim. Neither the district proxies nor a state rate can substitute for a direct district rate. |
+| `R07_SC` (8) | C5-C8 repeat the matched PARAKH S5/S6/S11/S12 measures and have India values. C1-C4 remain outside the national benchmark mapping; district proxies are not replaced with direct rates. |
 | `R08_ST` (8) | No new district findings; validate the limited 17-district eligibility. Excluded from the workbook’s 120-indicator frequency count. |
 | `R09_Muslim_Minority` (5) | No new district findings; validate the 69-district eligibility and the indirect measures. |
 | `R10_CWSN` (8) | `W6` matched. Published enrolment shares formerly shown in the explorer do not replace `W1–W5`, `W7` or `W8`; verify those findings separately. |
@@ -33,8 +39,8 @@ for what is still needed to release additional evidence.
 | `R14_Access_ECCE_Poverty` (7) | `A4` and `A5` matched. Verify `A1–A3` and `A6`; `A7` is not a direct poverty measure. |
 | `R15_KGBV_Girls` | State KGBV capacity and the district estimate of girls at risk need verification. No district vacancy figures inferred. |
 | `R16_IE_Teachers` | Verify factual state training coverage. Do not show proposed allocations or present them as district delivery. |
-| `Bottom10_Lists` | Parameter/Indicator panel displays all 120 non-ST source rows, retaining codes, titles, Worse when and the ordered ten districts. Eight R08_ST rows are excluded. The 21 numerically reconciled measures remain a separate verification subset; repeated measures under different source codes are retained in the 120-row source view. |
-| `Vulnerability_Frequency` | Existing top-15 summary only. The full 75-district frequency and theme contributions are not reproduced from the 21-list subset. |
+| `Bottom10_Lists` | Parameter/Indicator panel displays all 120 non-ST source rows, retaining codes, titles, Worse when and the ordered ten districts. Eight R08_ST rows are excluded. The numerically reconciled subset remains separate; repeated measures under different source codes are retained in the 120-row source view. |
+| `Vulnerability_Frequency` | Existing source-list frequency is not a national benchmark or a composite score. New India values do not change district memberships or rankings. |
 | `PAB_Overview` | Not displayed; verify any relevant 2025–26 budget gap against official minutes. |
 | `PAB_Components` | Not displayed; reconcile component approval and expenditure with the same scope. |
 | `PAB_Equity_Lines` | Not displayed; review historical approval gaps only, not proposed actions. |
@@ -85,9 +91,10 @@ matrix, not only districts named in bottom-ten lists. The ordered ten-member
 lists are unchanged, and no value is imputed or copied from UP. Every district
 factsheet displays all 13 parameters and 120 non-ST indicators with their own
 source, direction and UP-reference pills, plus an explicit secondary-source
-and inferred-unit note. This extends extraction coverage, not the previously
-reconciled 21-measure primary-observation subset. The historical table above
-continues to describe that subset's reconciliation gaps.
+and inferred-unit note. This extends extraction coverage, not automatically numeric reconciliation
+of every indicator. The source-checked India benchmark extraction separately
+reconciles all 47 PARAKH entries and the 14 transition/dropout entries across
+all districts. The table above describes the remaining reconciliation gaps.
 
 The Home map and bottom-15 table also use these cached district values. The
 table derives a ranking using each indicator's source direction, excluding
@@ -139,8 +146,8 @@ Read the workbook without modifying it; its SHA-256 matched before and
 after. Checked all 75 district values against the published observations
 using the registered district names and aliases, as well as the UP reference,
 ranking direction and ordered bottom ten. Ties use district name order. The
-check is for the 2025–26 measures below, not for the remaining ranks, or for
-publication rights to the workbook.
+check covers the 2025–26 measures below and the separate Assessment 2024
+PARAKH entries, not the remaining ranks or publication rights to the workbook.
 
 | Workbook rows | Dashboard bindings and calculation |
 | --- | --- |
@@ -151,6 +158,30 @@ publication rights to the workbook.
 | `X1` | WB-UP Table 4 State Government counts `AE ÷ (AD + AE) × 100`; highest first. Does not use the blocked reported percentage binding. |
 | `P5` | WB-UP Table 9 `T`; highest first. |
 | `A4`, `A5` | WB-UP Table 24 `AB`, All Management and State Government respectively; highest first. |
+| `L1` (Grade 3 Language) | WB-UP Tab-41 `C` and WB-IN Tab-41 `B`; all 75 district values and the 68% UP reference match by the registered PARAKH aliases. WB-IN Tab-41 `B5` reports India at 64%; period Assessment 2024, unit percent. |
+
+### Same-measure India benchmarks
+
+The [extractor](../../pipeline/build_equity_india_benchmarks.py) follows
+Table Index titles and registered source bindings, verifies both UP
+aggregates and all 75 district values, and writes a separate
+[benchmark snapshot](../../src/data/generated/equity-india-benchmarks.json).
+It checks both source hashes before and after read-only processing.
+Regenerate with `py -3.11 pipeline\build_equity_india_benchmarks.py <source-directory>`;
+add `--check` to compare against the committed snapshot without writing.
+
+| Selector codes | National source and calculation |
+| --- | --- |
+| `L1-L6` | Tabs 41-43 total Language/Mathematics: India 64%, 60%, 57%, 46%, 54%, 37%. These are average scores, not proficiency percentages. |
+| `L7-L9` | Tab-45 Mathematics Below Basic: 33%, 47%, 84%. Percent is inferred from the equity heading; the registry still classifies these distribution cells as counts. This conflict remains explicit, not silently corrected. |
+| `L10-L11` | Grade 9 minus Grade 3 national scores: -10 and -23 percentage points; cross-grade differences, not longitudinal changes. |
+| `G1-G18`, `S1-S14` | Matching gender/location/management/social-group scores in Tabs 41-43, or first named national subgroup minus the second for gaps. |
+| `C5-C8` | Same national operands as `S5`, `S6`, `S11`, `S12`, retained as repeated source-coded entries. |
+| `T1-T8`, `D1-D6` | Registered total/gender columns in Tabs 31/30 for 2025-26; reported national rates, not averages of districts or states. |
+
+This local display is explicitly requested by the owner; public-release rights
+remain open under OQ-006. The other 59 selector entries have no benchmark in
+this snapshot, and do not inherit another indicator's India value.
 
 ## Word findings
 

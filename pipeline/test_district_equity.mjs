@@ -13,6 +13,9 @@ const registry = JSON.parse(read("src/data/generated/district-registry.json"));
 const publication = JSON.parse(
   read("src/data/generated/equity-bottom-ten.json"),
 );
+const indiaPublication = JSON.parse(
+  read("src/data/generated/equity-india-benchmarks.json"),
+);
 const districtPartition = JSON.parse(
   read("src/data/generated/partitions/school-profile/district/2025-26.json"),
 );
@@ -31,6 +34,10 @@ const {
 } = await import(
   moduleUrl(
     read("src/lib/equity-bottom-ten.ts")
+      .replace(
+        'import indiaPublication from "@/data/generated/equity-india-benchmarks.json";',
+        `const indiaPublication = ${JSON.stringify(indiaPublication)};`,
+      )
       .replace(
         'import publication from "@/data/generated/equity-bottom-ten.json";',
         `const publication = ${JSON.stringify(publication)};`,
@@ -80,12 +87,21 @@ const { districtProfile } = await import(
   )
 );
 const catalogueUrl = moduleUrl(read("src/lib/catalogue.ts"));
-const { equitySourceValue } = await import(
+const equityValueUrl = moduleUrl(
+  read("src/lib/equity-value.ts").replace(
+    '"@/lib/catalogue"',
+    JSON.stringify(catalogueUrl),
+  ),
+);
+const { equitySourceValue } = await import(equityValueUrl);
+const { EquityBenchmarkPills } = await import(
   moduleUrl(
-    read("src/lib/equity-value.ts").replace(
-      '"@/lib/catalogue"',
-      JSON.stringify(catalogueUrl),
-    ),
+    `import React from ${JSON.stringify(reactUrl.href)};\n` +
+      read("src/components/equity-benchmark-pills.tsx").replace(
+        '"@/lib/equity-value"',
+        JSON.stringify(equityValueUrl),
+      ),
+    "test.tsx",
   )
 );
 
@@ -112,6 +128,15 @@ test("all 75 factsheets join all 120 source-coded values, units and provenance",
       assert.equal(indicator.sourceLabel, source.source_label);
       assert.equal(indicator.worseWhen, source.worse_when);
       assert.equal(indicator.unit, source.unit);
+      const benchmark = indiaPublication.benchmarks.find(
+        ({ code }) => code === indicator.code,
+      );
+      assert.equal(indicator.indiaBenchmark?.value, benchmark?.value);
+      assert.equal(indicator.indiaBenchmark?.period, benchmark?.period);
+      assert.deepEqual(
+        indicator.indiaBenchmark?.sourceCells,
+        benchmark?.sources.map(({ cell }) => cell),
+      );
     }
   }
   assert.throws(() => loadDistrictEquityIndicators("dist-unknown"), /Unknown/);
@@ -175,13 +200,41 @@ test("factsheet value formatting preserves missing markers, zero, signed gaps an
 });
 
 test("planning maps retain all source values and reproduce the source bottom ten", () => {
+  const planningIndicators = loadEquityPlanningIndicators();
+  const indiaBenchmarked = planningIndicators.filter(
+    ({ indiaBenchmark }) => indiaBenchmark !== undefined,
+  );
+  assert.equal(indiaBenchmarked.length, 61);
+  for (const indicator of indiaBenchmarked) {
+    const source = indiaPublication.benchmarks.find(
+      ({ code }) => code === indicator.code,
+    );
+    assert.equal(indicator.indiaBenchmark.value, source.value);
+    assert.equal(indicator.indiaBenchmark.period, source.period);
+    assert.deepEqual(
+      indicator.indiaBenchmark.sourceCells,
+      source.sources.map(({ cell }) => cell),
+    );
+    assert.equal(indicator.upValue, source.up_value);
+    assert.equal(indicator.unit, source.unit);
+  }
+  const byCode = new Map(
+    planningIndicators.map((indicator) => [indicator.code, indicator]),
+  );
+  assert.equal(byCode.get("L2").indiaBenchmark.value, 60);
+  assert.equal(byCode.get("T1").indiaBenchmark.period, "2025-26");
+  assert.equal(byCode.get("G5").indiaBenchmark.value, 4);
+  assert.equal(byCode.get("L10").indiaBenchmark.value, -10);
+  assert.equal(byCode.get("S7").upValue, 0);
+  assert.match(byCode.get("L7").indiaBenchmark.unitNote, /registry.*counts/);
+  assert.equal(byCode.get("P1").indiaBenchmark, undefined);
   const names = new Map(
     registry.districts.map(({ district_id, canonical_label }) => [
       district_id,
       canonical_label,
     ]),
   );
-  for (const [index, indicator] of loadEquityPlanningIndicators().entries()) {
+  for (const [index, indicator] of planningIndicators.entries()) {
     assert.equal(indicator.districtValues.length, 75);
     const rows = indicator.districtValues.map(({ district_id, value }) => {
       assert.equal(
@@ -199,7 +252,34 @@ test("planning maps retain all source values and reproduce the source bottom ten
   }
 });
 
-test("district parameter evidence follows checked memberships and directions", () => {
+test("benchmark pills label only UP and India values, including gaps and missing benchmarks", () => {
+  for (const indicator of loadEquityPlanningIndicators()) {
+    const html = renderToStaticMarkup(
+      React.createElement(EquityBenchmarkPills, {
+        indicator: { ...indicator, value: 999999 },
+        compact: true,
+      }),
+    );
+    const text = html
+      .replace(/<\/p>/g, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    assert.equal(
+      text,
+      `UP ${equitySourceValue(indicator.upValue, indicator.unit)} INDIA ${
+        indicator.indiaBenchmark
+          ? equitySourceValue(indicator.indiaBenchmark.value, indicator.unit)
+          : "Unavailable"
+      }`,
+      indicator.code,
+    );
+    assert.match(html, /class="equity-india-flag"/);
+    assert.doesNotMatch(html, /999999|class="equity-focus-value"/);
+  }
+});
+
+test("district parameter evidence retains checked memberships, directions and national benchmarks", () => {
   const indicators = loadEquityPlanningIndicators();
   const districtId = "dist-amroha";
   const groups = getDistrictBottomTenParameters(indicators, districtId);
@@ -215,6 +295,7 @@ test("district parameter evidence follows checked memberships and directions", (
       worseWhen: indicator.worseWhen,
       value: indicator.districts[index].value,
       upValue: indicator.upValue,
+      indiaBenchmark: indicator.indiaBenchmark,
     });
     expected.set(indicator.parameter, entries);
   }
@@ -222,11 +303,12 @@ test("district parameter evidence follows checked memberships and directions", (
   assert.deepEqual(
     groups.map(({ parameter, indicators: entries }) => [
       parameter,
-      entries.map(({ code, worseWhen, value, upValue }) => ({
+      entries.map(({ code, worseWhen, value, upValue, indiaBenchmark }) => ({
         code,
         worseWhen,
         value,
         upValue,
+        indiaBenchmark,
       })),
     ]),
     Array.from(expected),

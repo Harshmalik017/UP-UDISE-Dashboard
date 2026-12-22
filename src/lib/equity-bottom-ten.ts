@@ -1,4 +1,5 @@
 import publication from "@/data/generated/equity-bottom-ten.json";
+import indiaPublication from "@/data/generated/equity-india-benchmarks.json";
 import { districts } from "@/lib/dashboard-data";
 
 export type EquityBottomTenIndicator = {
@@ -18,8 +19,19 @@ export type EquityBottomTenIndicator = {
   }[];
 };
 
+export type EquityIndiaBenchmark = {
+  value: number;
+  period: "Assessment 2024" | "2025-26";
+  sourceWorkbook: "WB-IN";
+  sourceCells: string[];
+  calculation: "reported" | "difference";
+  unitNote: string;
+  sourceSha256: string;
+};
+
 export type EquityPlanningIndicator = EquityBottomTenIndicator & {
   districtValues: { district_id: string; value: number | string | null }[];
+  indiaBenchmark?: EquityIndiaBenchmark;
 };
 
 function districtValues(index: number, code: string) {
@@ -38,6 +50,45 @@ function districtValues(index: number, code: string) {
     throw new Error(`Invalid district equity values: ${code}.`);
   }
   return values;
+}
+
+function getIndiaBenchmark(
+  indicator: EquityBottomTenIndicator,
+): EquityIndiaBenchmark | undefined {
+  const benchmark = indiaPublication.benchmarks.find(
+    ({ code }) => code === indicator.code,
+  );
+  if (!benchmark) return undefined;
+  if (
+    benchmark.title !== indicator.title ||
+    benchmark.source_label !== indicator.sourceLabel ||
+    benchmark.unit !== indicator.unit ||
+    benchmark.up_value !== indicator.upValue ||
+    benchmark.unit_status !== "inferred_from_source_heading" ||
+    !Number.isFinite(benchmark.value) ||
+    (benchmark.period !== "Assessment 2024" &&
+      benchmark.period !== "2025-26") ||
+    (benchmark.calculation !== "reported" &&
+      benchmark.calculation !== "difference") ||
+    benchmark.sources.length !==
+      (benchmark.calculation === "reported" ? 1 : 2) ||
+    benchmark.sources.some(({ cell }) => !/^Tab-\d+![A-Z]+[1-9]\d*$/.test(cell))
+  ) {
+    throw new Error(`India benchmark binding changed for ${indicator.code}.`);
+  }
+  return {
+    value: benchmark.value,
+    period: benchmark.period,
+    sourceWorkbook: "WB-IN",
+    sourceCells: benchmark.sources.map(({ cell }) => cell),
+    calculation: benchmark.calculation,
+    unitNote: benchmark.sources.some(
+      ({ registry_unit }) => registry_unit === "count",
+    )
+      ? "Percent inferred from the equity heading; the source registry still classifies these distribution cells as counts."
+      : "Units inferred from source headings.",
+    sourceSha256: indiaPublication.sources[0].sha256,
+  };
 }
 
 export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
@@ -107,7 +158,27 @@ export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
   });
 }
 
+function validateIndiaPublication() {
+  if (
+    indiaPublication.sources[0].workbook !== "WB-IN" ||
+    indiaPublication.sources[0].sha256 !==
+      "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F" ||
+    indiaPublication.sources[1].workbook !== "WB-UP" ||
+    indiaPublication.sources[1].sha256 !==
+      "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722" ||
+    new Set(indiaPublication.benchmarks.map(({ code }) => code)).size !==
+      indiaPublication.benchmarks.length ||
+    indiaPublication.benchmarks.some(
+      ({ code }) =>
+        !publication.indicators.some((indicator) => indicator.code === code),
+    )
+  ) {
+    throw new Error("Invalid India benchmark publication.");
+  }
+}
+
 export function loadEquityPlanningIndicators(): EquityPlanningIndicator[] {
+  validateIndiaPublication();
   return loadEquityBottomTen().map((indicator, index) => {
     const values = districtValues(index, indicator.code);
     if (
@@ -117,12 +188,14 @@ export function loadEquityPlanningIndicators(): EquityPlanningIndicator[] {
     ) {
       throw new Error(`Inconsistent bottom-ten values: ${indicator.code}.`);
     }
+    const indiaBenchmark = getIndiaBenchmark(indicator);
     return {
       ...indicator,
       districtValues: districts.map(({ district_id }) => ({
         district_id,
         value: values[district_id].value,
       })),
+      ...(indiaBenchmark ? { indiaBenchmark } : {}),
     };
   });
 }
@@ -131,13 +204,16 @@ export function loadDistrictEquityIndicators(districtId: string) {
   if (!districts.some(({ district_id }) => district_id === districtId)) {
     throw new Error(`Unknown equity factsheet district: ${districtId}.`);
   }
+  validateIndiaPublication();
   return loadEquityBottomTen().map((indicator, index) => {
     const values = districtValues(index, indicator.code);
     const entry = values[districtId];
     const { districts: bottomTen, ...metadata } = indicator;
+    const indiaBenchmark = getIndiaBenchmark(indicator);
     return {
       ...metadata,
       ...entry,
+      ...(indiaBenchmark ? { indiaBenchmark } : {}),
       bottomTen: bottomTen.some(
         ({ district_id }) => district_id === districtId,
       ),

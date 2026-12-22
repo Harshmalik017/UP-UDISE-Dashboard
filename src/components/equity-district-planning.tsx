@@ -20,6 +20,7 @@ import {
 } from "@/lib/equity-district-membership";
 import { EquitySelect } from "@/components/equity-select";
 import { AspirationalFlag, MapLegend } from "@/components/equity-map-legend";
+import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";
 
 type District = { district_id: string; canonical_label: string };
 type FocusEvidenceConnector = {
@@ -512,14 +513,10 @@ export function EquityDistrictPlanning({
                                       </span>
                                     )}
                                   </div>
-                                  <div className="equity-focus-value-row">
-                                    <span className="equity-focus-value">
-                                      {sourceValue(entry.upValue, entry.unit)}
-                                    </span>
-                                    <span className="equity-focus-up-value">
-                                      UP
-                                    </span>
-                                  </div>
+                                  <EquityBenchmarkPills
+                                    indicator={entry}
+                                    compact
+                                  />
                                   <div className="equity-focus-indicator-pills">
                                     <span className="equity-focus-worse-pill">
                                       <DirectionIcon
@@ -776,21 +773,10 @@ export function EquityDistrictPlanning({
                                           >
                                             {entry.title}
                                           </strong>
-                                          <div className="equity-focus-value-row">
-                                            <span className="equity-focus-value">
-                                              {sourceValue(
-                                                entry.value,
-                                                entry.unit,
-                                              )}
-                                            </span>
-                                            <span className="equity-focus-up-value">
-                                              UP:{" "}
-                                              {sourceValue(
-                                                entry.upValue,
-                                                entry.unit,
-                                              )}
-                                            </span>
-                                          </div>
+                                          <EquityBenchmarkPills
+                                            indicator={entry}
+                                            compact
+                                          />
                                           <div className="equity-focus-indicator-pills">
                                             <span className="equity-focus-worse-pill">
                                               <DirectionIcon
@@ -1036,10 +1022,7 @@ export function EquityDistrictPlanning({
                         <TriangleAlert size={18} aria-hidden="true" />
                         <strong>Worse when:</strong> {indicator.worseWhen}
                       </p>
-                      <p className="equity-up-pill">
-                        <strong>UP value:</strong>{" "}
-                        {sourceValue(indicator.upValue, indicator.unit)}
-                      </p>
+                      <EquityBenchmarkPills indicator={indicator} />
                     </div>
                   </div>
                   <div

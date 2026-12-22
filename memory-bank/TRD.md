@@ -4,7 +4,8 @@
 
 - Next.js App Router, React, TypeScript, Tailwind CSS, Lucide and Recharts.
   Installed versions and commands are in [package.json](../package.json).
-- The application reads generated, UP-only JSON. There is no database,
+- The application reads generated JSON for UP and a same-measure India
+  benchmark snapshot used in Home and district-factsheet benchmark pills. There is no database,
   authentication service or live data ingestion.
 - Main routes are Equity Planning Home (`/`), the UDISE+ dashboard
   (`/udise-plus`) and district factsheets (`/districts/[district_id]`).
@@ -158,6 +159,27 @@
   The Home client receives all 75 cached district values per indicator to
   support the map and derived ranking. Units inferred from source
   headings and secondary-source limitations remain visible.
+- The [India benchmark extractor](../pipeline/build_equity_india_benchmarks.py)
+  accepts the source workbook directory and verifies both registered SHA-256
+  hashes before and after read-only extraction. It checks Table Index and
+  worksheet titles, resolved registry IDs, periods, units and both UP
+  aggregates, then reconciles all 75 district values for each matched code.
+  The separate [snapshot](../src/data/generated/equity-india-benchmarks.json)
+  contains 61 matched entries with India cells, raw operands, calculation,
+  period and source hashes. `--check` verifies deterministic regeneration.
+  PARAKH and UDISE+ periods stay separate; differences use percentage points.
+  Inferred units remain inferred, and Tab-45's existing count classification
+  is retained in provenance rather than silently corrected. No unmatched
+  India value is fabricated. This local display does not close public-release
+  rights or add national data to district observations or exports.
+  Home reuses one benchmark-pill component in the ranking heading, all-indicator
+  dialog and selected-district evidence. Membership grouping retains the
+  optional national benchmark; district selection controls the evidence subset,
+  not the displayed UP/India values. Standalone district values are omitted
+  from those evidence cards, while maps, rankings and factsheets retain them.
+  District factsheets reuse the same India pill after their existing UP pill,
+  with the district value retained. Their loader attaches the same validated
+  optional benchmark, without adding national values to district observations.
 
 ## Exports
 

@@ -114,13 +114,17 @@ counting source Bottom 10 list memberships. The selected district's duplicate
 map tooltip is suppressed while the arrow pill remains. A notice prompts
 selection until a district is selected. A button after the map legend opens a
 scrollable dialog of all 120 indicators, grouped by parameter, with their
-source, UP value and "Worse when" direction; units remain inferred from source
+source, labelled UP and India benchmark pills and "Worse when" direction;
+India includes the flag and unmatched values remain `Unavailable`. These
+benchmark pills are independent of district selection and replace standalone
+numeric values. Units remain inferred from source
 headings. Its orange trigger and header frame parameter-coloured cards with
 sources inline in each heading; mixed-source groups retain per-indicator source
 labels. Selecting a district by
 click or keyboard displays the parameter groups where the source
-Bottom 10 lists name it, with each matching indicator's cached district value
-in a compact, parameter-coloured table beside the map. Each parameter group
+Bottom 10 lists name it, with each matching indicator's UP and India
+benchmark pills in a compact, parameter-coloured table beside the map.
+District values are not rendered in these cards. Each parameter group
 shows one source label without a derived suffix, and source-rank labels are
 omitted. The bordered evidence panel shows the district name in bold, an
 "Open Factsheet" button that opens the factsheet in a dialog, the "Most
@@ -139,12 +143,13 @@ Indicator cards use parameter-tinted fills; each parameter heading uses the
 matching hero-pill icon, includes its indicator count and lists one source
 label; repeated per-indicator source references are omitted. Full titles wrap
 without truncation. Wide screens show three equal-height cards per row; narrow
-screens show one column. The bold district value and UP pill share a row,
+screens show one column. Only the labelled UP and India pills share a value row,
 followed by a centered `Worse when` pill with an up/down arrow and compact
 vertical spacing. The View all 120 indicators dialog shows five cards per row
-on wide screens and retains complete titles, inline UP values and direction
+on wide screens and retains complete titles, UP/India benchmark pills and direction
 arrows. District factsheets use their existing responsive grid, with full
-titles, an inline UP-value pill and the same direction arrow.
+titles, the district value followed by inline UP and flag-marked INDIA pills,
+and the same direction arrow.
 Selected-district parameter rows start collapsed; a keyboard-operable header
 toggle left-aligns the parameter name and right-aligns the indicator count
 and source pill(s), followed by a downward chevron inside a red-bordered
@@ -166,7 +171,19 @@ locally on narrow screens.
 The map and district explorer cards use thicker borders. Priority-district
 pills and their heading use red text and borders with a light-red heading
 background.
-No India benchmark is published.
+The heading shows paired UP and India-flagged benchmark pills, updating with
+the selected indicator; the ranking table keeps its existing three columns.
+For local inspection at the owner's request, 61 matched entries show India:
+47 PARAKH entries (including repeated measures) from Tabs 41-43 and 45 for
+Assessment 2024, and 14 transition/dropout entries from Tabs 31/30 for
+2025-26. Registry IDs, source periods, both UP aggregates and all 75 district
+values are reconciled by the [benchmark extractor](../../pipeline/build_equity_india_benchmarks.py).
+Derived gaps use the matching national percentages and retain percentage-point
+units, not percent or time trends. The tooltip retains the cells, subtraction
+order and inferred-unit status. Tab-45's registry classification as counts
+remains recorded alongside the equity heading's inferred-percent unit.
+The other 59 entries say `Unavailable`; no different measure or period is
+substituted. Public redistribution rights remain open under OQ-006.
 
 Short notes beside the relevant evidence explain the named focus lists,
 indirect measures, missing values and source periods.

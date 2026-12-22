@@ -10,6 +10,7 @@ export type EquityDistrictBottomTenParameter = {
     unit: EquityPlanningIndicator["unit"];
     worseWhen: EquityPlanningIndicator["worseWhen"];
     sourceLabel: string;
+    indiaBenchmark?: EquityPlanningIndicator["indiaBenchmark"];
   }[];
 };
 
@@ -74,6 +75,7 @@ export function getDistrictBottomTenParameters(
       unit: indicator.unit,
       worseWhen: indicator.worseWhen,
       sourceLabel: indicator.sourceLabel,
+      indiaBenchmark: indicator.indiaBenchmark,
     });
     grouped.set(indicator.parameter, group);
   }

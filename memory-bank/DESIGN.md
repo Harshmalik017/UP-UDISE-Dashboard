@@ -38,8 +38,11 @@ and a compact bottom-15 table in the map canvas's upper-right corner. The
 legend fits its content alongside the notice above the map, wrapping on narrow
 screens. The map and its inset scroll together on narrow screens. The three shared bands
 colour the map and table: red means worse according to the source direction,
-not a composite severity score. The UP value appears once in
-the table heading. A blue flag and hover/focus tooltip identify aspirational
+not a composite severity score. UP and India pills sit together in
+the table heading. The India pill shows the selected measure's reconciled
+national value for 61 matched entries and `Unavailable` for the others;
+percentage-point gaps retain their units and source-cell provenance.
+A blue flag and hover/focus tooltip identify aspirational
 districts; the legend identifies the marker, shows no-data only when present,
 and retains an accessible boundary caveat. It omits numeric endpoints and
 labels equal-valued datasets without assigning them a poor end. The
@@ -73,13 +76,16 @@ use a shared count scale; higher counts are shown at the red `More frequent`
 end. Hovering or keyboard-focusing an unselected district shows its count out
 of 120 indicators; the selected district's duplicate map tooltip is suppressed.
 The legend is followed by a scrollable, parameter-grouped dialog listing all
-120 indicators with their source, UP value and "Worse when" pills. Its orange
+120 indicators with their source, UP and India benchmark pills and "Worse when"
+direction. The benchmark pills do not change with district selection; there
+is no standalone or district numeric value in these cards. India includes the
+flag and shows `Unavailable` for an unmatched indicator. Its orange
 trigger and header frame parameter-coloured cards with inline source headings;
 mixed-source groups retain each indicator's source. A notice
 prompts district selection in place of the evidence panel until selected;
 clicking or keyboard-activating a district displays its source-list
 memberships and the corresponding Bottom 10 indicators beside the map, with
-district and UP values; each parameter
+UP and India benchmark pills only; each parameter
 group shows one source label without a derived suffix and omits source-rank
 labels. A bordered,
 parameter-coloured evidence
@@ -95,7 +101,7 @@ selected district's count. Compact parameter groups use
 tinted indicator rows; each heading uses the matching hero-pill icon, shows the
 indicator count and lists each
 distinct source once without repeated per-indicator references. Indicator
-values appear inline with their labels. The evidence heading shows the
+benchmark values appear inside their labelled pills. The evidence heading shows the
 selected district in enlarged bold type beside a filled "Open Factsheet" button
 that opens a dialog; the subtitle and
 membership count appear together below it. The red-accented panel and slightly
@@ -111,11 +117,12 @@ red-bordered pill. Selected-district cards place it below the value row.
 In selected-district evidence, indicators instead appear as equal-height,
 centered cards in three columns on wide screens and one column on narrow
 screens. Full headings wrap without ellipses. Each card places the bold
-district value beside its UP pill, followed by a centered `Worse when` pill
+UP and India pills only, followed by a centered `Worse when` pill
 with an up/down arrow and compact vertical spacing. The View all 120
 indicators dialog shows five cards per row on wide screens and keeps complete
-titles with an inline UP value/pill. District factsheets keep their responsive
-grid, full titles, inline UP-value pill and arrow direction pill.
+titles with labelled UP and India pills, including the India flag. District factsheets keep their responsive
+grid, full titles, district values followed by inline UP and flag-marked INDIA
+pills, and the arrow direction pill. Unmatched India values remain unavailable.
 Selected-district parameter rows start collapsed. A keyboard-operable header
 toggle left-aligns the parameter name and right-aligns the indicator count
 and source pill(s), followed by a downward chevron inside a red-bordered
