@@ -17,11 +17,7 @@ export async function EquityPlanningPage({
   const query = await searchParams;
   return (
     <div className="stack equity-planning-page">
-      <h1
-        id="equity-top"
-        className={view === "district" ? "sr-only" : "equity-page-title"}
-        tabIndex={-1}
-      >
+      <h1 id="equity-top" className="sr-only" tabIndex={-1}>
         {view === "district" ? (
           "District-wise gaps"
         ) : (

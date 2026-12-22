@@ -118,7 +118,10 @@ export function AppNavigation() {
         <SignOutPending />
       </form>
       {navigating && <LoadingIndicator label="Loading page..." />}
-      <aside className="app-sidebar">{links}</aside>
+      <aside className="app-sidebar">
+        <h2 className="app-sidebar-heading">Menu</h2>
+        {links}
+      </aside>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger ref={trigger} className="mobile-menu control">
           <Menu size={18} /> Menu

@@ -1365,7 +1365,6 @@ select:open {
   min-width: 0;
   padding: 0.75rem;
   overflow: hidden;
-  border: 1px solid var(--equity-border);
   border-radius: 1rem;
   background: var(--equity-paper);
 }
@@ -3747,18 +3746,29 @@ td {
 }
 
 .app-header {
-  position: relative;
+  position: sticky;
+  top: 0.6rem;
+  z-index: 20;
 }
 .app-sidebar {
   flex: 0 0 15rem;
   align-self: flex-start;
   position: sticky;
-  top: 0.75rem;
+  top: 4.95rem;
   margin: 1.5rem 0 0 0.5rem;
   padding: 1rem;
+  height: calc(100dvh - 4.95rem);
   border: 1px solid #d5ab73;
   border-radius: 1rem;
   background: #fff1d2;
+}
+.app-sidebar-heading {
+  margin: 0 0 0.45rem;
+  padding: 0 0.8rem 0.35rem;
+  border-bottom: 1px solid #d5ab73;
+  color: #71320f;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 .app-sidebar .top-nav-links {
   flex-direction: column;
@@ -3941,14 +3951,6 @@ td {
   max-width: none;
   padding: 0.6rem;
 }
-.equity-page-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  color: #71320f;
-  font-size: 1rem;
-}
 .equity-planning-page #equity-recommendations {
   min-height: calc(100dvh - 7rem);
   align-content: start;
@@ -3969,7 +3971,6 @@ td {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  max-height: var(--equity-focus-map-height);
 }
 .udise-dashboard :is(.card-heading, .equity-card-head, .summary-band-header) {
   border-bottom: 1px solid #e7b997;

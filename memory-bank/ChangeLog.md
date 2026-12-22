@@ -22,6 +22,21 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Full-height dashboard navigation (2026-12-23)
+
+- Pinned the header and desktop navigation card while scrolling, sized the
+  navigation card to the remaining viewport height, and added a `Menu` heading.
+
+## Readable district-frequency map (2026-12-23)
+
+- Removed the map's viewport-height cap so it uses the available width at its
+  native aspect ratio and district names render larger.
+
+## Simplify Indicator-Wise card framing (2026-12-23)
+
+- Hid the visible page title while retaining its accessible heading and
+  removed the border around the Bottom-15 card.
+
 ## UDISE+ dashboard cleanup (2026-12-23)
 
 - Removed the separate Data Sources section and its unused renderer from the
