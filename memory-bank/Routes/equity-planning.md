@@ -15,6 +15,8 @@ the `.equity-focus-*` and `.equity-map-*` selectors in
 
 For a behavior change, read only the applicable subsection of
 [interactive planning](../Modules/equity-planning.md#interactive-planning-sections).
+The district-frequency map scales proportionally into the available width and
+viewport height without an internal scrollbar.
 Relevant checks: [district evidence](../../pipeline/test_district_equity.mjs),
 [map labels](../../pipeline/test_equity_map_labels.mjs), and
 [ranking and comparisons](../../pipeline/test_equity_comparison.mjs).

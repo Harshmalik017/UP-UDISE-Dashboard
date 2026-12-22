@@ -6,7 +6,7 @@ visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps at
 Indicator-Wise (Bottom-15) at `/indicator-wise` shows the indicator map and
 ranking. `/equity-planning` redirects to District-wise Gaps, preserving query
 parameters. The dashboard has state-level
-Inclusion and Finance reports above Data Sources. They use published
+Inclusion and Finance reports. They use published
 observations and do not create a composite equity score. State-only measures
 are not presented as district observations. Individual missing values remain
 explicit.

@@ -22,6 +22,18 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## UDISE+ dashboard cleanup (2026-12-23)
+
+- Removed the separate Data Sources section and its unused renderer from the
+  UDISE+ dashboard. Other source labels and export metadata are unchanged.
+- Restored distinct surfaces, borders and spacing for summary, indicator,
+  chart and report cards while retaining the compact warm-coloured headers.
+
+## District-frequency map sizing (2026-12-23)
+
+- Enlarged the responsive district-frequency map within the available
+  viewport, preserving its proportions and scrollbar-free map container.
+
 ## District and indicator navigation (2026-12-23)
 
 - Split district-frequency evidence and indicator rankings into District-wise

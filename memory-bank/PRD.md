@@ -168,7 +168,7 @@ visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps is at
 districts, with inline district topic reports; separate district routes are
 removed. The standalone
 Comparison route and navigation link are removed. The UDISE+ dashboard retains
-state Inclusion and Finance reports above Data Sources.
+state Inclusion and Finance reports; the separate Data Sources section is removed.
 
 Dashboard routes now require a verified Supabase session. Existing users sign
 in with email and password through a responsive orange-themed page; successful

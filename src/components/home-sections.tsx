@@ -1,13 +1,7 @@
 import { School } from "lucide-react";
 import { tab1, LEVELS } from "@/lib/tab1";
-import {
-  districts,
-  loadDictionary,
-  loadManifest,
-  loadPartition,
-} from "@/lib/dashboard-data";
+import { districts, loadPartition } from "@/lib/dashboard-data";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
-import { sourceLabel } from "@/lib/catalogue";
 import { SchoolLevelChart } from "./school-level-chart";
 import { DistrictMap } from "./district-map";
 import { CopyChartButton } from "./copy-chart-button";
@@ -15,51 +9,6 @@ import { SummaryBand } from "./summary-band";
 import { DistrictJump } from "./district-jump";
 
 const SCHOOL_PERIOD = "2025-26";
-
-export function DataSources() {
-  const tables = loadManifest().tables;
-  const sources = new Map<
-    string,
-    { periods: Set<string>; state: boolean; district: boolean }
-  >();
-  for (const binding of loadDictionary()) {
-    const name = sourceLabel(binding.source_family);
-    if (!sources.has(name))
-      sources.set(name, { periods: new Set(), state: false, district: false });
-    const source = sources.get(name)!;
-    source.periods.add(binding.reference_period);
-    const table = tables.find(
-      (table) =>
-        table.workbook_code === binding.workbook_code &&
-        table.sheet === binding.sheet,
-    );
-    if (!table)
-      throw new Error(`Missing source table for ${binding.binding_key}.`);
-    source.state ||= table.state_count > 0;
-    source.district ||= table.district_count > 0;
-  }
-  return (
-    <div className="source-pills" aria-label="Data Sources">
-      {[...sources]
-        .sort(([a], [b]) =>
-          a === "UDISE+" ? -1 : b === "UDISE+" ? 1 : a.localeCompare(b),
-        )
-        .map(([name, { periods, state, district }]) => (
-          <span className="source-pill" key={name}>
-            <strong>{name}</strong>
-            <span>{[...periods].sort().join(" · ")}</span>
-            <span>
-              {state && district
-                ? "State and district level data"
-                : district
-                  ? "District level data"
-                  : "State level data"}
-            </span>
-          </span>
-        ))}
-    </div>
-  );
-}
 
 export function HeroBandSection() {
   const map = loadApprovedDistrictMap();

@@ -3845,20 +3845,38 @@ td {
   color: #71320f;
 }
 .udise-dashboard
-  :is(
-    .summary-band,
-    .summary-stat-card,
-    .indicator-kpi-card,
-    .equity-card,
-    .school-charts > .panel
-  ),
-.udise-dashboard > section[aria-label="Data sources"] {
-  background: transparent;
+  :is(.summary-band, .indicator-kpi-card, .school-charts > .panel) {
+  background: var(--palette-surface);
   color: var(--palette-text-primary);
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-clay-panel);
+}
+.udise-dashboard .summary-band {
+  overflow: hidden;
+  gap: 0;
   padding: 0;
+}
+.udise-dashboard .summary-cards-grid {
+  padding: 1rem;
+}
+.udise-dashboard .summary-stat-card {
+  background: #fff8f1;
+  color: var(--palette-text-primary);
+  border: 1px solid #e7b997;
+}
+.udise-dashboard .indicator-kpi-card {
+  padding: 1rem;
+}
+.udise-dashboard .school-charts > .panel {
+  gap: 0;
+  padding: 0;
+}
+.udise-dashboard .school-charts .card-heading {
+  border-radius: 1rem 1rem 0 0;
+}
+.udise-dashboard .school-charts > .panel > section {
+  padding: 1rem;
 }
 .udise-dashboard
   :is(
@@ -3936,7 +3954,7 @@ td {
   align-content: start;
 }
 .equity-focus-map-layout {
-  --equity-focus-map-height: min(60vw, max(18rem, calc(100dvh - 16rem)));
+  --equity-focus-map-height: min(100vw, max(18rem, calc(100dvh - 11rem)));
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 27%);
   grid-template-rows: auto auto auto;
 }

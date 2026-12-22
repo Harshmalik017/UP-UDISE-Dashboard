@@ -1,6 +1,5 @@
 import { Home as HomeIcon } from "lucide-react";
 import {
-  DataSources,
   HeroBandSection,
   OverviewChartsSection,
 } from "@/components/home-sections";
@@ -27,10 +26,6 @@ export default async function Home({
       <HeroBandSection />
       <OverviewChartsSection />
       <EquityReports />
-      <section className="panel" aria-label="Data sources">
-        <h2>Data sources</h2>
-        <DataSources />
-      </section>
       <DistrictDialogContent query={query} dashboardPath="/udise-plus" />
     </div>
   );
