@@ -86,18 +86,16 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 @theme {
-  --radius-panel: 1.25rem;
-  --radius-control: 0.625rem;
+  --radius-panel: 0.75rem;
+  --radius-control: 0.5rem;
   --shadow-clay-panel:
-    0 1px 2px rgb(45 33 28 / 6%), 0 8px 24px rgb(45 33 28 / 8%);
+    0 1px 2px rgb(15 30 51 / 6%), 0 1px 3px rgb(15 30 51 / 5%);
 }
 
 :root {
   --motion-duration-fast: 150ms;
   --motion-duration-reduced: 0ms;
-  --header-height: 4.5rem;
-  --sidebar-width: 11.5rem;
-  --sidebar-width-collapsed: 4rem;
+  --header-height: 4rem;
   --border-soft: color-mix(in srgb, currentColor 22%, transparent);
   --palette-canvas: #f5f7fb;
   --palette-surface: #ffffff;
@@ -128,30 +126,22 @@
   --palette-chart-4: #b45309;
   --palette-chart-5: #4b6a8a;
   --palette-chart-6: #2f7d32;
-  --palette-brand-950: #58270f;
-  --palette-brand-900: #71320f;
-  --palette-brand-800: #873814;
-  --palette-brand-700: #9a3412;
-  --palette-brand-600: #a34a1a;
-  --palette-brand-500: #a76c49;
-  --palette-brand-300: #e7b997;
-  --palette-brand-200: #ffe2b2;
-  --palette-brand-100: #fff0e4;
-  --palette-brand-50: #fffdfa;
+  --palette-brand-950: #0a1a3f;
+  --palette-brand-900: #0d2460;
+  --palette-brand-800: #113689;
+  --palette-brand-700: #1b46a8;
+  --palette-brand-600: #2456c4;
+  --palette-brand-500: #5b78b8;
+  --palette-brand-300: #b9c8e6;
+  --palette-brand-200: #d6e0f4;
+  --palette-brand-100: #e8eefa;
+  --palette-brand-50: #f8faff;
   --palette-amber-tint: #fdf1d6;
   --palette-violet-tint: #ece8fb;
   --palette-teal-ink: #0f5953;
-  --palette-ink-warm: #2d211c;
   --palette-danger-strong: #991b1b;
   --palette-danger-tint: #fee2e2;
   --palette-danger-wash: #fef2f2;
-  --palette-orange-50: #fff7ed;
-  --palette-orange-100: #ffedd5;
-  --palette-orange-200: #fed7aa;
-  --palette-orange-300: #fdba74;
-  --palette-nav-ink: #431407;
-  --footer-bg: #633019;
-  --footer-border: #663017;
   --background: var(--palette-canvas);
   --foreground: var(--palette-text-primary);
   --card: var(--palette-surface);
@@ -175,14 +165,14 @@
   --chart-3: var(--palette-chart-3);
   --chart-4: var(--palette-chart-4);
   --chart-5: var(--palette-chart-5);
-  --radius: 0.625rem;
-  --sidebar: var(--palette-navy);
+  --radius: 0.5rem;
+  --sidebar: var(--palette-brand-900);
   --sidebar-foreground: var(--palette-text-on-navy);
-  --sidebar-primary: var(--palette-action-primary);
+  --sidebar-primary: var(--palette-accent-orange);
   --sidebar-primary-foreground: var(--palette-text-on-action);
-  --sidebar-accent: var(--palette-action-primary-hover);
+  --sidebar-accent: var(--palette-brand-700);
   --sidebar-accent-foreground: var(--palette-text-on-navy);
-  --sidebar-border: var(--palette-text-secondary);
+  --sidebar-border: var(--palette-brand-700);
   --sidebar-ring: var(--palette-focus-ring);
 }
 

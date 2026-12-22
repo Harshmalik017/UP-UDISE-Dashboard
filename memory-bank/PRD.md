@@ -171,17 +171,15 @@ Comparison route and navigation link are removed. The UDISE+ dashboard retains
 state Inclusion and Finance reports; the separate Data Sources section is removed.
 
 Dashboard routes now require a verified Supabase session. Existing users sign
-in with email and password through a responsive orange-themed page; successful
+in with email and password through a responsive navy-themed page; successful
 sign-in goes to `/district-wise-gaps` even when another protected page was
 requested. The equity-planning introduction, theme carousel and exclusion
-note appear directly
-on the orange background beside the form, without a nested card; the
+note appear in a navy panel beside the sign-in card (below it on narrow
+screens); the
 district-frequency map is the first visible section after login.
-The shared navigation and content frame spans the viewport without outer side
-gaps. Navigation uses a collapsible, viewport-height sticky left sidebar and
-a mobile drawer; the top bar stays pinned flush with the top while scrolling, sign-out is in the
-top bar and the disclaimer footer appears only on the sign-in page, where it sticks to the
-bottom of the viewport. Manual sign-out
+The admin shell uses shadcn/ui: a navy sidebar (collapsible to icons from
+1024px, a drawer below), a sticky header with the Menu button, page title and
+account menu, and the disclaimer footer on every page. Manual sign-out
 requires confirmation; inactivity sign-out occurs after one hour without
 pointer, keyboard, touch or scrolling activity. Page changes, sign-in and
 sign-out show centered loading feedback.
@@ -782,12 +780,12 @@ authenticated project users currently have the same access; hosted session
 handling and production abuse controls remain unverified. Repository access
 still grants access to committed generated data.
 
-**UI theme gate:** Header, sidebar, pills and login use the orange `--palette-brand-*`
-tokens, while primary `.control` buttons, links and `--palette-action-primary`
-remain navy. Unifying them is a visible redesign the owner has not decided.
-The new Geist font, softer shadows, borderless pill outlines and the sidebar-style
-mobile drawer links are unreviewed until the owner checks the UI at phone, tablet
-and desktop widths.
+**UI theme gate:** The navy theme, shadcn/ui admin shell, login page and
+text-on-shade colours are unreviewed until the owner checks them at phone,
+tablet and desktop widths.
+
+**Map test gate:** Three tests in `pipeline/test_district_equity.mjs` expect
+three map colour bands while the code uses five.
 
 **Page-speed gate:** Server loaders are memoised per process and the login page no
 longer parses the 1.1 MB equity JSON. No before/after measurement has been taken,

@@ -95,14 +95,14 @@
   gap: 0.9rem;
   align-items: end;
   padding: 1rem;
-  border: 1px solid #d5a580;
-  border-radius: 0.85rem;
-  background: #fff3e5;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: var(--radius-panel);
+  background: var(--palette-brand-50);
 }
 .equity-bottom-ten-filters label {
   display: grid;
   gap: 0.4rem;
-  color: #73330f;
+  color: var(--palette-brand-900);
   font-weight: 700;
 }
 .equity-bottom-ten-filters .equity-select-trigger {
@@ -447,16 +447,6 @@
   grid-row: 1;
   padding: 0.5rem;
 }
-.equity-focus-indicators-trigger {
-  border-color: var(--palette-brand-600);
-  background: var(--palette-brand-600);
-  color: white;
-  font-size: 0.8rem;
-}
-.equity-focus-indicators-trigger:hover:not(:disabled) {
-  border-color: var(--palette-brand-800);
-  background: var(--palette-brand-800);
-}
 .equity-focus-indicators-header {
   position: sticky;
   top: -1.25rem;
@@ -470,7 +460,7 @@
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--palette-brand-300);
   background: var(--palette-brand-100);
-  color: #78350f;
+  color: var(--palette-brand-900);
 }
 .equity-focus-indicators-header p {
   margin: 0.2rem 0 0;
@@ -488,7 +478,7 @@
 }
 .equity-focus-indicators-group h3 {
   margin: 0;
-  color: var(--equity-ink, var(--palette-ink-warm));
+  color: var(--equity-ink, var(--palette-text-primary));
   font-size: 0.95rem;
 }
 .equity-focus-indicators-group h3 svg {
@@ -621,6 +611,10 @@
   font-family: Arial, Helvetica, sans-serif;
   font-size: 5px;
   font-weight: 700;
+}
+.equity-on-map-labels [data-tone="dark"] text {
+  fill: var(--palette-surface);
+  stroke: var(--palette-text-primary);
 }
 .equity-map-value-tooltip {
   pointer-events: none;
@@ -1031,14 +1025,18 @@
   flex: none;
 }
 .equity-planning-page {
-  --equity-canvas: #fff3cf;
-  --equity-paper: var(--palette-brand-50);
-  --equity-peach: var(--palette-brand-200);
-  --equity-gradient: linear-gradient(120deg, #ffcf9b, #fff1a8 65%, #fff8d9);
+  --equity-canvas: var(--palette-canvas);
+  --equity-paper: var(--palette-surface);
+  --equity-peach: var(--palette-brand-100);
+  --equity-gradient: linear-gradient(
+    120deg,
+    var(--palette-brand-100),
+    var(--palette-brand-50)
+  );
   --equity-orange: var(--palette-brand-800);
-  --equity-border: var(--palette-brand-500);
-  --equity-ink: var(--palette-ink-warm);
-  --equity-shadow: 0 6px 18px rgb(92 48 25 / 10%);
+  --equity-border: var(--palette-brand-300);
+  --equity-ink: var(--palette-text-primary);
+  --equity-shadow: var(--shadow-clay-panel);
   --equity-anchor-offset: calc(6rem + env(safe-area-inset-top));
   min-width: 0;
   color: var(--equity-ink);

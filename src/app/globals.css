@@ -13,3 +13,6 @@
 @import "./styles/udise.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Base UI marks orientation with an attribute value; shadcn uses these names. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);

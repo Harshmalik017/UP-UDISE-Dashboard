@@ -4,9 +4,11 @@ import type { MapDistrict } from "@/lib/dashboard-types";
 export function MapLabels({
   districts,
   aspirational,
+  isDark,
 }: {
   districts: MapDistrict[];
   aspirational?: Set<string>;
+  isDark?: (districtId: string) => boolean;
 }) {
   return (
     <g className="equity-on-map-labels" aria-hidden="true">
@@ -19,7 +21,11 @@ export function MapLabels({
             ? [words.slice(0, split).join(" "), words.slice(split).join(" ")]
             : [label];
         return (
-          <g key={district.id} data-district-id={district.id}>
+          <g
+            key={district.id}
+            data-district-id={district.id}
+            data-tone={isDark?.(district.id) ? "dark" : undefined}
+          >
             <text textAnchor="middle" dominantBaseline="central">
               {lines.map((line, index) => (
                 <tspan

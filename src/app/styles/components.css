@@ -53,15 +53,6 @@
 .chart-copy {
   position: relative;
 }
-.chart-copy-button,
-.notes-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  min-height: 2rem;
-  padding: 0.4rem;
-}
 .chart-copy-status {
   position: absolute;
   right: 0;
@@ -124,7 +115,7 @@
   min-width: 0;
   border: 1px solid var(--palette-border-decorative);
   border-radius: 1rem;
-  background: var(--palette-surface-tint-blue);
+  background: var(--palette-surface);
   padding: 1.25rem;
   box-shadow: var(--shadow-clay-panel);
 }
@@ -202,14 +193,6 @@
 .card-heading > .export-controls {
   margin: 0;
 }
-.indicator-actions .control {
-  border: 1px solid var(--border-soft);
-}
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
 .panel[data-topic="infrastructure"],
 .panel[data-topic="progression"],
 .panel[data-topic="finance"] {
@@ -245,10 +228,7 @@
 }
 .district-map-label {
   pointer-events: none;
-  fill: var(--palette-text-primary);
-  stroke: white;
-  stroke-width: 0.9px;
-  paint-order: stroke;
+  fill: currentColor;
   font-family: Arial, sans-serif;
   font-size: 5px;
   font-weight: 700;
@@ -295,9 +275,6 @@
 .notice[role="alert"] h2 {
   margin-bottom: 0.35rem;
 }
-.notice[role="alert"] .control {
-  margin-top: 0.75rem;
-}
 .notice ul,
 .omissions ul {
   list-style: disc;
@@ -309,61 +286,6 @@
 }
 details[open] > summary {
   margin-bottom: 0.8rem;
-}
-.control {
-  display: inline-flex;
-  gap: 0.4rem;
-  justify-content: center;
-  align-items: center;
-  min-height: 40px;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--palette-action-primary);
-  background: var(--palette-action-primary);
-  color: var(--palette-text-on-action);
-  border-radius: 0.5rem;
-  text-decoration: none;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition:
-    background-color var(--motion-duration-fast) ease,
-    border-color var(--motion-duration-fast) ease;
-}
-.control.primary {
-  color: white;
-  background: var(--palette-action-primary);
-  border-color: var(--palette-action-primary);
-}
-.control:hover:not(:disabled) {
-  background: var(--palette-action-primary-hover);
-  border-color: var(--palette-action-primary-hover);
-}
-.control:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-.control.chart-copy-button,
-.control.chart-copy-button:hover:not(:disabled) {
-  color: #000;
-  background: transparent;
-  border: 0;
-  padding: 0.4rem;
-  min-width: 2rem;
-  min-height: 2rem;
-}
-.control.dialog-close {
-  color: #fff;
-  background: var(--palette-status-error);
-  border-color: var(--palette-status-error);
-}
-.control.dialog-close:hover:not(:disabled) {
-  background: var(--palette-danger-strong);
-  border-color: var(--palette-danger-strong);
-}
-.control[data-active] {
-  background: var(--palette-navy);
-  border-color: var(--palette-navy);
-  color: white;
-  font-weight: 700;
 }
 .series-panel {
   min-width: 0;
@@ -377,15 +299,6 @@ details[open] > summary {
 }
 .series-toolbar .export-controls {
   margin: 0;
-}
-.series-tabs .control {
-  background: white;
-  color: var(--palette-action-primary);
-}
-.series-tabs .control[aria-selected="true"],
-.series-tabs .control:hover:not(:disabled) {
-  background: var(--palette-action-primary);
-  color: var(--palette-text-on-action);
 }
 .observation-matrix thead th {
   border: 1px solid var(--palette-border-decorative);
@@ -457,7 +370,7 @@ input[type="search"] {
   margin: 0;
   padding-left: 0.75rem;
   border-left: 4px solid var(--palette-accent-orange);
-  color: var(--palette-nav-ink);
+  color: var(--palette-brand-900);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -467,9 +380,9 @@ input[type="search"] {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid var(--palette-orange-200);
-  border-radius: 0.75rem;
-  background: var(--palette-orange-50);
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: var(--radius-panel);
+  background: var(--palette-surface);
 }
 .district-jump-form[data-auto-navigate="true"] {
   justify-content: flex-end;
@@ -481,7 +394,7 @@ input[type="search"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  color: var(--palette-nav-ink);
+  color: var(--palette-brand-900);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -493,18 +406,6 @@ input[type="search"] {
   flex: 1;
   width: auto;
   margin-top: 0;
-  border-color: var(--palette-orange-300);
-  background: white;
-  color: var(--palette-nav-ink);
-}
-.control.district-jump-submit {
-  border-color: var(--palette-brand-700);
-  background: var(--palette-brand-700);
-  color: white;
-}
-.control.district-jump-submit:hover:not(:disabled) {
-  border-color: var(--palette-brand-900);
-  background: var(--palette-brand-900);
 }
 @media (max-width: 63.99rem) {
   .panel {

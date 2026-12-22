@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTransition, type ReactNode } from "react";
 import { AppDialogPopup } from "./app-dialog";
+import { DialogCloseButton } from "./dialog-close-button";
 import { LoadingIndicator } from "./loading-indicator";
 import { districtDialogHref } from "@/lib/district-dialog-query";
 
@@ -46,10 +47,10 @@ export function DistrictDialog({
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && close()}>
-      <AppDialogPopup className="district-factsheet-dialog">
+      <AppDialogPopup className="district-factsheet-dialog flex h-dvh max-h-none max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-[calc(100dvh-2rem)] sm:max-w-[min(70rem,calc(100%-2rem))] sm:rounded-xl">
         <header className="district-factsheet-dialog-header">
           <Dialog.Title>District factsheet</Dialog.Title>
-          <Dialog.Close className="control dialog-close">Close</Dialog.Close>
+          <DialogCloseButton />
         </header>
         <div className="district-factsheet-dialog-content">{children}</div>
         {pending && <LoadingIndicator label="Closing factsheet..." />}

@@ -3,6 +3,8 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { AppDialogPopup } from "@/components/app-dialog";
+import { DialogCloseButton } from "@/components/dialog-close-button";
+import { Button } from "@/components/ui/button";
 import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";
 import {
   equityParameterMatches,
@@ -20,10 +22,14 @@ export function EquityIndicatorsDialog({
 }) {
   return (
     <Dialog.Root>
-      <Dialog.Trigger className="control equity-focus-indicators-trigger">
+      <Dialog.Trigger
+        render={
+          <Button size="sm" className="equity-focus-indicators-trigger" />
+        }
+      >
         View all {indicators.length} indicators
       </Dialog.Trigger>
-      <AppDialogPopup className="app-dialog stack equity-focus-indicators-dialog">
+      <AppDialogPopup className="stack equity-focus-indicators-dialog">
         <div className="equity-focus-indicators-header">
           <div>
             <Dialog.Title className="text-panel-heading">
@@ -33,7 +39,7 @@ export function EquityIndicatorsDialog({
               Units inferred from source headings
             </Dialog.Description>
           </div>
-          <Dialog.Close className="control dialog-close">Close</Dialog.Close>
+          <DialogCloseButton />
         </div>
         {equityParameters.map((parameter) => {
           const { title, displayTitle, icon } = parameter;

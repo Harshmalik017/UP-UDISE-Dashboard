@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-22T20:13:40.851832+00:00",
+  "generated_at": "2026-12-22T21:18:00.864216+00:00",
   "source": "src/app/styles/tokens.css",
   "standard": "WCAG 2.2 AA contrast minimums",
   "checks": [
@@ -315,56 +315,70 @@
     {
       "foreground": "brand-950",
       "background": "brand-100",
-      "ratio": 11.0,
+      "ratio": 14.64,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "brand-900",
       "background": "brand-100",
-      "ratio": 8.7,
+      "ratio": 12.54,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "brand-900",
       "background": "brand-50",
-      "ratio": 9.55,
+      "ratio": 13.98,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "brand-800",
-      "background": "orange-50",
-      "ratio": 7.59,
+      "background": "brand-50",
+      "ratio": 10.51,
       "minimum": 4.5,
       "passed": true
     },
     {
-      "foreground": "nav-ink",
-      "background": "orange-50",
-      "ratio": 14.74,
+      "foreground": "brand-900",
+      "background": "brand-200",
+      "ratio": 11.0,
       "minimum": 4.5,
       "passed": true
     },
     {
-      "foreground": "nav-ink",
-      "background": "orange-100",
-      "ratio": 13.66,
+      "foreground": "text-on-navy",
+      "background": "brand-900",
+      "ratio": 14.6,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-navy",
+      "background": "brand-950",
+      "ratio": 17.04,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-navy",
+      "background": "brand-700",
+      "ratio": 8.44,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "text-on-action",
       "background": "brand-700",
-      "ratio": 7.31,
+      "ratio": 8.44,
       "minimum": 4.5,
       "passed": true
     },
     {
       "foreground": "text-on-action",
       "background": "brand-800",
-      "ratio": 8.06,
+      "ratio": 10.98,
       "minimum": 4.5,
       "passed": true
     },

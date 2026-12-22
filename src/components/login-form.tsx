@@ -1,58 +1,97 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  CircleAlert,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+} from "lucide-react";
 import { signIn } from "@/app/login/actions";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { LoadingIndicator } from "./loading-indicator";
+
+const iconClass =
+  "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground";
 
 export function LoginForm() {
   const router = useRouter();
   const [message, action, pending] = useActionState(signIn, "");
+  const [showPassword, setShowPassword] = useState(false);
   useEffect(() => {
     router.prefetch("/district-wise-gaps");
   }, [router]);
 
   return (
-    <form action={action} className="login-form">
-      <div className="login-input">
-        <Mail size={18} aria-hidden="true" />
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          aria-label="Email"
-          autoComplete="username"
-          placeholder="name@example.com"
-          required
-        />
-      </div>
-      <div className="login-input">
-        <LockKeyhole size={18} aria-hidden="true" />
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          aria-label="Password"
-          autoComplete="current-password"
-          placeholder="Enter your password"
-          required
-        />
-      </div>
-      {message && (
-        <p className="login-error" role="alert">
-          {message}
-        </p>
-      )}
-      {pending && <LoadingIndicator label="Signing in..." />}
-      <button
-        className="control primary login-submit"
-        type="submit"
-        disabled={pending}
-      >
-        {pending ? "Signing in..." : "Sign in"}
-        <ArrowRight size={18} aria-hidden="true" />
-      </button>
+    <form action={action}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="login-email">Email</FieldLabel>
+          <div className="relative">
+            <Mail className={iconClass} aria-hidden="true" />
+            <Input
+              id="login-email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              placeholder="name@example.com"
+              className="pl-10"
+              required
+            />
+          </div>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="login-password">Password</FieldLabel>
+          <div className="relative">
+            <LockKeyhole className={iconClass} aria-hidden="true" />
+            <Input
+              id="login-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              className="px-10"
+              required
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute top-1/2 right-0.5 -translate-y-1/2 active:-translate-y-1/2!"
+              aria-label="Show password"
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword((value) => !value)}
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" />
+              ) : (
+                <Eye aria-hidden="true" />
+              )}
+            </Button>
+          </div>
+        </Field>
+        {message && (
+          <Alert variant="destructive">
+            <CircleAlert aria-hidden="true" />
+            <AlertDescription>{message}</AlertDescription>
+          </Alert>
+        )}
+        {pending && <LoadingIndicator label="Signing in..." />}
+        <Button type="submit" size="lg" disabled={pending}>
+          {pending ? "Signing in..." : "Sign in"}
+          {pending ? (
+            <Spinner aria-hidden="true" />
+          ) : (
+            <ArrowRight aria-hidden="true" />
+          )}
+        </Button>
+      </FieldGroup>
     </form>
   );
 }

@@ -1,14 +1,22 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import type { ComponentProps } from "react";
+import { DialogContent } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
-/** Portal, backdrop and popup shared by every dialog and drawer. */
-export function AppDialogPopup(props: ComponentProps<typeof Dialog.Popup>) {
+/** Popup shared by every dialog: viewport-constrained and scrollable. */
+export function AppDialogPopup({
+  className,
+  ...props
+}: ComponentProps<typeof DialogContent>) {
   return (
-    <Dialog.Portal>
-      <Dialog.Backdrop className="dialog-backdrop" />
-      <Dialog.Popup {...props} />
-    </Dialog.Portal>
+    <DialogContent
+      showCloseButton={false}
+      className={cn(
+        "max-h-[calc(100dvh-2rem)] overflow-auto overscroll-contain p-5 text-base sm:max-w-[70rem]",
+        className,
+      )}
+      {...props}
+    />
   );
 }

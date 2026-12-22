@@ -4,6 +4,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { useState } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export type AnalyticsCategory = {
   id: string;
@@ -194,11 +195,11 @@ export function AnalyticsFilters({
       {reportTypeFilter}
       {reportYearFilter}
       {districtFilter}
-      <button className="control primary" type="submit">
-        <SlidersHorizontal size={16} aria-hidden="true" /> Apply
-      </button>
-      <Link href={resetHref} className="control">
-        <RotateCcw size={16} aria-hidden="true" /> Reset
+      <Button type="submit">
+        <SlidersHorizontal aria-hidden="true" /> Apply
+      </Button>
+      <Link href={resetHref} className={buttonVariants({ variant: "outline" })}>
+        <RotateCcw aria-hidden="true" /> Reset
       </Link>
     </Form>
   );

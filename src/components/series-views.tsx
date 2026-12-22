@@ -3,6 +3,13 @@
 import type { ReactNode } from "react";
 import { Tabs } from "@base-ui/react/tabs";
 import { BarChart3, Table2 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const tabClass = cn(
+  buttonVariants({ variant: "outline" }),
+  "data-active:border-primary data-active:bg-primary data-active:text-primary-foreground",
+);
 
 export function SeriesViews({
   chart,
@@ -27,13 +34,13 @@ export function SeriesViews({
       <div className="series-toolbar">
         <Tabs.List
           aria-label="Observation presentation"
-          className="export-controls series-tabs"
+          className="export-controls"
         >
-          <Tabs.Tab value="table" className="control">
-            <Table2 size={16} aria-hidden="true" /> Table
+          <Tabs.Tab value="table" className={tabClass}>
+            <Table2 aria-hidden="true" /> Table
           </Tabs.Tab>
-          <Tabs.Tab value="chart" className="control">
-            <BarChart3 size={16} aria-hidden="true" /> Chart
+          <Tabs.Tab value="chart" className={tabClass}>
+            <BarChart3 aria-hidden="true" /> Chart
           </Tabs.Tab>
         </Tabs.List>
         {actions}

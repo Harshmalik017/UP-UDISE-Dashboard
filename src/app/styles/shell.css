@@ -1,8 +1,7 @@
-/* Application shell: header, sidebar, mobile drawer, content column, footer. */
+/* Application shell: header, brand, content column, footer. The sidebar is the
+   shadcn Sidebar component. */
 .app-body {
-  display: flex;
   min-height: 100%;
-  flex-direction: column;
   background: var(--palette-canvas);
   color: var(--palette-text-primary);
   font-family: var(--font-sans);
@@ -12,7 +11,7 @@
   top: 0.5rem;
   left: 0.5rem;
   z-index: 50;
-  background: white;
+  background: var(--palette-surface);
   padding: 0.8rem;
   transform: translateY(-200%);
 }
@@ -20,6 +19,12 @@
   transform: none;
 }
 
+.content-column {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
 .app-header {
   position: sticky;
   top: 0;
@@ -31,152 +36,32 @@
   justify-content: space-between;
   gap: 1rem;
   padding-inline: 1rem;
-  border-bottom: 1px solid var(--palette-orange-200);
-  background: var(--palette-orange-50);
-  box-shadow: var(--shadow-clay-panel);
-}
-.app-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.app-header-actions .nav-signout {
-  order: 1;
+  border-bottom: 1px solid var(--palette-border-decorative);
+  background: var(--palette-surface);
 }
 .brand {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 0.8rem;
-  color: var(--palette-brand-800);
-  text-decoration: none;
-  font-size: 1.1rem;
+  gap: 0.65rem;
+  font-size: 1rem;
   font-weight: 700;
-}
-.brand > span:last-child {
-  color: var(--palette-brand-950);
+  text-decoration: none;
 }
 .brand-mark {
   display: flex;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.7rem;
-  background: var(--palette-brand-800);
-  color: var(--palette-text-on-navy);
-}
-.nav-signout {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid var(--palette-status-error);
-  border-radius: 999px;
-  background: var(--palette-status-error);
-  color: white;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color var(--motion-duration-fast) ease,
-    border-color var(--motion-duration-fast) ease;
-}
-.nav-signout:hover {
-  border-color: var(--palette-danger-strong);
-  background: var(--palette-danger-strong);
-}
-
-.app-frame {
-  display: flex;
-  width: 100%;
-  flex: 1;
-  align-items: stretch;
-}
-.app-sidebar {
-  position: sticky;
-  top: var(--header-height);
-  display: block;
-  width: var(--sidebar-width);
-  height: calc(100dvh - var(--header-height));
-  flex-shrink: 0;
-  align-self: flex-start;
-  overflow-y: auto;
-  padding: 0.5rem;
-  border: 1px solid var(--palette-orange-200);
-  border-radius: 1rem;
-  background: var(--palette-orange-50);
-  box-shadow: var(--shadow-clay-panel);
-}
-.app-sidebar[data-collapsed="true"] {
-  width: var(--sidebar-width-collapsed);
-}
-.app-sidebar-header {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0 0.25rem 0.5rem;
-  border-bottom: 1px solid var(--palette-orange-200);
-}
-.app-sidebar-header h2 {
-  margin: 0;
-  color: var(--palette-nav-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.app-sidebar-toggle {
-  display: inline-flex;
   width: 2.25rem;
   height: 2.25rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  color: var(--palette-brand-900);
+  border-radius: var(--radius-control);
+  background: var(--palette-accent-orange);
+  color: var(--palette-text-on-action);
 }
-.app-sidebar-toggle:hover {
-  background: var(--palette-orange-100);
-}
-
-.top-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, white 92%, var(--palette-orange-100));
-  color: var(--palette-nav-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color var(--motion-duration-fast) ease,
-    border-color var(--motion-duration-fast) ease,
-    box-shadow var(--motion-duration-fast) ease;
-}
-.nav-link:hover {
-  background: var(--palette-orange-100);
-  border-color: var(--palette-orange-200);
-  box-shadow: 0 2px 8px rgb(135 56 20 / 10%);
-}
-.nav-link[aria-current="page"] {
-  border-color: var(--palette-brand-700);
-  background: linear-gradient(
-    135deg,
-    var(--palette-brand-800),
-    var(--palette-brand-700)
-  );
-  color: white;
+[data-collapsible="icon"] .brand-mark {
+  width: 2rem;
+  height: 2rem;
 }
 .nav-bottom-pill {
   display: inline-block;
@@ -189,50 +74,34 @@
   font-weight: 700;
 }
 
-.content-column {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-}
 .app-content {
   width: 100%;
-  max-width: none;
+  max-width: 110rem;
   flex: 1;
-  margin-inline: 0;
-  padding: 1.25rem 0.75rem 2.5rem 0.5rem;
-}
-.app-content:has(> .equity-planning-page) {
-  max-width: none;
-  padding: 0.45rem 0.35rem 0.9rem 0.25rem;
+  margin-inline: auto;
+  padding: 1rem 0.75rem 2rem;
 }
 .app-content:has(> .login-page) {
   display: flex;
   align-items: stretch;
-  padding: 0.6rem 1rem;
 }
 
 .app-footer {
   margin-top: auto;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--footer-border);
-  border-radius: 2rem;
-  background: var(--footer-bg);
-  box-shadow: 0 8px 24px #a34a1214;
-  color: #fff;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--palette-border-decorative);
+  background: var(--palette-surface);
+  color: var(--palette-text-secondary);
   font-size: 0.75rem;
   line-height: 1.45;
   text-align: center;
-}
-.app-footer a {
-  color: inherit;
 }
 .app-footer-licences-trigger {
   display: inline;
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
+  color: var(--palette-action-primary);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
@@ -240,12 +109,10 @@
 
 @media (min-width: 64rem) {
   .app-header {
-    padding-inline: 1.75rem;
+    padding-inline: 1.5rem;
   }
-}
-@media (max-width: 29.99rem) {
-  .brand > span:last-child {
-    display: none;
+  .app-content {
+    padding: 1.5rem 1.5rem 2.5rem;
   }
 }
 @media (forced-colors: active) {
@@ -254,7 +121,5 @@
     border-color: CanvasText;
     background: Canvas;
     color: CanvasText;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }

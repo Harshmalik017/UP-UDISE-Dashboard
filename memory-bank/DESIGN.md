@@ -175,6 +175,9 @@ remains separate from automated engineering verification.
 
 ### Orange-yellow Home and factsheet design
 
+**Historical:** the navy theme under [Shared rules](#shared-rules) replaced
+this colour direction. The layout and content rules below still apply.
+
 The orange-yellow gradient theme is shared by Home and district factsheets.
 Use warm off-white for data surfaces, peach/yellow gradients for the canvas
 and heroes, dark charcoal for text, and deep burnt
@@ -251,16 +254,22 @@ the meaning; these colors do not encode indicator severity or district rank.
 - The owner performs manual visual, responsive and keyboard review. Engineering
   checks do not imply UI or accessibility acceptance.
 - Theme and styles: tokens live in [tokens.css](../src/app/styles/tokens.css).
-  The `--palette-brand-*` and `--palette-orange-*` scales drive the orange
-  header, sidebar, pills and login. [globals.css](../src/app/globals.css) only
+  The theme is light, navy (`--palette-brand-*`) with an orange accent
+  (`--palette-accent-orange`). [globals.css](../src/app/globals.css) only
   imports the partials in [styles/](../src/app/styles/) in a fixed order. Add
   rules to the owning partial, use tokens instead of hex values, and keep the
   pairs checked by [validate_color_contrast.py](../pipeline/validate_color_contrast.py)
-  passing.
-- App shell: the header holds the brand, the Menu trigger (below 1024px) and
-  Sign out; the sidebar appears from 1024px. Header height is
-  `--header-height`. The disclaimer footer is rendered by the login page and
-  sticks to the bottom of the viewport.
+  passing. Element defaults in `base.css` are layered so component utilities
+  can override them.
+- Components: shadcn/ui (Base UI variant) lives in
+  [components/ui/](../src/components/ui/); use `Button` and `buttonVariants`
+  for actions and `AppDialogPopup` for dialogs. Icons come from Lucide.
+- Text on shaded table rows and map districts is white or dark according to
+  `isDarkShade` in [equity-indicator-map.ts](../src/lib/equity-indicator-map.ts).
+- App shell: a navy sidebar (collapsible to icons from 1024px, a drawer
+  below), a header with the Menu button, page title and account menu (Sign
+  out), and the disclaimer footer on every page. Header height is
+  `--header-height`.
 
 See [reports](./Modules/reports.md) for export rules and
 [current status and open gates](./PRD.md#implementation-status-and-verification) for open acceptance gates.

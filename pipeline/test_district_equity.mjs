@@ -52,9 +52,13 @@ const {
 );
 const { getDistrictBottomTenMembershipCounts, getDistrictBottomTenParameters } =
   await import(moduleUrl(read("src/lib/equity-district-membership.ts")));
-const { equityIndicatorMap, equityIndicatorColours } = await import(
-  moduleUrl(read("src/lib/equity-indicator-map.ts"))
-);
+const {
+  equityIndicatorMap,
+  equityIndicatorColours,
+  districtMapColours,
+  districtMapOrangeColours,
+  isDarkShade,
+} = await import(moduleUrl(read("src/lib/equity-indicator-map.ts")));
 const reactUrl = pathToFileURL(createRequire(import.meta.url).resolve("react"));
 const { MapLegend } = await import(
   moduleUrl(
@@ -494,6 +498,29 @@ test("matrix count bands share the map palette, including zero and equal counts"
     equityIndicatorMap([rows[0]], "Higher").colour(0),
     equityIndicatorColours[1],
   );
+});
+
+test("every map shade gets text with at least 4.5:1 contrast", () => {
+  const luminance = (hex) =>
+    [1, 3, 5]
+      .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const shade of [
+    ...equityIndicatorColours,
+    ...districtMapColours,
+    ...districtMapOrangeColours,
+    "#5c0a0a",
+  ]) {
+    const [darker, lighter] = [
+      shade,
+      isDarkShade(shade) ? "#ffffff" : "#0f1e33",
+    ]
+      .map(luminance)
+      .sort((a, b) => a - b);
+    assert.ok((lighter + 0.05) / (darker + 0.05) >= 4.5, shade);
+  }
+  assert.equal(isDarkShade("url(#no-data)"), false);
 });
 
 test("map legends place Poor at the red end and show missing data only when present", () => {

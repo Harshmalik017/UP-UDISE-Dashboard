@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { reportExcel } from "@/lib/export-excel";
 import type { Report } from "@/lib/dashboard-types";
 import { saveDownload } from "./export-controls";
@@ -31,15 +32,10 @@ export function ExcelDownload({
 
   return (
     <div className="export-controls">
-      <button
-        type="button"
-        className="control"
-        disabled={busy || !report.rows.length}
-        onClick={download}
-      >
-        <Download size={16} aria-hidden="true" />
+      <Button disabled={busy || !report.rows.length} onClick={download}>
+        <Download aria-hidden="true" />
         {busy ? "Preparing Excel..." : "Download XLSX"}
-      </button>
+      </Button>
       {error && (
         <p className="notice" role="alert">
           {error}

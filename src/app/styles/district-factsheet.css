@@ -48,7 +48,7 @@
   font-weight: 600;
 }
 .district-map-link:is(:hover, :focus-visible) path {
-  fill: #f5ba75;
+  fill: var(--palette-brand-300);
   stroke: var(--equity-ink);
   stroke-width: 2;
 }
@@ -289,7 +289,7 @@
 .equity-planning-page select:hover:not(:disabled),
 .equity-planning-page select:open {
   border-color: var(--equity-orange);
-  box-shadow: 0 0 0 2px rgb(135 56 20 / 12%);
+  box-shadow: 0 0 0 2px var(--palette-brand-200);
 }
 .equity-planning-page option {
   background: var(--equity-paper);

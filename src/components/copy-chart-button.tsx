@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ATTRIBUTION, DISCLAIMER } from "@/lib/catalogue";
 
 async function chartImage(card: HTMLElement): Promise<Blob> {
@@ -97,16 +98,15 @@ export function CopyChartButton() {
 
   return (
     <span className="chart-copy" data-copy-control>
-      <button
-        className="control chart-copy-button"
-        type="button"
+      <Button
+        size="icon-sm"
         disabled={busy}
         aria-label={busy ? "Copying chart image" : "Copy chart as image"}
         title="Copy chart as image"
         onClick={(event) => void copy(event.currentTarget)}
       >
-        <Copy size={16} aria-hidden="true" />
-      </button>
+        <Copy aria-hidden="true" />
+      </Button>
       {message && (
         <span className="chart-copy-status" role={failed ? "alert" : "status"}>
           {message}

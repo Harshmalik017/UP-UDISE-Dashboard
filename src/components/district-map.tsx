@@ -5,6 +5,7 @@ import { formatValue, unitLabel } from "@/lib/catalogue";
 import {
   districtMapColours,
   districtMapOrangeColours,
+  isDarkShade,
 } from "@/lib/equity-indicator-map";
 import type { MapDistrict, MapObservation } from "@/lib/dashboard-types";
 import { useDistrictDialog } from "./district-dialog";
@@ -247,11 +248,7 @@ export function DistrictMap({
                   textAnchor="middle"
                   dominantBaseline="middle"
                   className="district-map-label"
-                  color={
-                    districtFill === colours[3] || districtFill === colours[4]
-                      ? "#ffffff"
-                      : "#0f1e33"
-                  }
+                  color={isDarkShade(districtFill) ? "#ffffff" : "#0f1e33"}
                   aria-hidden="true"
                 >
                   {district.name}

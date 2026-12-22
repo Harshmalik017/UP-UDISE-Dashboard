@@ -45,9 +45,6 @@
   justify-content: center;
 }
 .map-discovery-card .district-map-label {
-  fill: currentColor;
-  stroke: none;
-  text-shadow: none;
   font-family: Verdana, Geneva, sans-serif;
 }
 .summary-band {
@@ -246,8 +243,8 @@
 }
 
 .udise-dashboard > .hero {
-  background: linear-gradient(120deg, #fff2d6, #fed7aa);
-  border-color: #edac6b;
+  background: var(--palette-surface);
+  border-left: 4px solid var(--palette-accent-orange);
   color: var(--palette-brand-900);
 }
 .udise-dashboard
@@ -267,7 +264,7 @@
   padding: 1rem;
 }
 .udise-dashboard .summary-stat-card {
-  background: #fff8f1;
+  background: var(--palette-brand-50);
   color: var(--palette-text-primary);
   border: 1px solid var(--palette-brand-300);
 }
@@ -295,7 +292,7 @@
   color: var(--palette-text-primary);
 }
 .udise-dashboard .summary-substats {
-  border-color: #d5ab73;
+  border-color: var(--palette-brand-300);
 }
 .udise-dashboard .equity-card-head {
   background: transparent;
@@ -304,7 +301,7 @@
 }
 .udise-dashboard .equity-icon {
   color: var(--palette-brand-900);
-  background: #ffdfb6;
+  background: var(--palette-brand-200);
 }
 .udise-dashboard :is(.card-heading, .equity-card-head, .summary-band-header) {
   border-bottom: 1px solid var(--palette-brand-300);
@@ -323,12 +320,4 @@
   background: var(--palette-brand-100);
   box-shadow: none;
   color: var(--palette-brand-900);
-}
-.udise-dashboard .chart-copy-button {
-  border-color: var(--palette-brand-700);
-  background: var(--palette-brand-700);
-  color: white;
-}
-.udise-dashboard .chart-copy-button:hover {
-  background: var(--palette-brand-900);
 }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpen } from "lucide-react";
 import "./globals.css";
 import { Geist } from "next/font/google";
+import { AppFooter } from "@/components/app-footer";
+import { AppHeader } from "@/components/app-header";
 import { AppNavigation } from "@/components/app-navigation";
-import { HeaderSignOut } from "@/components/header-signout";
+import { AppShell } from "@/components/app-shell";
 import { InactivitySignOut } from "@/components/inactivity-signout";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -30,30 +30,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <header className="app-header">
-          <Link href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              <BookOpen size={22} strokeWidth={2} />
-            </span>
-            <span>Education insights</span>
-          </Link>
-          <div className="app-header-actions">
-            <Suspense fallback={null}>
-              <HeaderSignOut />
-            </Suspense>
-          </div>
-        </header>
-        <div className="app-frame">
+        <AppShell>
           <Suspense fallback={null}>
             <AppNavigation />
             <InactivitySignOut />
           </Suspense>
           <div className="content-column">
+            <Suspense fallback={<header className="app-header" />}>
+              <AppHeader />
+            </Suspense>
             <main id="main-content" className="app-content" tabIndex={-1}>
               {children}
             </main>
+            <AppFooter />
           </div>
-        </div>
+        </AppShell>
       </body>
     </html>
   );

@@ -1,5 +1,8 @@
 import { Suspense } from "react";
-import { AppFooter } from "@/components/app-footer";
+import { CircleAlert } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { EquityIntroduction } from "@/components/equity-plan-evidence";
 import { LoginForm } from "@/components/login-form";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
@@ -40,24 +43,33 @@ async function Login({
         )}
         <EquityIntroduction sources={sources} />
       </div>
-      <div className="login-content">
-        <p className="login-form-eyebrow">Dashboard access</p>
-        <h2 id="login-title">Sign in</h2>
-        {params.signout_error && (
-          <div className="login-signout-error">
-            <p className="login-error" role="alert">
-              Sign-out failed. Please try again.
-            </p>
-            <form action={signOut}>
-              <SignOutPending />
-              <button type="submit" className="control">
-                Retry sign out
-              </button>
-            </form>
-          </div>
-        )}
-        <LoginForm />
-      </div>
+      <Card className="login-content bg-transparent ring-0">
+        <CardHeader className="px-0">
+          <p className="m-0 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            Dashboard access
+          </p>
+          <h2 id="login-title" className="m-0 text-2xl font-bold">
+            Sign in
+          </h2>
+        </CardHeader>
+        <CardContent className="grid gap-4 px-0">
+          {params.signout_error && (
+            <Alert variant="destructive">
+              <CircleAlert aria-hidden="true" />
+              <AlertDescription>
+                Sign-out failed. Please try again.
+                <form action={signOut} className="mt-2">
+                  <SignOutPending />
+                  <Button type="submit" variant="outline" size="sm">
+                    Retry sign out
+                  </Button>
+                </form>
+              </AlertDescription>
+            </Alert>
+          )}
+          <LoginForm />
+        </CardContent>
+      </Card>
     </section>
   );
 }
@@ -68,7 +80,6 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <Suspense fallback={<LoadingIndicator label="Loading sign-in..." />}>
         <Login searchParams={searchParams} />
       </Suspense>
-      <AppFooter />
     </div>
   );
 }

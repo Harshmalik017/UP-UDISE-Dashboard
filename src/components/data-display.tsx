@@ -20,6 +20,7 @@ import {
   unitLabel,
   CHART_COLOURS,
 } from "@/lib/catalogue";
+import { buttonVariants } from "@/components/ui/button";
 import type { Binding, Observation } from "@/lib/dashboard-types";
 import {
   compactObservationColumns,
@@ -296,7 +297,7 @@ export function ObservationTable({
                 <td>
                   {row.geography.type === "district" && (
                     <DistrictFactsheetLink
-                      className="control icon-button"
+                      className={buttonVariants({ size: "sm" })}
                       districtId={row.geography.id}
                       aria-label={`Open Factsheet for ${names[row.geography.id]}`}
                     >

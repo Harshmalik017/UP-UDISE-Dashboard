@@ -9,10 +9,7 @@ import {
 } from "@/components/equity-theme-icons";
 import type { MapDistrict } from "@/lib/dashboard-types";
 import type { EquityPlanningIndicator } from "@/lib/equity-bottom-ten";
-import {
-  equityIndicatorColours,
-  equityIndicatorMap,
-} from "@/lib/equity-indicator-map";
+import { equityIndicatorMap, isDarkShade } from "@/lib/equity-indicator-map";
 import { equitySourceValue as sourceValue } from "@/lib/equity-value";
 import {
   getDistrictBottomTenMembershipCounts,
@@ -103,7 +100,7 @@ export function EquityDistrictPlanning({
   );
   const focusScale = equityIndicatorMap(focusRows, "Higher");
   const focusColour = (value: number) => {
-    if (value > 25) return "#991b1b";
+    if (value > 25) return "#5c0a0a";
     return focusScale.colour(value) ?? "#fffbeb";
   };
   const focusScaleDescription = `Districts above 25 source-list memberships are highlighted red. This count is not a composite score.`;
@@ -311,7 +308,13 @@ export function EquityDistrictPlanning({
                       </g>
                     );
                   })}
-                  <MapLabels districts={map} aspirational={aspirational} />
+                  <MapLabels
+                    districts={map}
+                    aspirational={aspirational}
+                    isDark={(id) =>
+                      isDarkShade(focusColour(focusValueById.get(id)!))
+                    }
+                  />
                   {activeFocusDistrict &&
                     activeFocusDistrict.id !== selectedFocusDistrict && (
                       <MapValueTooltip
@@ -646,7 +649,13 @@ export function EquityDistrictPlanning({
                         </a>
                       );
                     })}
-                    <MapLabels districts={map} aspirational={aspirational} />
+                    <MapLabels
+                      districts={map}
+                      aspirational={aspirational}
+                      isDark={(id) =>
+                        isDarkShade(scale.colour(valueById.get(id)!))
+                      }
+                    />
                     {activeDiscoveryDistrict && (
                       <MapValueTooltip
                         district={activeDiscoveryDistrict}
@@ -725,11 +734,9 @@ export function EquityDistrictPlanning({
                                 style={{
                                   backgroundColor:
                                     scale.colour(value) ?? undefined,
-                                  color:
-                                    scale.colour(value) ===
-                                    equityIndicatorColours[2]
-                                      ? "#fff"
-                                      : "#2d211c",
+                                  color: isDarkShade(scale.colour(value))
+                                    ? "#ffffff"
+                                    : "var(--palette-text-primary)",
                                 }}
                               >
                                 <td>{index + 1}</td>

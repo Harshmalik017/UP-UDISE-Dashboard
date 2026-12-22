@@ -22,6 +22,14 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## shadcn/ui admin shell, navy theme and shade-aware text (2026-12-23)
+
+- Added shadcn/ui (Base UI) components and a navy theme with an orange accent.
+- Rebuilt the sidebar, header, footer, login, buttons and dialogs; the footer
+  now shows on every page.
+- Table rows and map labels use white text on dark shades. The two darkest map
+  reds changed to `#dc2626` and `#991b1b` so white text passes 4.5:1.
+
 ## Equity layout and focus-map polish (2026-12-23)
 
 - Removed the header `Menu` button and retired the mobile drawer component.

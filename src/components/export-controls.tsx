@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Info, X } from "lucide-react";
+import { Download, Info } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
 import { AppDialogPopup } from "@/components/app-dialog";
+import { DialogCloseButton } from "@/components/dialog-close-button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { reportCsv } from "@/lib/export-csv";
 import type { Report } from "@/lib/dashboard-types";
 
@@ -55,20 +57,18 @@ export function ExportControls({
       {notes?.trim() && (
         <Dialog.Root>
           <Dialog.Trigger
-            className="control notes-button"
+            render={<Button variant="outline" size="icon" />}
             aria-label="Data notes"
             title="Data notes"
           >
-            <Info size={18} aria-hidden="true" />
+            <Info aria-hidden="true" />
           </Dialog.Trigger>
-          <AppDialogPopup className="app-dialog stack">
+          <AppDialogPopup className="stack">
             <div className="heading-actions">
               <Dialog.Title className="text-panel-heading">
                 Data notes
               </Dialog.Title>
-              <Dialog.Close className="control dialog-close">
-                <X size={16} aria-hidden="true" /> Close
-              </Dialog.Close>
+              <DialogCloseButton />
             </div>
             <Dialog.Description>{notes}</Dialog.Description>
           </AppDialogPopup>
@@ -77,18 +77,16 @@ export function ExportControls({
       {downloads && (
         <>
           {downloadHref ? (
-            <a className="control" href={downloadHref}>
-              <Download size={16} aria-hidden="true" /> Download CSV
+            <a className={buttonVariants()} href={downloadHref}>
+              <Download aria-hidden="true" /> Download CSV
             </a>
           ) : (
-            <button
-              className="control"
-              type="button"
+            <Button
               disabled={!report || !report.rows.length}
               onClick={downloadCsv}
             >
-              <Download size={16} aria-hidden="true" /> Download CSV
-            </button>
+              <Download aria-hidden="true" /> Download CSV
+            </Button>
           )}
         </>
       )}

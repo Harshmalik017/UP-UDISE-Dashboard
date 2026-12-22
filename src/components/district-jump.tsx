@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useDistrictDialog } from "./district-dialog";
 import { LoadingIndicator } from "./loading-indicator";
 
@@ -60,9 +61,9 @@ export function DistrictJump({
           </select>
         </label>
         {!autoNavigate && (
-          <button type="submit" className="control district-jump-submit">
-            {buttonLabel} <ArrowRight size={16} aria-hidden="true" />
-          </button>
+          <Button type="submit">
+            {buttonLabel} <ArrowRight aria-hidden="true" />
+          </Button>
         )}
       </form>
       {pending && <LoadingIndicator label="Loading district factsheet..." />}
