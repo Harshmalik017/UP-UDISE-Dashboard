@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "registry_binding_count": 3847,
+  "table_inventory_count": 104,
+  "coverage_matrix_count": 104,
+  "distinct_indicator_id_count": 2142,
+  "distinct_reference_period_count": 7,
+  "reference_period_binding_counts": {
+    "2005-06 to 2025-26 (percentage series; RE/BE qualifiers)": 42,
+    "2014-15 to 2022-23 (actual/revised/budget qualifiers per table)": 126,
+    "2022-23": 23,
+    "2025-26": 2916,
+    "Assessment 2024 (not 2025-26; 2026 technical report is a publication date)": 486,
+    "Grades for 2022-23, 2023-24, 2024-25, 2025-26 (categorical)": 32,
+    "Survey 2025 (CMS; state-level)": 222
+  },
+  "bindings_by_source_family": {
+    "CAMS background survey": 12,
+    "CMS household survey": 222,
+    "District PGI": 32,
+    "Education finance": 137,
+    "Government education expenditure (percentage)": 42,
+    "PARAKH Rashtriya Sarvekshan": 486,
+    "UDISE+ core": 2916
+  },
+  "parakh_assessment_2024_binding_count": 486,
+  "tab37_percentage_binding_count": 42,
+  "tab40a_single_period_binding_count": 11,
+  "tab40a_source_title": "Table 40a: Per child expenditure (Rupees) on education by level of education, according to states, India, 2022-23",
+  "tab40a_source_header_periods": [
+    "2022-23"
+  ],
+  "registry_inventory_coverage_period_mismatches": 0,
+  "indicator_ids_with_multiple_periods": 0,
+  "source_sha256": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  }
+}

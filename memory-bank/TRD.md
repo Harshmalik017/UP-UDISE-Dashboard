@@ -1,0 +1,191 @@
+# Technical requirements
+
+## Application
+
+- Next.js App Router, React, TypeScript, Tailwind CSS, Lucide and Recharts.
+  Installed versions and commands are in [package.json](../package.json).
+- The application reads generated, UP-only JSON. There is no database,
+  authentication service or live data ingestion.
+- Main routes are Equity Planning Home (`/`), the UDISE+ dashboard
+  (`/udise-plus`) and district factsheets (`/districts/[district_id]`).
+  `/equity-planning` redirects to Home. The standalone Comparison and
+  Indicators category routes are removed; factsheet topic reports
+  remain. See [design](./DESIGN.md) and [modules](./Modules/).
+- Interactive filters use supported source combinations and source-specific
+  periods; invalid selections must be visible. Unknown district IDs must not
+  display another district's data.
+- Home renders its district-frequency map and priority summary before the 75-district
+  discovery panel. Shapes use native links to the existing district
+  routes, opening them in a scrollable modal on Home; district names are drawn over their shapes. Aspirational labels and district hero subdetails share
+  a canonical-ID-to-Tab-1 profile join that fails on a missing district.
+  Factsheets reuse the warm Home wrapper and retain published source reports,
+  CSV exports and existing query-driven topic views below the equity cards.
+  Their first card crops the approved path to the individual district outline.
+  DistrictJump's opt-in automatic-navigation mode renders a label and dropdown
+  above the factsheet hero, without a submit button. Its selection follows the
+  current route; existing submit-based pickers remain unchanged. Shared
+  `equity-theme-*` CSS classes coordinate Home parameter pills/maps and district
+  parameter anchors/cards. Indicator grids use 2/4/6 columns at below-640px,
+  640px and 1200px viewports. Shared site header/footer glass styles have opaque
+  and forced-colors fallbacks; data surfaces remain opaque.
+- Equity Planning keeps its static content
+  outside a loading boundary so the introduction, initial table and focus
+  lists remain readable without JavaScript. Supporting route segments
+  reuse [route-loading.tsx](../src/components/route-loading.tsx), preserving
+  their loading message. No section rail or mobile section tabs are mounted.
+  The district discovery panel has local Parameter/Indicator state. Its linked map uses
+  equal-width numeric colour bins and a hatched missing-data class; its table
+  shows up to 15 reported district values ranked by the source direction,
+  with alphabetical tie-breaking. The map and compact table share three
+  light-yellow, orange and red bands, with red at the worse end of the source direction;
+  the legends mark that end `Poor` without numeric endpoints, and show a
+  no-data key only when values are missing. Equal-valued data are labelled as
+  such rather than classified as poor.
+  the UP value appears once in the table heading. The compact ranking sits
+  in reserved space at the map canvas's upper right and scrolls with the map
+  on narrow screens. Both map legends fit their content alongside the selection notice
+  above their maps and wrap on narrow screens. Blue flags centered above district names,
+  legend keys and hover/focus
+  tooltips identify source-flagged aspirational districts on both maps. A red
+  italic notice gives map and filter guidance; reduced motion disables its
+  blink. The legend retains an accessible illustrative-boundary caveat, and source and
+  ranking caveats remain in the source pill's tooltip and accessible text.
+  It reads all 120 non-ST source lists from the committed equity snapshot,
+  retaining the `Worse when` direction rather than using the former
+  independent indicator explorer. District values are joined by canonical ID
+  and exact source code from the referenced ranking sheet; UP references must
+  match both sheets. Source/period, unit-heading inference and cell provenance
+  are retained. The 15-row ranking is computed from cached secondary-source
+  values and is not new primary reconciliation. No trends are inferred.
+  A district-frequency map shows all 75 districts' counts across the 120
+  source Bottom 10 lists, with higher counts at the red `More frequent` end.
+  Hovering or keyboard-focusing an unselected district shows its count out of
+  120 indicators. The selected district's map tooltip is suppressed; its
+  arrow pill shows the count instead. A selection notice replaces the evidence
+  panel until a district is selected. After the map legend, a scrollable dialog
+  lists all 120 indicators with their source, UP value and "Worse when"
+  direction, retaining the inferred-unit qualification. Parameter-coloured
+  cards show sources in their headings and preserve per-indicator source
+  labels in groups containing more than one source.
+  Selecting a district by click or keyboard
+  shows the parameters whose source Bottom 10 lists name it and the matching
+  indicators with their values and periods beside the map; source-rank labels
+  are omitted. Each parameter group displays one source label without a
+  derived suffix or repeated per-indicator references. The bordered,
+  parameter-coloured evidence panel shows the district's membership count out
+  of 120 in its heading. At wide widths it begins alongside the map toolbar,
+  uses half the available space beyond the map canvas to widen the card, and
+  grows with its content up to the map-height limit before scrolling beneath
+  a sticky heading; the map starts below the toolbar. On narrow screens the panel stacks
+  below the map with a capped table scroll area. A solid tapered arrow uses
+  the selected district's map colour and the map border colour. It connects the
+  visible district box to the top of the evidence area, stays fixed as table
+  content scrolls, and points down on narrow screens. It is hidden when the
+  selected district is outside the map's scroll viewport. A pill beside its
+  table end shows the selected district's count.
+  Compact parameter groups use tinted indicator cards, reuse their hero-pill
+  icons and show indicator counts. Full indicator titles wrap without
+  truncation. Wide selected-district evidence uses three equal-height cards
+  per row; narrow screens use one column. The bold district value and UP pill
+  share a row, with a centered source-specific "Worse when" arrow pill below
+  and reduced vertical spacing. The 120-indicator dialog uses five cards per
+  row on wide screens and responsive fewer-column layouts on narrower screens.
+  Selected-district parameter rows start collapsed; their keyboard-operable
+  toggles left-align the parameter and right-align the count, source(s) and
+  downward chevron inside a red-bordered circle, and reveal or hide the card
+  cell.
+  Factsheets retain their responsive grid and show the district value beside
+  the UP-value pill, with a source-specific arrow pill.
+  The page and evidence-table scrollbars use warm colours. This is source-list
+  membership, not a composite vulnerability score;
+  cached secondary-source values and inferred units remain qualified. Both
+  maps use the same light district borders and hover/focus outlines, use
+  district-positioned labels and locally scroll when their enlarged SVGs exceed
+  the available width. Both Home maps use larger, high-contrast SVG district
+  labels with clearer multi-line spacing. The factsheet action aligns to the
+  right of the evidence heading; bold parameter headings show the source in a
+  green inline pill. The frequency-map heading omits the former
+  indicator/source context line, and its selection notice uses the shared
+  reduced-motion-aware style. Display labels are shared with the hero without
+  changing source keys. The former all-district parameter breakdown is not
+  rendered. The top-15 priority names appear as buttons at the bottom of the
+  frequency-map layout; selecting one selects that district and its parameter
+  evidence. Aspirational districts have flags; priority-pill frequency counts
+  are omitted.
+  The district-frequency map and priority pills precede the district discovery
+  panel.
+  Source-flagged aspirational districts have inline name badges.
+  Home has no district picker; its map links open factsheets in a modal capped
+  at 1120px wide,
+  while direct district routes remain available. The Home
+  parameter/indicator dropdowns reuse the installed Base UI Select,
+  including portal popup styling rather than browser-dependent native pickers.
+  Embedded district factsheets use a dedicated route with a static head
+  marker and marked loading fallback, hiding the global header and footer
+  before first paint.
+
+## Data and integrity
+
+- The Python pipeline builds content-addressed dashboard partitions from
+  source workbooks, staged data and the catalogues under [Data](./Data/).
+  Workbooks are immutable; the pipeline verifies their SHA-256 hashes before
+  and after source processing. They are currently absent from this workspace;
+  their expected paths and hashes are in [source files](./Data/source-files.md).
+- Preserve source bindings, periods, units and raw markers (`-`, `NA`, `na`,
+  `Not available`, `*` and blank). Missing data is never coerced to zero or
+  replaced with another geography or period. Inferred units remain labelled.
+- Unresolved source bindings remain withheld. Cross-source comparisons require
+  matching definitions, units and periods. Internal district IDs do not claim
+  official LGD or UDISE codes.
+- The illustrative SVG map uses approved local boundary data. Its vintage,
+  original CRS, official equivalence and public redistribution rights remain
+  unverified; see [boundary source](./Data/boundary-source.md).
+- The separate [equity extractor](../pipeline/build_equity_bottom_ten.py)
+  accepts the supplied equity workbook path, opens it read-only with cached
+  formula values and enforces the registered SHA-256 before and after reading.
+  It writes [a static snapshot](../src/data/generated/equity-bottom-ten.json)
+  with 120 source-coded indicator entries in 13 source-sheet parameters,
+  ten canonical district IDs per list, all 75 district values per indicator,
+  raw district/UP values, source/period,
+  header-inferred units and row/sheet/cell provenance.
+  It excludes eight `R08_ST` entries, fails on missing/duplicate/unknown district
+  names, unsupported directions, missing code/unit/source headings, incomplete
+  75-district ranking sheets or mismatched UP values. It preserves workbook ordering. `--check`
+  compares the complete generated snapshot against a fresh verified read.
+  These source codes are not new primary-observation registry IDs.
+  District factsheets join all 9,000 cached values by canonical district ID,
+  showing source, direction and UP-reference pills on every indicator card.
+  The Home client receives all 75 cached district values per indicator to
+  support the map and derived ranking. Units inferred from source
+  headings and secondary-source limitations remain visible.
+
+## Exports
+
+CSV exports retain source metadata, missing markers, omissions, attribution
+and the disclaimer. Equity Planning exposes no XLSX download actions
+(DEC-053); any future spreadsheet export must neutralise formula-like text
+without changing numeric negatives. PDF downloads are not currently exposed;
+their acceptance remains open. See [reports](./Modules/reports.md) for the
+detailed contract.
+
+## Verification
+
+The owner handles manual UI review. Engineering checks include `npm run lint`,
+`npm run typecheck`, `npm run format:check`, data and pipeline integrity checks,
+and an appropriate production build. `npm run build` runs the source-verified
+`prebuild` and requires both original workbooks and the necessary staging data.
+Do not treat a successful build as source-semantic, accessibility or UI
+acceptance. See [project status](./PRD.md#implementation-status-and-verification).
+
+## Deployment
+
+[vercel.json](../vercel.json) configures `npm ci` and
+`npm run build:vercel`. The latter verifies the committed manifest and payload
+hashes with [verify_dashboard_publication.mjs](../pipeline/verify_dashboard_publication.mjs)
+before running the Next.js build. It requires neither Python nor the private
+workbooks, but cannot prove source reproducibility or redistribution rights.
+
+Vercel account access and a successful hosted smoke test have not been
+confirmed. Public-release rights and boundary acceptance remain open. Docker
+is unavailable in the documented environment; do not claim a container build
+or deployment without verifying it. See [deployment details](./Deployment/).

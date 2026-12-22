@@ -1,0 +1,2649 @@
+{
+  "domain": "school-profile",
+  "source_period": "2025-26",
+  "source": {
+    "file": "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx",
+    "sha256": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722",
+    "sheet": "Tab-1",
+    "title": "Table 1: Distribution of schools by level of school education, according to districts and management, state Uttar Pradesh, UDISE+, 2025-26"
+  },
+  "source_hashes": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "levels": [
+    "Primary",
+    "Upper Primary",
+    "Secondary",
+    "Higher Secondary"
+  ],
+  "reconciliation": "All district counts and totals sum to the workbook state row; percentages match count/total.",
+  "grain": "district",
+  "observations": [
+    {
+      "state": "Uttar Pradesh",
+      "district": "Agra",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2516,
+          "Upper Primary": 2008,
+          "Secondary": 370,
+          "Higher Secondary": 748
+        },
+        "total": 5642,
+        "percentages": {
+          "Primary": 44.59411556185749,
+          "Upper Primary": 35.590216235377525,
+          "Secondary": 6.557958170861397,
+          "Higher Secondary": 13.25771003190358
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1637,
+          "Upper Primary": 889,
+          "Secondary": 25,
+          "Higher Secondary": 17
+        },
+        "total": 2568,
+        "percentages": {
+          "Primary": 63.746105919003114,
+          "Upper Primary": 34.6183800623053,
+          "Secondary": 0.9735202492211837,
+          "Higher Secondary": 0.661993769470405
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Aligarh",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2250,
+          "Upper Primary": 1658,
+          "Secondary": 283,
+          "Higher Secondary": 642
+        },
+        "total": 4833,
+        "percentages": {
+          "Primary": 46.55493482309125,
+          "Upper Primary": 34.30581419408235,
+          "Secondary": 5.855576246637699,
+          "Higher Secondary": 13.283674736188702
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1317,
+          "Upper Primary": 745,
+          "Secondary": 20,
+          "Higher Secondary": 30
+        },
+        "total": 2112,
+        "percentages": {
+          "Primary": 62.35795454545454,
+          "Upper Primary": 35.27462121212121,
+          "Secondary": 0.946969696969697,
+          "Higher Secondary": 1.4204545454545454
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Ambedkar Nagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1770,
+          "Upper Primary": 1290,
+          "Secondary": 120,
+          "Higher Secondary": 355
+        },
+        "total": 3535,
+        "percentages": {
+          "Primary": 50.07072135785007,
+          "Upper Primary": 36.49222065063649,
+          "Secondary": 3.3946251768033946,
+          "Higher Secondary": 10.042432814710041
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1064,
+          "Upper Primary": 528,
+          "Secondary": 17,
+          "Higher Secondary": 16
+        },
+        "total": 1625,
+        "percentages": {
+          "Primary": 65.47692307692307,
+          "Upper Primary": 32.49230769230769,
+          "Secondary": 1.0461538461538462,
+          "Higher Secondary": 0.9846153846153847
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Amethi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1539,
+          "Upper Primary": 819,
+          "Secondary": 74,
+          "Higher Secondary": 240
+        },
+        "total": 2672,
+        "percentages": {
+          "Primary": 57.59730538922155,
+          "Upper Primary": 30.65119760479042,
+          "Secondary": 2.769461077844311,
+          "Higher Secondary": 8.982035928143713
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1139,
+          "Upper Primary": 443,
+          "Secondary": 16,
+          "Higher Secondary": 24
+        },
+        "total": 1622,
+        "percentages": {
+          "Primary": 70.22194821208384,
+          "Upper Primary": 27.311960542540074,
+          "Secondary": 0.9864364981504316,
+          "Higher Secondary": 1.4796547472256474
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Amroha",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1435,
+          "Upper Primary": 1066,
+          "Secondary": 154,
+          "Higher Secondary": 334
+        },
+        "total": 2989,
+        "percentages": {
+          "Primary": 48.00936768149883,
+          "Upper Primary": 35.664101706256275,
+          "Secondary": 5.152224824355972,
+          "Higher Secondary": 11.174305787888926
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 786,
+          "Upper Primary": 488,
+          "Secondary": 11,
+          "Higher Secondary": 14
+        },
+        "total": 1299,
+        "percentages": {
+          "Primary": 60.5080831408776,
+          "Upper Primary": 37.56735950731332,
+          "Secondary": 0.8468052347959968,
+          "Higher Secondary": 1.077752117013087
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Auraiya",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1212,
+          "Upper Primary": 830,
+          "Secondary": 92,
+          "Higher Secondary": 225
+        },
+        "total": 2359,
+        "percentages": {
+          "Primary": 51.37770241627808,
+          "Upper Primary": 35.184400169563375,
+          "Secondary": 3.8999576091564223,
+          "Higher Secondary": 9.53793980500212
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 812,
+          "Upper Primary": 454,
+          "Secondary": 10,
+          "Higher Secondary": 6
+        },
+        "total": 1282,
+        "percentages": {
+          "Primary": 63.338533541341654,
+          "Upper Primary": 35.413416536661465,
+          "Secondary": 0.7800312012480499,
+          "Higher Secondary": 0.46801872074883
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Ayodhya",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1982,
+          "Upper Primary": 1276,
+          "Secondary": 121,
+          "Higher Secondary": 438
+        },
+        "total": 3817,
+        "percentages": {
+          "Primary": 51.92559601781503,
+          "Upper Primary": 33.429394812680115,
+          "Secondary": 3.170028818443804,
+          "Higher Secondary": 11.474980351061042
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1224,
+          "Upper Primary": 578,
+          "Secondary": 15,
+          "Higher Secondary": 19
+        },
+        "total": 1836,
+        "percentages": {
+          "Primary": 66.66666666666666,
+          "Upper Primary": 31.48148148148148,
+          "Secondary": 0.8169934640522877,
+          "Higher Secondary": 1.0348583877995643
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Azamgarh",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 3067,
+          "Upper Primary": 2222,
+          "Secondary": 305,
+          "Higher Secondary": 587
+        },
+        "total": 6181,
+        "percentages": {
+          "Primary": 49.61980262093512,
+          "Upper Primary": 35.948875586474685,
+          "Secondary": 4.93447662190584,
+          "Higher Secondary": 9.496845170684356
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1809,
+          "Upper Primary": 1004,
+          "Secondary": 13,
+          "Higher Secondary": 18
+        },
+        "total": 2844,
+        "percentages": {
+          "Primary": 63.60759493670886,
+          "Upper Primary": 35.30239099859353,
+          "Secondary": 0.4571026722925457,
+          "Higher Secondary": 0.6329113924050633
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Baghpat",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 551,
+          "Upper Primary": 460,
+          "Secondary": 44,
+          "Higher Secondary": 188
+        },
+        "total": 1243,
+        "percentages": {
+          "Primary": 44.32823813354787,
+          "Upper Primary": 37.00724054706356,
+          "Secondary": 3.5398230088495577,
+          "Higher Secondary": 15.12469831053902
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 342,
+          "Upper Primary": 193,
+          "Secondary": 13,
+          "Higher Secondary": 10
+        },
+        "total": 558,
+        "percentages": {
+          "Primary": 61.29032258064516,
+          "Upper Primary": 34.587813620071685,
+          "Secondary": 2.3297491039426523,
+          "Higher Secondary": 1.7921146953405016
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bahraich",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 2516,
+          "Upper Primary": 1344,
+          "Secondary": 177,
+          "Higher Secondary": 218
+        },
+        "total": 4255,
+        "percentages": {
+          "Primary": 59.130434782608695,
+          "Upper Primary": 31.586368977673324,
+          "Secondary": 4.159811985898942,
+          "Higher Secondary": 5.123384253819037
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1852,
+          "Upper Primary": 1004,
+          "Secondary": 41,
+          "Higher Secondary": 20
+        },
+        "total": 2917,
+        "percentages": {
+          "Primary": 63.489886870071985,
+          "Upper Primary": 34.418923551594105,
+          "Secondary": 1.405553651011313,
+          "Higher Secondary": 0.6856359273225917
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Ballia",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2222,
+          "Upper Primary": 1312,
+          "Secondary": 208,
+          "Higher Secondary": 466
+        },
+        "total": 4208,
+        "percentages": {
+          "Primary": 52.8041825095057,
+          "Upper Primary": 31.1787072243346,
+          "Secondary": 4.942965779467681,
+          "Higher Secondary": 11.074144486692015
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1654,
+          "Upper Primary": 643,
+          "Secondary": 23,
+          "Higher Secondary": 17
+        },
+        "total": 2337,
+        "percentages": {
+          "Primary": 70.77449721865639,
+          "Upper Primary": 27.513906718014546,
+          "Secondary": 0.9841677364142062,
+          "Higher Secondary": 0.727428326914848
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Balrampur",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 1714,
+          "Upper Primary": 997,
+          "Secondary": 107,
+          "Higher Secondary": 129
+        },
+        "total": 2947,
+        "percentages": {
+          "Primary": 58.160841533763154,
+          "Upper Primary": 33.83101459110961,
+          "Secondary": 3.630810994231422,
+          "Higher Secondary": 4.3773328808958265
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1168,
+          "Upper Primary": 661,
+          "Secondary": 18,
+          "Higher Secondary": 7
+        },
+        "total": 1854,
+        "percentages": {
+          "Primary": 62.99892125134844,
+          "Upper Primary": 35.65264293419633,
+          "Secondary": 0.9708737864077669,
+          "Higher Secondary": 0.37756202804746497
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Banda",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1325,
+          "Upper Primary": 889,
+          "Secondary": 73,
+          "Higher Secondary": 146
+        },
+        "total": 2433,
+        "percentages": {
+          "Primary": 54.459515002055085,
+          "Upper Primary": 36.53925195232224,
+          "Secondary": 3.0004110152075625,
+          "Higher Secondary": 6.000822030415125
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1100,
+          "Upper Primary": 646,
+          "Secondary": 31,
+          "Higher Secondary": 23
+        },
+        "total": 1800,
+        "percentages": {
+          "Primary": 61.111111111111114,
+          "Upper Primary": 35.888888888888886,
+          "Secondary": 1.7222222222222223,
+          "Higher Secondary": 1.277777777777778
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bara Banki",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2436,
+          "Upper Primary": 1397,
+          "Secondary": 133,
+          "Higher Secondary": 273
+        },
+        "total": 4239,
+        "percentages": {
+          "Primary": 57.46638358103326,
+          "Upper Primary": 32.95588582212786,
+          "Secondary": 3.1375324368954938,
+          "Higher Secondary": 6.4401981599433835
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1780,
+          "Upper Primary": 851,
+          "Secondary": 21,
+          "Higher Secondary": 28
+        },
+        "total": 2680,
+        "percentages": {
+          "Primary": 66.4179104477612,
+          "Upper Primary": 31.75373134328358,
+          "Secondary": 0.7835820895522387,
+          "Higher Secondary": 1.0447761194029852
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bareilly",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2767,
+          "Upper Primary": 1898,
+          "Secondary": 247,
+          "Higher Secondary": 399
+        },
+        "total": 5311,
+        "percentages": {
+          "Primary": 52.09941630578045,
+          "Upper Primary": 35.73714931274713,
+          "Secondary": 4.650724910562983,
+          "Higher Secondary": 7.512709470909433
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1698,
+          "Upper Primary": 809,
+          "Secondary": 38,
+          "Higher Secondary": 40
+        },
+        "total": 2585,
+        "percentages": {
+          "Primary": 65.68665377176015,
+          "Upper Primary": 31.295938104448744,
+          "Secondary": 1.4700193423597678,
+          "Higher Secondary": 1.5473887814313347
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Basti",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2076,
+          "Upper Primary": 1192,
+          "Secondary": 156,
+          "Higher Secondary": 332
+        },
+        "total": 3756,
+        "percentages": {
+          "Primary": 55.27156549520767,
+          "Upper Primary": 31.735889243876464,
+          "Secondary": 4.15335463258786,
+          "Higher Secondary": 8.839190628328009
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1435,
+          "Upper Primary": 650,
+          "Secondary": 17,
+          "Higher Secondary": 8
+        },
+        "total": 2110,
+        "percentages": {
+          "Primary": 68.00947867298578,
+          "Upper Primary": 30.80568720379147,
+          "Secondary": 0.8056872037914692,
+          "Higher Secondary": 0.37914691943127965
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bhadohi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 948,
+          "Upper Primary": 723,
+          "Secondary": 97,
+          "Higher Secondary": 172
+        },
+        "total": 1940,
+        "percentages": {
+          "Primary": 48.865979381443296,
+          "Upper Primary": 37.2680412371134,
+          "Secondary": 5,
+          "Higher Secondary": 8.8659793814433
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 523,
+          "Upper Primary": 366,
+          "Secondary": 33,
+          "Higher Secondary": 13
+        },
+        "total": 935,
+        "percentages": {
+          "Primary": 55.93582887700534,
+          "Upper Primary": 39.144385026737964,
+          "Secondary": 3.5294117647058822,
+          "Higher Secondary": 1.3903743315508021
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bijnor",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2444,
+          "Upper Primary": 1869,
+          "Secondary": 194,
+          "Higher Secondary": 428
+        },
+        "total": 4935,
+        "percentages": {
+          "Primary": 49.523809523809526,
+          "Upper Primary": 37.87234042553192,
+          "Secondary": 3.9311043566362716,
+          "Higher Secondary": 8.67274569402229
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1354,
+          "Upper Primary": 772,
+          "Secondary": 14,
+          "Higher Secondary": 39
+        },
+        "total": 2179,
+        "percentages": {
+          "Primary": 62.13859568609455,
+          "Upper Primary": 35.429095915557596,
+          "Secondary": 0.6424965580541533,
+          "Higher Secondary": 1.7898118402937127
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Budaun",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2233,
+          "Upper Primary": 1141,
+          "Secondary": 159,
+          "Higher Secondary": 225
+        },
+        "total": 3758,
+        "percentages": {
+          "Primary": 59.41990420436403,
+          "Upper Primary": 30.361894624800428,
+          "Secondary": 4.230973922299095,
+          "Higher Secondary": 5.987227248536456
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1505,
+          "Upper Primary": 665,
+          "Secondary": 21,
+          "Higher Secondary": 25
+        },
+        "total": 2216,
+        "percentages": {
+          "Primary": 67.91516245487365,
+          "Upper Primary": 30.009025270758123,
+          "Secondary": 0.947653429602888,
+          "Higher Secondary": 1.128158844765343
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Bulandshahr",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1954,
+          "Upper Primary": 1577,
+          "Secondary": 151,
+          "Higher Secondary": 406
+        },
+        "total": 4088,
+        "percentages": {
+          "Primary": 47.79843444227006,
+          "Upper Primary": 38.57632093933464,
+          "Secondary": 3.6937377690802347,
+          "Higher Secondary": 9.931506849315069
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1101,
+          "Upper Primary": 785,
+          "Secondary": 29,
+          "Higher Secondary": 27
+        },
+        "total": 1942,
+        "percentages": {
+          "Primary": 56.694129763130796,
+          "Upper Primary": 40.42224510813594,
+          "Secondary": 1.4933058702368691,
+          "Higher Secondary": 1.3903192584963955
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Chandauli",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 1025,
+          "Upper Primary": 843,
+          "Secondary": 128,
+          "Higher Secondary": 204
+        },
+        "total": 2200,
+        "percentages": {
+          "Primary": 46.590909090909086,
+          "Upper Primary": 38.31818181818182,
+          "Secondary": 5.818181818181818,
+          "Higher Secondary": 9.272727272727273
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 721,
+          "Upper Primary": 476,
+          "Secondary": 22,
+          "Higher Secondary": 10
+        },
+        "total": 1229,
+        "percentages": {
+          "Primary": 58.665581773799836,
+          "Upper Primary": 38.7306753458096,
+          "Secondary": 1.790073230268511,
+          "Higher Secondary": 0.8136696501220505
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Chitrakoot",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 939,
+          "Upper Primary": 614,
+          "Secondary": 38,
+          "Higher Secondary": 104
+        },
+        "total": 1695,
+        "percentages": {
+          "Primary": 55.39823008849557,
+          "Upper Primary": 36.224188790560476,
+          "Secondary": 2.24188790560472,
+          "Higher Secondary": 6.1356932153392325
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 819,
+          "Upper Primary": 447,
+          "Secondary": 21,
+          "Higher Secondary": 13
+        },
+        "total": 1300,
+        "percentages": {
+          "Primary": 63,
+          "Upper Primary": 34.38461538461539,
+          "Secondary": 1.6153846153846154,
+          "Higher Secondary": 1
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2202,
+          "Upper Primary": 1515,
+          "Secondary": 256,
+          "Higher Secondary": 419
+        },
+        "total": 4392,
+        "percentages": {
+          "Primary": 50.13661202185792,
+          "Upper Primary": 34.494535519125684,
+          "Secondary": 5.828779599271402,
+          "Higher Secondary": 9.540072859744992
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1438,
+          "Upper Primary": 749,
+          "Secondary": 14,
+          "Higher Secondary": 9
+        },
+        "total": 2210,
+        "percentages": {
+          "Primary": 65.06787330316742,
+          "Upper Primary": 33.89140271493213,
+          "Secondary": 0.6334841628959276,
+          "Higher Secondary": 0.40723981900452494
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Etah",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1765,
+          "Upper Primary": 1026,
+          "Secondary": 242,
+          "Higher Secondary": 324
+        },
+        "total": 3357,
+        "percentages": {
+          "Primary": 52.57670539171879,
+          "Upper Primary": 30.563002680965145,
+          "Secondary": 7.208817396484957,
+          "Higher Secondary": 9.651474530831099
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1129,
+          "Upper Primary": 566,
+          "Secondary": 11,
+          "Higher Secondary": 19
+        },
+        "total": 1725,
+        "percentages": {
+          "Primary": 65.44927536231884,
+          "Upper Primary": 32.811594202898554,
+          "Secondary": 0.6376811594202898,
+          "Higher Secondary": 1.1014492753623188
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1554,
+          "Upper Primary": 1065,
+          "Secondary": 106,
+          "Higher Secondary": 230
+        },
+        "total": 2955,
+        "percentages": {
+          "Primary": 52.588832487309645,
+          "Upper Primary": 36.04060913705584,
+          "Secondary": 3.587140439932318,
+          "Higher Secondary": 7.7834179357022
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 949,
+          "Upper Primary": 541,
+          "Secondary": 11,
+          "Higher Secondary": 12
+        },
+        "total": 1513,
+        "percentages": {
+          "Primary": 62.7230667547918,
+          "Upper Primary": 35.756774619960346,
+          "Secondary": 0.7270323859881032,
+          "Higher Secondary": 0.7931262392597489
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Farrukhabad",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1491,
+          "Upper Primary": 1072,
+          "Secondary": 127,
+          "Higher Secondary": 245
+        },
+        "total": 2935,
+        "percentages": {
+          "Primary": 50.80068143100511,
+          "Upper Primary": 36.524701873935264,
+          "Secondary": 4.327086882453152,
+          "Higher Secondary": 8.347529812606473
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1012,
+          "Upper Primary": 570,
+          "Secondary": 3,
+          "Higher Secondary": 8
+        },
+        "total": 1593,
+        "percentages": {
+          "Primary": 63.52793471437539,
+          "Upper Primary": 35.781544256120526,
+          "Secondary": 0.18832391713747645,
+          "Higher Secondary": 0.5021971123666039
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Fatehpur",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 2020,
+          "Upper Primary": 1337,
+          "Secondary": 175,
+          "Higher Secondary": 349
+        },
+        "total": 3881,
+        "percentages": {
+          "Primary": 52.048441123421796,
+          "Upper Primary": 34.44988405050245,
+          "Secondary": 4.509147127029117,
+          "Higher Secondary": 8.992527699046637
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1383,
+          "Upper Primary": 756,
+          "Secondary": 36,
+          "Higher Secondary": 15
+        },
+        "total": 2190,
+        "percentages": {
+          "Primary": 63.15068493150685,
+          "Upper Primary": 34.52054794520548,
+          "Secondary": 1.643835616438356,
+          "Higher Secondary": 0.684931506849315
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Firozabad",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1717,
+          "Upper Primary": 1463,
+          "Secondary": 217,
+          "Higher Secondary": 415
+        },
+        "total": 3812,
+        "percentages": {
+          "Primary": 45.04197271773347,
+          "Upper Primary": 38.3788037775446,
+          "Secondary": 5.6925498426023085,
+          "Higher Secondary": 10.886673662119623
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1164,
+          "Upper Primary": 669,
+          "Secondary": 17,
+          "Higher Secondary": 7
+        },
+        "total": 1857,
+        "percentages": {
+          "Primary": 62.68174474959613,
+          "Upper Primary": 36.025848142164776,
+          "Secondary": 0.9154550350026925,
+          "Higher Secondary": 0.3769520732364028
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Gautam Buddha Nagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 683,
+          "Upper Primary": 910,
+          "Secondary": 69,
+          "Higher Secondary": 340
+        },
+        "total": 2002,
+        "percentages": {
+          "Primary": 34.115884115884114,
+          "Upper Primary": 45.45454545454545,
+          "Secondary": 3.4465534465534464,
+          "Higher Secondary": 16.98301698301698
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 298,
+          "Upper Primary": 217,
+          "Secondary": 3,
+          "Higher Secondary": 5
+        },
+        "total": 523,
+        "percentages": {
+          "Primary": 56.97896749521989,
+          "Upper Primary": 41.491395793499045,
+          "Secondary": 0.5736137667304015,
+          "Higher Secondary": 0.9560229445506693
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Ghaziabad",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 870,
+          "Upper Primary": 1343,
+          "Secondary": 101,
+          "Higher Secondary": 405
+        },
+        "total": 2719,
+        "percentages": {
+          "Primary": 31.997057741816842,
+          "Upper Primary": 49.393159249724164,
+          "Secondary": 3.7146009562339093,
+          "Higher Secondary": 14.895182052225083
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 253,
+          "Upper Primary": 196,
+          "Secondary": 6,
+          "Higher Secondary": 13
+        },
+        "total": 468,
+        "percentages": {
+          "Primary": 54.059829059829056,
+          "Upper Primary": 41.88034188034188,
+          "Secondary": 1.282051282051282,
+          "Higher Secondary": 2.7777777777777777
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Ghazipur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2564,
+          "Upper Primary": 1797,
+          "Secondary": 353,
+          "Higher Secondary": 646
+        },
+        "total": 5360,
+        "percentages": {
+          "Primary": 47.83582089552239,
+          "Upper Primary": 33.526119402985074,
+          "Secondary": 6.585820895522389,
+          "Higher Secondary": 12.052238805970148
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1505,
+          "Upper Primary": 814,
+          "Secondary": 16,
+          "Higher Secondary": 18
+        },
+        "total": 2353,
+        "percentages": {
+          "Primary": 63.96090097747557,
+          "Upper Primary": 34.59413514662133,
+          "Secondary": 0.6799830004249894,
+          "Higher Secondary": 0.764980875478113
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Gonda",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2613,
+          "Upper Primary": 1579,
+          "Secondary": 191,
+          "Higher Secondary": 404
+        },
+        "total": 4787,
+        "percentages": {
+          "Primary": 54.58533528305828,
+          "Upper Primary": 32.9851681637769,
+          "Secondary": 3.9899728431167745,
+          "Higher Secondary": 8.439523710048046
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1708,
+          "Upper Primary": 914,
+          "Secondary": 21,
+          "Higher Secondary": 17
+        },
+        "total": 2660,
+        "percentages": {
+          "Primary": 64.21052631578948,
+          "Upper Primary": 34.3609022556391,
+          "Secondary": 0.7894736842105263,
+          "Higher Secondary": 0.6390977443609023
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2633,
+          "Upper Primary": 2210,
+          "Secondary": 223,
+          "Higher Secondary": 525
+        },
+        "total": 5591,
+        "percentages": {
+          "Primary": 47.0935431944196,
+          "Upper Primary": 39.5278125558934,
+          "Secondary": 3.9885530316580216,
+          "Higher Secondary": 9.390091218028974
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1676,
+          "Upper Primary": 856,
+          "Secondary": 17,
+          "Higher Secondary": 18
+        },
+        "total": 2567,
+        "percentages": {
+          "Primary": 65.29022204908453,
+          "Upper Primary": 33.346318659914296,
+          "Secondary": 0.6622516556291391,
+          "Higher Secondary": 0.7012076353720296
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Hamirpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1006,
+          "Upper Primary": 625,
+          "Secondary": 51,
+          "Higher Secondary": 130
+        },
+        "total": 1812,
+        "percentages": {
+          "Primary": 55.51876379690949,
+          "Upper Primary": 34.492273730684325,
+          "Secondary": 2.814569536423841,
+          "Higher Secondary": 7.174392935982341
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 596,
+          "Upper Primary": 381,
+          "Secondary": 18,
+          "Higher Secondary": 18
+        },
+        "total": 1013,
+        "percentages": {
+          "Primary": 58.83514313919053,
+          "Upper Primary": 37.61105626850938,
+          "Secondary": 1.7769002961500493,
+          "Higher Secondary": 1.7769002961500493
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Hapur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 676,
+          "Upper Primary": 553,
+          "Secondary": 41,
+          "Higher Secondary": 147
+        },
+        "total": 1417,
+        "percentages": {
+          "Primary": 47.706422018348626,
+          "Upper Primary": 39.02611150317573,
+          "Secondary": 2.8934368383909668,
+          "Higher Secondary": 10.374029640084686
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 303,
+          "Upper Primary": 230,
+          "Secondary": 4,
+          "Higher Secondary": 12
+        },
+        "total": 549,
+        "percentages": {
+          "Primary": 55.19125683060109,
+          "Upper Primary": 41.8943533697632,
+          "Secondary": 0.7285974499089253,
+          "Higher Secondary": 2.185792349726776
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Hardoi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 3380,
+          "Upper Primary": 1499,
+          "Secondary": 266,
+          "Higher Secondary": 411
+        },
+        "total": 5556,
+        "percentages": {
+          "Primary": 60.835133189344845,
+          "Upper Primary": 26.979841612670985,
+          "Secondary": 4.787616990640749,
+          "Higher Secondary": 7.397408207343413
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 2428,
+          "Upper Primary": 1048,
+          "Secondary": 43,
+          "Higher Secondary": 17
+        },
+        "total": 3536,
+        "percentages": {
+          "Primary": 68.66515837104072,
+          "Upper Primary": 29.638009049773757,
+          "Secondary": 1.2160633484162897,
+          "Higher Secondary": 0.4807692307692308
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Hathras",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1182,
+          "Upper Primary": 795,
+          "Secondary": 121,
+          "Higher Secondary": 268
+        },
+        "total": 2366,
+        "percentages": {
+          "Primary": 49.95773457311919,
+          "Upper Primary": 33.60101437024514,
+          "Secondary": 5.114116652578192,
+          "Higher Secondary": 11.32713440405748
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 779,
+          "Upper Primary": 463,
+          "Secondary": 18,
+          "Higher Secondary": 6
+        },
+        "total": 1266,
+        "percentages": {
+          "Primary": 61.532385466034754,
+          "Upper Primary": 36.57187993680885,
+          "Secondary": 1.4218009478672986,
+          "Higher Secondary": 0.47393364928909953
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Jalaun",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1237,
+          "Upper Primary": 1032,
+          "Secondary": 77,
+          "Higher Secondary": 210
+        },
+        "total": 2556,
+        "percentages": {
+          "Primary": 48.395931142410014,
+          "Upper Primary": 40.375586854460096,
+          "Secondary": 3.0125195618153366,
+          "Higher Secondary": 8.215962441314554
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 944,
+          "Upper Primary": 562,
+          "Secondary": 17,
+          "Higher Secondary": 23
+        },
+        "total": 1546,
+        "percentages": {
+          "Primary": 61.0608020698577,
+          "Upper Primary": 36.35187580853817,
+          "Secondary": 1.0996119016817594,
+          "Higher Secondary": 1.4877102199223804
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Jaunpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 3190,
+          "Upper Primary": 2122,
+          "Secondary": 226,
+          "Higher Secondary": 648
+        },
+        "total": 6186,
+        "percentages": {
+          "Primary": 51.56805690268348,
+          "Upper Primary": 34.303265438086,
+          "Secondary": 3.6534109279017137,
+          "Higher Secondary": 10.475266731328807
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1929,
+          "Upper Primary": 899,
+          "Secondary": 27,
+          "Higher Secondary": 14
+        },
+        "total": 2869,
+        "percentages": {
+          "Primary": 67.23597072150575,
+          "Upper Primary": 31.33495991634716,
+          "Secondary": 0.9410944579993028,
+          "Higher Secondary": 0.4879749041477867
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Jhansi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1057,
+          "Upper Primary": 1027,
+          "Secondary": 92,
+          "Higher Secondary": 231
+        },
+        "total": 2407,
+        "percentages": {
+          "Primary": 43.913585375986706,
+          "Upper Primary": 42.667220606564186,
+          "Secondary": 3.822185292895721,
+          "Higher Secondary": 9.597008724553385
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 831,
+          "Upper Primary": 569,
+          "Secondary": 21,
+          "Higher Secondary": 23
+        },
+        "total": 1444,
+        "percentages": {
+          "Primary": 57.54847645429363,
+          "Upper Primary": 39.40443213296399,
+          "Secondary": 1.4542936288088644,
+          "Higher Secondary": 1.5927977839335181
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kannauj",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1487,
+          "Upper Primary": 896,
+          "Secondary": 189,
+          "Higher Secondary": 312
+        },
+        "total": 2884,
+        "percentages": {
+          "Primary": 51.560332871012484,
+          "Upper Primary": 31.06796116504854,
+          "Secondary": 6.553398058252427,
+          "Higher Secondary": 10.818307905686545
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1006,
+          "Upper Primary": 459,
+          "Secondary": 13,
+          "Higher Secondary": 8
+        },
+        "total": 1486,
+        "percentages": {
+          "Primary": 67.6985195154778,
+          "Upper Primary": 30.888290713324363,
+          "Secondary": 0.8748317631224763,
+          "Higher Secondary": 0.5383580080753702
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kanpur Dehat",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1579,
+          "Upper Primary": 917,
+          "Secondary": 106,
+          "Higher Secondary": 261
+        },
+        "total": 2863,
+        "percentages": {
+          "Primary": 55.15193852602166,
+          "Upper Primary": 32.02933985330073,
+          "Secondary": 3.7024100593782743,
+          "Higher Secondary": 9.116311561299337
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1255,
+          "Upper Primary": 670,
+          "Secondary": 14,
+          "Higher Secondary": 8
+        },
+        "total": 1947,
+        "percentages": {
+          "Primary": 64.45814072932717,
+          "Upper Primary": 34.41191576784797,
+          "Secondary": 0.7190549563430919,
+          "Higher Secondary": 0.4108885464817668
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kanpur Nagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2368,
+          "Upper Primary": 1853,
+          "Secondary": 273,
+          "Higher Secondary": 706
+        },
+        "total": 5200,
+        "percentages": {
+          "Primary": 45.53846153846154,
+          "Upper Primary": 35.63461538461539,
+          "Secondary": 5.25,
+          "Higher Secondary": 13.576923076923078
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1187,
+          "Upper Primary": 630,
+          "Secondary": 15,
+          "Higher Secondary": 18
+        },
+        "total": 1850,
+        "percentages": {
+          "Primary": 64.16216216216216,
+          "Upper Primary": 34.054054054054056,
+          "Secondary": 0.8108108108108109,
+          "Higher Secondary": 0.9729729729729729
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kasganj",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1373,
+          "Upper Primary": 799,
+          "Secondary": 127,
+          "Higher Secondary": 183
+        },
+        "total": 2482,
+        "percentages": {
+          "Primary": 55.31829170024174,
+          "Upper Primary": 32.19178082191781,
+          "Secondary": 5.1168412570507655,
+          "Higher Secondary": 7.373086220789686
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 826,
+          "Upper Primary": 442,
+          "Secondary": 6,
+          "Higher Secondary": 13
+        },
+        "total": 1287,
+        "percentages": {
+          "Primary": 64.18026418026417,
+          "Upper Primary": 34.34343434343434,
+          "Secondary": 0.4662004662004662,
+          "Higher Secondary": 1.0101010101010102
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kaushambi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1006,
+          "Upper Primary": 830,
+          "Secondary": 171,
+          "Higher Secondary": 232
+        },
+        "total": 2239,
+        "percentages": {
+          "Primary": 44.93077266636891,
+          "Upper Primary": 37.07012058954891,
+          "Secondary": 7.6373380973648946,
+          "Higher Secondary": 10.361768646717284
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 628,
+          "Upper Primary": 479,
+          "Secondary": 19,
+          "Higher Secondary": 12
+        },
+        "total": 1138,
+        "percentages": {
+          "Primary": 55.18453427065027,
+          "Upper Primary": 42.09138840070299,
+          "Secondary": 1.6695957820738139,
+          "Higher Secondary": 1.054481546572935
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kheri",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2690,
+          "Upper Primary": 1562,
+          "Secondary": 123,
+          "Higher Secondary": 288
+        },
+        "total": 4663,
+        "percentages": {
+          "Primary": 57.688183572807205,
+          "Upper Primary": 33.497748230752734,
+          "Secondary": 2.637786832511259,
+          "Higher Secondary": 6.176281363928801
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1976,
+          "Upper Primary": 1141,
+          "Secondary": 40,
+          "Higher Secondary": 29
+        },
+        "total": 3186,
+        "percentages": {
+          "Primary": 62.021343377275585,
+          "Upper Primary": 35.81293157564344,
+          "Secondary": 1.2554927809165097,
+          "Higher Secondary": 0.9102322661644695
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kushinagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2791,
+          "Upper Primary": 1520,
+          "Secondary": 196,
+          "Higher Secondary": 325
+        },
+        "total": 4832,
+        "percentages": {
+          "Primary": 57.76076158940398,
+          "Upper Primary": 31.456953642384107,
+          "Secondary": 4.056291390728477,
+          "Higher Secondary": 6.725993377483444
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1667,
+          "Upper Primary": 835,
+          "Secondary": 13,
+          "Higher Secondary": 14
+        },
+        "total": 2529,
+        "percentages": {
+          "Primary": 65.91538157374455,
+          "Upper Primary": 33.01700276789244,
+          "Secondary": 0.5140371688414392,
+          "Higher Secondary": 0.55357848952155
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Lalitpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1100,
+          "Upper Primary": 706,
+          "Secondary": 56,
+          "Higher Secondary": 94
+        },
+        "total": 1956,
+        "percentages": {
+          "Primary": 56.23721881390593,
+          "Upper Primary": 36.09406952965235,
+          "Secondary": 2.8629856850715747,
+          "Higher Secondary": 4.805725971370143
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 866,
+          "Upper Primary": 495,
+          "Secondary": 33,
+          "Higher Secondary": 17
+        },
+        "total": 1411,
+        "percentages": {
+          "Primary": 61.374911410347266,
+          "Upper Primary": 35.081502480510274,
+          "Secondary": 2.3387668320340187,
+          "Higher Secondary": 1.2048192771084338
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1629,
+          "Upper Primary": 1652,
+          "Secondary": 334,
+          "Higher Secondary": 851
+        },
+        "total": 4466,
+        "percentages": {
+          "Primary": 36.4755933721451,
+          "Upper Primary": 36.990595611285265,
+          "Secondary": 7.47872816838334,
+          "Higher Secondary": 19.0550828481863
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1163,
+          "Upper Primary": 469,
+          "Secondary": 37,
+          "Higher Secondary": 38
+        },
+        "total": 1707,
+        "percentages": {
+          "Primary": 68.13122437024019,
+          "Upper Primary": 27.47510251903925,
+          "Secondary": 2.1675454012888107,
+          "Higher Secondary": 2.2261277094317515
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mahoba",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 651,
+          "Upper Primary": 520,
+          "Secondary": 55,
+          "Higher Secondary": 78
+        },
+        "total": 1304,
+        "percentages": {
+          "Primary": 49.923312883435585,
+          "Upper Primary": 39.87730061349693,
+          "Secondary": 4.217791411042945,
+          "Higher Secondary": 5.98159509202454
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 491,
+          "Upper Primary": 351,
+          "Secondary": 21,
+          "Higher Secondary": 20
+        },
+        "total": 883,
+        "percentages": {
+          "Primary": 55.60588901472253,
+          "Upper Primary": 39.750849377123444,
+          "Secondary": 2.378255945639864,
+          "Higher Secondary": 2.2650056625141564
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mahrajganj",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1840,
+          "Upper Primary": 1255,
+          "Secondary": 163,
+          "Higher Secondary": 239
+        },
+        "total": 3497,
+        "percentages": {
+          "Primary": 52.61652845295968,
+          "Upper Primary": 35.88790391764369,
+          "Secondary": 4.661138118387189,
+          "Higher Secondary": 6.834429511009437
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1070,
+          "Upper Primary": 674,
+          "Secondary": 22,
+          "Higher Secondary": 10
+        },
+        "total": 1776,
+        "percentages": {
+          "Primary": 60.24774774774775,
+          "Upper Primary": 37.950450450450454,
+          "Secondary": 1.2387387387387387,
+          "Higher Secondary": 0.5630630630630631
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mainpuri",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2126,
+          "Upper Primary": 1087,
+          "Secondary": 156,
+          "Higher Secondary": 353
+        },
+        "total": 3722,
+        "percentages": {
+          "Primary": 57.11982804943578,
+          "Upper Primary": 29.204728640515853,
+          "Secondary": 4.1912950026867275,
+          "Higher Secondary": 9.484148307361634
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1359,
+          "Upper Primary": 553,
+          "Secondary": 12,
+          "Higher Secondary": 14
+        },
+        "total": 1938,
+        "percentages": {
+          "Primary": 70.12383900928792,
+          "Upper Primary": 28.53457172342621,
+          "Secondary": 0.6191950464396285,
+          "Higher Secondary": 0.7223942208462332
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mathura",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1658,
+          "Upper Primary": 1224,
+          "Secondary": 179,
+          "Higher Secondary": 480
+        },
+        "total": 3541,
+        "percentages": {
+          "Primary": 46.82293137531771,
+          "Upper Primary": 34.56650663654335,
+          "Secondary": 5.0550691894944935,
+          "Higher Secondary": 13.55549279864445
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 953,
+          "Upper Primary": 604,
+          "Secondary": 23,
+          "Higher Secondary": 20
+        },
+        "total": 1600,
+        "percentages": {
+          "Primary": 59.56249999999999,
+          "Upper Primary": 37.75,
+          "Secondary": 1.4375,
+          "Higher Secondary": 1.25
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mau",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1433,
+          "Upper Primary": 938,
+          "Secondary": 244,
+          "Higher Secondary": 363
+        },
+        "total": 2978,
+        "percentages": {
+          "Primary": 48.11954331766286,
+          "Upper Primary": 31.497649429147078,
+          "Secondary": 8.19341840161182,
+          "Higher Secondary": 12.18938885157824
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 819,
+          "Upper Primary": 450,
+          "Secondary": 12,
+          "Higher Secondary": 5
+        },
+        "total": 1286,
+        "percentages": {
+          "Primary": 63.68584758942457,
+          "Upper Primary": 34.99222395023328,
+          "Secondary": 0.9331259720062209,
+          "Higher Secondary": 0.38880248833592534
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Meerut",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1538,
+          "Upper Primary": 1307,
+          "Secondary": 138,
+          "Higher Secondary": 469
+        },
+        "total": 3452,
+        "percentages": {
+          "Primary": 44.55388180764774,
+          "Upper Primary": 37.862108922363845,
+          "Secondary": 3.997682502896872,
+          "Higher Secondary": 13.586326767091542
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 634,
+          "Upper Primary": 443,
+          "Secondary": 27,
+          "Higher Secondary": 26
+        },
+        "total": 1130,
+        "percentages": {
+          "Primary": 56.10619469026549,
+          "Upper Primary": 39.203539823008846,
+          "Secondary": 2.3893805309734515,
+          "Higher Secondary": 2.3008849557522124
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Mirzapur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1730,
+          "Upper Primary": 1150,
+          "Secondary": 139,
+          "Higher Secondary": 242
+        },
+        "total": 3261,
+        "percentages": {
+          "Primary": 53.05121128488194,
+          "Upper Primary": 35.26525605642441,
+          "Secondary": 4.262496166819994,
+          "Higher Secondary": 7.421036491873659
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1221,
+          "Upper Primary": 614,
+          "Secondary": 54,
+          "Higher Secondary": 14
+        },
+        "total": 1903,
+        "percentages": {
+          "Primary": 64.16184971098265,
+          "Upper Primary": 32.264844981607986,
+          "Secondary": 2.837624802942722,
+          "Higher Secondary": 0.7356805044666317
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Moradabad",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1821,
+          "Upper Primary": 1515,
+          "Secondary": 166,
+          "Higher Secondary": 436
+        },
+        "total": 3938,
+        "percentages": {
+          "Primary": 46.24174707973591,
+          "Upper Primary": 38.471305231081764,
+          "Secondary": 4.215337734890808,
+          "Higher Secondary": 11.07160995429152
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 885,
+          "Upper Primary": 535,
+          "Secondary": 26,
+          "Higher Secondary": 27
+        },
+        "total": 1473,
+        "percentages": {
+          "Primary": 60.08146639511202,
+          "Upper Primary": 36.32043448744059,
+          "Secondary": 1.7651052274270198,
+          "Higher Secondary": 1.8329938900203666
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Muzaffarnagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1543,
+          "Upper Primary": 1055,
+          "Secondary": 98,
+          "Higher Secondary": 314
+        },
+        "total": 3010,
+        "percentages": {
+          "Primary": 51.262458471760795,
+          "Upper Primary": 35.04983388704319,
+          "Secondary": 3.255813953488372,
+          "Higher Secondary": 10.43189368770764
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 571,
+          "Upper Primary": 389,
+          "Secondary": 21,
+          "Higher Secondary": 29
+        },
+        "total": 1010,
+        "percentages": {
+          "Primary": 56.53465346534653,
+          "Upper Primary": 38.51485148514852,
+          "Secondary": 2.0792079207920793,
+          "Higher Secondary": 2.8712871287128716
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Pilibhit",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1317,
+          "Upper Primary": 1023,
+          "Secondary": 80,
+          "Higher Secondary": 164
+        },
+        "total": 2584,
+        "percentages": {
+          "Primary": 50.96749226006192,
+          "Upper Primary": 39.589783281733745,
+          "Secondary": 3.0959752321981426,
+          "Higher Secondary": 6.3467492260061915
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 929,
+          "Upper Primary": 572,
+          "Secondary": 18,
+          "Higher Secondary": 25
+        },
+        "total": 1544,
+        "percentages": {
+          "Primary": 60.168393782383426,
+          "Upper Primary": 37.04663212435233,
+          "Secondary": 1.16580310880829,
+          "Higher Secondary": 1.6191709844559583
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Pratapgarh",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2656,
+          "Upper Primary": 1564,
+          "Secondary": 238,
+          "Higher Secondary": 551
+        },
+        "total": 5009,
+        "percentages": {
+          "Primary": 53.024555799560794,
+          "Upper Primary": 31.223797165102813,
+          "Secondary": 4.751447394689559,
+          "Higher Secondary": 11.000199640646837
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1646,
+          "Upper Primary": 741,
+          "Secondary": 25,
+          "Higher Secondary": 25
+        },
+        "total": 2437,
+        "percentages": {
+          "Primary": 67.54205990972507,
+          "Upper Primary": 30.40623717685679,
+          "Secondary": 1.0258514567090684,
+          "Higher Secondary": 1.0258514567090684
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Prayagraj",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 3026,
+          "Upper Primary": 2283,
+          "Secondary": 400,
+          "Higher Secondary": 974
+        },
+        "total": 6683,
+        "percentages": {
+          "Primary": 45.27906628759539,
+          "Upper Primary": 34.16130480323208,
+          "Secondary": 5.985335926978902,
+          "Higher Secondary": 14.574292982193626
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1866,
+          "Upper Primary": 1021,
+          "Secondary": 20,
+          "Higher Secondary": 25
+        },
+        "total": 2932,
+        "percentages": {
+          "Primary": 63.64256480218281,
+          "Upper Primary": 34.822646657571624,
+          "Secondary": 0.6821282401091405,
+          "Higher Secondary": 0.8526603001364257
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Rae Bareli",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2272,
+          "Upper Primary": 1017,
+          "Secondary": 136,
+          "Higher Secondary": 302
+        },
+        "total": 3727,
+        "percentages": {
+          "Primary": 60.96055808961631,
+          "Upper Primary": 27.28736248993829,
+          "Secondary": 3.64904749127985,
+          "Higher Secondary": 8.103031929165548
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1685,
+          "Upper Primary": 639,
+          "Secondary": 19,
+          "Higher Secondary": 30
+        },
+        "total": 2373,
+        "percentages": {
+          "Primary": 71.00716392751791,
+          "Upper Primary": 26.927939317319847,
+          "Secondary": 0.8006742520016856,
+          "Higher Secondary": 1.2642225031605563
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Rampur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1697,
+          "Upper Primary": 1148,
+          "Secondary": 92,
+          "Higher Secondary": 214
+        },
+        "total": 3151,
+        "percentages": {
+          "Primary": 53.85591875595049,
+          "Upper Primary": 36.432878451285305,
+          "Secondary": 2.9197080291970803,
+          "Higher Secondary": 6.791494763567122
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 970,
+          "Upper Primary": 634,
+          "Secondary": 8,
+          "Higher Secondary": 49
+        },
+        "total": 1661,
+        "percentages": {
+          "Primary": 58.39855508729681,
+          "Upper Primary": 38.169777242624924,
+          "Secondary": 0.481637567730283,
+          "Higher Secondary": 2.9500301023479834
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Saharanpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2381,
+          "Upper Primary": 1595,
+          "Secondary": 110,
+          "Higher Secondary": 362
+        },
+        "total": 4448,
+        "percentages": {
+          "Primary": 53.52967625899281,
+          "Upper Primary": 35.85881294964029,
+          "Secondary": 2.473021582733813,
+          "Higher Secondary": 8.138489208633093
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 875,
+          "Upper Primary": 583,
+          "Secondary": 35,
+          "Higher Secondary": 33
+        },
+        "total": 1526,
+        "percentages": {
+          "Primary": 57.3394495412844,
+          "Upper Primary": 38.20445609436435,
+          "Secondary": 2.293577981651376,
+          "Higher Secondary": 2.1625163826998692
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Sambhal",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1259,
+          "Upper Primary": 903,
+          "Secondary": 95,
+          "Higher Secondary": 202
+        },
+        "total": 2459,
+        "percentages": {
+          "Primary": 51.19967466449776,
+          "Upper Primary": 36.722244814965435,
+          "Secondary": 3.863359089060594,
+          "Higher Secondary": 8.21472143147621
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 786,
+          "Upper Primary": 511,
+          "Secondary": 4,
+          "Higher Secondary": 16
+        },
+        "total": 1317,
+        "percentages": {
+          "Primary": 59.68109339407744,
+          "Upper Primary": 38.80030372057707,
+          "Secondary": 0.30372057706909644,
+          "Higher Secondary": 1.2148823082763858
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Sant Kabir Nagar",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1295,
+          "Upper Primary": 742,
+          "Secondary": 171,
+          "Higher Secondary": 206
+        },
+        "total": 2414,
+        "percentages": {
+          "Primary": 53.64540182270091,
+          "Upper Primary": 30.737365368682685,
+          "Secondary": 7.083678541839271,
+          "Higher Secondary": 8.533554266777134
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 803,
+          "Upper Primary": 450,
+          "Secondary": 18,
+          "Higher Secondary": 9
+        },
+        "total": 1280,
+        "percentages": {
+          "Primary": 62.734375,
+          "Upper Primary": 35.15625,
+          "Secondary": 1.40625,
+          "Higher Secondary": 0.703125
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Shahjahanpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2473,
+          "Upper Primary": 1411,
+          "Secondary": 201,
+          "Higher Secondary": 280
+        },
+        "total": 4365,
+        "percentages": {
+          "Primary": 56.65521191294387,
+          "Upper Primary": 32.325315005727376,
+          "Secondary": 4.604810996563574,
+          "Higher Secondary": 6.414662084765177
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1824,
+          "Upper Primary": 908,
+          "Secondary": 46,
+          "Higher Secondary": 14
+        },
+        "total": 2792,
+        "percentages": {
+          "Primary": 65.32951289398281,
+          "Upper Primary": 32.5214899713467,
+          "Secondary": 1.64756446991404,
+          "Higher Secondary": 0.501432664756447
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Shamli",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 819,
+          "Upper Primary": 488,
+          "Secondary": 35,
+          "Higher Secondary": 125
+        },
+        "total": 1467,
+        "percentages": {
+          "Primary": 55.828220858895705,
+          "Upper Primary": 33.2651670074983,
+          "Secondary": 2.3858214042263124,
+          "Higher Secondary": 8.520790729379685
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 384,
+          "Upper Primary": 217,
+          "Secondary": 8,
+          "Higher Secondary": 13
+        },
+        "total": 622,
+        "percentages": {
+          "Primary": 61.7363344051447,
+          "Upper Primary": 34.88745980707396,
+          "Secondary": 1.2861736334405145,
+          "Higher Secondary": 2.090032154340836
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Shrawasti",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 893,
+          "Upper Primary": 462,
+          "Secondary": 61,
+          "Higher Secondary": 84
+        },
+        "total": 1500,
+        "percentages": {
+          "Primary": 59.53333333333334,
+          "Upper Primary": 30.8,
+          "Secondary": 4.066666666666666,
+          "Higher Secondary": 5.6000000000000005
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 594,
+          "Upper Primary": 394,
+          "Secondary": 23,
+          "Higher Secondary": 8
+        },
+        "total": 1019,
+        "percentages": {
+          "Primary": 58.292443572129535,
+          "Upper Primary": 38.66535819430815,
+          "Secondary": 2.2571148184494603,
+          "Higher Secondary": 0.7850834151128557
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Siddharthnagar",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 2015,
+          "Upper Primary": 1285,
+          "Secondary": 122,
+          "Higher Secondary": 197
+        },
+        "total": 3619,
+        "percentages": {
+          "Primary": 55.67836418900248,
+          "Upper Primary": 35.50704614534402,
+          "Secondary": 3.3710969881182646,
+          "Higher Secondary": 5.443492677535231
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1521,
+          "Upper Primary": 753,
+          "Secondary": 18,
+          "Higher Secondary": 14
+        },
+        "total": 2306,
+        "percentages": {
+          "Primary": 65.95836947094536,
+          "Upper Primary": 32.653946227233305,
+          "Secondary": 0.7805724197745013,
+          "Higher Secondary": 0.6071118820468344
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Sitapur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 3416,
+          "Upper Primary": 1724,
+          "Secondary": 246,
+          "Higher Secondary": 385
+        },
+        "total": 5771,
+        "percentages": {
+          "Primary": 59.192514295616014,
+          "Upper Primary": 29.87350545832611,
+          "Secondary": 4.262692774215907,
+          "Higher Secondary": 6.6712874718419695
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 2373,
+          "Upper Primary": 1153,
+          "Secondary": 38,
+          "Higher Secondary": 39
+        },
+        "total": 3603,
+        "percentages": {
+          "Primary": 65.86178184845963,
+          "Upper Primary": 32.00111018595615,
+          "Secondary": 1.054676658340272,
+          "Higher Secondary": 1.0824313072439635
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Sonbhadra",
+      "aspirational": true,
+      "allManagement": {
+        "counts": {
+          "Primary": 1659,
+          "Upper Primary": 907,
+          "Secondary": 100,
+          "Higher Secondary": 171
+        },
+        "total": 2837,
+        "percentages": {
+          "Primary": 58.47726471624956,
+          "Upper Primary": 31.970391258371517,
+          "Secondary": 3.5248501938667602,
+          "Higher Secondary": 6.027493831512161
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1412,
+          "Upper Primary": 672,
+          "Secondary": 39,
+          "Higher Secondary": 25
+        },
+        "total": 2148,
+        "percentages": {
+          "Primary": 65.73556797020484,
+          "Upper Primary": 31.28491620111732,
+          "Secondary": 1.8156424581005588,
+          "Higher Secondary": 1.1638733705772812
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Sultanpur",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1986,
+          "Upper Primary": 1191,
+          "Secondary": 148,
+          "Higher Secondary": 316
+        },
+        "total": 3641,
+        "percentages": {
+          "Primary": 54.54545454545454,
+          "Upper Primary": 32.710793737984076,
+          "Secondary": 4.0648173578687175,
+          "Higher Secondary": 8.678934358692667
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1453,
+          "Upper Primary": 624,
+          "Secondary": 18,
+          "Higher Secondary": 15
+        },
+        "total": 2110,
+        "percentages": {
+          "Primary": 68.86255924170615,
+          "Upper Primary": 29.57345971563981,
+          "Secondary": 0.8530805687203791,
+          "Higher Secondary": 0.7109004739336493
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Unnao",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 2684,
+          "Upper Primary": 1463,
+          "Secondary": 152,
+          "Higher Secondary": 318
+        },
+        "total": 4617,
+        "percentages": {
+          "Primary": 58.13298678795755,
+          "Upper Primary": 31.68724279835391,
+          "Secondary": 3.292181069958848,
+          "Higher Secondary": 6.887589343729694
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 1884,
+          "Upper Primary": 834,
+          "Secondary": 26,
+          "Higher Secondary": 21
+        },
+        "total": 2765,
+        "percentages": {
+          "Primary": 68.13743218806509,
+          "Upper Primary": 30.1627486437613,
+          "Secondary": 0.9403254972875227,
+          "Higher Secondary": 0.7594936708860759
+        }
+      }
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Varanasi",
+      "aspirational": false,
+      "allManagement": {
+        "counts": {
+          "Primary": 1361,
+          "Upper Primary": 1511,
+          "Secondary": 182,
+          "Higher Secondary": 517
+        },
+        "total": 3571,
+        "percentages": {
+          "Primary": 38.11257350882106,
+          "Upper Primary": 42.31307756930832,
+          "Secondary": 5.0966115933912075,
+          "Higher Secondary": 14.477737328479417
+        }
+      },
+      "stateGovernment": {
+        "counts": {
+          "Primary": 802,
+          "Upper Primary": 359,
+          "Secondary": 24,
+          "Higher Secondary": 13
+        },
+        "total": 1198,
+        "percentages": {
+          "Primary": 66.9449081803005,
+          "Upper Primary": 29.966611018363942,
+          "Secondary": 2.003338898163606,
+          "Higher Secondary": 1.0851419031719534
+        }
+      }
+    }
+  ]
+}

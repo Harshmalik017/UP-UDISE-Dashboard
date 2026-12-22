@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://udise-dashboard.local/schemas/observation.schema.json",
+  "title": "UP UDISE+ observation",
+  "description": "One source-backed observation with explicit geography, period, value status, unit, dimensions, and binding provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "indicator_id",
+    "geography",
+    "source_period",
+    "estimate_status",
+    "dimensions",
+    "value",
+    "value_status",
+    "unit",
+    "unit_status",
+    "provenance"
+  ],
+  "properties": {
+    "indicator_id": {
+      "type": "string",
+      "pattern": "^IND-T[0-9]+[A-Z]?-.+"
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["state", "district"]
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "state"
+              }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "const": "up"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "district"
+              }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^dist-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimate_status": {
+      "type": ["string", "null"]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "value": {
+      "type": ["number", "string", "null"]
+    },
+    "value_status": {
+      "type": "string",
+      "enum": ["observed", "unresolved_marker", "categorical_grade"]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binding_key", "workbook_code", "sheet", "cell"],
+      "properties": {
+        "binding_key": {
+          "type": "string",
+          "pattern": "^WB-(IN|UP)!Tab-[0-9]+[a-z]?![A-Z]+$"
+        },
+        "workbook_code": {
+          "type": "string",
+          "enum": ["WB-IN", "WB-UP"]
+        },
+        "sheet": {
+          "type": "string",
+          "pattern": "^Tab-[0-9]+[a-z]?$"
+        },
+        "cell": {
+          "type": "string",
+          "pattern": "^[A-Z]+[1-9][0-9]*$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "value_status": {
+            "const": "observed"
+          }
+        },
+        "required": ["value_status"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "value_status": {
+            "const": "unresolved_marker"
+          }
+        },
+        "required": ["value_status"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "value_status": {
+            "const": "categorical_grade"
+          }
+        },
+        "required": ["value_status"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

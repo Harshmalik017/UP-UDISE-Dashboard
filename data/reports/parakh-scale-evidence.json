@@ -1,0 +1,14 @@
+{
+  "status": "verified_for_average_performance_only",
+  "url": "https://parakh.ncert.gov.in/media/public_files/2025-08/PRS%202024%20Uttar%20Pradesh.pdf",
+  "retrieved_on": "2026-12-04",
+  "sha256": "3A7EE13EE7C40DA0F8337CE68976DD08B1CA13D7DCB11779C00E6517407A23B3",
+  "pdf_pages": [18, 21, 23, 26, 28, 31],
+  "evidence": [
+    "PDF page 18 labels state average performance as 68% Language and 64% Mathematics for Grade 3, matching the WB-IN UP Tab-41 source row.",
+    "PDF pages 23 and 28 label average performance across Grade 6 and Grade 9 subjects as percentages.",
+    "PDF pages 21, 26 and 31 explicitly describe average percentage of correctly answered questions."
+  ],
+  "scope": "Tab-41 to Tab-43 average-performance series; percentage scale, not a count of proficient students.",
+  "not_verified": ["Tab-45 proficiency-distribution scale", "Tab-45a/45c formula meanings", "Proficiency cut points"]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "registry_binding_count": 3847,
+  "distinct_indicator_id_count": 2142,
+  "migration_lineage_row_count": 1898,
+  "distinct_original_id_count": 1012,
+  "distinct_final_id_count_in_lineage": 1056,
+  "original_ids_split_across_targets": 22,
+  "maximum_targets_per_original_id": 4,
+  "availability_pair_count": 108,
+  "unpaired_availability_group_count": 0,
+  "same_table_header_type_variant_count": 0,
+  "same_workbook_repeated_id_group_count": 0,
+  "ptr_tab13_tab14_shared_id_count": 0,
+  "long_id_threshold_characters": 60,
+  "long_distinct_id_count": 670,
+  "bindings_with_long_ids": 1311,
+  "cross_header_path_id_collisions": 0,
+  "cross_value_type_id_collisions": 0,
+  "full_slug_mismatches": 0,
+  "stale_lineage_rows": 0,
+  "live_migration_rerun_idempotent": true,
+  "source_sha256": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  }
+}

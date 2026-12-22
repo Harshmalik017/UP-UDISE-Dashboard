@@ -1,0 +1,400 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+import { pathToFileURL } from "node:url";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
+
+const read = (file) =>
+  fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+const registry = JSON.parse(read("src/data/generated/district-registry.json"));
+const publication = JSON.parse(
+  read("src/data/generated/equity-bottom-ten.json"),
+);
+const districtPartition = JSON.parse(
+  read("src/data/generated/partitions/school-profile/district/2025-26.json"),
+);
+const moduleUrl = (source, fileName = "test.ts") => {
+  const { outputText } = ts.transpileModule(source, {
+    fileName,
+    compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.React },
+  });
+  return `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`;
+};
+const districtData = `const districts = ${JSON.stringify(registry.districts)};`;
+const {
+  loadDistrictEquityIndicators,
+  loadEquityBottomTen,
+  loadEquityPlanningIndicators,
+} = await import(
+  moduleUrl(
+    read("src/lib/equity-bottom-ten.ts")
+      .replace(
+        'import publication from "@/data/generated/equity-bottom-ten.json";',
+        `const publication = ${JSON.stringify(publication)};`,
+      )
+      .replace(
+        'import { districts } from "@/lib/dashboard-data";',
+        districtData,
+      ),
+  )
+);
+const { getDistrictBottomTenMembershipCounts, getDistrictBottomTenParameters } =
+  await import(moduleUrl(read("src/lib/equity-district-membership.ts")));
+const { equityIndicatorMap, equityIndicatorColours } = await import(
+  moduleUrl(read("src/lib/equity-indicator-map.ts"))
+);
+const reactUrl = pathToFileURL(createRequire(import.meta.url).resolve("react"));
+const { MapLegend } = await import(
+  moduleUrl(
+    `import React from ${JSON.stringify(reactUrl.href)};\n` +
+      read("src/components/equity-map-legend.tsx").replace(
+        /import \{[\s\S]*?\} from "@\/lib\/equity-indicator-map";/,
+        `const equityIndicatorColours = ${JSON.stringify(equityIndicatorColours)};`,
+      ),
+    "test.tsx",
+  )
+);
+const { equityParameters } = await import(
+  moduleUrl(
+    read("src/components/equity-theme-icons.tsx").replace(
+      /import \{[\s\S]*?\} from "lucide-react";/,
+      "const Accessibility = 0, Baby = 0, BookOpen = 0, Building2 = 0, GraduationCap = 0, Monitor = 0, School = 0, Users = 0, UserRound = 0;",
+    ),
+    "test.tsx",
+  )
+);
+const { districtProfile } = await import(
+  moduleUrl(
+    read("src/lib/district-profile.ts")
+      .replace(
+        'import { districts } from "@/lib/dashboard-data";',
+        districtData,
+      )
+      .replace(
+        'import { tab1 } from "@/lib/tab1";',
+        `const tab1 = { districts: ${JSON.stringify(districtPartition.observations)} };`,
+      ),
+  )
+);
+const catalogueUrl = moduleUrl(read("src/lib/catalogue.ts"));
+const { equitySourceValue } = await import(
+  moduleUrl(
+    read("src/lib/equity-value.ts").replace(
+      '"@/lib/catalogue"',
+      JSON.stringify(catalogueUrl),
+    ),
+  )
+);
+
+test("all 75 factsheets join all 120 source-coded values, units and provenance", () => {
+  for (const district of registry.districts) {
+    const indicators = loadDistrictEquityIndicators(district.district_id);
+    assert.equal(indicators.length, 120);
+    assert.equal(
+      new Set(indicators.map(({ parameter }) => parameter)).size,
+      13,
+    );
+    for (const [index, indicator] of indicators.entries()) {
+      const source = publication.indicators[index];
+      assert.equal(indicator.code, source.code);
+      assert.equal(
+        indicator.value,
+        source.district_values[district.district_id].value,
+      );
+      assert.equal(
+        indicator.value_cell,
+        source.district_values[district.district_id].value_cell,
+      );
+      assert.equal(indicator.upValue, source.up_value);
+      assert.equal(indicator.sourceLabel, source.source_label);
+      assert.equal(indicator.worseWhen, source.worse_when);
+      assert.equal(indicator.unit, source.unit);
+    }
+  }
+  assert.throws(() => loadDistrictEquityIndicators("dist-unknown"), /Unknown/);
+  assert.ok(
+    loadEquityBottomTen().every(({ districts }) => districts.length === 10),
+  );
+});
+
+test("theme display labels retain a one-to-one mapping to source parameters", () => {
+  assert.deepEqual(
+    equityParameters.map(({ title }) => title),
+    publication.parameters,
+  );
+  assert.deepEqual(
+    equityParameters.map(({ displayTitle }) => displayTitle),
+    [
+      "Learning Levels",
+      "Learning by Gender, Location and School Management",
+      "Learning by Social Group",
+      "Transition",
+      "Dropout & Retention",
+      "Gender Equity",
+      "Equity for Scheduled Castes",
+      "Equity for Minority Groups",
+      "Equity for Children with Disabilities",
+      "Infrastructure Priorities",
+      "Digital Priorities",
+      "Teacher Availability",
+      "Additional Gaps: Access, ECCE and Poverty Indicators",
+    ],
+  );
+});
+
+test("aspirational status and profile counts join every canonical source district", () => {
+  for (const district of registry.districts) {
+    const profile = districtProfile(district.district_id);
+    const source = districtPartition.observations.find(
+      ({ district: name }) => name === district.source_label,
+    );
+    assert.equal(profile.aspirational, source.aspirational);
+    assert.equal(profile.allManagement.total, source.allManagement.total);
+    assert.equal(profile.stateGovernment.total, source.stateGovernment.total);
+  }
+  assert.equal(districtProfile("dist-bahraich").aspirational, true);
+  assert.equal(districtProfile("dist-agra").aspirational, false);
+  assert.throws(() => districtProfile("dist-unknown"), /Missing source/);
+});
+
+test("factsheet value formatting preserves missing markers, zero, signed gaps and ratios", () => {
+  assert.equal(equitySourceValue(0, "percent"), "0%");
+  assert.equal(equitySourceValue(-2.5, "percentage points"), "-2.5 pp");
+  assert.equal(equitySourceValue(1.25, "ratio/index"), "1.25");
+  for (const value of ["-", "NA", "na", "Not available", "*"]) {
+    assert.equal(
+      equitySourceValue(value, "percent"),
+      `Not available (${value})`,
+    );
+  }
+  assert.equal(equitySourceValue(null, "percent"), "Not available (blank)");
+  assert.equal(equitySourceValue("", "percent"), "Not available (blank)");
+});
+
+test("planning maps retain all source values and reproduce the source bottom ten", () => {
+  const names = new Map(
+    registry.districts.map(({ district_id, canonical_label }) => [
+      district_id,
+      canonical_label,
+    ]),
+  );
+  for (const [index, indicator] of loadEquityPlanningIndicators().entries()) {
+    assert.equal(indicator.districtValues.length, 75);
+    const rows = indicator.districtValues.map(({ district_id, value }) => {
+      assert.equal(
+        value,
+        publication.indicators[index].district_values[district_id].value,
+      );
+      return { district_id, canonical_label: names.get(district_id), value };
+    });
+    const ranked = equityIndicatorMap(rows, indicator.worseWhen).bottomFifteen;
+    assert.equal(ranked.length, 15);
+    assert.deepEqual(
+      ranked.slice(0, 10).map(({ district_id }) => district_id),
+      indicator.districts.map(({ district_id }) => district_id),
+    );
+  }
+});
+
+test("district parameter evidence follows checked memberships and directions", () => {
+  const indicators = loadEquityPlanningIndicators();
+  const districtId = "dist-amroha";
+  const groups = getDistrictBottomTenParameters(indicators, districtId);
+  const expected = new Map();
+  for (const indicator of indicators) {
+    const index = indicator.districts.findIndex(
+      ({ district_id }) => district_id === districtId,
+    );
+    if (index < 0) continue;
+    const entries = expected.get(indicator.parameter) ?? [];
+    entries.push({
+      code: indicator.code,
+      worseWhen: indicator.worseWhen,
+      value: indicator.districts[index].value,
+      upValue: indicator.upValue,
+    });
+    expected.set(indicator.parameter, entries);
+  }
+
+  assert.deepEqual(
+    groups.map(({ parameter, indicators: entries }) => [
+      parameter,
+      entries.map(({ code, worseWhen, value, upValue }) => ({
+        code,
+        worseWhen,
+        value,
+        upValue,
+      })),
+    ]),
+    Array.from(expected),
+  );
+  const noMembership = indicators.map((indicator) => ({
+    ...indicator,
+    districts: indicator.districts.filter(
+      ({ district_id }) => district_id !== districtId,
+    ),
+  }));
+  assert.equal(
+    getDistrictBottomTenParameters(noMembership, districtId).length,
+    0,
+  );
+  assert.throws(
+    () => getDistrictBottomTenParameters(indicators, "dist-unknown"),
+    /Unknown equity planning district/,
+  );
+});
+
+test("frequency map counts every district membership across source lists", () => {
+  const indicators = loadEquityPlanningIndicators();
+  const counts = getDistrictBottomTenMembershipCounts(
+    indicators,
+    registry.districts,
+  );
+  const countsById = new Map(
+    counts.map(({ district_id, value }) => [district_id, value]),
+  );
+
+  assert.equal(indicators.length, 120);
+  assert.equal(counts.length, registry.districts.length);
+  for (const { district_id } of registry.districts) {
+    const expected = indicators.reduce(
+      (total, indicator) =>
+        total +
+        Number(
+          indicator.districts.some(
+            ({ district_id: memberId }) => memberId === district_id,
+          ),
+        ),
+      0,
+    );
+    assert.equal(countsById.get(district_id), expected);
+  }
+  assert.equal(
+    counts.reduce((total, { value }) => total + value, 0),
+    1200,
+  );
+});
+
+test("map ranking and shades handle direction, ties, zeros and missing values", () => {
+  const rows = [
+    { district_id: "b", canonical_label: "B", value: 0 },
+    { district_id: "a", canonical_label: "A", value: 0 },
+    { district_id: "c", canonical_label: "C", value: -2 },
+    { district_id: "d", canonical_label: "D", value: "NA" },
+  ];
+  const lower = equityIndicatorMap(rows, "Lower");
+  assert.deepEqual(
+    lower.bottomFifteen.map(({ district_id }) => district_id),
+    ["c", "a", "b"],
+  );
+  assert.equal(lower.missing, 1);
+  assert.equal(lower.colour(-2), equityIndicatorColours[2]);
+  assert.equal(lower.colour(0), equityIndicatorColours[0]);
+  assert.equal(lower.colour("NA"), null);
+  const higher = equityIndicatorMap(rows, "Higher");
+  assert.equal(higher.colour(-2), equityIndicatorColours[0]);
+  assert.equal(higher.colour(0), equityIndicatorColours[2]);
+  assert.deepEqual(lower.colours, [...higher.colours].reverse());
+  assert.deepEqual(
+    higher.bottomFifteen.map(({ district_id }) => district_id),
+    ["a", "b", "c"],
+  );
+  const same = equityIndicatorMap(rows.slice(0, 2), "Lower");
+  assert.equal(same.colour(0), equityIndicatorColours[1]);
+  assert.equal(equityIndicatorMap([rows[3]], "Lower").minimum, null);
+});
+
+test("map uses three equal-width bands in either direction", () => {
+  const rows = [0, 1, 2, 3].map((value) => ({
+    district_id: String(value),
+    canonical_label: String(value),
+    value,
+  }));
+  const higher = equityIndicatorMap(rows, "Higher");
+  const lower = equityIndicatorMap(rows, "Lower");
+  assert.equal(equityIndicatorColours.length, 3);
+  for (const [value, index] of [
+    [0, 0],
+    [0.999, 0],
+    [1, 1],
+    [1.999, 1],
+    [2, 2],
+    [3, 2],
+  ]) {
+    assert.equal(higher.colour(value), equityIndicatorColours[index]);
+    assert.equal(lower.colour(value), equityIndicatorColours[2 - index]);
+  }
+});
+
+test("matrix count bands share the map palette, including zero and equal counts", () => {
+  const rows = [0, 3, 6, 9].map((value) => ({
+    district_id: String(value),
+    canonical_label: String(value),
+    value,
+  }));
+  const scale = equityIndicatorMap(rows, "Higher");
+  assert.deepEqual(
+    rows.map(({ value }) => scale.colour(value)),
+    [
+      equityIndicatorColours[0],
+      equityIndicatorColours[1],
+      equityIndicatorColours[2],
+      equityIndicatorColours[2],
+    ],
+  );
+  assert.equal(
+    equityIndicatorMap([rows[0]], "Higher").colour(0),
+    equityIndicatorColours[1],
+  );
+});
+
+test("map legends place Poor at the red end and show missing data only when present", () => {
+  const rows = [
+    { district_id: "a", canonical_label: "A", value: 10 },
+    { district_id: "b", canonical_label: "B", value: 20 },
+  ];
+  for (const direction of ["Lower", "Higher"]) {
+    const scale = equityIndicatorMap(rows, direction);
+    const html = renderToStaticMarkup(
+      React.createElement(MapLegend, { scale }),
+    );
+    const band = html.match(/<div class="equity-map-scale">(.*?)<\/div>/)[1];
+    assert.doesNotMatch(band, /Lower|Higher|10|20|%/);
+    assert.equal(
+      band.indexOf("Poor") < band.indexOf("equity-map-scale-swatches"),
+      direction === "Lower",
+    );
+    assert.equal(
+      band.indexOf(equityIndicatorColours[2]) <
+        band.indexOf(equityIndicatorColours[0]),
+      direction === "Lower",
+    );
+    assert.doesNotMatch(html, /No data/);
+  }
+  const missing = equityIndicatorMap(
+    [...rows, { district_id: "c", canonical_label: "C", value: "NA" }],
+    "Higher",
+  );
+  assert.match(
+    renderToStaticMarkup(React.createElement(MapLegend, { scale: missing })),
+    /No data \(1\)/,
+  );
+  const same = equityIndicatorMap([rows[0]], "Lower");
+  const sameHtml = renderToStaticMarkup(
+    React.createElement(MapLegend, { scale: same }),
+  );
+  assert.match(sameHtml, /All values equal/);
+  assert.doesNotMatch(sameHtml, />Poor</);
+  const allMissing = equityIndicatorMap(
+    [{ district_id: "c", canonical_label: "C", value: "NA" }],
+    "Higher",
+  );
+  const allMissingHtml = renderToStaticMarkup(
+    React.createElement(MapLegend, { scale: allMissing }),
+  );
+  assert.match(allMissingHtml, /No data \(1\)/);
+  assert.doesNotMatch(allMissingHtml, /equity-map-scale/);
+});

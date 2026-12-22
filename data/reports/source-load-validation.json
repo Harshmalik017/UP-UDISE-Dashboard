@@ -1,0 +1,977 @@
+{
+  "status": "passed",
+  "workbooks": [
+    {
+      "workbook_code": "WB-IN",
+      "workbook": "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx",
+      "sha256": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+      "sheet_count": 58,
+      "data_table_count": 57,
+      "sheets": [
+        {
+          "sheet": "Table Index",
+          "classification": "index",
+          "rows_read": 61,
+          "nonempty_cells": 174,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-1",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 730,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 10
+        },
+        {
+          "sheet": "Tab-2",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 886,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 12
+        },
+        {
+          "sheet": "Tab-3",
+          "classification": "data",
+          "rows_read": 81,
+          "nonempty_cells": 4597,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 46
+        },
+        {
+          "sheet": "Tab-4",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1578,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 25
+        },
+        {
+          "sheet": "Tab-5",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1578,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 25
+        },
+        {
+          "sheet": "Tab-6",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1578,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 25
+        },
+        {
+          "sheet": "Tab-7",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 726,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 5
+        },
+        {
+          "sheet": "Tab-8",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 1075,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 11
+        },
+        {
+          "sheet": "Tab-9",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 728,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 18
+        },
+        {
+          "sheet": "Tab-9a",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 422,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 5
+        },
+        {
+          "sheet": "Tab-10",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1086,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 20
+        },
+        {
+          "sheet": "Tab-10a",
+          "classification": "data",
+          "rows_read": 46,
+          "nonempty_cells": 2116,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 24
+        },
+        {
+          "sheet": "Tab-10b",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2116,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 24
+        },
+        {
+          "sheet": "Tab-11",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 732,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 11
+        },
+        {
+          "sheet": "Tab-12",
+          "classification": "data",
+          "rows_read": 191,
+          "nonempty_cells": 3711,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 13
+        },
+        {
+          "sheet": "Tab-13",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 423,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 4
+        },
+        {
+          "sheet": "Tab-14",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 574,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 4
+        },
+        {
+          "sheet": "Tab-15",
+          "classification": "data",
+          "rows_read": 2076,
+          "nonempty_cells": 12430,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 7
+        },
+        {
+          "sheet": "Tab-16",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-17",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-18",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-19",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-20",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-21",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-22",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-23",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 2350,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 32
+        },
+        {
+          "sheet": "Tab-24",
+          "classification": "data",
+          "rows_read": 81,
+          "nonempty_cells": 2415,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 17
+        },
+        {
+          "sheet": "Tab-25",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1783,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 50
+        },
+        {
+          "sheet": "Tab-26",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 620,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 17
+        },
+        {
+          "sheet": "Tab-27",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 231,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 3
+        },
+        {
+          "sheet": "Tab-28",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2828,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 78
+        },
+        {
+          "sheet": "Tab-29",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2828,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 78
+        },
+        {
+          "sheet": "Tab-30",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2828,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 78
+        },
+        {
+          "sheet": "Tab-31",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2131,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 59
+        },
+        {
+          "sheet": "Tab-32",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 2828,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 78
+        },
+        {
+          "sheet": "Tab-33",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 501,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 7
+        },
+        {
+          "sheet": "Tab-34",
+          "classification": "data",
+          "rows_read": 46,
+          "nonempty_cells": 4237,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 131
+        },
+        {
+          "sheet": "Tab-35",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 557,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 10
+        },
+        {
+          "sheet": "Tab-36",
+          "classification": "data",
+          "rows_read": 762,
+          "nonempty_cells": 4980,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 6
+        },
+        {
+          "sheet": "Tab-37",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 840,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 5
+        },
+        {
+          "sheet": "Tab-38",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 1104,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 11
+        },
+        {
+          "sheet": "Tab-39",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 744,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-40",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 744,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-40a",
+          "classification": "data",
+          "rows_read": 47,
+          "nonempty_cells": 467,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 9
+        },
+        {
+          "sheet": "Tab-40b",
+          "classification": "data",
+          "rows_read": 46,
+          "nonempty_cells": 2116,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 24
+        },
+        {
+          "sheet": "Tab-40c",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1188,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 8
+        },
+        {
+          "sheet": "Tab-40d",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1188,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 8
+        },
+        {
+          "sheet": "Tab-41",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 1014,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 14
+        },
+        {
+          "sheet": "Tab-42",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 1513,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 20
+        },
+        {
+          "sheet": "Tab-43",
+          "classification": "data",
+          "rows_read": 44,
+          "nonempty_cells": 1996,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 26
+        },
+        {
+          "sheet": "Tab-44",
+          "classification": "data",
+          "rows_read": 47,
+          "nonempty_cells": 502,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 6
+        },
+        {
+          "sheet": "Tab-45",
+          "classification": "data",
+          "rows_read": 46,
+          "nonempty_cells": 1421,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 14
+        },
+        {
+          "sheet": "Tab-45a",
+          "classification": "data",
+          "rows_read": 49,
+          "nonempty_cells": 1073,
+          "formula_cells": 14,
+          "formula_cached_values": 14,
+          "merged_ranges": 21
+        },
+        {
+          "sheet": "Tab-45b",
+          "classification": "data",
+          "rows_read": 49,
+          "nonempty_cells": 1571,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 27
+        },
+        {
+          "sheet": "Tab-45c",
+          "classification": "data",
+          "rows_read": 49,
+          "nonempty_cells": 2070,
+          "formula_cells": 13,
+          "formula_cached_values": 13,
+          "merged_ranges": 33
+        },
+        {
+          "sheet": "Tab-46",
+          "classification": "data",
+          "rows_read": 43,
+          "nonempty_cells": 764,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 8
+        },
+        {
+          "sheet": "Tab-47",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 992,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 8
+        }
+      ]
+    },
+    {
+      "workbook_code": "WB-UP",
+      "workbook": "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx",
+      "sha256": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722",
+      "sheet_count": 48,
+      "data_table_count": 47,
+      "sheets": [
+        {
+          "sheet": "Table Index",
+          "classification": "index",
+          "rows_read": 51,
+          "nonempty_cells": 144,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-1",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 1558,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 12
+        },
+        {
+          "sheet": "Tab-2",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 1870,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 14
+        },
+        {
+          "sheet": "Tab-3",
+          "classification": "data",
+          "rows_read": 159,
+          "nonempty_cells": 9527,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 48
+        },
+        {
+          "sheet": "Tab-4",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 3264,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 27
+        },
+        {
+          "sheet": "Tab-5",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 3264,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 27
+        },
+        {
+          "sheet": "Tab-6",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 3264,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 27
+        },
+        {
+          "sheet": "Tab-7",
+          "classification": "data",
+          "rows_read": 82,
+          "nonempty_cells": 1554,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 7
+        },
+        {
+          "sheet": "Tab-8",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 2254,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 13
+        },
+        {
+          "sheet": "Tab-9",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 1556,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 20
+        },
+        {
+          "sheet": "Tab-10",
+          "classification": "data",
+          "rows_read": 45,
+          "nonempty_cells": 1085,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 19
+        },
+        {
+          "sheet": "Tab-11",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 1560,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 13
+        },
+        {
+          "sheet": "Tab-12",
+          "classification": "data",
+          "rows_read": 387,
+          "nonempty_cells": 8057,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 14
+        },
+        {
+          "sheet": "Tab-13",
+          "classification": "data",
+          "rows_read": 82,
+          "nonempty_cells": 939,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 6
+        },
+        {
+          "sheet": "Tab-14",
+          "classification": "data",
+          "rows_read": 82,
+          "nonempty_cells": 1246,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 6
+        },
+        {
+          "sheet": "Tab-15",
+          "classification": "data",
+          "rows_read": 4556,
+          "nonempty_cells": 32402,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 9
+        },
+        {
+          "sheet": "Tab-16",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-17",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-18",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-19",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-20",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-21",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-22",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-23",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4816,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 34
+        },
+        {
+          "sheet": "Tab-24",
+          "classification": "data",
+          "rows_read": 159,
+          "nonempty_cells": 5083,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 18
+        },
+        {
+          "sheet": "Tab-25",
+          "classification": "data",
+          "rows_read": 9,
+          "nonempty_cells": 127,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 50
+        },
+        {
+          "sheet": "Tab-26",
+          "classification": "data",
+          "rows_read": 8,
+          "nonempty_cells": 44,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 17
+        },
+        {
+          "sheet": "Tab-27",
+          "classification": "data",
+          "rows_read": 7,
+          "nonempty_cells": 15,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 3
+        },
+        {
+          "sheet": "Tab-28",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 1262,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 80
+        },
+        {
+          "sheet": "Tab-29",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 1262,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 80
+        },
+        {
+          "sheet": "Tab-30",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 1262,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 80
+        },
+        {
+          "sheet": "Tab-31",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 988,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 61
+        },
+        {
+          "sheet": "Tab-32",
+          "classification": "data",
+          "rows_read": 9,
+          "nonempty_cells": 200,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 78
+        },
+        {
+          "sheet": "Tab-33",
+          "classification": "data",
+          "rows_read": 8,
+          "nonempty_cells": 33,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 7
+        },
+        {
+          "sheet": "Tab-34",
+          "classification": "data",
+          "rows_read": 10,
+          "nonempty_cells": 313,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 131
+        },
+        {
+          "sheet": "Tab-35",
+          "classification": "data",
+          "rows_read": 84,
+          "nonempty_cells": 485,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 6
+        },
+        {
+          "sheet": "Tab-36",
+          "classification": "data",
+          "rows_read": 24,
+          "nonempty_cells": 149,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 5
+        },
+        {
+          "sheet": "Tab-37",
+          "classification": "data",
+          "rows_read": 8,
+          "nonempty_cells": 48,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 5
+        },
+        {
+          "sheet": "Tab-38",
+          "classification": "data",
+          "rows_read": 7,
+          "nonempty_cells": 68,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 11
+        },
+        {
+          "sheet": "Tab-39",
+          "classification": "data",
+          "rows_read": 6,
+          "nonempty_cells": 41,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-40",
+          "classification": "data",
+          "rows_read": 6,
+          "nonempty_cells": 41,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 1
+        },
+        {
+          "sheet": "Tab-41",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 2110,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 15
+        },
+        {
+          "sheet": "Tab-42",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 3144,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 21
+        },
+        {
+          "sheet": "Tab-43",
+          "classification": "data",
+          "rows_read": 83,
+          "nonempty_cells": 4180,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 27
+        },
+        {
+          "sheet": "Tab-44",
+          "classification": "data",
+          "rows_read": 86,
+          "nonempty_cells": 1086,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 7
+        },
+        {
+          "sheet": "Tab-45",
+          "classification": "data",
+          "rows_read": 85,
+          "nonempty_cells": 2951,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 16
+        },
+        {
+          "sheet": "Tab-46",
+          "classification": "data",
+          "rows_read": 82,
+          "nonempty_cells": 1631,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 10
+        },
+        {
+          "sheet": "Tab-47",
+          "classification": "data",
+          "rows_read": 82,
+          "nonempty_cells": 2093,
+          "formula_cells": 0,
+          "formula_cached_values": 0,
+          "merged_ranges": 10
+        }
+      ]
+    }
+  ]
+}

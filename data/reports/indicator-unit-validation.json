@@ -1,0 +1,3558 @@
+{
+  "status": "passed_with_explicit_omissions",
+  "source_sha256": {
+    "Tables_Education_Indicators_India_States_2025-26_16_Nov_2026.xlsx": "7E96D51E8853F76210CCD854164F5A4C14E87025BE8E0EF24FD7B4CAD095780F",
+    "Uttar Pradesh_Districts_Education_Indicators_16_Nov_2026.xlsx": "BE88959F7131B8AA76E9F21E7D25A1862DBF36252138289283743AA767206722"
+  },
+  "summary": {
+    "originally_flagged_bindings": 293,
+    "resolved_as_counts": 27,
+    "verified_percent_bindings": 38,
+    "verified_currency_bindings": 228,
+    "verified_source_denominators": {
+      "tab3": {
+        "WB-IN": {
+          "facility_percentage_cells": 1258,
+          "infrastructure_rate_cells": 74
+        },
+        "WB-UP": {
+          "facility_percentage_cells": 2584,
+          "infrastructure_rate_cells": 152
+        }
+      },
+      "digital_infrastructure_proportion_cells": 4068,
+      "digital_infrastructure_rate_cells": 678,
+      "digital_infrastructure_mapping_mismatches": [
+        {
+          "binding_key": "WB-IN!Tab-4!O",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "J",
+              "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!P",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "L",
+              "header_path": "All management > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital Projector",
+          "matching_source_columns": [
+            {
+              "column": "B",
+              "header_path": "All management > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "D",
+              "header_path": "All management > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!S",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "F",
+              "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "H",
+              "header_path": "All management > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AI",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "AD",
+              "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AJ",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "AF",
+              "header_path": "State Government > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital Projector",
+          "matching_source_columns": [
+            {
+              "column": "V",
+              "header_path": "State Government > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "X",
+              "header_path": "State Government > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "Z",
+              "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-4!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "AB",
+              "header_path": "State Government > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!O",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "J",
+              "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!P",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "L",
+              "header_path": "All management > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital Projector",
+          "matching_source_columns": [
+            {
+              "column": "B",
+              "header_path": "All management > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "D",
+              "header_path": "All management > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!S",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "F",
+              "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "H",
+              "header_path": "All management > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AI",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "AD",
+              "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AJ",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "AF",
+              "header_path": "State Government > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital Projector",
+          "matching_source_columns": [
+            {
+              "column": "V",
+              "header_path": "State Government > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "X",
+              "header_path": "State Government > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "Z",
+              "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-5!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "AB",
+              "header_path": "State Government > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!O",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "J",
+              "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!P",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "L",
+              "header_path": "All management > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": [
+            {
+              "column": "B",
+              "header_path": "All management > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "D",
+              "header_path": "All management > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!S",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "F",
+              "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "H",
+              "header_path": "All management > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AI",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": [
+            {
+              "column": "AD",
+              "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AJ",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": [
+            {
+              "column": "AF",
+              "header_path": "State Government > Digital Infrastructure facilities > Smart Classrooms > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital Projector",
+          "matching_source_columns": [
+            {
+              "column": "V",
+              "header_path": "State Government > Digital Infrastructure facilities > ICT Labs > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": [
+            {
+              "column": "X",
+              "header_path": "State Government > Digital Infrastructure facilities > Computer > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": [
+            {
+              "column": "Z",
+              "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-IN!Tab-6!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": [
+            {
+              "column": "AB",
+              "header_path": "State Government > Digital Infrastructure facilities > Internet > Available"
+            }
+          ]
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!S",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!U",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!V",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AO",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-4!AP",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!S",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!U",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!V",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AO",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-5!AP",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!Q",
+          "header_path": "All management > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!R",
+          "header_path": "All management > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!S",
+          "header_path": "All management > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!T",
+          "header_path": "All management > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!U",
+          "header_path": "All management > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!V",
+          "header_path": "All management > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AK",
+          "header_path": "State Government > Proportion of: > Proportion of: > ICT Labs",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AL",
+          "header_path": "State Government > Proportion of: > Proportion of: > Computer",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AM",
+          "header_path": "State Government > Proportion of: > Proportion of: > Digital_Projector",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AN",
+          "header_path": "State Government > Proportion of: > Proportion of: > Internet",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AO",
+          "header_path": "State Government > Proportion of: > Proportion of: > PCs Integrated Teaching Learning Devices",
+          "matching_source_columns": []
+        },
+        {
+          "binding_key": "WB-UP!Tab-6!AP",
+          "header_path": "State Government > Proportion of: > Proportion of: > Smart Classrooms",
+          "matching_source_columns": []
+        }
+      ],
+      "tab33_numeric_values": 456,
+      "tab40a_per_child_denominator_cells": 111,
+      "infrastructure_aggregates": {
+        "mismatches": [
+          {
+            "binding_key": "WB-IN!Tab-4!F",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 35157,
+            "wb_up_state_value": 230121
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!G",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 230121,
+            "wb_up_state_value": 35157
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!H",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 133669,
+            "wb_up_state_value": 131609
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!I",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 131609,
+            "wb_up_state_value": 133669
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!Z",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 12925,
+            "wb_up_state_value": 123960
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!AA",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 123960,
+            "wb_up_state_value": 12925
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!AB",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 58296,
+            "wb_up_state_value": 78589
+          },
+          {
+            "binding_key": "WB-IN!Tab-4!AC",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 78589,
+            "wb_up_state_value": 58296
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!F",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 24547,
+            "wb_up_state_value": 104398
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!G",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 104398,
+            "wb_up_state_value": 24547
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!H",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 73577,
+            "wb_up_state_value": 55368
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!I",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 55368,
+            "wb_up_state_value": 73577
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!Z",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 6547,
+            "wb_up_state_value": 42789
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!AA",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 42789,
+            "wb_up_state_value": 6547
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!AB",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 22018,
+            "wb_up_state_value": 27318
+          },
+          {
+            "binding_key": "WB-IN!Tab-5!AC",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 27318,
+            "wb_up_state_value": 22018
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!F",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 10531,
+            "wb_up_state_value": 26516
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!G",
+            "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 26516,
+            "wb_up_state_value": 10531
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!H",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 26501,
+            "wb_up_state_value": 10546
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!I",
+            "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 10546,
+            "wb_up_state_value": 26501
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!Z",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+            "wb_in_up_value": 598,
+            "wb_up_state_value": 2343
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!AA",
+            "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+            "wb_in_up_value": 2343,
+            "wb_up_state_value": 598
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!AB",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+            "wb_in_up_value": 1713,
+            "wb_up_state_value": 1228
+          },
+          {
+            "binding_key": "WB-IN!Tab-6!AC",
+            "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+            "wb_in_up_value": 1228,
+            "wb_up_state_value": 1713
+          }
+        ],
+        "district_count_sum_checks": 72
+      }
+    },
+    "blocked_bindings": [
+      {
+        "binding_key": "WB-IN!Tab-4!F",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!G",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!H",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!I",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!O",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!P",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!Q",
+        "header_path": "All management > Proportion of: > Digital Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!R",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!S",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!T",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!Z",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AA",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AB",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AC",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AI",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AJ",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AK",
+        "header_path": "State Government > Proportion of: > Digital Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AL",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AM",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-4!AN",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!F",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!G",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!H",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!I",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!O",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!P",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!Q",
+        "header_path": "All management > Proportion of: > Digital Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!R",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!S",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!T",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!Z",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AA",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AB",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AC",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AI",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AJ",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AK",
+        "header_path": "State Government > Proportion of: > Digital Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AL",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AM",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-5!AN",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!F",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!G",
+        "header_path": "All management > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!H",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!I",
+        "header_path": "All management > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!O",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!P",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!Q",
+        "header_path": "All management > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!R",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!S",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!T",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!Z",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AA",
+        "header_path": "State Government > Digital Infrastructure facilities > Digital Projector > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AB",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AC",
+        "header_path": "State Government > Digital Infrastructure facilities > Internet > Not available",
+        "reason": "Blocked: cross-workbook aggregate mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AI",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AJ",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AK",
+        "header_path": "State Government > Proportion of: > Digital Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AL",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AM",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-6!AN",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-IN!Tab-40a!C",
+        "header_path": "Total budget expenditure1 on education (,000), 2022-23 (Budget Estimate) > Elementary Education > Total exp. (%)",
+        "reason": "Blocked: denominator unresolved"
+      },
+      {
+        "binding_key": "WB-IN!Tab-40a!E",
+        "header_path": "Total budget expenditure1 on education (,000), 2022-23 (Budget Estimate) > Secondary Education > Total exp. (%)",
+        "reason": "Blocked: denominator unresolved"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!Q",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!R",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!S",
+        "header_path": "All management > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!T",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!U",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!V",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AK",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AL",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AM",
+        "header_path": "State Government > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AN",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AO",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-4!AP",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!Q",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!R",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!S",
+        "header_path": "All management > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!T",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!U",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!V",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AK",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AL",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AM",
+        "header_path": "State Government > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AN",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AO",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-5!AP",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!Q",
+        "header_path": "All management > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!R",
+        "header_path": "All management > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!S",
+        "header_path": "All management > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!T",
+        "header_path": "All management > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!U",
+        "header_path": "All management > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!V",
+        "header_path": "All management > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AK",
+        "header_path": "State Government > Proportion of: > ICT Labs",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AL",
+        "header_path": "State Government > Proportion of: > Computer",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AM",
+        "header_path": "State Government > Proportion of: > Digital_Projector",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AN",
+        "header_path": "State Government > Proportion of: > Internet",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AO",
+        "header_path": "State Government > Proportion of: > PCs Integrated Teaching Learning Devices",
+        "reason": "Blocked: source header/value mismatch"
+      },
+      {
+        "binding_key": "WB-UP!Tab-6!AP",
+        "header_path": "State Government > Proportion of: > Smart Classrooms",
+        "reason": "Blocked: source header/value mismatch"
+      }
+    ]
+  },
+  "binding_outcomes": [
+    {
+      "binding_key": "WB-IN!Tab-10b!AA",
+      "header_path": "Urban > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AB",
+      "header_path": "Urban > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AC",
+      "header_path": "Urban > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AD",
+      "header_path": "Urban > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AE",
+      "header_path": "Urban > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AF",
+      "header_path": "Urban > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AG",
+      "header_path": "Urban > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AH",
+      "header_path": "Urban > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AI",
+      "header_path": "Urban > Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AJ",
+      "header_path": "Urban > Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AK",
+      "header_path": "Urban > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AL",
+      "header_path": "Total > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AM",
+      "header_path": "Total > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AN",
+      "header_path": "Total > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AO",
+      "header_path": "Total > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AP",
+      "header_path": "Total > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AQ",
+      "header_path": "Total > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AR",
+      "header_path": "Total > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AS",
+      "header_path": "Total > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AT",
+      "header_path": "Total > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AU",
+      "header_path": "Total > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AV",
+      "header_path": "Total > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AW",
+      "header_path": "Total > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AX",
+      "header_path": "Total > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AY",
+      "header_path": "Total > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!AZ",
+      "header_path": "Total > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!B",
+      "header_path": "Rural > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!BA",
+      "header_path": "Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!BB",
+      "header_path": "Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!BC",
+      "header_path": "Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!C",
+      "header_path": "Rural > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!D",
+      "header_path": "Rural > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!E",
+      "header_path": "Rural > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!F",
+      "header_path": "Rural > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!G",
+      "header_path": "Rural > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!H",
+      "header_path": "Rural > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!I",
+      "header_path": "Rural > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!J",
+      "header_path": "Rural > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!K",
+      "header_path": "Rural > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!L",
+      "header_path": "Rural > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!M",
+      "header_path": "Rural > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!N",
+      "header_path": "Rural > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!O",
+      "header_path": "Rural > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!P",
+      "header_path": "Rural > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!Q",
+      "header_path": "Rural > Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!R",
+      "header_path": "Rural > Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!S",
+      "header_path": "Rural > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!T",
+      "header_path": "Urban > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!U",
+      "header_path": "Urban > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!V",
+      "header_path": "Urban > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!W",
+      "header_path": "Urban > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!X",
+      "header_path": "Urban > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!Y",
+      "header_path": "Urban > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-10b!Z",
+      "header_path": "Urban > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-3!AR",
+      "header_path": "Infrastructure Rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source data (available / total infrastructure)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!B",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!C",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!D",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!E",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!F",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!G",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!H",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!I",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!J",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!K",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!L",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-33!M",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!B",
+      "header_path": "2014-15 (RE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!E",
+      "header_path": "2015-16 (Actual) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!H",
+      "header_path": "2016-17 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!K",
+      "header_path": "2017-18 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!N",
+      "header_path": "2018-19 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!Q",
+      "header_path": "2019-20 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!T",
+      "header_path": "2020-21 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!W",
+      "header_path": "2021-22 ( REVISED ESTIMATE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-38!Z",
+      "header_path": "2022-23 (BUDGET ESTIMATE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!B",
+      "header_path": "2014-15 (RE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!D",
+      "header_path": "2015-16 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!F",
+      "header_path": "2016-17 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!H",
+      "header_path": "2017-18 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!J",
+      "header_path": "2018-19 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!L",
+      "header_path": "2019-20 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!N",
+      "header_path": "2020-21 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!P",
+      "header_path": "2021-22 (REVISED ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-39!R",
+      "header_path": "2022-23 (BUDGET ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!AD",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!AE",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!AO",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!J",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!K",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-4!U",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!B",
+      "header_path": "2014-15 (RE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!D",
+      "header_path": "2015-16 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!F",
+      "header_path": "2016-17 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!H",
+      "header_path": "2017-18 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!J",
+      "header_path": "2018-19 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!L",
+      "header_path": "2019-20 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!N",
+      "header_path": "2020-21 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!P",
+      "header_path": "2021-22 (REVISED ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40!R",
+      "header_path": "2022-23 (BUDGET ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!B",
+      "header_path": "Total budget expenditure1 on education (,000), 2022-23 (Budget Estimate) > Elementary Education > Estimated",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source header (,000)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!D",
+      "header_path": "Total budget expenditure1 on education (,000), 2022-23 (Budget Estimate) > Secondary Education > Estimated",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source header (,000)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!F",
+      "header_path": "Total budget expenditure1 on education (,000), 2022-23 (Budget Estimate) > Total",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source header (,000)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!G",
+      "header_path": "Total enrolment, 2022-23 (Govt.+Aided) > Elementary2",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!H",
+      "header_path": "Total enrolment, 2022-23 (Govt.+Aided) > Secondary3",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!I",
+      "header_path": "Total enrolment, 2022-23 (Govt.+Aided) > Total4",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!J",
+      "header_path": "Per child expenditure (Rs.) > Elementary",
+      "value_type": "currency",
+      "unit": "Rupees per child",
+      "unit_status": "verified from source header (Rupees per child)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!K",
+      "header_path": "Per child expenditure (Rs.) > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per child",
+      "unit_status": "verified from source header (Rupees per child)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40a!L",
+      "header_path": "Per child expenditure (Rs.) > School Edu.",
+      "value_type": "currency",
+      "unit": "Rupees per child",
+      "unit_status": "verified from source header (Rupees per child)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AA",
+      "header_path": "Urban > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AB",
+      "header_path": "Urban > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AC",
+      "header_path": "Urban > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AD",
+      "header_path": "Urban > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AE",
+      "header_path": "Urban > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AF",
+      "header_path": "Urban > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AG",
+      "header_path": "Urban > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AH",
+      "header_path": "Urban > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AI",
+      "header_path": "Urban > Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AJ",
+      "header_path": "Urban > Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AK",
+      "header_path": "Urban > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AL",
+      "header_path": "Total > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AM",
+      "header_path": "Total > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AN",
+      "header_path": "Total > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AO",
+      "header_path": "Total > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AP",
+      "header_path": "Total > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AQ",
+      "header_path": "Total > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AR",
+      "header_path": "Total > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AS",
+      "header_path": "Total > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AT",
+      "header_path": "Total > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AU",
+      "header_path": "Total > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AV",
+      "header_path": "Total > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AW",
+      "header_path": "Total > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AX",
+      "header_path": "Total > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AY",
+      "header_path": "Total > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!AZ",
+      "header_path": "Total > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!B",
+      "header_path": "Rural > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!BA",
+      "header_path": "Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!BB",
+      "header_path": "Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!BC",
+      "header_path": "Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!C",
+      "header_path": "Rural > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!D",
+      "header_path": "Rural > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!E",
+      "header_path": "Rural > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!F",
+      "header_path": "Rural > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!G",
+      "header_path": "Rural > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!H",
+      "header_path": "Rural > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!I",
+      "header_path": "Rural > Middle > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!J",
+      "header_path": "Rural > Middle > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!K",
+      "header_path": "Rural > Secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!L",
+      "header_path": "Rural > Secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!M",
+      "header_path": "Rural > Secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!N",
+      "header_path": "Rural > Higher secondary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!O",
+      "header_path": "Rural > Higher secondary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!P",
+      "header_path": "Rural > Higher secondary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!Q",
+      "header_path": "Rural > Total > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!R",
+      "header_path": "Rural > Total > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!S",
+      "header_path": "Rural > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!T",
+      "header_path": "Urban > Pre-primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!U",
+      "header_path": "Urban > Pre-primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!V",
+      "header_path": "Urban > Pre-primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!W",
+      "header_path": "Urban > Primary > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!X",
+      "header_path": "Urban > Primary > Female",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!Y",
+      "header_path": "Urban > Primary > Total",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40b!Z",
+      "header_path": "Urban > Middle > Male",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!AA",
+      "header_path": "Total > Primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!AB",
+      "header_path": "Total > Middle",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!AC",
+      "header_path": "Total > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!AD",
+      "header_path": "Total > Higher secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!AE",
+      "header_path": "Total > All",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!B",
+      "header_path": "Government > Pre-primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!C",
+      "header_path": "Government > Primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!D",
+      "header_path": "Government > Middle",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!E",
+      "header_path": "Government > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!F",
+      "header_path": "Government > Higher secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!G",
+      "header_path": "Government > All",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!H",
+      "header_path": "Private aided > Pre-primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!I",
+      "header_path": "Private aided > Primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!J",
+      "header_path": "Private aided > Middle",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!K",
+      "header_path": "Private aided > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!L",
+      "header_path": "Private aided > Higher secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!M",
+      "header_path": "Private aided > All",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!N",
+      "header_path": "Private unaided (recognized) > Pre-primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!O",
+      "header_path": "Private unaided (recognized) > Primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!P",
+      "header_path": "Private unaided (recognized) > Middle",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!Q",
+      "header_path": "Private unaided (recognized) > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!R",
+      "header_path": "Private unaided (recognized) > Higher secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!S",
+      "header_path": "Private unaided (recognized) > All",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!T",
+      "header_path": "Others > Pre-primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!U",
+      "header_path": "Others > Primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!V",
+      "header_path": "Others > Middle",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!W",
+      "header_path": "Others > Secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!X",
+      "header_path": "Others > Higher secondary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!Y",
+      "header_path": "Others > All",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40c!Z",
+      "header_path": "Total > Pre-primary",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!AA",
+      "header_path": "Female > Transportation",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!AB",
+      "header_path": "Female > Uniform",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!AC",
+      "header_path": "Female > Textbook/Stationery",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!AD",
+      "header_path": "Female > Others",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!AE",
+      "header_path": "Female > All items",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!B",
+      "header_path": "Total > Course fee",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!C",
+      "header_path": "Total > Transportation",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!D",
+      "header_path": "Total > Uniform",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!E",
+      "header_path": "Total > Textbook/Stationery",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!F",
+      "header_path": "Total > Others",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!G",
+      "header_path": "Total > All items",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!H",
+      "header_path": "Rural > Course fee",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!I",
+      "header_path": "Rural > Transportation",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!J",
+      "header_path": "Rural > Uniform",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!K",
+      "header_path": "Rural > Textbook/Stationery",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!L",
+      "header_path": "Rural > Others",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!M",
+      "header_path": "Rural > All items",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!N",
+      "header_path": "Urban > Course fee",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!O",
+      "header_path": "Urban > Transportation",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!P",
+      "header_path": "Urban > Uniform",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!Q",
+      "header_path": "Urban > Textbook/Stationery",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!R",
+      "header_path": "Urban > Others",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!S",
+      "header_path": "Urban > All items",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!T",
+      "header_path": "Male > Course fee",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!U",
+      "header_path": "Male > Transportation",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!V",
+      "header_path": "Male > Uniform",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!W",
+      "header_path": "Male > Textbook/Stationery",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!X",
+      "header_path": "Male > Others",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!Y",
+      "header_path": "Male > All items",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-40d!Z",
+      "header_path": "Female > Course fee",
+      "value_type": "currency",
+      "unit": "Rupees per student",
+      "unit_status": "verified from source table title (Rupees per student)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!AD",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!AE",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!AO",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!J",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!K",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-5!U",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!AD",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!AE",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!AO",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!J",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!K",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-IN!Tab-6!U",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-3!AT",
+      "header_path": "Infrastructure Rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source data (available / total infrastructure)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!B",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!C",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!D",
+      "header_path": "Retention Rate by level of education > Primary (1 to 5) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!E",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!F",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!G",
+      "header_path": "Retention Rate by level of education > Elementary (1 to 8) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!H",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!I",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!J",
+      "header_path": "Retention Rate by level of education > Secondary (1 to 10) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!K",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Boys",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!L",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Girls",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-33!M",
+      "header_path": "Retention Rate by level of education > Higher Secondary (1 to 12) > Total",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from official source label (Retention Rate %)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!B",
+      "header_path": "2014-15 (RE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!E",
+      "header_path": "2015-16 (Actual) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!H",
+      "header_path": "2016-17 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!K",
+      "header_path": "2017-18 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!N",
+      "header_path": "2018-19 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!Q",
+      "header_path": "2019-20 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!T",
+      "header_path": "2020-21 (ACTUAL) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!W",
+      "header_path": "2021-22 ( REVISED ESTIMATE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-38!Z",
+      "header_path": "2022-23 (BUDGET ESTIMATE) > Total Expenditure on Education & Training by Education & Other Department",
+      "value_type": "currency",
+      "unit": "Rupees in crore",
+      "unit_status": "verified from source table title (Rs. Crore)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!B",
+      "header_path": "2014-15 (RE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!D",
+      "header_path": "2015-16 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!F",
+      "header_path": "2016-17 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!H",
+      "header_path": "2017-18 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!J",
+      "header_path": "2018-19 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!L",
+      "header_path": "2019-20 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!N",
+      "header_path": "2020-21 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!P",
+      "header_path": "2021-22 (REVISED ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-39!R",
+      "header_path": "2022-23 (BUDGET ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!AF",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!AG",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!AQ",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!L",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!M",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-4!W",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!B",
+      "header_path": "2014-15 (RE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!D",
+      "header_path": "2015-16 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!F",
+      "header_path": "2016-17 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!H",
+      "header_path": "2017-18 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!J",
+      "header_path": "2018-19 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!L",
+      "header_path": "2019-20 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!N",
+      "header_path": "2020-21 (ACTUAL)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!P",
+      "header_path": "2021-22 (REVISED ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-40!R",
+      "header_path": "2022-23 (BUDGET ESTIMATE)",
+      "value_type": "currency",
+      "unit": "Rupees in thousands",
+      "unit_status": "verified from source table title (Rupees in Thousands)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!AF",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!AG",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!AQ",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!L",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!M",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-5!W",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!AF",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!AG",
+      "header_path": "State Government > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!AQ",
+      "header_path": "State Government > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!L",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!M",
+      "header_path": "All management > Digital Infrastructure facilities > PCs Integrated Teaching Learning Devices > Not available",
+      "value_type": "count",
+      "unit": "count",
+      "unit_status": "verified from source header and integer values",
+      "binding_status": "Resolved from header path"
+    },
+    {
+      "binding_key": "WB-UP!Tab-6!W",
+      "header_path": "All management > Digital Infra rate",
+      "value_type": "percent",
+      "unit": "percent",
+      "unit_status": "verified from source values (mean of six percentages)",
+      "binding_status": "Resolved from header path"
+    }
+  ]
+}
