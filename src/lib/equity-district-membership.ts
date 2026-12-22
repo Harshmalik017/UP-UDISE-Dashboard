@@ -51,7 +51,7 @@ export function getDistrictBottomTenParameters(
 ): EquityDistrictBottomTenParameter[] {
   if (
     !indicators.some(({ districtValues }) =>
-      districtValues.some(({ district_id }) => district_id === districtId),
+      Object.hasOwn(districtValues, districtId),
     )
   ) {
     throw new Error(`Unknown equity planning district: ${districtId}.`);

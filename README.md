@@ -41,7 +41,8 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 - [memory-bank/index.md](memory-bank/index.md): full Memory Bank index.
 - [memory-bank/TRD.md](memory-bank/TRD.md) and [memory-bank/DESIGN.md](memory-bank/DESIGN.md): technical and consolidated design references.
 - [memory-bank/Architecture/](memory-bank/Architecture/), [memory-bank/Modules/](memory-bank/Modules/), [memory-bank/Data/](memory-bank/Data/), [memory-bank/Deployment/](memory-bank/Deployment/).
-- [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified milestones and historical decision register.
+- [Memory-bank index](memory-bank/index.md): look up a page, visible element, or topic before opening the detailed references.
+- [Changelog](memory-bank/ChangeLog.md): recent changes, archived milestones, and historical decisions.
 
 ## Running the project
 

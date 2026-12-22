@@ -272,8 +272,9 @@ test("planning maps retain all source values and reproduce the source bottom ten
     ]),
   );
   for (const [index, indicator] of planningIndicators.entries()) {
-    assert.equal(indicator.districtValues.length, 75);
-    const rows = indicator.districtValues.map(({ district_id, value }) => {
+    const values = Object.entries(indicator.districtValues);
+    assert.equal(values.length, 75);
+    const rows = values.map(([district_id, value]) => {
       assert.equal(
         value,
         publication.indicators[index].district_values[district_id].value,

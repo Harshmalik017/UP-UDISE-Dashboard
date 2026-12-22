@@ -30,7 +30,7 @@ export type EquityIndiaBenchmark = {
 };
 
 export type EquityPlanningIndicator = EquityBottomTenIndicator & {
-  districtValues: { district_id: string; value: number | string | null }[];
+  districtValues: Record<string, number | string | null>;
   indiaBenchmark?: EquityIndiaBenchmark;
 };
 
@@ -191,10 +191,12 @@ export function loadEquityPlanningIndicators(): EquityPlanningIndicator[] {
     const indiaBenchmark = getIndiaBenchmark(indicator);
     return {
       ...indicator,
-      districtValues: districts.map(({ district_id }) => ({
-        district_id,
-        value: values[district_id].value,
-      })),
+      districtValues: Object.fromEntries(
+        districts.map(({ district_id }) => [
+          district_id,
+          values[district_id].value,
+        ]),
+      ),
       ...(indiaBenchmark ? { indiaBenchmark } : {}),
     };
   });

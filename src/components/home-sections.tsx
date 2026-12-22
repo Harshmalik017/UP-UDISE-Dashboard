@@ -65,11 +65,19 @@ export function HeroBandSection() {
   const map = loadApprovedDistrictMap();
   const partition = map ? loadPartition("WB-UP-T1") : null;
   const rows = partition
-    ? partition.observations.filter(
-        (row) =>
-          row.indicator_id === "IND-T1-ALL-MANAGEMENT-TOTAL" &&
-          row.geography.type === "district",
-      )
+    ? partition.observations
+        .filter(
+          (row) =>
+            row.indicator_id === "IND-T1-ALL-MANAGEMENT-TOTAL" &&
+            row.geography.type === "district",
+        )
+        .map(({ geography, source_period, value, value_status, unit }) => ({
+          geography,
+          source_period,
+          value,
+          value_status,
+          unit,
+        }))
     : [];
 
   return (

@@ -4,19 +4,12 @@ These instructions apply to every AI agent or contributor working in this reposi
 
 ## 1. Read before work
 
-Read these in order before any change:
-
-1. [memory-bank/index.md](memory-bank/index.md): navigation and reading order.
-2. [memory-bank/PRD.md](memory-bank/PRD.md): scope, requirements, acceptance criteria, current status and open gates.
-3. [memory-bank/TRD.md](memory-bank/TRD.md): application, data integrity, verification and deployment.
-4. [memory-bank/DESIGN.md](memory-bank/DESIGN.md): the consolidated design reference.
-5. Relevant [memory-bank/Data/](memory-bank/Data/) and [memory-bank/Modules/](memory-bank/Modules/) documents.
-6. [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md): verified changes and historical decisions.
-
-For a request naming a page or URL, start with that route and trace only the
-components, styles, data and documentation relevant to the requested change.
-Inspect shared code and other routes when the change could affect them; do not
-assume a shared component is exclusive to one page.
+Start with [memory-bank/index.md](memory-bank/index.md), the only default
+memory-bank read. Look up the URL or visible control and read only the linked
+sections relevant to the change. Trace the owning route into its components,
+styles and data; check other consumers before modifying a shared component.
+Read requirements, design, data contracts, or history on demand, not in full
+by default. Use the current route to confirm behavior if older notes disagree.
 
 ## 2. Source data is immutable
 
@@ -39,7 +32,7 @@ assume a shared component is exclusive to one page.
 
 ## 5. Changelog and documentation
 
-- Record each completed change in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md); task IDs are no longer maintained.
+- Record each completed change in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md); move older entries to the linked history when the recent log grows. Task IDs are no longer maintained.
 - Keep the current-status and verification sections in [memory-bank/PRD.md](memory-bank/PRD.md) accurate: only implemented features may be described as working.
 - Record decisions in [memory-bank/ChangeLog.md](memory-bank/ChangeLog.md) and new risks or questions in the [open-gates register](memory-bank/PRD.md#open-gates).
 - Update directly related documentation in the same change.

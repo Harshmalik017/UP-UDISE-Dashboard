@@ -312,12 +312,12 @@ export function EquityDistrictPlanning({
   const districtById = new Map(
     districts.map((district) => [district.district_id, district]),
   );
-  const rows = indicator.districtValues.map(({ district_id, value }) => {
-    const district = districtById.get(district_id);
-    if (!district) throw new Error(`Unknown equity district: ${district_id}.`);
+  const valueById = new Map(Object.entries(indicator.districtValues));
+  const rows = Array.from(valueById, ([districtId, value]) => {
+    const district = districtById.get(districtId);
+    if (!district) throw new Error(`Unknown equity district: ${districtId}.`);
     return { ...district, value };
   });
-  const valueById = new Map(rows.map((row) => [row.district_id, row.value]));
   const scale = equityIndicatorMap(rows, indicator.worseWhen);
   const firstFocusIndicator = indicators[0];
   if (!firstFocusIndicator)
