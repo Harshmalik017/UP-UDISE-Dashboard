@@ -1,7 +1,8 @@
 # `/udise-plus` element lookup
 
 Start at the [route](../../src/app/udise-plus/page.tsx); shared styling is in
-[globals.css](../../src/app/globals.css). Use the matching row only.
+[udise.css](../../src/app/styles/udise.css) and the other
+[styles](../../src/app/styles/) partials. Use the matching row only.
 
 | On screen / search aliases | Owner and relevant data |
 | --- | --- |

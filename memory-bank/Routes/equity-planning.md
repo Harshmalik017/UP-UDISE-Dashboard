@@ -4,7 +4,11 @@ Start at the [shared page](../../src/components/equity-planning-page.tsx) and it
 [EquityDistrictPlanning](../../src/components/equity-district-planning.tsx)
 client component. Page-specific styling is under `.equity-planning-page` and
 the `.equity-focus-*` and `.equity-map-*` selectors in
-[globals.css](../../src/app/globals.css).
+[equity-core.css](../../src/app/styles/equity-core.css) and
+[equity-planning.css](../../src/app/styles/equity-planning.css). The connector
+arrow logic is in [use-focus-evidence-connector](../../src/components/use-focus-evidence-connector.ts),
+the map labels and tooltip in [equity-map-svg](../../src/components/equity-map-svg.tsx),
+and the All indicators dialog in [equity-indicators-dialog](../../src/components/equity-indicators-dialog.tsx).
 
 | On screen / search aliases | Owner and relevant data |
 | --- | --- |

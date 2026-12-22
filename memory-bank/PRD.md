@@ -180,7 +180,8 @@ district-frequency map is the first visible section after login.
 The shared navigation and content frame spans the viewport without outer side
 gaps. Navigation uses a collapsible, viewport-height sticky left sidebar and
 a mobile drawer; the top bar stays pinned flush with the top while scrolling, sign-out is in the
-top bar and the footer is hidden on authenticated pages. Manual sign-out
+top bar and the disclaimer footer appears only on the sign-in page, where it sticks to the
+bottom of the viewport. Manual sign-out
 requires confirmation; inactivity sign-out occurs after one hour without
 pointer, keyboard, touch or scrolling activity. Page changes, sign-in and
 sign-out show centered loading feedback.
@@ -408,7 +409,7 @@ core workbooks remain absent; primary source regeneration was not performed.
 
 The owner has not completed manual visual, responsive, keyboard or accessibility review. Data-semantic, source-conflict, map-boundary, PDF, redistribution-rights and hosting gates remain open; see [Open gates](#open-gates). No public deployment or official-boundary certification is claimed.
 
-The [implementation plan](../IMPLEMENTATION_PLAN.md) prioritizes district
+The former implementation plan (removed) prioritized district
 education gaps and allows past funding evidence only when it documents a
 verified gap in targeting, spending or delivery. Recommendations, proposed
 actions and 2027–28 targets are excluded. The light-orange Home redesign is
@@ -780,6 +781,17 @@ sign-in and decide Supabase sign-up policy and account provisioning. All
 authenticated project users currently have the same access; hosted session
 handling and production abuse controls remain unverified. Repository access
 still grants access to committed generated data.
+
+**UI theme gate:** Header, sidebar, pills and login use the orange `--palette-brand-*`
+tokens, while primary `.control` buttons, links and `--palette-action-primary`
+remain navy. Unifying them is a visible redesign the owner has not decided.
+The new Geist font, softer shadows, borderless pill outlines and the sidebar-style
+mobile drawer links are unreviewed until the owner checks the UI at phone, tablet
+and desktop widths.
+
+**Page-speed gate:** Server loaders are memoised per process and the login page no
+longer parses the 1.1 MB equity JSON. No before/after measurement has been taken,
+and `getUser()` in the proxy still makes one Supabase call per request.
 
 ### Risk and issue register
 

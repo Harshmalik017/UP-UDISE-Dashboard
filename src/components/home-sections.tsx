@@ -77,9 +77,7 @@ export function OverviewChartsSection() {
       aria-label="School counts overview"
     >
       <div className="heading-actions">
-        <h2 className="!m-0 border-l-4 border-orange-700 pl-3 !text-xl !font-bold text-orange-950">
-          School counts by management and level
-        </h2>
+        <h2 className="section-title">School counts by management and level</h2>
       </div>
       <div className="school-charts" aria-label="School counts by management">
         {(

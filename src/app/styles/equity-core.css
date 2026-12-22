@@ -1,0 +1,1056 @@
+.equity-map-card {
+  grid-template-rows: auto 1fr;
+}
+.equity-map-legend,
+.equity-map-scale,
+.equity-map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.equity-map-legend {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+}
+.equity-map-scale-swatches {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 0.25rem;
+}
+.equity-map-scale-swatches span {
+  width: 1.15rem;
+  height: 0.8rem;
+}
+.equity-map-legend-swatch,
+.equity-map-no-data {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--palette-border-control);
+  border-radius: 0.15rem;
+}
+.equity-map-no-data {
+  background: repeating-linear-gradient(135deg, #e2e2e6 0 3px, #6b7280 3px 4px);
+}
+.equity-tone-blue {
+  --tone: var(--palette-navy);
+  --tone-tint: var(--palette-surface-tint-blue);
+  --tone-ink: #0b2a6f;
+}
+.equity-tone-teal {
+  --tone: var(--palette-accent-teal);
+  --tone-tint: var(--palette-surface-tint-teal);
+  --tone-ink: var(--palette-teal-ink);
+}
+.equity-tone-violet {
+  --tone: #5b3cc4;
+  --tone-tint: var(--palette-violet-tint);
+  --tone-ink: #4a2f9e;
+}
+.equity-tone-amber {
+  --tone: var(--palette-status-warning);
+  --tone-tint: var(--palette-amber-tint);
+  --tone-ink: #7a3410;
+}
+.equity-tone-rose {
+  --tone: #be123c;
+  --tone-tint: #fde4ea;
+  --tone-ink: #9f1239;
+}
+.equity-tone-green {
+  --tone: var(--palette-status-success);
+  --tone-tint: #dcf3e1;
+  --tone-ink: #14532d;
+}
+.equity-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 57rem) {
+  .equity-card-grid--inclusion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .equity-card-grid--finance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 80rem) {
+  .equity-card-grid--finance {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.equity-map-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.equity-bottom-ten-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: end;
+  padding: 1rem;
+  border: 1px solid #d5a580;
+  border-radius: 0.85rem;
+  background: #fff3e5;
+}
+.equity-bottom-ten-filters label {
+  display: grid;
+  gap: 0.4rem;
+  color: #73330f;
+  font-weight: 700;
+}
+.equity-bottom-ten-filters .equity-select-trigger {
+  border: 2px solid var(--palette-brand-600);
+  background: white;
+}
+.equity-bottom-ten-filters .equity-select-trigger > span:last-child {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.45rem;
+  background: var(--palette-brand-800);
+  color: white;
+}
+.equity-bottom-ten-card {
+  min-width: 0;
+  padding: 0.75rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--equity-paper);
+}
+.equity-map-canvas {
+  position: relative;
+  min-width: 72rem;
+}
+.equity-map-canvas.is-unavailable {
+  min-width: 0;
+  padding: 0.75rem;
+}
+.equity-bottom-ten-card > .district-discovery-scroll {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.equity-map-notice {
+  flex: 1 1 22rem;
+  margin: 0;
+  color: #871b1b;
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: equity-notice-pulse 2s step-end infinite;
+}
+.equity-map-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.equity-map-toolbar .equity-map-legend {
+  flex: 0 1 auto;
+  max-width: 100%;
+  justify-content: flex-end;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--equity-border);
+  border-radius: 0.6rem;
+  background: var(--equity-paper);
+}
+@keyframes equity-notice-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.equity-map-overlay {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  width: 24%;
+  max-height: calc(100% - 1rem);
+  gap: 0.5rem;
+  overflow: auto;
+}
+.equity-map-canvas.is-unavailable .equity-map-overlay {
+  position: static;
+  width: 100%;
+  max-height: none;
+}
+.equity-map-scroll-hint {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+@media (max-width: 80rem) {
+  .equity-map-scroll-hint {
+    display: block;
+  }
+}
+.equity-bottom-ten-ranking {
+  min-width: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--equity-border);
+  border-radius: 0.75rem;
+  background: var(--equity-paper);
+}
+.equity-card-heading {
+  margin: 0;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--equity-border);
+  background: var(--equity-peach);
+  color: var(--equity-orange);
+}
+.equity-headed-panel > .equity-card-heading {
+  margin: -1.25rem -1.25rem 0;
+  border-radius: 1rem 1rem 0 0;
+}
+.equity-bottom-ten-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.55rem;
+}
+.equity-bottom-ten-heading h3 {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.equity-bottom-ten-heading .equity-bottom-ten-pills {
+  gap: 0.25rem;
+}
+.equity-benchmark-pills {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+.equity-benchmark-pills > p {
+  white-space: nowrap;
+}
+.equity-bottom-ten-heading
+  :is(.source-pill, .equity-caution-pill, .equity-up-pill) {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+}
+.equity-bottom-ten-heading .equity-caution-pill svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.equity-bottom-ten-ranking > .table-scroll {
+  border: 0;
+  border-radius: 0;
+}
+.equity-bottom-ten-ranking :is(th, td) {
+  padding: 0.2rem 0.35rem;
+  background: transparent;
+}
+.equity-bottom-ten-ranking table {
+  font-size: 0.75rem;
+}
+.equity-india-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #a7c3a2;
+  border-radius: 999px;
+  background: #f0f7ed;
+  color: #285d32;
+  font-size: 0.85rem;
+}
+.equity-bottom-ten-heading .equity-india-pill {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+}
+.equity-india-flag {
+  display: block;
+  width: 0.95rem;
+  height: 0.63rem;
+  flex: none;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 0.08rem;
+}
+.equity-bottom-ten-ranking thead {
+  background: #ffe4e1;
+}
+.equity-aspirational-flag {
+  flex: none;
+}
+.equity-aspirational-flag path {
+  fill: #2563eb;
+  stroke: #172554;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.equity-up-pill {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #93b4db;
+  border-radius: 999px;
+  background: #e7f2ff;
+  color: #174a80;
+  font-size: 0.85rem;
+}
+.equity-bottom-ten-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.equity-bottom-ten-pills > p {
+  width: auto;
+  margin: 0;
+}
+.equity-caution-pill {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #d4a72c;
+  border-radius: 999px;
+  background: var(--palette-amber-tint);
+  color: var(--palette-status-warning);
+  font-size: 0.85rem;
+}
+.equity-caution-pill svg {
+  fill: #facc15;
+  flex-shrink: 0;
+}
+.equity-hero-exclusion {
+  justify-self: start;
+  align-self: end;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  text-align: left;
+  color: var(--palette-status-error);
+  font-size: 0.8rem;
+}
+@media (min-width: 48rem) {
+  .equity-bottom-ten-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+.equity-theme-map {
+  display: block;
+  width: 100%;
+  max-height: none;
+  margin-block-start: 0.75rem;
+}
+.equity-map-district {
+  fill: #e2e8f0;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.equity-theme-learning,
+.equity-planning-page [data-equity-topic="Learning"] {
+  --theme-map-color: #1d4ed8;
+}
+.equity-theme-learningManagement {
+  --theme-map-color: #075985;
+}
+.equity-theme-learningSocial {
+  --theme-map-color: #4338ca;
+}
+.equity-theme-sc {
+  --theme-map-color: #7e22ce;
+}
+.equity-theme-minority {
+  --theme-map-color: #9d174d;
+}
+.equity-theme-digital {
+  --theme-map-color: #0e7490;
+}
+.equity-theme-access {
+  --theme-map-color: #854d0e;
+}
+.equity-theme-poverty {
+  --theme-map-color: #7f1d1d;
+}
+.equity-theme-transition,
+.equity-planning-page [data-equity-topic="Progression"] {
+  --theme-map-color: var(--palette-accent-teal);
+}
+.equity-theme-retention {
+  --theme-map-color: #b45309;
+}
+.equity-theme-gender {
+  --theme-map-color: #854d0e;
+}
+.equity-theme-socialGroups,
+.equity-planning-page [data-equity-topic="Gender and social groups"] {
+  --theme-map-color: #6d28d9;
+}
+.equity-theme-specialNeeds,
+.equity-planning-page [data-equity-topic="Disability access"] {
+  --theme-map-color: #15803d;
+}
+.equity-theme-infrastructure,
+.equity-planning-page [data-equity-topic="Facilities and digital access"] {
+  --theme-map-color: #0369a1;
+}
+.equity-theme-teachers,
+.equity-planning-page [data-equity-topic="Teachers"] {
+  --theme-map-color: #a21caf;
+}
+.equity-theme-earlyChildhood,
+.equity-planning-page [data-equity-topic="Preschool"] {
+  --theme-map-color: var(--palette-status-error);
+}
+.equity-theme-map-card {
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 1rem;
+  background: color-mix(
+    in srgb,
+    var(--theme-map-color) 5%,
+    var(--equity-paper)
+  );
+}
+.equity-focus-value-map {
+  min-width: 0;
+  margin: 0;
+}
+.equity-focus-map-layout {
+  --equity-focus-map-height: min(100vw, max(18rem, calc(100dvh - 11rem)));
+  --equity-focus-map-width: 60rem;
+  --equity-focus-evidence-width: 24rem;
+  --equity-focus-toolbar-height: 3rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 27%);
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  gap: 0.5rem;
+}
+.equity-focus-map-layout > .equity-map-toolbar {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+.equity-focus-select-notice {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0.5rem;
+}
+.equity-focus-indicators-trigger {
+  border-color: var(--palette-brand-600);
+  background: var(--palette-brand-600);
+  color: white;
+  font-size: 0.8rem;
+}
+.equity-focus-indicators-trigger:hover:not(:disabled) {
+  border-color: var(--palette-brand-800);
+  background: var(--palette-brand-800);
+}
+.equity-focus-indicators-header {
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: -1.25rem -1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--palette-brand-300);
+  background: var(--palette-brand-100);
+  color: #78350f;
+}
+.equity-focus-indicators-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+}
+.equity-focus-indicators-group {
+  overflow: hidden;
+  border: 1px solid var(--theme-map-color);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--theme-map-color) 5%, white);
+}
+.equity-focus-indicators-group-heading {
+  padding: 0.55rem 0.65rem;
+  background: color-mix(in srgb, var(--theme-map-color) 18%, white);
+}
+.equity-focus-indicators-group h3 {
+  margin: 0;
+  color: var(--equity-ink, var(--palette-ink-warm));
+  font-size: 0.95rem;
+}
+.equity-focus-indicators-group h3 svg {
+  flex: none;
+  color: var(--theme-map-color);
+}
+.equity-focus-indicators-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+}
+.equity-focus-indicators-list > li {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 5.5rem;
+  padding: 0.65rem;
+  border-left: 3px solid var(--theme-map-color);
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--theme-map-color) 13%, white);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.equity-focus-indicator-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+@media (max-width: 80rem) {
+  .equity-focus-indicators-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 48rem) {
+  .equity-focus-indicators-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 32rem) {
+  .equity-focus-indicators-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.equity-planning-page #equity-recommendations,
+.equity-planning-page #districts {
+  border-width: 2px;
+}
+.equity-focus-priorities {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.equity-focus-priorities > .equity-priority-heading {
+  border-bottom-color: #fecaca;
+  background: var(--palette-danger-wash);
+  color: var(--palette-danger-strong);
+}
+.equity-focus-map-scroll {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+.equity-focus-map-scroll .equity-focus-value-map {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.equity-focus-evidence-connector {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.equity-focus-evidence-connector > path {
+  stroke: var(--equity-border);
+  stroke-width: 0.75px;
+  stroke-linejoin: round;
+}
+.equity-focus-evidence-label {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(20rem, calc(100% - 1rem));
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--equity-border);
+  border-radius: 999px;
+  background: white;
+  color: var(--equity-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  pointer-events: none;
+  transform: translate(-100%, -50%);
+}
+.equity-focus-evidence-label.is-stacked {
+  text-align: center;
+  transform: translate(-50%, -100%);
+}
+@media (max-width: 72rem) {
+  .equity-focus-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+  .equity-focus-select-notice {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+.equity-on-map-labels {
+  pointer-events: none;
+  fill: var(--palette-text-primary);
+  stroke: var(--palette-surface);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 5px;
+  font-weight: 700;
+}
+.equity-map-value-tooltip {
+  pointer-events: none;
+}
+.equity-map-value-tooltip rect {
+  fill: #fff;
+  stroke: var(--equity-ink);
+  stroke-width: 0.6;
+}
+.equity-map-value-tooltip text {
+  fill: var(--equity-ink);
+  font-size: 5px;
+  font-weight: 700;
+}
+.equity-map-value-tooltip .equity-tooltip-aspirational {
+  fill: #1554b8;
+}
+.equity-focus-map-district:focus-visible {
+  outline: none;
+}
+.equity-focus-map-district:is(:focus-visible, [aria-pressed="true"])
+  .equity-map-district {
+  stroke: var(--equity-ink);
+  stroke-width: 2;
+}
+.equity-focus-district-evidence {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-self: start;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(
+    var(--equity-focus-toolbar-height) + var(--equity-focus-map-height) + 0.5rem
+  );
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 2px solid var(--palette-status-error);
+  border-radius: 0.65rem;
+  background: white;
+  font-size: 0.75rem;
+}
+.equity-focus-district-evidence h5 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #fecaca;
+  background: var(--palette-danger-wash);
+  color: var(--palette-danger-strong);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.equity-focus-district-title-text {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-weight: 400;
+}
+.equity-focus-district-title-text strong {
+  color: var(--palette-danger-strong);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.equity-focus-factsheet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  margin-inline-start: auto;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 0.4rem;
+  background: var(--palette-status-error);
+  color: white;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.equity-focus-factsheet-button:hover {
+  background: var(--palette-danger-strong);
+}
+.equity-focus-factsheet-button:focus-visible {
+  outline: 2px solid var(--palette-danger-strong);
+  outline-offset: 2px;
+}
+.equity-focus-district-subtitle {
+  flex: 1 1 auto;
+  color: var(--palette-danger-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.equity-focus-district-count {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 999px;
+  background: white;
+  color: var(--palette-danger-strong);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.equity-focus-district-evidence p {
+  margin: 0;
+  padding: 0.75rem;
+  color: var(--palette-text-secondary);
+  line-height: 1.35;
+}
+.equity-focus-district-table {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+@media (max-width: 72rem) {
+  .equity-focus-district-evidence {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    grid-template-rows: auto auto;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+  }
+  .equity-focus-district-table {
+    max-height: 32rem;
+    overflow: auto;
+  }
+}
+.equity-focus-district-table th,
+.equity-focus-district-table td {
+  display: block;
+  padding: 0.3rem 0.45rem;
+  border: 0;
+  font-size: 0.7rem;
+}
+.equity-focus-district-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.equity-focus-district-table tbody tr {
+  display: block;
+  margin-bottom: 0.3rem;
+  overflow: hidden;
+  border: 1px solid var(--theme-map-color);
+  border-radius: 0.4rem;
+  background: white;
+}
+.equity-focus-district-table tbody th {
+  color: var(--equity-ink);
+  background: color-mix(in srgb, var(--theme-map-color) 18%, white);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.equity-focus-group-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.equity-focus-group-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.equity-focus-group-toggle .equity-focus-parameter-name {
+  align-items: center;
+  text-align: left;
+}
+.equity-focus-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  margin-inline-start: auto;
+  text-align: right;
+}
+.equity-focus-group-actions .equity-focus-indicator-count,
+.equity-focus-group-actions .equity-focus-sources {
+  margin: 0;
+  text-align: right;
+}
+.equity-focus-group-actions .equity-focus-sources {
+  justify-content: flex-end;
+}
+.equity-focus-group-chevron-circle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 50%;
+  background: white;
+  color: var(--palette-status-error);
+}
+.equity-focus-group-chevron {
+  color: inherit;
+  transition: transform 150ms ease;
+}
+.equity-focus-group-toggle[aria-expanded="true"] .equity-focus-group-chevron {
+  transform: rotate(180deg);
+}
+.equity-focus-district-table tbody td[hidden] {
+  display: none;
+}
+.equity-focus-indicator-count {
+  display: inline-block;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 999px;
+  background: white;
+  color: var(--palette-danger-strong);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+.equity-focus-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.equity-focus-parameter-name {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+.equity-focus-parameter-name svg {
+  flex: none;
+  color: var(--theme-map-color);
+}
+.equity-focus-sources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin-inline-start: auto;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: var(--palette-status-success);
+  font-size: 0.65rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
+.equity-focus-district-table .equity-focus-sources span {
+  display: inline;
+}
+.equity-focus-district-table td {
+  padding: 0.35rem;
+  background: color-mix(in srgb, var(--theme-map-color) 5%, white);
+}
+.equity-focus-district-table ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(4.5rem, auto);
+  gap: 0.3rem;
+  padding: 0;
+  list-style: none;
+}
+.equity-focus-district-table li {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  align-items: center;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--theme-map-color);
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--theme-map-color) 13%, white);
+  color: var(--equity-ink);
+  line-height: 1.3;
+}
+.equity-focus-district-table li .equity-focus-indicator-title {
+  min-height: 2.4em;
+  align-self: center;
+  font-size: 0.6rem;
+  line-height: 1.1;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-align: center;
+}
+.equity-focus-value-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+.equity-focus-indicator-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.equity-focus-value-row
+  :is(.equity-district-pill, .equity-up-pill, .equity-india-pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+  text-align: center;
+}
+.equity-district-pill {
+  border: 1px solid #b7791f;
+  border-radius: 999px;
+  background: #fff7e6;
+  color: #713f12;
+}
+.equity-focus-district-table
+  .equity-focus-value-row
+  :is(.equity-district-pill, .equity-up-pill) {
+  gap: 0.35rem;
+}
+.equity-focus-worse-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.05rem 0.2rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 999px;
+  color: var(--palette-status-error);
+  font-size: 0.58rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+  text-align: center;
+}
+.equity-focus-worse-pill svg {
+  flex: none;
+}
+@media (max-width: 40rem) {
+  .equity-focus-district-table ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.equity-theme-card-heading,
+.equity-theme-card-heading h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.equity-theme-card-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: -1rem -1rem 0;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--theme-map-color);
+  background: color-mix(in srgb, var(--theme-map-color) 18%, white);
+}
+.equity-theme-card-heading h4 {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.equity-theme-map-card h4 {
+  color: var(--theme-map-color);
+  font-size: 1rem;
+}
+.equity-theme-card-heading h4 svg {
+  flex: none;
+}
+.equity-planning-page {
+  --equity-canvas: #fff3cf;
+  --equity-paper: var(--palette-brand-50);
+  --equity-peach: var(--palette-brand-200);
+  --equity-gradient: linear-gradient(120deg, #ffcf9b, #fff1a8 65%, #fff8d9);
+  --equity-orange: var(--palette-brand-800);
+  --equity-border: var(--palette-brand-500);
+  --equity-ink: var(--palette-ink-warm);
+  --equity-shadow: 0 6px 18px rgb(92 48 25 / 10%);
+  --equity-anchor-offset: calc(6rem + env(safe-area-inset-top));
+  min-width: 0;
+  color: var(--equity-ink);
+}
+.equity-planning-page .equity-page-section,
+.equity-planning-page #equity-top,
+.equity-planning-page #district-planning-title,
+.equity-planning-page #district-recommendation-result {
+  scroll-margin-top: var(--equity-anchor-offset);
+}

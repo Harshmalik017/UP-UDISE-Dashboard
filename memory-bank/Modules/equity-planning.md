@@ -197,7 +197,7 @@ Short notes beside the relevant evidence explain the named focus lists,
 indirect measures, missing values and source periods.
 The former section navigation and its Go to Top control are not mounted.
 Owner visual, keyboard and accessibility acceptance remains
-open. See the [implementation plan](../../IMPLEMENTATION_PLAN.md) for the
+open. See the former implementation plan (removed) for the
 remaining equity evidence and history work.
 
 On the UDISE+ dashboard, Inclusion report cards use two columns on wider screens and one
@@ -226,7 +226,7 @@ appear as clickable pills at the bottom of the frequency-map layout; aspirationa
 districts are marked with blue flags. Frequency counts are not displayed. The indicator map uses a
 direction-aware legend for numeric values and separate
 labels for categorical grades and missing data. Home does not currently show
-funding. The [implementation plan](../../IMPLEMENTATION_PLAN.md) allows only
+funding. The former implementation plan (removed) allowed only
 verified past funding gaps in a future Home section. Proposed actions and
 planning targets remain outside scope.
 

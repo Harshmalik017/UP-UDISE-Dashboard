@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
+import { AppDialogPopup } from "./app-dialog";
 
 export function LicencesDialog({ children }: { children: ReactNode }) {
   return (
@@ -9,16 +10,13 @@ export function LicencesDialog({ children }: { children: ReactNode }) {
       <Dialog.Trigger className="app-footer-licences-trigger">
         Licences
       </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="drawer-backdrop" />
-        <Dialog.Popup className="indicator-dialog stack">
-          <div className="heading-actions">
-            <Dialog.Title className="text-panel-heading">Licences</Dialog.Title>
-            <Dialog.Close className="control dialog-close">Close</Dialog.Close>
-          </div>
-          {children}
-        </Dialog.Popup>
-      </Dialog.Portal>
+      <AppDialogPopup className="app-dialog stack">
+        <div className="heading-actions">
+          <Dialog.Title className="text-panel-heading">Licences</Dialog.Title>
+          <Dialog.Close className="control dialog-close">Close</Dialog.Close>
+        </div>
+        {children}
+      </AppDialogPopup>
     </Dialog.Root>
   );
 }

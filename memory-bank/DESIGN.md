@@ -193,7 +193,7 @@ Use short headings and one source note for cards that share a source; show
 different periods and sources where they matter. A small SVG animation may
 explain a relationship such as the move from Grade 8 to Grade 9. The static
 version carries the same meaning and reduced motion disables animation.
-See the [implementation plan](../IMPLEMENTATION_PLAN.md) for acceptance checks.
+Acceptance checks are recorded in the [PRD](./PRD.md); the former implementation plan was removed.
 
 ### District equity factsheets
 
@@ -250,6 +250,17 @@ the meaning; these colors do not encode indicator severity or district rank.
   currently exposed.
 - The owner performs manual visual, responsive and keyboard review. Engineering
   checks do not imply UI or accessibility acceptance.
+- Theme and styles: tokens live in [tokens.css](../src/app/styles/tokens.css).
+  The `--palette-brand-*` and `--palette-orange-*` scales drive the orange
+  header, sidebar, pills and login. [globals.css](../src/app/globals.css) only
+  imports the partials in [styles/](../src/app/styles/) in a fixed order. Add
+  rules to the owning partial, use tokens instead of hex values, and keep the
+  pairs checked by [validate_color_contrast.py](../pipeline/validate_color_contrast.py)
+  passing.
+- App shell: the header holds the brand, the Menu trigger (below 1024px) and
+  Sign out; the sidebar appears from 1024px. Header height is
+  `--header-height`. The disclaimer footer is rendered by the login page and
+  sticks to the bottom of the viewport.
 
 See [reports](./Modules/reports.md) for export rules and
 [current status and open gates](./PRD.md#implementation-status-and-verification) for open acceptance gates.
@@ -297,7 +308,7 @@ Phase Three adds deterministic soft-filled panels, heading/action icons, binding
 ### Token architecture
 
 - Three tiers: primitive (for example `blue-700`), semantic (for example `color-action-primary`), component (for example `button-primary-bg`). Components consume semantic and component tokens only.
-- Current mechanism: semantic CSS custom properties in `src/app/globals.css`, consumed by Tailwind CSS and shadcn/ui ([DEC-007](./ChangeLog.md#decision-register-consolidated)). The current light-theme pair audit is recorded in [accessibility-color-contrast.json](../data/reports/accessibility-color-contrast.json).
+- Current mechanism: semantic CSS custom properties in `src/app/styles/tokens.css`, consumed by Tailwind CSS and shadcn/ui ([DEC-007](./ChangeLog.md#decision-register-consolidated)). The current light-theme pair audit is recorded in [accessibility-color-contrast.json](../data/reports/accessibility-color-contrast.json).
 - Reduced-motion CSS is implemented; browser verification and remaining component states remain open.
 - Forced-colors (Windows high-contrast) mode must keep borders, focus indicators and state text visible. A shadow or tint must never be the only boundary.
 
@@ -334,9 +345,9 @@ Phase Three adds deterministic soft-filled panels, heading/action icons, binding
 
 ## Colour palette
 
-Phase Three surface update: panels use a neutral blue tint; stable topic attributes apply teal, lavender, amber or blue fills, with a rose metadata variant. Exact values are in [globals.css](../src/app/globals.css). Period pills use navy/on-navy text; grades retain text and the map scale is unchanged. Earlier contrast evidence does not certify the new fills; owner manual review remains pending.
+Phase Three surface update: panels use a neutral blue tint; stable topic attributes apply teal, lavender, amber or blue fills, with a rose metadata variant. Exact values are in [tokens.css](../src/app/styles/tokens.css). Period pills use navy/on-navy text; grades retain text and the map scale is unchanged. Earlier contrast evidence does not certify the new fills; owner manual review remains pending.
 
-**Status:** Partly implemented. The current light-theme token values are in [globals.css](../src/app/globals.css) and checked by [accessibility-color-contrast.json](../data/reports/accessibility-color-contrast.json). Map ramp values remain proposed and unverified.
+**Status:** Partly implemented. The current light-theme token values are in [tokens.css](../src/app/styles/tokens.css) and checked by [accessibility-color-contrast.json](../data/reports/accessibility-color-contrast.json). Map ramp values remain proposed and unverified.
 
 ### Contrast-check requirement (NFR-001, WCAG 2.2 AA)
 
@@ -449,7 +460,7 @@ Not in scope for this phase. No dark palette is proposed.
 | Font files in project | None present |
 | Web font selected | Geist via `next/font/google` |
 | Font licence verified | Not recorded |
-| CSS fallback stack | `Arial, Helvetica, sans-serif` |
+| CSS fallback stack | `var(--font-geist)`, then `Arial, Helvetica, sans-serif` |
 | PDF font | Not decided. Built-in PDF fonts are limited, so a custom font requires a licensed file that is bundled and registered. Verify in the export spike ([OQ-005](./PRD.md#open-gates)) |
 
 Geist is used by the current app. The CSS fallback stack remains available if the web font cannot load; rendering may vary by operating system.
@@ -690,7 +701,7 @@ These match the Tailwind CSS defaults, which are a proposal and not yet confirme
 | Base | 0 | Single column, stacked panels |
 | sm | 640 | Two-column KPI grid |
 | md | 768 | Filters in a panel, two-column factsheet sections |
-| lg | 1024 | Horizontal top navigation, two to three column grid |
+| lg | 1024 | Sidebar navigation (mobile drawer below), two to three column grid |
 | xl | 1280 | Full-width content without sidebar reservation |
 | 2xl | 1536 | Shared navigation and content frame spans the viewport |
 

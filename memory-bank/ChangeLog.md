@@ -22,6 +22,36 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## UI, structure and speed audit (2026-12-23)
+
+- Speed: data, boundary and equity loaders now memoise per process instead of
+  per request; sign-in no longer validates the 1.1 MB equity JSON; icon assets
+  skip the proxy; Geist is applied (it was loaded but overridden by Arial);
+  `District-wise gaps` no longer receives per-district values it does not use.
+- Structure: removed empty route folders, the dead `analytics` and `districts`
+  loading routes, six duplicate `loading.tsx` files (one root file replaces them),
+  five unused components, the unused `equity-comparison` and `equity-map-labels`
+  libraries with their tests, the shadcn Button, `components.json`, the `cn` and
+  `class-variance-authority` packages, and the stale `IMPLEMENTATION_PLAN.md`.
+  PDF/XLSX files stay under their documented deferral.
+- Shell: the Menu trigger now sits in the header (it was absolutely positioned and
+  scrolled away); one `AppDialogPopup` serves all dialogs; inactivity logic moved to
+  `InactivitySignOut` and no longer reschedules a timer on every pointer move; the
+  footer moved into the login page so it sticks to the viewport bottom. The
+  mobile drawer links now match the sidebar (orange) instead of navy.
+- Styles: `globals.css` (3,858 lines) became ordered partials in `src/app/styles/`;
+  about 120 dead rules, duplicate blocks and the appended override layers were
+  merged; recurring hex colours became `--palette-*` tokens with the same values;
+  Tailwind `orange-*` utilities became classes. `validate_color_contrast.py` now
+  reads `tokens.css` and checks the brand pairs (54 pairs, none failing).
+- Docs: rewrote the stale AGENTS.md scope section, added UI/structure/performance
+  conventions, extended the index and architecture notes, and removed links to the
+  deleted plan. Open decisions are in the PRD open gates.
+- Verification (once, before commit): lint, type check, format check and 28 node
+  tests passed; the publication-verified `next build` passed. Three Python tests
+  and the source-gated `npm run build` need the original workbooks, which are not
+  in this workspace.
+
 ## Dashboard layout and navigation (2026-12-23)
 
 - Added a compact desktop sidebar toggle, aligned the sticky sidebar below the

@@ -1,6 +1,7 @@
 import publication from "@/data/generated/equity-bottom-ten.json";
 import indiaPublication from "@/data/generated/equity-india-benchmarks.json";
 import { districts } from "@/lib/dashboard-data";
+import { memoizeByKey, once } from "@/lib/memo";
 
 export type EquityBottomTenIndicator = {
   code: string;
@@ -91,7 +92,7 @@ function getIndiaBenchmark(
   };
 }
 
-export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
+function buildEquityBottomTen(): EquityBottomTenIndicator[] {
   if (
     publication.source.sha256 !==
       "8BA5F1CC4B0EAEA55FE2B833008AB264CD0FC0FC8EACFA1C1001CA5FCA093A26" ||
@@ -158,7 +159,7 @@ export function loadEquityBottomTen(): EquityBottomTenIndicator[] {
   });
 }
 
-function validateIndiaPublication() {
+const validateIndiaPublication = once(() => {
   if (
     indiaPublication.sources[0].workbook !== "WB-IN" ||
     indiaPublication.sources[0].sha256 !==
@@ -175,9 +176,9 @@ function validateIndiaPublication() {
   ) {
     throw new Error("Invalid India benchmark publication.");
   }
-}
+});
 
-export function loadEquityPlanningIndicators(): EquityPlanningIndicator[] {
+function buildEquityPlanningIndicators(): EquityPlanningIndicator[] {
   validateIndiaPublication();
   return loadEquityBottomTen().map((indicator, index) => {
     const values = districtValues(index, indicator.code);
@@ -202,7 +203,7 @@ export function loadEquityPlanningIndicators(): EquityPlanningIndicator[] {
   });
 }
 
-export function loadDistrictEquityIndicators(districtId: string) {
+function buildDistrictEquityIndicators(districtId: string) {
   if (!districts.some(({ district_id }) => district_id === districtId)) {
     throw new Error(`Unknown equity factsheet district: ${districtId}.`);
   }
@@ -222,3 +223,14 @@ export function loadDistrictEquityIndicators(districtId: string) {
     };
   });
 }
+
+export const loadEquityBottomTen = once(buildEquityBottomTen);
+export const loadEquityPlanningIndicators = once(buildEquityPlanningIndicators);
+export const loadDistrictEquityIndicators = memoizeByKey(
+  buildDistrictEquityIndicators,
+  75,
+);
+
+export const loadEquitySourceLabels = once((): string[] => [
+  ...new Set(loadEquityBottomTen().map(({ sourceLabel }) => sourceLabel)),
+]);

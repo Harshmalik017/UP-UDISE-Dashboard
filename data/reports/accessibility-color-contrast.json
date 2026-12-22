@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-05T19:18:09.186324+00:00",
-  "source": "src/app/globals.css",
+  "generated_at": "2026-12-22T20:13:40.851832+00:00",
+  "source": "src/app/styles/tokens.css",
   "standard": "WCAG 2.2 AA contrast minimums",
   "checks": [
     {
@@ -310,6 +310,76 @@
       "background": "surface",
       "ratio": 5.12,
       "minimum": 3.0,
+      "passed": true
+    },
+    {
+      "foreground": "brand-950",
+      "background": "brand-100",
+      "ratio": 11.0,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "brand-900",
+      "background": "brand-100",
+      "ratio": 8.7,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "brand-900",
+      "background": "brand-50",
+      "ratio": 9.55,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "brand-800",
+      "background": "orange-50",
+      "ratio": 7.59,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "nav-ink",
+      "background": "orange-50",
+      "ratio": 14.74,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "nav-ink",
+      "background": "orange-100",
+      "ratio": 13.66,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-action",
+      "background": "brand-700",
+      "ratio": 7.31,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-action",
+      "background": "brand-800",
+      "ratio": 8.06,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "text-on-action",
+      "background": "danger-strong",
+      "ratio": 8.31,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "danger-strong",
+      "background": "danger-tint",
+      "ratio": 6.8,
+      "minimum": 4.5,
       "passed": true
     }
   ],

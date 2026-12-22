@@ -54,10 +54,20 @@ by default. Use the current route to confirm behavior if older notes disagree.
 
 - Do not claim a deployment, container, or hosting setup works until its tooling is verified. Docker is not currently available on the PATH (see [memory-bank/Deployment/](memory-bank/Deployment/)).
 
-## 9. No implicit approval to implement
+## 9. Scope of work
 
-- Phase One is documentation only. Application code, scaffolding, dependency installs, and workbook changes require explicit user authorisation for the relevant phase.
+- The application is implemented. Dependency installs, scaffolding, workbook changes and data regeneration still need explicit user authorisation; UI fixes and refactors within the existing design do not.
 - If a request is ambiguous, ask before implementing.
+- The owner reviews UI manually and prefers batched UI edits. Do not run tests after each change. Before commit and push to `main`, run once: `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test` and `npm run build` (or `node pipeline/verify_dashboard_publication.mjs` then `npx next build` when the source workbooks are absent; `data:test` and `prebuild` then fail only on missing-workbook errors).
+
+## 10. UI, structure and performance conventions
+
+- **Styles:** `src/app/globals.css` only imports the partials in `src/app/styles/` in a fixed order. Put rules in the owning partial (`tokens`, `base`, `shell`, `login`, `components`, `equity-core`, `district-factsheet`, `equity-planning`, `tables`, `overlays`, `udise`). Unlayered CSS beats Tailwind utilities, so do not fight a CSS class with `!` utilities; add a class instead.
+- **Theme:** use `--palette-*` tokens (including `--palette-brand-*`, `--palette-orange-*`), `--header-height`, `--sidebar-width` and `--border-soft`. Do not add hex colours or Tailwind `orange-*` classes. New palette tokens used for text or fills need a pair in `pipeline/validate_color_contrast.py`, which reads `styles/tokens.css`.
+- **Do not duplicate:** one rule per selector, no override patches appended to the end of a file, no unused selectors. Dialogs and drawers use `AppDialogPopup`; page loading uses the single `src/app/loading.tsx`.
+- **Structure:** do not leave empty folders or route folders without a `page`, `route` or redirect. Keep components focused; split a client component before it passes about 500 lines.
+- **Performance:** server loaders verify and parse large JSON once per process with `src/lib/memo.ts`, never per request, and callers must not mutate loaded data. Pass client components only the fields they render. Keep static assets out of the proxy matcher.
+- **Tests that read source text:** `pipeline/test_*.mjs` transpile files from `src/`. When you change imports in a file they load, update the matching replacements in the test.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

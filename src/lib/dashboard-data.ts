@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { cache } from "react";
+import { memoizeByKey, once } from "./memo";
 import districtRegistry from "@/data/generated/district-registry.json";
 import type {
   Binding,
@@ -22,7 +22,7 @@ export const areaNames: Record<string, string> = Object.fromEntries([
   ]),
 ]);
 
-export const loadManifest = cache((): Manifest => {
+export const loadManifest = once((): Manifest => {
   const manifest: Manifest = JSON.parse(
     fs.readFileSync(path.join(root, "manifest.json"), "utf8"),
   );
@@ -34,7 +34,9 @@ export const loadManifest = cache((): Manifest => {
   return manifest;
 });
 
-export const loadPartition = cache((tableId: string): Partition => {
+const PARTITION_CACHE_LIMIT = 24;
+
+export const loadPartition = memoizeByKey((tableId: string): Partition => {
   const info = loadManifest().tables.find(
     (table) => table.table_id === tableId,
   );
@@ -64,9 +66,9 @@ export const loadPartition = cache((tableId: string): Partition => {
     throw new Error(`Invalid partition contract for ${tableId}.`);
   }
   return partition;
-});
+}, PARTITION_CACHE_LIMIT);
 
-export const loadHighlights = cache(
+export const loadHighlights = once(
   (): {
     areas: Record<
       string,
@@ -101,7 +103,7 @@ export const loadHighlights = cache(
   },
 );
 
-export const loadDictionary = cache((): Binding[] => {
+export const loadDictionary = once((): Binding[] => {
   const manifest = loadManifest();
   if (
     manifest.dictionary_file !==

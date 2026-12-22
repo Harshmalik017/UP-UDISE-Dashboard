@@ -3,6 +3,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTransition, type ReactNode } from "react";
+import { AppDialogPopup } from "./app-dialog";
 import { LoadingIndicator } from "./loading-indicator";
 import { districtDialogHref } from "@/lib/district-dialog-query";
 
@@ -45,17 +46,14 @@ export function DistrictDialog({
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && close()}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="drawer-backdrop" />
-        <Dialog.Popup className="district-factsheet-dialog">
-          <header className="district-factsheet-dialog-header">
-            <Dialog.Title>District factsheet</Dialog.Title>
-            <Dialog.Close className="control dialog-close">Close</Dialog.Close>
-          </header>
-          <div className="district-factsheet-dialog-content">{children}</div>
-          {pending && <LoadingIndicator label="Closing factsheet..." />}
-        </Dialog.Popup>
-      </Dialog.Portal>
+      <AppDialogPopup className="district-factsheet-dialog">
+        <header className="district-factsheet-dialog-header">
+          <Dialog.Title>District factsheet</Dialog.Title>
+          <Dialog.Close className="control dialog-close">Close</Dialog.Close>
+        </header>
+        <div className="district-factsheet-dialog-content">{children}</div>
+        {pending && <LoadingIndicator label="Closing factsheet..." />}
+      </AppDialogPopup>
     </Dialog.Root>
   );
 }

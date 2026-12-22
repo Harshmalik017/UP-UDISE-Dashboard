@@ -27,6 +27,7 @@ const moduleUrl = (source, fileName = "test.ts") => {
   return `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`;
 };
 const districtData = `const districts = ${JSON.stringify(registry.districts)};`;
+const memoUrl = moduleUrl(read("src/lib/memo.ts"));
 const {
   loadDistrictEquityIndicators,
   loadEquityBottomTen,
@@ -45,7 +46,8 @@ const {
       .replace(
         'import { districts } from "@/lib/dashboard-data";',
         districtData,
-      ),
+      )
+      .replace('"@/lib/memo"', JSON.stringify(memoUrl)),
   )
 );
 const { getDistrictBottomTenMembershipCounts, getDistrictBottomTenParameters } =

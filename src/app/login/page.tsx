@@ -1,8 +1,9 @@
 import { Suspense } from "react";
+import { AppFooter } from "@/components/app-footer";
 import { EquityIntroduction } from "@/components/equity-plan-evidence";
 import { LoginForm } from "@/components/login-form";
 import { loadApprovedDistrictMap } from "@/lib/boundary-data";
-import { loadEquityBottomTen } from "@/lib/equity-bottom-ten";
+import { loadEquitySourceLabels } from "@/lib/equity-bottom-ten";
 import { signOut } from "./actions";
 import { SignOutPending } from "@/components/signout-pending";
 import { LoadingIndicator } from "@/components/loading-indicator";
@@ -16,9 +17,7 @@ async function Login({
 }) {
   const params = await searchParams;
   const map = loadApprovedDistrictMap();
-  const sources = [
-    ...new Set(loadEquityBottomTen().map(({ sourceLabel }) => sourceLabel)),
-  ];
+  const sources = loadEquitySourceLabels();
   return (
     <section className="login-panel" aria-labelledby="login-title">
       <div className="login-intro">
@@ -65,8 +64,11 @@ async function Login({
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <Suspense fallback={<LoadingIndicator label="Loading sign-in..." />}>
-      <Login searchParams={searchParams} />
-    </Suspense>
+    <div className="login-page">
+      <Suspense fallback={<LoadingIndicator label="Loading sign-in..." />}>
+        <Login searchParams={searchParams} />
+      </Suspense>
+      <AppFooter />
+    </div>
   );
 }

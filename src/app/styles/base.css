@@ -1,0 +1,196 @@
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-canvas text-text-primary;
+  }
+  html {
+    @apply font-sans;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--palette-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+:root:has(.equity-planning-page),
+.app-content:has(.equity-planning-page),
+.equity-focus-district-evidence,
+.equity-focus-district-table {
+  scrollbar-color: var(--palette-brand-500) var(--palette-brand-200);
+}
+
+:root:has(.equity-planning-page)::-webkit-scrollbar-track,
+.app-content:has(.equity-planning-page)::-webkit-scrollbar-track,
+.equity-focus-district-evidence::-webkit-scrollbar-track,
+.equity-focus-district-table::-webkit-scrollbar-track {
+  background: var(--palette-brand-200);
+}
+
+:root:has(.equity-planning-page)::-webkit-scrollbar-thumb,
+.app-content:has(.equity-planning-page)::-webkit-scrollbar-thumb,
+.equity-focus-district-evidence::-webkit-scrollbar-thumb,
+.equity-focus-district-table::-webkit-scrollbar-thumb {
+  border-color: var(--palette-brand-200);
+  background: var(--palette-brand-500);
+}
+
+:root:has(.equity-planning-page)::-webkit-scrollbar-thumb:hover,
+.app-content:has(.equity-planning-page)::-webkit-scrollbar-thumb:hover,
+.equity-focus-district-evidence::-webkit-scrollbar-thumb:hover,
+.equity-focus-district-table::-webkit-scrollbar-thumb:hover {
+  background: var(--palette-brand-800);
+}
+
+@media (forced-colors: active) {
+  :root:has(.equity-planning-page),
+  .app-content:has(.equity-planning-page),
+  .equity-focus-district-evidence,
+  .equity-focus-district-table {
+    scrollbar-color: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: var(--motion-duration-reduced);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: var(--motion-duration-reduced) !important;
+    transition-delay: var(--motion-duration-reduced) !important;
+  }
+}
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.7rem;
+}
+h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+h3 {
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+p {
+  line-height: 1.6;
+}
+a {
+  color: var(--palette-action-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+h1 > svg,
+h2 > svg,
+h3 > svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 24px;
+}
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 0;
+}
+select {
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-fast) ease,
+    box-shadow var(--motion-duration-fast) ease;
+}
+select:hover:not(:disabled),
+select:open {
+  border-color: var(--palette-action-primary);
+  box-shadow: 0 0 0 2px rgb(17 54 137 / 10%);
+}
+@supports (appearance: base-select) {
+  select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select::picker(select) {
+    max-height: min(24rem, 50vh);
+    overflow-y: auto;
+    padding: 0.35rem;
+    border: 1px solid var(--palette-border-decorative);
+    border-radius: var(--radius-control);
+    background: var(--palette-surface);
+    color: var(--palette-text-primary);
+    box-shadow: var(--shadow-clay-panel);
+    scrollbar-color: var(--palette-border-control)
+      var(--palette-surface-tint-blue);
+    scrollbar-width: thin;
+  }
+  select::picker-icon {
+    color: var(--palette-action-primary);
+    transition: transform var(--motion-duration-fast) ease;
+  }
+  select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+  option {
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.35rem;
+    background: var(--palette-surface);
+    color: var(--palette-text-primary);
+  }
+  option:hover {
+    background: var(--palette-surface-tint-blue);
+    color: var(--palette-text-primary);
+  }
+  option:checked {
+    background: var(--palette-action-primary);
+    color: var(--palette-text-on-action);
+  }
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+caption {
+  text-align: left;
+  padding: 0.8rem;
+  color: var(--palette-text-secondary);
+}
+th,
+td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--palette-border-decorative);
+  vertical-align: top;
+}
+thead {
+  background: var(--palette-surface-tint-blue);
+}
+tbody th {
+  font-weight: 500;
+}
+td {
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,6 @@
 # Frontend architecture
 
-**Status: Implemented local dashboard; acceptance partial.** Next.js App Router, React, strict TypeScript, Tailwind CSS v4 and shadcn/ui base-nova are installed. Home is a continuous server composition with top navigation, ten topic destinations, district discovery and embedded State factsheet. Individual district/analytics/comparison routes remain; standalone landing/context/download pages are redirects only.
+**Status: Implemented local dashboard; acceptance partial.** Next.js App Router, React, strict TypeScript and Tailwind CSS v4. The shell is a sticky header, a sidebar (drawer below 1024px) and a content column. Routes: `/login`, `/district-wise-gaps`, `/indicator-wise` and `/udise-plus`, plus `/licences` and legacy redirects. District factsheets open as dialogs. Standalone landing, context, download, analytics and comparison routes are removed.
 
 Shared definitions: [TRD](../TRD.md), [PRD](../PRD.md). Route table: [routing-architecture](routing-architecture.md). Reusable UI parts: [component-architecture](component-architecture.md).
 
@@ -10,7 +10,7 @@ Shared definitions: [TRD](../TRD.md), [PRD](../PRD.md). Route table: [routing-ar
 |---|---|---|
 | Framework | Next.js App Router | Implemented, 16.5.0 |
 | UI library | React, TypeScript | Implemented, React 19.3.1; strict type-check passes |
-| Styling | Tailwind CSS, shadcn/ui | Tailwind CSS 4.3.3 compiles; shadcn base-nova config and Button are present |
+| Styling | Tailwind CSS, hand-written partials | Tailwind CSS 4.3.3 compiles; the shadcn Button, `components.json` and the `cn` helper were removed as unused |
 | Icons | Lucide with shared topic map | Installed and used on headings/actions |
 | Charts | Recharts (screen only) | Installed and used with table equivalents |
 | Map | Native SVG | Enabled for illustrative local use under DEC-024 |
@@ -26,6 +26,10 @@ The package manifest and lockfile are the source of truth for installed versions
 - Exports receive the same view-model as the screen. Recharts DOM output is never rendered into PDF (plan section 7); PDF uses a separate semantic series preparation.
 
 ## Data access
+
+- Server loaders in [dashboard-data](../../src/lib/dashboard-data.ts), [boundary-data](../../src/lib/boundary-data.ts) and [equity-bottom-ten](../../src/lib/equity-bottom-ten.ts) verify hashes once and memoise results for the process lifetime with [memo](../../src/lib/memo.ts) (`once`, `memoizeByKey`). Do not use React `cache()` for these: it is per request and re-reads, re-hashes and re-parses the JSON on every page view. Partitions use a bounded cache. Treat loaded data as read-only; copy before sorting.
+- Do not import a large generated JSON into a page that needs a few fields (the login page reads only `loadEquitySourceLabels`). Pass client islands only the fields they render.
+- The proxy skips static icon assets so they do not trigger a Supabase call.
 
 - All analytical access goes through shared typed selectors, not ad hoc JSON reads in components.
 - Selectors must return the observation contract fields from [data-architecture](data-architecture.md): value (`number | string | null`), value status, unit, source period and estimate status.

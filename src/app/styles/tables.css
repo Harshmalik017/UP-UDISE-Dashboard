@@ -1,0 +1,19 @@
+[data-management="all"] {
+  --management-table-body: #e3f2fd;
+  --management-table-heading: #bbdefb;
+}
+[data-management="government"] {
+  --management-table-body: #e4f4e8;
+  --management-table-heading: #a5d6a7;
+}
+[data-management] .table-scroll {
+  background: var(--management-table-body);
+}
+[data-management] thead {
+  background: var(--management-table-heading);
+}
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

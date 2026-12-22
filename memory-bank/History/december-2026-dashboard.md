@@ -263,7 +263,7 @@ Historical record. For current behavior and open gates, start at the [index](../
 **Date:** 2026-12-16. **Status:** Work package 1 complete; engineering work not yet implemented.
 
 - Recorded the approved Equity Planning journey, the local About the data disclosure, and the narrowly scoped same-measure UP-versus-India benchmark exception in the [PRD](../PRD.md). The exception does not permit an India dashboard, map, general comparison or district-value fallback.
-- Completed the display inventory in [IMPLEMENTATION_PLAN.md](../../IMPLEMENTATION_PLAN.md): analytics histories are the change target; PGI remains categorical; finance/CMS and the existing explorer are snapshots; Comparison remains same-period; factsheet CSV, navigation and disabled/unavailable PDF behavior are preserved.
+- Completed the display inventory in IMPLEMENTATION_PLAN.md (since removed): analytics histories are the change target; PGI remains categorical; finance/CMS and the existing explorer are snapshots; Comparison remains same-period; factsheet CSV, navigation and disabled/unavailable PDF behavior are preserved.
 - Baseline `npm run build:vercel` passed: 124,755 observations across 104 partitions; 84 routes generated. Six production route requests returned 200. Browser spot checks verified the mobile navigation dialog and district Table/Chart tabs.
 - The two equity attachments and both original UDISE+ workbooks are absent. A prior audit recorded that the workbook hash matched but the Word fingerprint did not. Added OQ-013; attachment-derived changes remain gated on an authoritative revision, primary-source checks and release clearance. This entry does not claim data, UI or public-release acceptance.
 - No dependencies or source/generated data were changed.
@@ -373,7 +373,7 @@ the full plan, owner UI acceptance and release gates remain open.
 - `npm run data:test`: 70 run, 67 pass, three error on absent original
   workbooks. Source-verified generation/build remain blocked. No dependencies,
   source workbooks or generated observations changed.
-- Updated the [plan](../../IMPLEMENTATION_PLAN.md), [PRD](../PRD.md),
+- Updated the implementation plan (since removed), [PRD](../PRD.md),
   [TRD](../TRD.md), [design](../DESIGN.md) and
   [Equity Planning module](../Modules/equity-planning.md). New attachment
   claims, original ranking details, district funding links, India benchmarks
@@ -438,7 +438,7 @@ remains open.
 
 **Date:** 2026-12-17. **Status:** Documentation only; no application changes.
 
-- Updated the [implementation plan](../../IMPLEMENTATION_PLAN.md) and
+- Updated the implementation plan (since removed) and
   [design reference](../DESIGN.md#orange-yellow-home-and-factsheet-design) for a Home-only
   light-orange theme: clay-style finding cards, frosted navigation,
   easy-to-scan sections, and optional explanatory SVG motion.

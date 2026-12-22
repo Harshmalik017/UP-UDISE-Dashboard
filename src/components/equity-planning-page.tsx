@@ -15,6 +15,7 @@ export async function EquityPlanningPage({
 }) {
   const map = loadApprovedDistrictMap();
   const query = await searchParams;
+  const indicators = loadEquityPlanningIndicators();
   return (
     <div className="stack equity-planning-page">
       <h1 id="equity-top" className="sr-only" tabIndex={-1}>
@@ -43,7 +44,15 @@ export async function EquityPlanningPage({
               view={view}
               districts={districts}
               map={map}
-              indicators={loadEquityPlanningIndicators()}
+              // Only the indicator view maps per-district values.
+              indicators={
+                view === "indicator"
+                  ? indicators
+                  : indicators.map((indicator) => ({
+                      ...indicator,
+                      districtValues: {},
+                    }))
+              }
               aspirationalIds={districts
                 .filter(
                   ({ district_id }) =>

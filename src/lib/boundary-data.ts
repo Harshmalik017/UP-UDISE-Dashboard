@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { cache } from "react";
+import { once } from "./memo";
 import { districts } from "./dashboard-data";
 import type { MapDistrict } from "./dashboard-types";
 
@@ -19,7 +19,7 @@ const gates = [
 const candidateHash =
   "95B1A375392C7E013598DC22676CDBB3E42647F353C6CCC597CE89976D81DC33";
 
-export const loadApprovedDistrictMap = cache((): MapDistrict[] | null => {
+export const loadApprovedDistrictMap = once((): MapDistrict[] | null => {
   const root = process.cwd();
   const approval: {
     schema_version: number;

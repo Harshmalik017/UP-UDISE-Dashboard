@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { Dialog } from "@base-ui/react/dialog";
+import { useId, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, TriangleAlert } from "lucide-react";
 import {
   equityParameterMatches,
@@ -22,62 +21,16 @@ import {
 import { EquitySelect } from "@/components/equity-select";
 import { AspirationalFlag, MapLegend } from "@/components/equity-map-legend";
 import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";
+import { EquityIndicatorsDialog } from "@/components/equity-indicators-dialog";
+import { MapLabels, MapValueTooltip } from "@/components/equity-map-svg";
+import {
+  handleEvidenceScrollKeyDown,
+  useFocusEvidenceConnector,
+} from "@/components/use-focus-evidence-connector";
 import { useDistrictDialog } from "@/components/district-dialog";
 import { LoadingIndicator } from "@/components/loading-indicator";
 
 type District = { district_id: string; canonical_label: string };
-type FocusEvidenceConnector = {
-  path: string;
-  width: number;
-  height: number;
-  labelX: number;
-  labelY: number;
-  stacked: boolean;
-};
-
-function handleEvidenceScrollKeyDown(event: KeyboardEvent<HTMLElement>) {
-  const current = event.currentTarget;
-  const scrollTarget =
-    getComputedStyle(current).overflowY === "visible"
-      ? current.closest<HTMLElement>(".equity-focus-district-evidence")
-      : current;
-  if (
-    !scrollTarget ||
-    scrollTarget.scrollHeight <= scrollTarget.clientHeight ||
-    event.altKey ||
-    event.ctrlKey ||
-    event.metaKey ||
-    event.shiftKey
-  ) {
-    return;
-  }
-  let nextScrollTop = scrollTarget.scrollTop;
-  switch (event.key) {
-    case "ArrowDown":
-      nextScrollTop += 40;
-      break;
-    case "ArrowUp":
-      nextScrollTop -= 40;
-      break;
-    case "PageDown":
-      nextScrollTop += scrollTarget.clientHeight;
-      break;
-    case "PageUp":
-      nextScrollTop -= scrollTarget.clientHeight;
-      break;
-    case "Home":
-      nextScrollTop = 0;
-      break;
-    case "End":
-      nextScrollTop = scrollTarget.scrollHeight;
-      break;
-    default:
-      return;
-  }
-  event.preventDefault();
-  event.stopPropagation();
-  scrollTarget.scrollTop = nextScrollTop;
-}
 
 const priorityDistrictNames = [
   "Bahraich",
@@ -96,89 +49,6 @@ const priorityDistrictNames = [
   "Farrukhabad",
   "Chitrakoot",
 ] as const;
-
-function MapLabels({
-  districts,
-  aspirational,
-}: {
-  districts: MapDistrict[];
-  aspirational?: Set<string>;
-}) {
-  return (
-    <g className="equity-on-map-labels" aria-hidden="true">
-      {districts.map((district) => {
-        const label = district.name;
-        const words = label.split(" ");
-        const split = Math.ceil(words.length / 2);
-        const lines =
-          label.length > 10 && words.length > 1
-            ? [words.slice(0, split).join(" "), words.slice(split).join(" ")]
-            : [label];
-        return (
-          <g key={district.id} data-district-id={district.id}>
-            <text textAnchor="middle" dominantBaseline="central">
-              {lines.map((line, index) => (
-                <tspan
-                  key={index}
-                  x={district.label.x}
-                  y={district.label.y + (index - (lines.length - 1) / 2) * 5}
-                  textLength={line.length > 10 ? 22 : undefined}
-                  lengthAdjust="spacingAndGlyphs"
-                >
-                  {line}
-                </tspan>
-              ))}
-            </text>
-            {aspirational?.has(district.id) && (
-              <AspirationalFlag
-                x={district.label.x - 5}
-                y={district.label.y - (lines.length - 1) * 2 - 13}
-              />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-function MapValueTooltip({
-  district,
-  value,
-  aspirational = false,
-}: {
-  district: MapDistrict | undefined;
-  value: string;
-  aspirational?: boolean;
-}) {
-  if (!district) return null;
-  const x = Math.max(2, Math.min(425, district.label.x + 5));
-  const y = Math.max(2, Math.min(470, district.label.y - 20));
-  const text = `${district.name}: ${value}`;
-  return (
-    <g
-      className="equity-map-value-tooltip"
-      transform={`translate(${x} ${y})`}
-      aria-hidden="true"
-    >
-      <rect width="83" height={aspirational ? 18 : 12} rx="3" />
-      <text
-        x="3"
-        y="6"
-        dominantBaseline="central"
-        textLength={text.length > 30 ? 77 : undefined}
-        lengthAdjust="spacingAndGlyphs"
-      >
-        {text}
-      </text>
-      {aspirational && (
-        <text x="3" y="13" className="equity-tooltip-aspirational">
-          Aspirational district
-        </text>
-      )}
-    </g>
-  );
-}
 
 export function EquityDistrictPlanning({
   districts,
@@ -200,8 +70,6 @@ export function EquityDistrictPlanning({
   const [expandedFocusParameters, setExpandedFocusParameters] = useState<
     Set<string>
   >(() => new Set());
-  const [focusEvidenceConnector, setFocusEvidenceConnector] =
-    useState<FocusEvidenceConnector | null>(null);
   const [hoveredDistrict, setHoveredDistrict] = useState<{
     map: "discovery" | "focus";
     id: string;
@@ -211,93 +79,8 @@ export function EquityDistrictPlanning({
     id: string;
   } | null>(null);
   const factsheet = useDistrictDialog();
-  const focusMapLayout = useRef<HTMLDivElement>(null);
-  const focusEvidence = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const layout = focusMapLayout.current;
-    const evidence = focusEvidence.current;
-    const district = layout?.querySelector<SVGGElement>(
-      '.equity-focus-map-district[aria-pressed="true"]',
-    );
-    const mapScroller = layout?.querySelector<HTMLElement>(
-      ".equity-focus-map-scroll",
-    );
-    const heading = evidence?.querySelector<HTMLElement>("h5");
-    const table = evidence?.querySelector<HTMLElement>(
-      ".equity-focus-district-table",
-    );
-    if (
-      !selectedFocusDistrict ||
-      !layout ||
-      !evidence ||
-      !district ||
-      !mapScroller ||
-      !heading
-    ) {
-      setFocusEvidenceConnector(null);
-      return;
-    }
-
-    const updateConnector = () => {
-      const layoutBounds = layout.getBoundingClientRect();
-      const districtBounds = district.getBoundingClientRect();
-      const mapBounds = mapScroller.getBoundingClientRect();
-      const evidenceBounds = evidence.getBoundingClientRect();
-      const headingBounds = heading.getBoundingClientRect();
-      const tableBounds = table?.getBoundingClientRect();
-      const visibleLeft = Math.max(districtBounds.left, mapBounds.left);
-      const visibleRight = Math.min(districtBounds.right, mapBounds.right);
-      if (visibleLeft >= visibleRight) {
-        setFocusEvidenceConnector(null);
-        return;
-      }
-      const stacked = window.matchMedia("(max-width: 72rem)").matches;
-      const startX = stacked
-        ? (visibleLeft + visibleRight) / 2 - layoutBounds.left
-        : visibleRight - layoutBounds.left;
-      const startY = stacked
-        ? districtBounds.bottom - layoutBounds.top
-        : districtBounds.top + districtBounds.height / 2 - layoutBounds.top;
-      const endX = stacked
-        ? evidenceBounds.left + evidenceBounds.width / 2 - layoutBounds.left
-        : evidenceBounds.left - layoutBounds.left - 2;
-      const endY = stacked
-        ? (tableBounds?.top ?? headingBounds.top) - layoutBounds.top - 6
-        : headingBounds.bottom - layoutBounds.top + 12;
-      const bend = Math.max(
-        32,
-        Math.min(180, Math.abs(stacked ? endY - startY : endX - startX) / 2),
-      );
-      const path = stacked
-        ? `M ${startX - 3.5} ${startY} C ${startX - 3.5} ${startY + bend}, ${endX - 1} ${endY - bend}, ${endX - 1} ${endY - 10} L ${endX - 5} ${endY - 10} L ${endX} ${endY} L ${endX + 5} ${endY - 10} L ${endX + 1} ${endY - 10} C ${endX + 1} ${endY - bend}, ${startX + 3.5} ${startY + bend}, ${startX + 3.5} ${startY} Z`
-        : `M ${startX} ${startY - 3.5} C ${startX + bend} ${startY - 3.5}, ${endX - bend} ${endY - 1}, ${endX - 10} ${endY - 1} L ${endX - 10} ${endY - 5} L ${endX} ${endY} L ${endX - 10} ${endY + 5} L ${endX - 10} ${endY + 1} C ${endX - bend} ${endY + 1}, ${startX + bend} ${startY + 3.5}, ${startX} ${startY + 3.5} Z`;
-      setFocusEvidenceConnector({
-        path,
-        width: layoutBounds.width,
-        height: layoutBounds.height,
-        labelX: stacked ? endX : endX - 14,
-        labelY: stacked ? evidenceBounds.top - layoutBounds.top + 2 : endY + 10,
-        stacked,
-      });
-    };
-
-    const resizeObserver = new ResizeObserver(updateConnector);
-    resizeObserver.observe(layout);
-    resizeObserver.observe(evidence);
-    resizeObserver.observe(heading);
-    if (table) resizeObserver.observe(table);
-    mapScroller.addEventListener("scroll", updateConnector);
-    window.addEventListener("resize", updateConnector);
-    updateConnector();
-
-    return () => {
-      resizeObserver.disconnect();
-      mapScroller.removeEventListener("scroll", updateConnector);
-      window.removeEventListener("resize", updateConnector);
-    };
-  }, [selectedFocusDistrict]);
-
+  const { focusMapLayout, focusEvidence, focusEvidenceConnector } =
+    useFocusEvidenceConnector(selectedFocusDistrict);
   const indicator = indicators[selected];
   if (!indicator) {
     throw new Error("The selected Bottom10_Lists indicator is unavailable.");
@@ -313,7 +96,9 @@ export function EquityDistrictPlanning({
   const districtById = new Map(
     districts.map((district) => [district.district_id, district]),
   );
-  const valueById = new Map(Object.entries(indicator.districtValues));
+  const valueById = new Map(
+    view === "indicator" ? Object.entries(indicator.districtValues) : [],
+  );
   const rows = Array.from(valueById, ([districtId, value]) => {
     const district = districtById.get(districtId);
     if (!district) throw new Error(`Unknown equity district: ${districtId}.`);
@@ -482,104 +267,10 @@ export function EquityDistrictPlanning({
                   redEndDescription={focusScaleDescription}
                   legendLabel="Bottom 10 list frequency legend"
                 />
-                <Dialog.Root>
-                  <Dialog.Trigger className="control equity-focus-indicators-trigger">
-                    View all {indicators.length} indicators
-                  </Dialog.Trigger>
-                  <Dialog.Portal>
-                    <Dialog.Backdrop className="drawer-backdrop" />
-                    <Dialog.Popup className="indicator-dialog stack equity-focus-indicators-dialog">
-                      <div className="equity-focus-indicators-header">
-                        <div>
-                          <Dialog.Title className="text-panel-heading">
-                            All {indicators.length} indicators
-                          </Dialog.Title>
-                          <Dialog.Description>
-                            Units inferred from source headings
-                          </Dialog.Description>
-                        </div>
-                        <Dialog.Close className="control dialog-close">
-                          Close
-                        </Dialog.Close>
-                      </div>
-                      {equityParameters.map((parameter) => {
-                        const { title, displayTitle, icon } = parameter;
-                        const entries = indicators.filter((entry) =>
-                          equityParameterMatches(parameter, entry),
-                        );
-                        const Icon = equityThemeIcons[icon];
-                        const sources = [
-                          ...new Set(entries.map((entry) => entry.sourceLabel)),
-                        ];
-                        return (
-                          <section
-                            key={title}
-                            className={`equity-focus-indicators-group equity-theme-${icon}`}
-                            aria-labelledby={`${prefix}-all-${icon}`}
-                          >
-                            <div className="equity-focus-indicators-group-heading">
-                              <div className="equity-focus-section-title">
-                                <h3
-                                  id={`${prefix}-all-${icon}`}
-                                  className="equity-focus-parameter-name"
-                                >
-                                  <Icon size={18} aria-hidden="true" />
-                                  {displayTitle}
-                                </h3>
-                                <span className="equity-focus-sources">
-                                  Source{sources.length > 1 ? "s" : ""}:{" "}
-                                  {sources.join(" · ")}
-                                </span>
-                              </div>
-                              <span className="equity-focus-indicator-count">
-                                {entries.length}{" "}
-                                {entries.length === 1
-                                  ? "indicator"
-                                  : "indicators"}
-                              </span>
-                            </div>
-                            <ul className="equity-focus-indicators-list">
-                              {entries.map((entry) => {
-                                const DirectionIcon =
-                                  entry.worseWhen === "Higher"
-                                    ? ArrowUp
-                                    : ArrowDown;
-                                return (
-                                  <li
-                                    key={entry.code}
-                                    data-indicator-code={entry.code}
-                                  >
-                                    <div className="equity-focus-indicator-heading">
-                                      <strong>{entry.title}</strong>
-                                      {sources.length > 1 && (
-                                        <span className="equity-focus-sources">
-                                          Source: {entry.sourceLabel}
-                                        </span>
-                                      )}
-                                    </div>
-                                    <EquityBenchmarkPills
-                                      indicator={entry}
-                                      compact
-                                    />
-                                    <div className="equity-focus-indicator-pills">
-                                      <span className="equity-focus-worse-pill">
-                                        <DirectionIcon
-                                          size={12}
-                                          aria-hidden="true"
-                                        />
-                                        Worse when: {entry.worseWhen}
-                                      </span>
-                                    </div>
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </section>
-                        );
-                      })}
-                    </Dialog.Popup>
-                  </Dialog.Portal>
-                </Dialog.Root>
+                <EquityIndicatorsDialog
+                  indicators={indicators}
+                  prefix={prefix}
+                />
               </div>
               <div
                 className="equity-focus-map-scroll"

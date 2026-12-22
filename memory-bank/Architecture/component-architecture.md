@@ -16,11 +16,13 @@ Related: [frontend-architecture](frontend-architecture.md), [routing-architectur
 
 | Component | Purpose | Requirements | Status |
 |---|---|---|---|
-| `RootLayout`, `AppNavigation`, `AppBreadcrumbs` | Skip link, top-bar Home/Comparison, mobile dialog, route context and footer | FR-002, FR-020 | Implemented; manual review pending |
+| `RootLayout`, `AppNavigation`, `MobileNavigation`, `NavLinks`, `HeaderSignOut`, `InactivitySignOut`, `AppDialogPopup` | Skip link, header, sidebar, mobile drawer, sign-out dialog, inactivity timeout and the shared dialog wrapper | FR-002, FR-020 | Implemented; manual review pending |
+| `AppFooter` | Disclaimer, official portal, Licences and attribution; rendered by the login page | FR-020 | Implemented |
+| `EquityDistrictPlanning`, `EquityIndicatorsDialog`, `MapLabels`, `useFocusEvidenceConnector` | District-wise Gaps and Indicator-Wise views and their map helpers | FR-002, FR-015 | Implemented; manual review pending |
 | `OverviewSection`, `DistrictsSection`, `StateSection` | Sequential Home content without tabs | FR-001, FR-003, FR-015 | Implemented server composition |
-| `SchoolLevelChart`, `HistoryChart`, `SourceBars`, `SeriesViews` | Source-backed numeric/categorical charts with table equivalents | FR-001, NFR-004 | Implemented; manual review pending |
+| `SchoolLevelChart`, `HistoryChart`, `SeriesViews` | Source-backed numeric/categorical charts with table equivalents | FR-001, NFR-004 | Implemented; manual review pending |
 | `Factsheet` | Full published observations and exports for state or district; embedded state heading hierarchy | FR-003, FR-005 | Implemented; broader acceptance partial |
-| `AnalyticsPanel`, `ComparisonPanel`, `DimensionFilters` | Source-aware filters, matching selections and exports | FR-016, FR-017 | Implemented |
+| `AnalyticsPanel`, `AnalyticsFilters` | Source-aware filters, matching selections and exports inside factsheets | FR-016 | Implemented |
 | `ObservationTable` | Values, raw-marker explanation, periods and public source labels | FR-022, NFR-002 | Implemented |
 | `ValidationMessages` | Invalid filter feedback; withholding reasons remain in exports | FR-016, FR-021 | Implemented; separate omission component removed |
 | `DistrictMap` | Indicator/district dropdowns, SVG, legend and district-value factsheet links | FR-004, FR-015 | Illustrative local use under DEC-024; duplicate DistrictList removed |

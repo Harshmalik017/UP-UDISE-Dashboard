@@ -46,9 +46,9 @@
   sidebar and mobile drawer contain the main navigation; sign-out is in the header.
   Home begins with the frequency map and
   retains a visually hidden page heading. The login panel fills the available
-  main content area and stacks on narrow screens. Supporting route segments
-  reuse [route-loading.tsx](../src/components/route-loading.tsx), preserving
-  their loading message. No section rail or mobile section tabs are mounted.
+  main content area and stacks on narrow screens. One root
+  [loading.tsx](../src/app/loading.tsx) provides the page loading message for
+  every route. No section rail or mobile section tabs are mounted.
   The district discovery panel has local Parameter/Indicator state. Its linked map uses
   equal-width numeric colour bins and a hatched missing-data class; its table
   shows up to 15 reported district values ranked by the source direction,

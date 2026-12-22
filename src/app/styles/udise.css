@@ -1,0 +1,334 @@
+@media (max-width: 767px) {
+  .school-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hero-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.map-discovery-card {
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: var(--radius-panel);
+  background: var(--palette-surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-clay-panel);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.district-discovery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.district-discovery-header h2 {
+  margin: 0;
+}
+.district-discovery-header .district-jump-form {
+  flex: 1 1 32rem;
+  justify-content: flex-end;
+}
+.map-discovery-card .panel {
+  border: 0;
+  background: var(--palette-canvas);
+  box-shadow: none;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+.map-discovery-card .district-map-label {
+  fill: currentColor;
+  stroke: none;
+  text-shadow: none;
+  font-family: Verdana, Geneva, sans-serif;
+}
+.summary-band {
+  background: var(--palette-navy);
+  color: var(--palette-text-on-navy);
+  border-radius: var(--radius-panel);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-clay-panel);
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+.summary-band-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.summary-band-header h2,
+.summary-band-header p {
+  margin: 0;
+  color: var(--palette-text-on-navy);
+}
+.summary-band-sub {
+  font-size: 0.85rem;
+  opacity: 0.92;
+}
+.summary-cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+@media (min-width: 640px) {
+  .summary-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.summary-stat-card {
+  background: var(--palette-navy-deep);
+  color: var(--palette-text-on-navy);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  align-content: space-between;
+  min-width: 0;
+}
+.summary-stat-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+}
+.summary-stat-value {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.summary-substats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: 0.78rem;
+}
+.summary-substats dt {
+  opacity: 0.88;
+  font-weight: 500;
+}
+.summary-substats dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.key-indicators-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+@media (min-width: 640px) {
+  .key-indicators-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .key-indicators-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.indicator-kpi-card {
+  background: var(--palette-surface-cream);
+  color: var(--palette-text-primary);
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  min-width: 0;
+}
+.indicator-kpi-card--featured {
+  background: var(--palette-accent-orange);
+  color: var(--palette-text-on-action);
+  border-color: var(--palette-accent-orange);
+}
+.indicator-kpi-card--featured .source-note,
+.indicator-kpi-card--featured .indicator-kpi-sub {
+  color: var(--palette-text-on-action);
+  opacity: 0.95;
+}
+.indicator-kpi-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.indicator-kpi-head h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.indicator-kpi-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+.indicator-kpi-pairs dt {
+  font-size: 0.75rem;
+  color: var(--palette-text-secondary);
+}
+.indicator-kpi-card--featured .indicator-kpi-pairs dt {
+  color: var(--palette-text-on-action);
+  opacity: 0.92;
+}
+.indicator-kpi-pairs dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.indicator-kpi-sub {
+  font-size: 0.75rem;
+  color: var(--palette-text-secondary);
+  margin: 0;
+}
+.inline-section {
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: var(--radius-panel);
+  background: var(--palette-surface);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-clay-panel);
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  scroll-margin-top: 1.5rem;
+}
+.topic-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.topic-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--palette-border-control);
+  background: var(--palette-surface);
+  color: var(--palette-text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.topic-tab:hover {
+  background: var(--palette-surface-tint-blue);
+}
+.topic-tab[aria-current="true"],
+.topic-tab[aria-selected="true"] {
+  background: var(--palette-navy);
+  border-color: var(--palette-navy);
+  color: var(--palette-text-on-navy);
+  font-weight: 700;
+}
+
+.udise-dashboard > .hero {
+  background: linear-gradient(120deg, #fff2d6, #fed7aa);
+  border-color: #edac6b;
+  color: var(--palette-brand-900);
+}
+.udise-dashboard
+  :is(.summary-band, .indicator-kpi-card, .school-charts > .panel) {
+  background: var(--palette-surface);
+  color: var(--palette-text-primary);
+  border: 1px solid var(--palette-border-decorative);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-clay-panel);
+}
+.udise-dashboard .summary-band {
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+}
+.udise-dashboard .summary-cards-grid {
+  padding: 1rem;
+}
+.udise-dashboard .summary-stat-card {
+  background: #fff8f1;
+  color: var(--palette-text-primary);
+  border: 1px solid var(--palette-brand-300);
+}
+.udise-dashboard .indicator-kpi-card {
+  padding: 1rem;
+}
+.udise-dashboard .school-charts > .panel {
+  gap: 0;
+  padding: 0;
+}
+.udise-dashboard .school-charts .card-heading {
+  border-radius: 1rem 1rem 0 0;
+}
+.udise-dashboard .school-charts > .panel > section {
+  padding: 1rem;
+}
+.udise-dashboard
+  :is(
+    .summary-band-header h2,
+    .summary-band-header p,
+    .indicator-kpi-card--featured .source-note,
+    .indicator-kpi-card--featured .indicator-kpi-sub,
+    .indicator-kpi-card--featured .indicator-kpi-pairs dt
+  ) {
+  color: var(--palette-text-primary);
+}
+.udise-dashboard .summary-substats {
+  border-color: #d5ab73;
+}
+.udise-dashboard .equity-card-head {
+  background: transparent;
+  color: var(--palette-brand-900);
+  padding-inline: 0;
+}
+.udise-dashboard .equity-icon {
+  color: var(--palette-brand-900);
+  background: #ffdfb6;
+}
+.udise-dashboard :is(.card-heading, .equity-card-head, .summary-band-header) {
+  border-bottom: 1px solid var(--palette-brand-300);
+  padding: 0.6rem 0.75rem;
+  background: var(--palette-brand-100);
+  color: var(--palette-brand-900);
+}
+.udise-dashboard .period-pill {
+  border-color: var(--palette-brand-700);
+  background: var(--palette-brand-700);
+  color: white;
+}
+.udise-dashboard .source-pill {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--palette-brand-300);
+  background: var(--palette-brand-100);
+  box-shadow: none;
+  color: var(--palette-brand-900);
+}
+.udise-dashboard .chart-copy-button {
+  border-color: var(--palette-brand-700);
+  background: var(--palette-brand-700);
+  color: white;
+}
+.udise-dashboard .chart-copy-button:hover {
+  background: var(--palette-brand-900);
+}

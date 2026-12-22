@@ -2,8 +2,9 @@
 
 **Status:** Implemented local preview; complete module acceptance remains open. See [current status](../PRD.md#implementation-status-and-verification) and [current status and verification policy](../PRD.md#implementation-status-and-verification).
 
-**Current scope:** This dashboard is now UDISE+ at `/udise-plus`; Equity
-Planning is the landing page at `/`. Standalone Indicators category pages and
+**Current scope:** This dashboard is now UDISE+ at `/udise-plus`; `/` redirects
+to it for signed-in users. District-wise Gaps (`/district-wise-gaps`) is the
+post-sign-in landing page. Standalone Indicators category pages and
 their main navigation entry have been removed.
 
 ## Purpose

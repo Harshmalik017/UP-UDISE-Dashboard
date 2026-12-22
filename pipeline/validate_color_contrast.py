@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_PATH = ROOT / "src" / "app" / "globals.css"
+CSS_PATH = ROOT / "src" / "app" / "styles" / "tokens.css"
 REPORT_PATH = ROOT / "data" / "reports" / "accessibility-color-contrast.json"
 TOKEN_PATTERN = re.compile(r"--palette-([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;")
 PAIR_REQUIREMENTS = (
@@ -54,6 +54,16 @@ PAIR_REQUIREMENTS = (
     ("chart-4", "surface", 3.0),
     ("chart-5", "surface", 3.0),
     ("chart-6", "surface", 3.0),
+    ("brand-950", "brand-100", 4.5),
+    ("brand-900", "brand-100", 4.5),
+    ("brand-900", "brand-50", 4.5),
+    ("brand-800", "orange-50", 4.5),
+    ("nav-ink", "orange-50", 4.5),
+    ("nav-ink", "orange-100", 4.5),
+    ("text-on-action", "brand-700", 4.5),
+    ("text-on-action", "brand-800", 4.5),
+    ("text-on-action", "danger-strong", 4.5),
+    ("danger-strong", "danger-tint", 4.5),
 )
 
 
@@ -106,7 +116,7 @@ def main() -> int:
     report = {
         "status": "passed" if not failures else "failed",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "src/app/globals.css",
+        "source": "src/app/styles/tokens.css",
         "standard": "WCAG 2.2 AA contrast minimums",
         "checks": checks,
         "failures": failures,

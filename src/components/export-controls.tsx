@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, Info, X } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
+import { AppDialogPopup } from "@/components/app-dialog";
 import { reportCsv } from "@/lib/export-csv";
 import type { Report } from "@/lib/dashboard-types";
 
@@ -57,20 +58,17 @@ export function ExportControls({
           >
             <Info size={18} aria-hidden="true" />
           </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Backdrop className="drawer-backdrop" />
-            <Dialog.Popup className="indicator-dialog stack">
-              <div className="heading-actions">
-                <Dialog.Title className="text-panel-heading">
-                  Data notes
-                </Dialog.Title>
-                <Dialog.Close className="control dialog-close">
-                  <X size={16} aria-hidden="true" /> Close
-                </Dialog.Close>
-              </div>
-              <Dialog.Description>{notes}</Dialog.Description>
-            </Dialog.Popup>
-          </Dialog.Portal>
+          <AppDialogPopup className="app-dialog stack">
+            <div className="heading-actions">
+              <Dialog.Title className="text-panel-heading">
+                Data notes
+              </Dialog.Title>
+              <Dialog.Close className="control dialog-close">
+                <X size={16} aria-hidden="true" /> Close
+              </Dialog.Close>
+            </div>
+            <Dialog.Description>{notes}</Dialog.Description>
+          </AppDialogPopup>
         </Dialog.Root>
       )}
       {downloads && (

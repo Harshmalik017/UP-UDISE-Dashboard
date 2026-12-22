@@ -1,0 +1,290 @@
+.login-intro h1 {
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+.equity-hero-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.equity-hero-theme-carousel {
+  display: grid;
+  gap: 0.4rem;
+  overflow: hidden;
+}
+.equity-hero-theme-row {
+  display: flex;
+  width: max-content;
+  animation: equity-hero-theme-marquee 52s linear infinite;
+}
+.equity-hero-theme-row:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+.equity-hero-theme-row .equity-hero-themes {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  width: max-content;
+  padding-inline-end: 0.4rem;
+}
+.equity-hero-theme-row .equity-hero-themes li {
+  flex: 0 0 auto;
+}
+@keyframes equity-hero-theme-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.equity-hero-themes :is(li, a) {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--theme-map-color);
+  border-inline-start: 3px solid var(--theme-map-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-map-color) 18%, white);
+  color: var(--theme-map-color);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.equity-hero-themes a {
+  text-decoration: none;
+}
+.equity-hero-themes :is(li, a) svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .equity-hero-theme-carousel {
+    overflow-x: auto;
+  }
+  .equity-hero-theme-row {
+    animation: none;
+  }
+  .equity-hero-theme-row .equity-hero-themes[aria-hidden="true"] {
+    display: none;
+  }
+}
+.equity-select-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+}
+.equity-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--palette-brand-500);
+  border-radius: 0.8rem;
+  background: var(--palette-brand-50);
+  color: var(--palette-ink-warm);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.equity-select-trigger > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.equity-select-trigger > span:last-child {
+  flex-shrink: 0;
+}
+.equity-select-trigger:hover,
+.equity-select-trigger[data-popup-open] {
+  border-color: var(--palette-brand-800);
+  box-shadow: 0 0 0 2px rgb(135 56 20 / 12%);
+}
+.equity-select-positioner {
+  z-index: 100;
+  width: var(--anchor-width);
+  max-width: calc(100vw - 2rem);
+}
+.equity-select-popup {
+  max-height: min(24rem, var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem;
+  border: 1px solid var(--palette-brand-500);
+  border-radius: 0.9rem;
+  background: var(--palette-brand-50);
+  color: var(--palette-ink-warm);
+  box-shadow: 0 8px 24px rgb(92 48 25 / 18%);
+}
+.equity-select-option {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.equity-select-option-text {
+  grid-column: 2;
+}
+.equity-select-option[data-highlighted] {
+  outline: none;
+  background: #ffedd9;
+}
+.equity-select-option[data-selected] {
+  background: var(--palette-brand-800);
+  color: white;
+}
+.equity-select-group {
+  padding: 0.65rem;
+  color: var(--palette-brand-800);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+@media (forced-colors: active) {
+  .equity-select-option[data-highlighted],
+  .equity-select-option[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.equity-planning-page tr[aria-current="true"] {
+  outline: 2px solid var(--palette-action-primary);
+  outline-offset: -2px;
+}
+.equity-planning-page .stack > * {
+  min-width: 0;
+}
+.equity-priority-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.equity-priority-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--palette-status-error);
+  border-radius: 999px;
+  background: var(--palette-danger-wash);
+  color: var(--palette-danger-strong);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.equity-priority-pills button:hover {
+  background: var(--palette-danger-tint);
+}
+.equity-priority-pills button[aria-pressed="true"] {
+  border-color: var(--palette-danger-strong);
+  box-shadow: inset 0 0 0 1px var(--palette-danger-strong);
+}
+.equity-priority-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.equity-priority-heading h3 {
+  margin: 0;
+}
+.equity-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--tone);
+  border-radius: 1rem;
+  background: var(--palette-surface);
+  min-width: 0;
+}
+.equity-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--tone);
+  color: #fff;
+}
+.equity-card-head h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.equity-card-head p {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.equity-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+.equity-table-scroll {
+  border: 0;
+  border-radius: 0;
+}
+.equity-table {
+  width: 100%;
+}
+.equity-table th,
+.equity-table td {
+  min-width: 7rem;
+}
+.equity-table thead th {
+  background: var(--tone-tint);
+  color: var(--tone-ink);
+}
+.equity-table tbody th {
+  background: var(--tone-tint);
+  color: var(--tone-ink);
+}
+.equity-table-category {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.equity-table-category svg {
+  flex: none;
+}
+.equity-table-category small {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+.equity-table td {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.equity-table .equity-metric--average {
+  background: #f3f5fa;
+}
+.equity-table .equity-metric--male {
+  background: var(--palette-surface-tint-blue);
+}
+.equity-table .equity-metric--female {
+  background: #fde4ea;
+}
+.equity-planning-page #equity-recommendations {
+  min-height: calc(100dvh - 7rem);
+  align-content: start;
+}
