@@ -22,6 +22,16 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## District evidence category counts (2026-12-23)
+
+- Shortened the selected-district subtitle to "Most vulnerable".
+- Category badges show district memberships / total indicators in that display
+  category, reusing the existing category classification, including the split
+  Access, ECCE and Poverty groups.
+- All 17 focused equity tests, lint, type checking, formatting and the
+  publication-verified production build passed. Three data tests remain blocked
+  by absent source workbooks; owner manual UI review remains open.
+
 ## District Ranking page (2026-12-23)
 
 - Renamed Indicator-Wise to District Ranking at `/district-ranking`; the old

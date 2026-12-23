@@ -28,6 +28,10 @@ reported values are equal it says so rather than marking them poor. The map
 scrolls locally on narrow screens. Home has no district selector; district
 shapes remain factsheet links. Boundary limitations remain accessible. The
 factsheet dialog is capped at 1120px wide and remains viewport-constrained.
+Selected-district evidence uses the subtitle "Most vulnerable". Each category
+badge shows its district membership count over the total indicators in that
+display category (including the separate Access, ECCE and Poverty groups),
+not the overall 120-indicator denominator.
 
 District factsheets now share the warm Home theme. Their first card shows a
 large district name beside its individual outline, aspirational status and

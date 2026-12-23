@@ -392,7 +392,7 @@ export function EquityDistrictPlanning({
                       </button>
                     </span>
                     <span className="equity-focus-district-subtitle">
-                      Most vulnerable indicators
+                      Most vulnerable
                     </span>
                     <span
                       className="equity-focus-district-count"
@@ -464,10 +464,16 @@ export function EquityDistrictPlanning({
                                       </span>
                                       <span className="equity-focus-group-actions">
                                         <span className="equity-focus-indicator-count">
-                                          {entries.length}{" "}
-                                          {entries.length === 1
-                                            ? "indicator"
-                                            : "indicators"}
+                                          {entries.length}/
+                                          {
+                                            indicators.filter((entry) =>
+                                              equityParameterMatches(
+                                                parameterDetails,
+                                                entry,
+                                              ),
+                                            ).length
+                                          }{" "}
+                                          indicators
                                         </span>
                                         <span className="equity-focus-sources">
                                           Source{sources.length > 1 ? "s" : ""}:{" "}

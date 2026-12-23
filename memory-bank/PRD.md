@@ -280,11 +280,11 @@ The frequency-map heading omits the former indicator/source context line, and
 selected-district evidence omits its separate rank/unit context note. The
 priority summary follows the district-frequency map. Selected-district groups use
 tinted indicator cards and the matching hero-pill parameter icons, show
-indicator counts and list one source per
+district membership counts over total indicators in each display category and list one source per
 parameter without the derived suffix or repeated per-indicator references;
 source-rank labels are omitted. A wider, red-bordered evidence panel shows
-the selected district's bold name, factsheet-dialog button, "Most vulnerable
-indicators" subtitle and membership count out of 120. At wide widths it starts
+the selected district's bold name, factsheet-dialog button, "Most vulnerable"
+subtitle and overall membership count out of 120. At wide widths it starts
 beside the map toolbar, grows to the map-height limit and then scrolls table
 content beneath a sticky heading. On narrower screens it stacks below the map
 with a capped scroll area. Every indicator shows its source-specific direction in a
@@ -295,6 +295,10 @@ publication-verified production build passed. Automated browser checks covered
 references. The source-verified build and three data tests remain blocked
 by missing original workbooks. Owner manual UI acceptance and source
 regeneration remain open.
+
+The category-count refinement passed 17 focused equity tests, lint, type
+checking, formatting and a publication-verified production build. Three source
+data tests remain blocked by missing workbooks; manual UI acceptance remains open.
 
 The latest evidence-presentation refinements use red priority pills and a
 light-red heading, thicker borders on the two Home cards, and a wider evidence
