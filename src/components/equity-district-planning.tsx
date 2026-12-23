@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, TriangleAlert } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown } from "lucide-react";
 import {
   equityParameterMatches,
   equityParameters,
@@ -30,6 +30,7 @@ import {
 } from "@/components/use-focus-evidence-connector";
 import { useDistrictDialog } from "@/components/district-dialog";
 import { LoadingIndicator } from "@/components/loading-indicator";
+import { DistrictRankingTable } from "@/components/district-ranking-table";
 
 type District = { district_id: string; canonical_label: string };
 
@@ -214,7 +215,7 @@ export function EquityDistrictPlanning({
     <section
       className="stack equity-district-planning"
       aria-label={
-        view === "district" ? "District-wise gaps" : "Indicator-wise bottom 15"
+        view === "district" ? "District-wise gaps" : "District ranking"
       }
     >
       {map && (
@@ -587,16 +588,14 @@ export function EquityDistrictPlanning({
               </p>
               <MapLegend scale={scale} showAspirational />
             </div>
-            <div
-              className="district-discovery-scroll"
-              role="region"
-              aria-label="District map and ranking; scroll horizontally on smaller screens"
-              tabIndex={0}
-            >
-              <div
-                className={`equity-map-canvas${map ? "" : " is-unavailable"}`}
-              >
-                {map ? (
+            <div className={`equity-map-canvas${map ? "" : " is-unavailable"}`}>
+              {map ? (
+                <div
+                  className="district-discovery-scroll"
+                  role="region"
+                  aria-label="District map; scroll horizontally on smaller screens"
+                  tabIndex={0}
+                >
                   <svg
                     viewBox="0 0 680 490"
                     className="district-discovery-map"
@@ -676,92 +675,21 @@ export function EquityDistrictPlanning({
                       />
                     )}
                   </svg>
-                ) : (
-                  <p className="notice">The district map is unavailable.</p>
-                )}
-                <div
-                  className="equity-map-overlay"
-                  role="region"
-                  aria-label="District ranking"
-                  tabIndex={0}
-                >
-                  <section
-                    className="stack equity-bottom-ten-ranking"
-                    aria-labelledby="equity-bottom-ten-title"
-                  >
-                    <div className="equity-card-heading equity-bottom-ten-heading">
-                      <h3 id="equity-bottom-ten-title">
-                        Bottom 15 districts: {indicator.title}
-                      </h3>
-                      <div className="equity-bottom-ten-pills">
-                        <p
-                          className="source-pill"
-                          title={`Equity analysis: Bottom10_Lists row ${indicator.sourceRow}; values: ${indicator.sourceSheet}. Cached secondary-source values; units inferred from source headings, not all independently reconciled. Ranking excludes missing values and orders ties by district name.`}
-                        >
-                          <strong>
-                            Source: {indicator.sourceLabel} · inferred units
-                          </strong>
-                          <span className="sr-only">
-                            {" "}
-                            Units are inferred from source headings; values are
-                            cached secondary-source values and not all
-                            independently reconciled. Ranking excludes missing
-                            values and orders ties by district name.
-                          </span>
-                        </p>
-                        <p className="equity-caution-pill">
-                          <TriangleAlert size={18} aria-hidden="true" />
-                          <strong>Worse when:</strong> {indicator.worseWhen}
-                        </p>
-                        <EquityBenchmarkPills indicator={indicator} />
-                      </div>
-                    </div>
-                    <div
-                      className="table-scroll"
-                      role="region"
-                      aria-labelledby="equity-bottom-ten-title"
-                      tabIndex={0}
-                    >
-                      <table>
-                        <thead>
-                          <tr>
-                            <th scope="col">Rank</th>
-                            <th scope="col">District</th>
-                            <th scope="col">Value</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {scale.bottomFifteen.map(
-                            (
-                              { district_id, canonical_label, value },
-                              index,
-                            ) => (
-                              <tr
-                                key={district_id}
-                                style={{
-                                  backgroundColor:
-                                    scale.colour(value) ?? undefined,
-                                  color: isDarkShade(scale.colour(value))
-                                    ? "#ffffff"
-                                    : "var(--palette-text-primary)",
-                                }}
-                              >
-                                <td>{index + 1}</td>
-                                <th scope="row">{canonical_label}</th>
-                                <td>{sourceValue(value, indicator.unit)}</td>
-                              </tr>
-                            ),
-                          )}
-                        </tbody>
-                      </table>
-                    </div>
-                  </section>
                 </div>
+              ) : (
+                <p className="notice">The district map is unavailable.</p>
+              )}
+              <div className="equity-map-overlay">
+                <DistrictRankingTable
+                  indicator={indicator}
+                  rows={rows}
+                  scale={scale}
+                />
               </div>
             </div>
             {map && (
               <p className="equity-map-scroll-hint">
-                Scroll the map horizontally to see the ranking.
+                Scroll the map horizontally to see all districts.
               </p>
             )}
           </article>

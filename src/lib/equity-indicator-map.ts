@@ -82,6 +82,7 @@ export function equityIndicatorMap(
       worseWhen === "Lower"
         ? [...equityIndicatorColours].reverse()
         : equityIndicatorColours,
+    rankedDistricts: reported,
     bottomFifteen: reported.slice(0, 15),
     missing: districts.length - reported.length,
   };

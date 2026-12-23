@@ -67,7 +67,7 @@ const { DistrictDialogContent } = await import(
 );
 
 test("opening and switching districts preserves dashboard parameters and clears report filters", () => {
-  for (const path of ["/district-wise-gaps", "/indicator-wise"]) {
+  for (const path of ["/district-wise-gaps", "/district-ranking"]) {
     const href = districtDialogHref(
       path,
       "keep=yes&keep=again&district=dist-agra&view=indicators&topic=pgi&table=WB-UP-T1",

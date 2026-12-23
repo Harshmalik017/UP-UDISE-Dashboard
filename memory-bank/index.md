@@ -13,7 +13,7 @@ historical files for a page-level change.
 | `/` (landing) | [page](../src/app/page.tsx), [proxy](../src/proxy.ts) | [Navigation](./Modules/navigation.md) |
 | `/login` (Sign in) | [page](../src/app/login/page.tsx), [form](../src/components/login-form.tsx), [actions](../src/app/login/actions.ts), [footer](../src/components/app-footer.tsx) | [Sign-in setup](../README.md#supabase-sign-in) |
 | `/udise-plus` (UDISE+, district map, school counts, equity reports) | [page](../src/app/udise-plus/page.tsx) | [Element lookup](./Routes/udise-plus.md) |
-| `/district-wise-gaps` and `/indicator-wise` (district frequency, Parameter, Indicator, Bottom 15, UP/India) | [shared page](../src/components/equity-planning-page.tsx) | [Element lookup](./Routes/equity-planning.md) |
+| `/district-wise-gaps` and `/district-ranking` (district frequency, Parameter, Indicator, district list, UP/India) | [shared page](../src/components/equity-planning-page.tsx) | [Element lookup](./Routes/equity-planning.md) |
 | District factsheet dialog | [dialog content](../src/components/district-dialog-content.tsx), [factsheet](../src/components/factsheet.tsx) | [District factsheet](./Modules/district-factsheet.md) |
 | `/licences` (Licences and notices) | [page](../src/app/licences/page.tsx), [footer dialog](../src/components/licences-dialog.tsx) | [Boundary provenance](./Data/boundary-source.md#files-and-provenance) |
 | Legacy URLs (`/equity-planning`, `/districts`, `/reports`, `/state-factsheet`, `/methodology`), 404 and error pages | [next.config](../next.config.ts), [equity-planning redirect](../src/app/equity-planning/page.tsx), [not-found](../src/app/not-found.tsx), [error](../src/app/error.tsx) | [Routing architecture](./Architecture/routing-architecture.md#route-table) |

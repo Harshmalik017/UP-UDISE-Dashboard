@@ -25,7 +25,7 @@ export async function signIn(_state: string, formData: FormData) {
       return "Unable to sign in. Check your email and password.";
     }
     console.error("Supabase sign-in failed.", error.status, error.code);
-    return "Sign-in is unavailable. Please try again later.";
+    return "Sign-in is unavailable or took too long. Please try again.";
   }
   redirect("/district-wise-gaps");
 }

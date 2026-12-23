@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { authFetch } from "@/lib/auth-fetch";
 import { supabaseConfig } from "@/lib/supabase";
 
 export async function proxy(request: NextRequest) {
@@ -10,6 +11,7 @@ export async function proxy(request: NextRequest) {
 
   const { url, key } = supabaseConfig();
   const supabase = createServerClient(url, key, {
+    global: { fetch: authFetch },
     cookieOptions: {
       httpOnly: true,
       sameSite: "lax",

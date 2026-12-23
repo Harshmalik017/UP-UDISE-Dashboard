@@ -52,6 +52,7 @@ const {
 );
 const { getDistrictBottomTenMembershipCounts, getDistrictBottomTenParameters } =
   await import(moduleUrl(read("src/lib/equity-district-membership.ts")));
+const equityMapUrl = moduleUrl(read("src/lib/equity-indicator-map.ts"));
 const {
   equityFrequencyMap,
   equityIndicatorMap,
@@ -59,7 +60,7 @@ const {
   districtMapColours,
   districtMapOrangeColours,
   isDarkShade,
-} = await import(moduleUrl(read("src/lib/equity-indicator-map.ts")));
+} = await import(equityMapUrl);
 const reactUrl = pathToFileURL(createRequire(import.meta.url).resolve("react"));
 const { MapLegend } = await import(
   moduleUrl(
@@ -101,6 +102,24 @@ const equityValueUrl = moduleUrl(
   ),
 );
 const { equitySourceValue } = await import(equityValueUrl);
+const { DistrictRankingTable } = await import(
+  moduleUrl(
+    `import React from ${JSON.stringify(reactUrl.href)};\n` +
+      read("src/components/district-ranking-table.tsx")
+        .replace('from "react"', `from ${JSON.stringify(reactUrl.href)}`)
+        .replace(
+          'import { TriangleAlert } from "lucide-react";',
+          "const TriangleAlert = () => null;",
+        )
+        .replace(
+          'import { EquityBenchmarkPills } from "@/components/equity-benchmark-pills";',
+          "const EquityBenchmarkPills = () => null;",
+        )
+        .replace('"@/lib/equity-indicator-map"', JSON.stringify(equityMapUrl))
+        .replace('"@/lib/equity-value"', JSON.stringify(equityValueUrl)),
+    "test.tsx",
+  )
+);
 const { EquityBenchmarkPills } = await import(
   moduleUrl(
     `import React from ${JSON.stringify(reactUrl.href)};\n` +
@@ -456,6 +475,51 @@ test("map ranking and shades handle direction, ties, zeros and missing values", 
   assert.equal(same.colour(0), equityIndicatorColours[1]);
   assert.equal(equityIndicatorMap([rows[3]], "Lower").minimum, null);
 });
+
+for (const worseWhen of ["Lower", "Higher"]) {
+  test(`district ranking continues past 15 in ${worseWhen} direction and excludes missing values`, () => {
+    const rows = Array.from({ length: 75 }, (_, index) => ({
+      district_id: `district-${index}`,
+      canonical_label: `District ${String(index).padStart(2, "0")}`,
+      value: index === 73 ? "NA" : index === 74 ? null : Math.floor(index / 2),
+    })).reverse();
+    const indicator = {
+      title: "Test indicator",
+      sourceRow: 1,
+      sourceSheet: "Test",
+      sourceLabel: "Test source",
+      worseWhen,
+      unit: "percent",
+    };
+    const scale = equityIndicatorMap(rows, indicator.worseWhen);
+    const html = renderToStaticMarkup(
+      React.createElement(DistrictRankingTable, { rows, scale, indicator }),
+    );
+    const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+    const tableRows = [...body.matchAll(/<tr[^>]*>[\s\S]*?<\/tr>/g)].map(
+      ([row]) => row,
+    );
+    assert.equal(tableRows.length, 75);
+    for (const row of rows) assert.ok(body.includes(row.canonical_label));
+    const expected = rows
+      .filter(({ value }) => typeof value === "number")
+      .sort(
+        (a, b) =>
+          (worseWhen === "Lower" ? a.value - b.value : b.value - a.value) ||
+          a.canonical_label.localeCompare(b.canonical_label, "en"),
+      );
+    expected.forEach(({ canonical_label }, index) => {
+      assert.ok(tableRows[index].includes(`<td>${index + 1}</td>`));
+      assert.ok(tableRows[index].includes(canonical_label));
+    });
+    assert.equal((body.match(/aria-label="Not ranked"/g) ?? []).length, 2);
+    assert.match(html, /<h3 id="district-ranking-title">Test indicator<\/h3>/);
+    assert.doesNotMatch(html, /district-ranking-note|District ranking:/);
+    assert.ok(body.includes("0%"));
+    assert.match(tableRows[73], /Not available \(NA\)/);
+    assert.match(tableRows[74], /Not available \(blank\)/);
+  });
+}
 
 test("map uses three equal-width bands in either direction", () => {
   const rows = [0, 1, 2, 3].map((value) => ({

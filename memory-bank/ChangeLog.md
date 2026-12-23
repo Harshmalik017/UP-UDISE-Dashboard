@@ -22,6 +22,29 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## District Ranking page (2026-12-23)
+
+- Renamed Indicator-Wise to District Ranking at `/district-ranking`; the old
+  URL redirects with its query parameters.
+- Listed all districts using existing map values. At the owner's request,
+  numeric values receive consecutive worse-first ranks beyond 15, breaking ties
+  alphabetically; missing values remain unranked. Removed the explanatory
+  paragraph and the title's "District ranking: " prefix. Primary-source
+  reconciliation remains open. The table
+  scrolls independently with fixed headings; on narrow screens it stacks below
+  the map.
+- The requested spreadsheet is deferred pending source verification and export
+  clearance.
+- All 31 focused tests, lint, type checking, formatting, a publication-verified build
+  and isolated browser checks passed. Owner manual review remains open.
+
+## Sign-in wait recovery (2026-12-23)
+
+- Bound Supabase authentication requests and report sign-in failures so a
+  stalled service does not leave the form waiting indefinitely.
+- Offer a reload link when sign-in remains pending, and remove the protected
+  dashboard prefetch that redirects unauthenticated visitors back to login.
+
 ## Sign-in layout and equity map scales (2026-12-23)
 
 - Keep the dashboard content full-width after client-side sign-in even when

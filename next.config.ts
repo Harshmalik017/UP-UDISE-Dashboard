@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/indicator-wise",
+        destination: "/district-ranking",
+        permanent: false,
+      },
+      {
         source: "/districts",
         destination: "/#districts",
         permanent: false,

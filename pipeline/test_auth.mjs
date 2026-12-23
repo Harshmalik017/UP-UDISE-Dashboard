@@ -19,11 +19,26 @@ const moduleUrl = (source) => {
 const require = createRequire(import.meta.url);
 const serverUrl = pathToFileURL(require.resolve("next/server")).href;
 const ssrUrl = pathToFileURL(require.resolve("@supabase/ssr")).href;
+const authFetchUrl = moduleUrl(read("src/lib/auth-fetch.ts"));
+const { authFetch } = await import(authFetchUrl);
+const { default: nextConfig } = await import(moduleUrl(read("next.config.ts")));
+const { createActionClient } = await import(
+  moduleUrl(
+    read("src/lib/supabase.ts")
+      .replace('"@supabase/ssr"', JSON.stringify(ssrUrl))
+      .replace(
+        'import { cookies } from "next/headers";',
+        "const cookies = async () => globalThis.authTestCookieStore;",
+      )
+      .replace('"@/lib/auth-fetch"', JSON.stringify(authFetchUrl)),
+  )
+);
 const { proxy } = await import(
   moduleUrl(
     read("src/proxy.ts")
       .replace('"next/server"', JSON.stringify(serverUrl))
       .replace('"@supabase/ssr"', JSON.stringify(ssrUrl))
+      .replace('"@/lib/auth-fetch"', JSON.stringify(authFetchUrl))
       .replace(
         'import { supabaseConfig } from "@/lib/supabase";',
         "const supabaseConfig = () => ({ url: process.env.SUPABASE_URL, key: process.env.SUPABASE_PUBLISHABLE_KEY });",
@@ -66,6 +81,7 @@ const originalUrl = process.env.SUPABASE_URL;
 const originalKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 let outage = false;
 let expireNextLogin = false;
+let stallAuthentication = false;
 const user = { id: "fixture-user", email: "fixture@example.test" };
 test("legacy equity URL preserves query parameters when redirecting", async () => {
   await assert.rejects(
@@ -82,10 +98,23 @@ test("legacy equity URL preserves query parameters when redirecting", async () =
     /redirect:\/district-wise-gaps$/,
   );
 });
+test("legacy indicator URL redirects to district ranking", async () => {
+  const redirect = (await nextConfig.redirects()).find(
+    ({ source }) => source === "/indicator-wise",
+  );
+  assert.equal(redirect?.destination, "/district-ranking");
+  assert.equal(redirect?.permanent, false);
+});
 const mock = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
   if (outage) {
     res.writeHead(503).end(JSON.stringify({ msg: "Unavailable" }));
+    return;
+  }
+  if (
+    stallAuthentication &&
+    (req.url.startsWith("/auth/v1/token") || req.url === "/auth/v1/user")
+  ) {
     return;
   }
   if (req.url.startsWith("/auth/v1/token")) {
@@ -145,6 +174,7 @@ function createFixtureClient() {
     process.env.SUPABASE_URL,
     process.env.SUPABASE_PUBLISHABLE_KEY,
     {
+      global: { fetch: authFetch },
       cookies: {
         getAll: () => Array.from(jar, ([name, value]) => ({ name, value })),
         setAll: (cookies) =>
@@ -251,6 +281,57 @@ test("expired sessions refresh cookies and authentication outages fail closed", 
   } finally {
     outage = false;
   }
+});
+
+test(
+  "stalled authentication times out and can be retried",
+  { timeout: 20000 },
+  async () => {
+    const cookie = await loginCookies();
+    const jar = new Map();
+    globalThis.authTestCookieStore = {
+      getAll: () => Array.from(jar, ([name, value]) => ({ name, value })),
+      set: (name, value) => jar.set(name, value),
+    };
+    globalThis.authTestClient = await createActionClient();
+    const form = new FormData();
+    form.set("email", user.email);
+    form.set("password", "fixture-password");
+    stallAuthentication = true;
+    const started = Date.now();
+    try {
+      const [message, response] = await Promise.all([
+        signIn("", form),
+        proxy(
+          new NextRequest("http://localhost:3000/district-wise-gaps", {
+            headers: { cookie },
+          }),
+        ),
+      ]);
+      assert.match(message, /took too long.*try again/i);
+      assert.equal(response.status, 503);
+      assert.equal(jar.size, 0);
+      assert.ok(Date.now() - started < 15000);
+      stallAuthentication = false;
+      await assert.rejects(signIn("", form), /redirect:\/district-wise-gaps$/);
+      assert.ok(jar.size > 0);
+    } finally {
+      stallAuthentication = false;
+      delete globalThis.authTestClient;
+      delete globalThis.authTestCookieStore;
+    }
+  },
+);
+
+test("authentication fetch preserves an existing cancellation signal", async () => {
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    authFetch(`${process.env.SUPABASE_URL}/auth/v1/user`, {
+      signal: controller.signal,
+    }),
+    { name: "AbortError" },
+  );
 });
 
 function loginCookiesFrom(response) {

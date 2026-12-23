@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { authFetch } from "@/lib/auth-fetch";
 
 export function supabaseConfig() {
   const url = process.env.SUPABASE_URL;
@@ -16,6 +17,7 @@ export async function createActionClient() {
   const store = await cookies();
   const { url, key } = supabaseConfig();
   return createServerClient(url, key, {
+    global: { fetch: authFetch },
     cookieOptions: {
       httpOnly: true,
       sameSite: "lax",

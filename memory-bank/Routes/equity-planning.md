@@ -1,4 +1,4 @@
-# District-wise gaps and indicator-wise element lookup
+# District-wise gaps and District Ranking element lookup
 
 Start at the [shared page](../../src/components/equity-planning-page.tsx) and its
 [EquityDistrictPlanning](../../src/components/equity-district-planning.tsx)
@@ -14,7 +14,7 @@ and the All indicators dialog in [equity-indicators-dialog](../../src/components
 | --- | --- |
 | District frequency, Bottom 10 lists, View all indicators, aspirational flag | `EquityDistrictPlanning`, [membership computation](../../src/lib/equity-district-membership.ts), [MapLegend and AspirationalFlag](../../src/components/equity-map-legend.tsx), [approved boundary loader](../../src/lib/boundary-data.ts). Counts are memberships, not a severity score. |
 | Selected-district evidence, connector arrow, collapsible parameter groups | `EquityDistrictPlanning` and its `focusEvidenceConnector` / `focusDistrictParameters`; membership rows come from the source lists. |
-| Parameter, Indicator, Worse when, discovery map, Bottom 15, No data, factsheet dialog | `EquityDistrictPlanning`, [EquitySelect](../../src/components/equity-select.tsx), [map ranking and colours](../../src/lib/equity-indicator-map.ts), [dialog content](../../src/components/district-dialog-content.tsx). |
+| Parameter, Indicator, Worse when, discovery map, district list, No data, factsheet dialog | `EquityDistrictPlanning`, [district table](../../src/components/district-ranking-table.tsx), [EquitySelect](../../src/components/equity-select.tsx), [map ranking and colours](../../src/lib/equity-indicator-map.ts), [dialog content](../../src/components/district-dialog-content.tsx). |
 | UP or India benchmark, unavailable values, inferred units | [EquityBenchmarkPills](../../src/components/equity-benchmark-pills.tsx), [validated indicator and benchmark loader](../../src/lib/equity-bottom-ten.ts), [value formatting](../../src/lib/equity-value.ts). Keep exact source matching and explicit omissions; see [marker policy](../Data/data-validation.md#marker-policy-dec-012) and [units and scale](../Data/data-validation.md#units-and-scale-risk-007-oq-010). |
 
 For a behavior change, read only the applicable subsection of

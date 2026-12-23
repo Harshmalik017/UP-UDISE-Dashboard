@@ -163,8 +163,9 @@ The full risk, issue and question registers are consolidated under [Open gates](
 The application is implemented locally with partial data acceptance: the
 default route sends unauthenticated visitors to sign in and authenticated
 visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps is at
-`/district-wise-gaps` and the indicator ranking is at `/indicator-wise`;
-`/equity-planning` redirects to the former. Dashboard dialogs serve factsheets for the 75 canonical
+`/district-wise-gaps` and District Ranking is at `/district-ranking`;
+`/indicator-wise` redirects to District Ranking and `/equity-planning`
+redirects to District-wise Gaps. Dashboard dialogs serve factsheets for the 75 canonical
 districts, with inline district topic reports; separate district routes are
 removed. The standalone
 Comparison route and navigation link are removed. The UDISE+ dashboard retains
@@ -177,6 +178,10 @@ requested. The equity-planning introduction, theme carousel and exclusion
 note appear in a navy panel beside the sign-in card (below it on narrow
 screens); the
 district-frequency map is the first visible section after login.
+Supabase authentication requests use a 10-second network timeout; failures
+are reported instead of granting access. A reload link appears if sign-in
+remains pending. Hosted authentication latency and availability remain
+unverified.
 An automated browser check with a local authentication fixture confirms the
 dashboard uses the available content width after client-side sign-in and at
 400, 768, 1440 and 1920 CSS-pixel viewport widths. Owner manual review remains
@@ -184,6 +189,11 @@ open.
 For this change, 26 focused tests, lint, type checking, formatting and the
 publication-verified production build passed. Three of 80 data tests and the
 source-verified build require the absent original workbooks.
+For the sign-in wait and District Ranking changes, 31 focused tests, lint,
+type checking, formatting and a publication-verified production build passed.
+An isolated browser fixture checked the redirect, filters, factsheet dialog and
+table scrolling at desktop and compact widths. Source verification and owner
+manual review remain open.
 The admin shell uses shadcn/ui: a navy sidebar (collapsible to icons from
 1024px, a drawer below), a sticky header with the Menu button, page title and
 account menu, and the disclaimer footer on every page. Manual sign-out
@@ -206,7 +216,11 @@ unverified. Authentication does not restrict access to data committed in the
 repository.
 
 District-wise Gaps provides a district-frequency map and supporting evidence;
-Indicator-Wise provides the indicator selector and ranking. The frequency map counts each district's membership in the 120
+District Ranking provides the indicator selector and district list. Numeric
+values receive consecutive worse-first ranks beyond 15, with alphabetical
+tie-breaking; missing values remain unranked. These are derived from cached
+secondary-source values; primary reconciliation remains open and the requested
+spreadsheet remains deferred. The frequency map counts each district's membership in the 120
 source Bottom 10 lists; its tooltip labels the count `vulnerable out of 120
 indicators`. Its legend shows bands of 0–12, 13–25 and 26+ memberships, with
 26+ red. Both equity maps share three colors; the indicator map retains
@@ -339,14 +353,14 @@ owner manual UI acceptance remain open.
 Home places a labeled, linked 75-district map in the indicator panel immediately
 after its introduction. The selected indicator determines direction-aware
 three direction-aware light-yellow, orange and red value bands shared with the
-compact bottom-15 table inside the map card;
+district table inside the map card;
 missing values are hatched. The UP reference appears in the table heading.
 Source-flagged aspirational districts have blue flags centered above their names,
 legend keys and
 hover/focus identification on both Home maps. Home has no district selector;
 the map links open factsheets in a scrollable dialog capped at 1120px wide with a fixed close control;
 direct district routes remain available. The compact ranking appears in reserved space at
-the map canvas's upper right and scrolls with the map on narrow screens.
+the map canvas's upper right; on narrow screens it stacks below the map.
 The red italic notice above the map gives selection guidance; its blink
 respects reduced motion. The boundary caveat remains accessible in the legend,
 while source, unit and ranking qualifications remain with the source pill.
@@ -462,7 +476,7 @@ unit suffix. Percentages, percentage-point gaps and ratios remain distinct
 in the values. The source and yellow `Worse when` caution pills sit inline,
 wrapping on narrow screens within the indicator header. Main, indicator,
 priority and frequency-map headings have edge-to-edge peach fills. The
-selected-indicator map and bottom-15 table share three direction-aware
+selected-indicator map and district table share three direction-aware
 light-yellow, orange and red bands, with red at the worse end of the source
 direction, not a composite severity score. The repeated Direction column is
 removed; the caution pill retains source direction. Home selectors use

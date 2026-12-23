@@ -4,7 +4,7 @@
 
 ## Status
 
-**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** Sign-in opens District-wise Gaps, with separate Indicator-Wise and UDISE+ pages and dialogs serving 75 district factsheets. The Compare District page and standalone Indicators category pages have been removed; district factsheets retain their inline topic reports. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
+**The application is implemented locally with partial data acceptance; owner manual UI review and full data/release acceptance remain open.** Sign-in opens District-wise Gaps, with separate District Ranking and UDISE+ pages and dialogs serving 75 district factsheets. The Compare District page and standalone Indicators category pages have been removed; district factsheets retain their inline topic reports. CSV downloads remain available; PDF and XLSX actions are not exposed where acceptance is deferred. Dictionary downloads are retired, not internal metadata. The map is illustrative, not certified official boundaries. See [current status and open gates](memory-bank/PRD.md#implementation-status-and-verification).
 
 ## What this project is
 
@@ -18,7 +18,7 @@ The local application includes:
 
 - Supabase email/password sign-in for existing accounts and sign-out; dashboard
   routes require a verified session.
-- District-wise Gaps and Indicator-Wise pages, plus a separate UDISE+ dashboard with state reports.
+- District-wise Gaps and District Ranking pages, plus a separate UDISE+ dashboard with state reports.
 - Direct map-link discovery and factsheets for all 75 canonical districts, with categorical PGI records in indicator dialogs and matching UP references in equity cards.
 - District factsheets with inline source-aware topic reports, sortable tables and chart/table tabs.
 - UTF-8 CSV downloads with full provenance; PDF downloads temporarily disabled and dictionary downloads retired.
@@ -76,6 +76,8 @@ The app does not use `SUPABASE_SECRET_KEY` or `SUPABASE_JWKS_URL`; never expose
 the secret key in browser code or commit environment files. Authentication
 requires the Supabase Auth service. The route gate does not make the committed
 generated data private from anyone who can access the repository.
+Auth requests time out after 10 seconds; sign-in reports service failures and
+allows retrying. If sign-in remains pending longer, a reload link appears.
 Real-project sign-in and hosted operation have not yet been verified.
 
 `prebuild` checks source integrity and byte-for-byte data reproducibility. Regenerate data before building when catalogues or extraction logic change. The latest local handoff, when available, is recorded in [local-handoff.json](data/reports/local-handoff.json); its process identity applies only to that recorded run.

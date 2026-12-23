@@ -83,11 +83,6 @@ export function AppNavigation() {
                       >
                         <Icon aria-hidden="true" />
                         <span>{label}</span>
-                        {href === "/indicator-wise" && (
-                          <span className="nav-bottom-pill group-data-[collapsible=icon]:sr-only">
-                            (Bottom-15)
-                          </span>
-                        )}
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}

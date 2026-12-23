@@ -14,7 +14,8 @@ Related: [frontend-architecture](frontend-architecture.md), [component-architect
 | `/login` | Email/password sign-in for existing Supabase users; sends every successful sign-in to `/district-wise-gaps` | Owner-requested access gate | No dashboard data | Implemented locally; real-project sign-in unverified |
 | `/` | Redirect unauthenticated visitors to sign-in; send authenticated visitors to `/udise-plus` | Owner-requested access gate | No dashboard data | Implemented locally |
 | `/district-wise-gaps` | District-frequency map and evidence | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
-| `/indicator-wise` | Indicator selector, district map and Bottom 15 ranking | FR-001, FR-002, FR-003, FR-015, FR-020 | Verified UP and district content | Implemented locally |
+| `/district-ranking` | Indicator selector, district map and district list | FR-001, FR-002, FR-003, FR-015, FR-020 | Existing source-extracted district values; consecutive numeric ranks | Implemented locally |
+| `/indicator-wise` | Redirect to `/district-ranking`, preserving query parameters | FR-002 | No dashboard data | 307 |
 | `/equity-planning` | Redirect to `/district-wise-gaps`, preserving query parameters | FR-002 | No dashboard data | Implemented locally |
 | `/state-overview` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |
 | `/state-factsheet` | Temporary redirect to `/#state-factsheet` | FR-003 | UP | 307 |

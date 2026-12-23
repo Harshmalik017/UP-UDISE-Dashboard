@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   CircleAlert,
@@ -21,13 +20,29 @@ import { LoadingIndicator } from "./loading-indicator";
 const iconClass =
   "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground";
 
+function SignInProgress() {
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 15_000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <LoadingIndicator label="Signing in...">
+      {slow && (
+        <p className="max-w-md px-4 text-center">
+          This is taking longer than expected.{" "}
+          <a href="/login">Reload sign-in</a> if it does not finish.
+        </p>
+      )}
+    </LoadingIndicator>
+  );
+}
+
 export function LoginForm() {
-  const router = useRouter();
   const [message, action, pending] = useActionState(signIn, "");
   const [showPassword, setShowPassword] = useState(false);
-  useEffect(() => {
-    router.prefetch("/district-wise-gaps");
-  }, [router]);
 
   return (
     <form action={action}>
@@ -82,7 +97,7 @@ export function LoginForm() {
             <AlertDescription>{message}</AlertDescription>
           </Alert>
         )}
-        {pending && <LoadingIndicator label="Signing in..." />}
+        {pending && <SignInProgress />}
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? "Signing in..." : "Sign in"}
           {pending ? (

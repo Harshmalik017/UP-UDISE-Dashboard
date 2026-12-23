@@ -19,13 +19,7 @@ export async function EquityPlanningPage({
   return (
     <div className="stack equity-planning-page">
       <h1 id="equity-top" className="sr-only" tabIndex={-1}>
-        {view === "district" ? (
-          "District-wise gaps"
-        ) : (
-          <>
-            Indicator-Wise <span className="nav-bottom-pill">(Bottom-15)</span>
-          </>
-        )}
+        {view === "district" ? "District-wise gaps" : "District Ranking"}
       </h1>
       <div className="equity-dashboard-layout">
         <div className="stack equity-dashboard-content">
@@ -57,7 +51,7 @@ export async function EquityPlanningPage({
         <DistrictDialogContent
           query={query}
           dashboardPath={
-            view === "district" ? "/district-wise-gaps" : "/indicator-wise"
+            view === "district" ? "/district-wise-gaps" : "/district-ranking"
           }
         />
       </div>

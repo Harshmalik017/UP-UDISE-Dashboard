@@ -10,7 +10,7 @@ export const primaryLinks = [
     label: "District-wise Gaps",
     Icon: MapPinned,
   },
-  { href: "/indicator-wise", label: "Indicator-Wise", Icon: ListFilter },
+  { href: "/district-ranking", label: "District Ranking", Icon: ListFilter },
   { href: "/udise-plus", label: "UDISE+", Icon: ChartColumnBig },
 ];
 

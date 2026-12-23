@@ -3,8 +3,9 @@
 The default route sends unauthenticated visitors to sign in and authenticated
 visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps at
 `/district-wise-gaps` shows the district-frequency map and evidence;
-Indicator-Wise (Bottom-15) at `/indicator-wise` shows the indicator map and
-ranking. `/equity-planning` redirects to District-wise Gaps, preserving query
+District Ranking at `/district-ranking` shows the indicator map and district
+list. `/indicator-wise` redirects to District Ranking, and `/equity-planning`
+redirects to District-wise Gaps, preserving query
 parameters. The dashboard has state-level
 Inclusion and Finance reports. They use published
 observations and do not create a composite equity score. State-only measures
@@ -64,11 +65,16 @@ and factsheets display the combined R14 group as three code-mapped categories.
 There is no
 section sidebar, mobile section bar or District priorities heading. The combined
 panel uses Parameter and Indicator dropdowns, a linked district map and a
-bottom-15 table in the map canvas's upper-right corner. Its legend fits its content
+district table in the map canvas's upper-right corner. Its legend fits its content
 alongside the selection notice above the map.
-On smaller screens the map and inset scroll together. The heading shows the UP value once.
-The table ranks reported cached secondary-source values using the source
-direction, breaking ties by district name and excluding missing values.
+On smaller screens the table stacks below the horizontally scrollable map.
+The heading shows the indicator title and the UP value once. All 75 districts
+appear; numeric values receive consecutive ranks in source worse-first
+direction, breaking ties alphabetically. Missing values follow alphabetically
+without a rank, preserving their raw markers. These ranks use the existing
+cached secondary-source values, not independently reconciled primary values.
+The table scrolls within the
+available map/viewport height and keeps its headings visible.
 Interactive filters require JavaScript; the initial list remains server-rendered.
 
 The panel displays all 120 non-ST rows extracted from `Bottom10_Lists`.
