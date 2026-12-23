@@ -387,25 +387,14 @@ input[type="search"] {
 .district-jump-form[data-auto-navigate="true"] {
   justify-content: flex-end;
 }
-.district-jump-label {
-  display: flex;
+.district-jump-form .equity-select-field {
   min-width: 0;
   flex: 1 1 15rem;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+}
+.district-jump-form .equity-select-field > label {
   color: var(--palette-brand-900);
   font-size: 0.875rem;
   font-weight: 600;
-}
-.district-jump-label > span {
-  flex-shrink: 0;
-}
-.district-jump-label select {
-  min-width: 8rem;
-  flex: 1;
-  width: auto;
-  margin-top: 0;
 }
 @media (max-width: 63.99rem) {
   .panel {

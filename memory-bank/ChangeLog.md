@@ -22,6 +22,17 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## UDISE+ district selector and map (2026-12-23)
+
+- Use the shared accessible Base UI Select for district lookup, preserving
+  factsheet selection and auto-navigation behavior.
+- Give observed school-count districts a uniform fill and update the legend;
+  no-data hatching and accessible district values remain.
+- Lint, typecheck, formatting, the focused district-dialog suite, publication
+  integrity verification and production build passed. Three of 80 data tests
+  remain blocked by missing source workbooks; owner manual UI review remains
+  open.
+
 ## District evidence category counts (2026-12-23)
 
 - Shortened the selected-district subtitle to "Most vulnerable".

@@ -3,9 +3,11 @@
 **Status:** Native SVG enabled for illustrative local use under DEC-024. All
 75 keyboard-focusable district controls, source periods, labels, no-data hatching
 and focus/hover values remain. District indicator maps show a light-to-dark
-numeric legend, or the appropriate categorical and no-data labels. The global
-footer opens the required licence notices in a dialog; limitations remain in the
-canonical [boundary evidence](../Data/boundary-source.md). Manual review,
+numeric legend, or the appropriate categorical and no-data labels. The UDISE+
+overview uses a uniform fill for observed school counts and labels it separately
+from hatched no-data districts. The global footer opens the required licence
+notices in a dialog; limitations remain in the canonical
+[boundary evidence](../Data/boundary-source.md). Manual review,
 official-boundary certification and public rights remain open.
 
 **Current route overlay:** The former Home map is on `/udise-plus`. Equity
@@ -16,10 +18,9 @@ lists provide alternatives to map interaction.
 
 ## Purpose
 A map of the 75 UP districts. District factsheet selections open a dialog on
-the current dashboard. UDISE+ uses an orange numeric scale for its verified
-all-management school-count series; other maps retain their own scales.
-Missing values retain hatching and explicit text in accessible labels and
-focus/hover values.
+the current dashboard. The UDISE+ overview uses one fill for observed values;
+other maps retain their own scales. Missing values retain hatching and explicit
+text in accessible labels and focus/hover values.
 
 ## In scope
 - Data-backed fills, hover/focus values, click, keyboard selection and no-data state (FR-015, presentation override DEC-027).

@@ -170,6 +170,13 @@ districts, with inline district topic reports; separate district routes are
 removed. The standalone
 Comparison route and navigation link are removed. The UDISE+ dashboard retains
 state Inclusion and Finance reports; the separate Data Sources section is removed.
+The UDISE+ district selector uses the shared Base UI Select, and observed
+school-count districts use a uniform map fill with a matching legend. No-data
+hatching and district values in accessible labels and focus/hover text remain;
+lint, type checking, formatting, the focused district-dialog suite, publication
+integrity verification and the production build passed. Three of 80 pipeline
+data tests remain blocked by absent source workbooks; owner manual UI review
+remains open.
 
 Dashboard routes now require a verified Supabase session. Existing users sign
 in with email and password through a responsive navy-themed page; successful

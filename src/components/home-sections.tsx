@@ -47,7 +47,7 @@ export function HeroBandSection() {
             districts={map}
             rows={rows}
             title="Uttar Pradesh district map"
-            orange
+            uniformObservedFill
           />
         ) : (
           <section className="notice">

@@ -19,6 +19,7 @@ export function DistrictMap({
   selectedDistrictId,
   onDistrictSelect,
   orange = false,
+  uniformObservedFill = false,
 }: {
   districts: MapDistrict[];
   rows: MapObservation[];
@@ -27,8 +28,10 @@ export function DistrictMap({
   selectedDistrictId?: string;
   onDistrictSelect?: (id: string) => void;
   orange?: boolean;
+  uniformObservedFill?: boolean;
 }) {
   const colours = orange ? districtMapOrangeColours : districtMapColours;
+  const observedFill = "var(--palette-surface-tint-blue)";
   const [selected, setSelected] = useState<string | null>(null);
   const dialog = useDistrictDialog();
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -56,6 +59,7 @@ export function DistrictMap({
   );
   function fill(row: MapObservation | undefined) {
     if (row?.value_status === "observed" && typeof row.value === "number") {
+      if (uniformObservedFill) return observedFill;
       const bin = step
         ? Math.min(colours.length - 1, Math.floor((row.value - minimum) / step))
         : 2;
@@ -79,7 +83,16 @@ export function DistrictMap({
     >
       <div className="equity-map-legend" aria-label="Map legend">
         {numeric.length > 0 &&
-          (step ? (
+          (uniformObservedFill ? (
+            <span className="equity-map-legend-item">
+              <span
+                className="equity-map-legend-swatch"
+                style={{ backgroundColor: observedFill }}
+                aria-hidden="true"
+              />
+              Reported value
+            </span>
+          ) : step ? (
             <div className="equity-map-scale">
               <span>Lower</span>
               <span className="equity-map-scale-swatches" aria-hidden="true">
