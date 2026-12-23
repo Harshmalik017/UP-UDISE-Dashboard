@@ -53,6 +53,7 @@ const {
 const { getDistrictBottomTenMembershipCounts, getDistrictBottomTenParameters } =
   await import(moduleUrl(read("src/lib/equity-district-membership.ts")));
 const {
+  equityFrequencyMap,
   equityIndicatorMap,
   equityIndicatorColours,
   districtMapColours,
@@ -478,6 +479,52 @@ test("map uses three equal-width bands in either direction", () => {
   }
 });
 
+test("frequency map uses the shared palette and fixed membership boundaries", () => {
+  const rows = [0, 12, 13, 25, 26, 40].map((value) => ({
+    district_id: String(value),
+    canonical_label: String(value),
+    value,
+  }));
+  const scale = equityFrequencyMap(rows);
+  assert.deepEqual(
+    rows.map(({ value }) => scale.colour(value)),
+    [
+      equityIndicatorColours[0],
+      equityIndicatorColours[0],
+      equityIndicatorColours[1],
+      equityIndicatorColours[1],
+      equityIndicatorColours[2],
+      equityIndicatorColours[2],
+    ],
+  );
+  assert.equal(scale.colour("NA"), null);
+  assert.equal(scale.colour(-1), null);
+  assert.equal(scale.colour(12.5), null);
+  assert.equal(scale.colour(Number.NaN), null);
+  assert.equal(
+    equityFrequencyMap([rows[0]]).colour(0),
+    equityIndicatorColours[0],
+  );
+  assert.equal(
+    equityFrequencyMap([rows[4]]).colour(26),
+    equityIndicatorColours[2],
+  );
+
+  const html = renderToStaticMarkup(
+    React.createElement(MapLegend, {
+      scale,
+      bands: scale.bands,
+      redEndLabel: "More frequent",
+      redEndDescription: "Counts are memberships, not a severity score.",
+    }),
+  );
+  for (const { label, colour } of scale.bands) {
+    assert.match(html, new RegExp(`${colour}[^>]*>.*?${label}`));
+  }
+  assert.match(html, /More frequent/);
+  assert.match(html, /Counts are memberships, not a severity score/);
+});
+
 test("matrix count bands share the map palette, including zero and equal counts", () => {
   const rows = [0, 3, 6, 9].map((value) => ({
     district_id: String(value),
@@ -510,7 +557,6 @@ test("every map shade gets text with at least 4.5:1 contrast", () => {
     ...equityIndicatorColours,
     ...districtMapColours,
     ...districtMapOrangeColours,
-    "#5c0a0a",
   ]) {
     const [darker, lighter] = [
       shade,

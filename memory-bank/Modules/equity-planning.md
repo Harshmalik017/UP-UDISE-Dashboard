@@ -116,7 +116,10 @@ The frequency map and its selectable district evidence remain.
 
 The district-frequency map appears before the recurring-priority summary and
 counts each district's membership across the 120 source Bottom 10 lists.
-Higher counts appear at the red `More frequent` end; the on-map hover and
+Its legend shows 0–12, 13–25 and 26+ membership bands, with 26+ red. The
+frequency and indicator maps use the same three colors, but their values and
+band boundaries are not comparable. Higher counts appear at the red
+`More frequent` end; the on-map hover and
 keyboard-focus tooltip says how many are `vulnerable out of 120 indicators`,
 counting source Bottom 10 list memberships. The selected district's duplicate
 map tooltip is suppressed while the arrow pill remains. A notice prompts

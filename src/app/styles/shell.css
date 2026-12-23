@@ -75,15 +75,13 @@
 }
 
 .app-content {
+  display: flex;
   width: 100%;
   max-width: 110rem;
   flex: 1;
+  flex-direction: column;
   margin-inline: auto;
   padding: 1rem 0.75rem 2rem;
-}
-.app-content:has(> .login-page) {
-  display: flex;
-  align-items: stretch;
 }
 
 .app-footer {

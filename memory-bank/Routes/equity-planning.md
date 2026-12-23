@@ -21,7 +21,9 @@ For a behavior change, read only the applicable subsection of
 [interactive planning](../Modules/equity-planning.md#interactive-planning-sections).
 The district-frequency map scales proportionally to the available width and
 keeps its native aspect ratio, so it can extend below the viewport rather than
-shrinking district labels to fit a height cap.
+shrinking district labels to fit a height cap. Its fixed membership bands are
+0–12, 13–25 and 26+; the indicator map uses the same three colors for its
+own direction-aware value bands.
 Relevant checks: [district evidence](../../pipeline/test_district_equity.mjs),
 [map labels](../../pipeline/test_equity_map_labels.mjs), and
 [ranking and comparisons](../../pipeline/test_equity_comparison.mjs).

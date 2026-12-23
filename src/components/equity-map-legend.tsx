@@ -25,15 +25,18 @@ export function MapLegend({
   redEndLabel = "Poor",
   redEndDescription,
   legendLabel = "District value legend",
+  bands,
 }: {
   scale: ReturnType<typeof equityIndicatorMap>;
   showAspirational?: boolean;
   redEndLabel?: string;
   redEndDescription?: string;
   legendLabel?: string;
+  bands?: { label: string; colour: string }[];
 }) {
   const sameValue = scale.minimum === scale.maximum;
   const hasVariation = scale.minimum !== null && !sameValue;
+  const hasBandScale = scale.minimum !== null && bands !== undefined;
   const redEndText =
     redEndDescription ??
     "Red indicates the worse end of this indicator's reported values, not a composite severity score.";
@@ -42,12 +45,26 @@ export function MapLegend({
       className="equity-map-legend"
       aria-label={legendLabel}
       title={
-        hasVariation
+        hasVariation || hasBandScale
           ? `${redEndText} Boundaries are illustrative.`
           : "Boundaries are illustrative and not certified official."
       }
     >
-      {scale.minimum !== null && scale.maximum !== null && (
+      {scale.minimum !== null && bands ? (
+        <div className="equity-map-scale">
+          {bands.map(({ label, colour }) => (
+            <span className="equity-map-legend-item" key={label}>
+              <span
+                className="equity-map-legend-swatch"
+                style={{ backgroundColor: colour }}
+                aria-hidden="true"
+              />
+              {label}
+            </span>
+          ))}
+          <span>{redEndLabel}</span>
+        </div>
+      ) : scale.minimum !== null && scale.maximum !== null ? (
         <div className="equity-map-scale">
           {!sameValue && scale.worseWhen === "Lower" && (
             <span>{redEndLabel}</span>
@@ -65,7 +82,7 @@ export function MapLegend({
             scale.worseWhen === "Higher" && <span>{redEndLabel}</span>
           )}
         </div>
-      )}
+      ) : null}
       {scale.missing > 0 && (
         <span className="equity-map-legend-item">
           <span className="equity-map-no-data" aria-hidden="true" />
@@ -82,7 +99,7 @@ export function MapLegend({
         </span>
       )}
       <span className="sr-only">
-        {hasVariation && `${redEndText} `}
+        {(hasVariation || hasBandScale) && `${redEndText} `}
         Boundaries are illustrative and not certified official.
       </span>
     </div>

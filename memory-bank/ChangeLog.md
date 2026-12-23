@@ -22,6 +22,15 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Sign-in layout and equity map scales (2026-12-23)
+
+- Keep the dashboard content full-width after client-side sign-in even when
+  Next.js retains the hidden login page.
+- Use the same three light-to-red colors on the frequency and indicator maps.
+  Frequency bands are 0–12, 13–25 and 26+ source-list memberships; their
+  legend, district labels and selected-district connector match the map.
+  The indicator map retains its direction-aware relative-value bands.
+
 ## shadcn/ui admin shell, navy theme and shade-aware text (2026-12-23)
 
 - Added shadcn/ui (Base UI) components and a navy theme with an orange accent.

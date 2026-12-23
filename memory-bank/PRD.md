@@ -177,6 +177,13 @@ requested. The equity-planning introduction, theme carousel and exclusion
 note appear in a navy panel beside the sign-in card (below it on narrow
 screens); the
 district-frequency map is the first visible section after login.
+An automated browser check with a local authentication fixture confirms the
+dashboard uses the available content width after client-side sign-in and at
+400, 768, 1440 and 1920 CSS-pixel viewport widths. Owner manual review remains
+open.
+For this change, 26 focused tests, lint, type checking, formatting and the
+publication-verified production build passed. Three of 80 data tests and the
+source-verified build require the absent original workbooks.
 The admin shell uses shadcn/ui: a navy sidebar (collapsible to icons from
 1024px, a drawer below), a sticky header with the Menu button, page title and
 account menu, and the disclaimer footer on every page. Manual sign-out
@@ -201,7 +208,9 @@ repository.
 District-wise Gaps provides a district-frequency map and supporting evidence;
 Indicator-Wise provides the indicator selector and ranking. The frequency map counts each district's membership in the 120
 source Bottom 10 lists; its tooltip labels the count `vulnerable out of 120
-indicators` and higher counts use the red `More frequent` end of the scale.
+indicators`. Its legend shows bands of 0–12, 13–25 and 26+ memberships, with
+26+ red. Both equity maps share three colors; the indicator map retains
+direction-aware relative bands rather than these membership thresholds.
 The map legend is followed by a scrollable dialog listing all 120 indicators
 with their source, UP value and source-specific direction. Its
 parameter-coloured cards show sources in their headings, with individual
@@ -465,8 +474,9 @@ links remain static.
 The hero's short exclusion note is red, italic and bottom-right aligned.
 All district names remain labelled and linked to factsheets. On the
 selected-indicator map, the visible legend marks the red, worse end as `Poor`;
-on the frequency map, it says `More frequent`. The legends omit numeric
-endpoints and show the no-data key only when needed.
+on the frequency map, it says `More frequent` and labels the fixed membership
+ranges. The indicator legend omits numeric endpoints; both show the no-data
+key only when needed.
 The 15 priority district names appear as clickable pills at the bottom of the
 frequency-map layout. Aspirational districts have blue flags; priority-pill
 frequency counts and separate priority cards are omitted. The separate reported-district-indicator

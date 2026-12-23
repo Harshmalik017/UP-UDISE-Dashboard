@@ -14,13 +14,7 @@ export const districtMapOrangeColours = [
   "#7c2d12",
 ];
 
-export const equityIndicatorColours = [
-  "#fff7ed",
-  "#fed7aa",
-  "#fdba74",
-  "#dc2626",
-  "#991b1b",
-];
+export const equityIndicatorColours = ["#fff7ed", "#fdba74", "#dc2626"];
 
 /** True when white text reads better than dark text on a `#rrggbb` shade.
  * Pattern fills and missing colours count as light. */
@@ -90,5 +84,30 @@ export function equityIndicatorMap(
         : equityIndicatorColours,
     bottomFifteen: reported.slice(0, 15),
     missing: districts.length - reported.length,
+  };
+}
+
+export function equityFrequencyMap(
+  districts: Parameters<typeof equityIndicatorMap>[0],
+) {
+  const scale = equityIndicatorMap(districts, "Higher");
+  const bands = [
+    { label: "0–12", colour: equityIndicatorColours[0] },
+    { label: "13–25", colour: equityIndicatorColours[1] },
+    { label: "26+", colour: equityIndicatorColours[2] },
+  ];
+
+  return {
+    ...scale,
+    bands,
+    colour(value: number | string | null) {
+      if (
+        typeof value !== "number" ||
+        !Number.isSafeInteger(value) ||
+        value < 0
+      )
+        return null;
+      return bands[value <= 12 ? 0 : value <= 25 ? 1 : 2].colour;
+    },
   };
 }

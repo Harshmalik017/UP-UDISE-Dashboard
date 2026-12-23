@@ -9,7 +9,11 @@ import {
 } from "@/components/equity-theme-icons";
 import type { MapDistrict } from "@/lib/dashboard-types";
 import type { EquityPlanningIndicator } from "@/lib/equity-bottom-ten";
-import { equityIndicatorMap, isDarkShade } from "@/lib/equity-indicator-map";
+import {
+  equityFrequencyMap,
+  equityIndicatorMap,
+  isDarkShade,
+} from "@/lib/equity-indicator-map";
 import { equitySourceValue as sourceValue } from "@/lib/equity-value";
 import {
   getDistrictBottomTenMembershipCounts,
@@ -98,12 +102,14 @@ export function EquityDistrictPlanning({
   const focusValueById = new Map(
     focusRows.map((row) => [row.district_id, row.value]),
   );
-  const focusScale = equityIndicatorMap(focusRows, "Higher");
+  const focusScale = equityFrequencyMap(focusRows);
   const focusColour = (value: number) => {
-    if (value > 25) return "#5c0a0a";
-    return focusScale.colour(value) ?? "#fffbeb";
+    const colour = focusScale.colour(value);
+    if (!colour) throw new Error(`Invalid equity membership count: ${value}.`);
+    return colour;
   };
-  const focusScaleDescription = `Districts above 25 source-list memberships are highlighted red. This count is not a composite score.`;
+  const focusScaleDescription =
+    "Counts are source Bottom 10 list memberships, not a composite severity score.";
   const selectedFocusDistrictDetails = selectedFocusDistrict
     ? districtById.get(selectedFocusDistrict)
     : undefined;
@@ -245,6 +251,7 @@ export function EquityDistrictPlanning({
               <div className="equity-map-toolbar">
                 <MapLegend
                   scale={focusScale}
+                  bands={focusScale.bands}
                   showAspirational
                   redEndLabel="More frequent"
                   redEndDescription={focusScaleDescription}
