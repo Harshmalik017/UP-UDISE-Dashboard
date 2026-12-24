@@ -1,7 +1,7 @@
 {
   "source": {
-    "file": "Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_9th_Dec_2026.xlsx",
-    "sha256": "8BA5F1CC4B0EAEA55FE2B833008AB264CD0FC0FC8EACFA1C1001CA5FCA093A26",
+    "file": "Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_23.12.2026.xlsx",
+    "sha256": "FB3D1ABCBC0AD96B2AF892840B1A97BAE204C4C89A6BBC2CA0B15932E31F8A08",
     "sheet": "Bottom10_Lists",
     "excluded_sheet": "R08_ST",
     "excluded_indicators": 8
@@ -37449,69 +37449,69 @@
       "parameter": "Digital",
       "title": "All govt schools without internet (%)",
       "worse_when": "Higher",
-      "up_value": 42.587573510611094,
+      "up_value": 57.412426489388906,
       "source_sheet": "R12_Digital",
       "source_row": 112,
       "districts": [
         {
-          "district_id": "dist-jhansi",
-          "source_label": "Jhansi",
-          "value": 100,
-          "value_cell": "C48"
+          "district_id": "dist-gautam-buddha-nagar",
+          "source_label": "Gautam Buddha Nagar",
+          "value": 79.34990439770554,
+          "value_cell": "C37"
         },
         {
-          "district_id": "dist-budaun",
-          "source_label": "Budaun",
-          "value": 98.91696750902527,
-          "value_cell": "C27"
+          "district_id": "dist-kanpur-dehat",
+          "source_label": "Kanpur Dehat",
+          "value": 78.99332306111967,
+          "value_cell": "C50"
         },
         {
-          "district_id": "dist-hardoi",
-          "source_label": "Hardoi",
-          "value": 98.8970588235294,
-          "value_cell": "C44"
+          "district_id": "dist-gorakhpur",
+          "source_label": "Gorakhpur",
+          "value": 78.96377093883912,
+          "value_cell": "C41"
         },
         {
-          "district_id": "dist-ghaziabad",
-          "source_label": "Ghaziabad",
-          "value": 90.38461538461539,
-          "value_cell": "C38"
+          "district_id": "dist-ballia",
+          "source_label": "Ballia",
+          "value": 77.9204107830552,
+          "value_cell": "C19"
         },
         {
-          "district_id": "dist-azamgarh",
-          "source_label": "Azamgarh",
-          "value": 87.0253164556962,
-          "value_cell": "C16"
+          "district_id": "dist-sambhal",
+          "source_label": "Sambhal",
+          "value": 77.60060744115414,
+          "value_cell": "C73"
         },
         {
-          "district_id": "dist-gonda",
-          "source_label": "Gonda",
-          "value": 84.17293233082707,
-          "value_cell": "C40"
+          "district_id": "dist-kushinagar",
+          "source_label": "Kushinagar",
+          "value": 77.18465796757611,
+          "value_cell": "C55"
         },
         {
-          "district_id": "dist-farrukhabad",
-          "source_label": "Farrukhabad",
-          "value": 76.20841180163214,
-          "value_cell": "C34"
+          "district_id": "dist-deoria",
+          "source_label": "Deoria",
+          "value": 76.78733031674209,
+          "value_cell": "C31"
         },
         {
-          "district_id": "dist-firozabad",
-          "source_label": "Firozabad",
-          "value": 74.52880990845449,
-          "value_cell": "C36"
+          "district_id": "dist-pratapgarh",
+          "source_label": "Pratapgarh",
+          "value": 76.44645055395979,
+          "value_cell": "C68"
         },
         {
-          "district_id": "dist-bara-banki",
-          "source_label": "Bara Banki",
-          "value": 68.73134328358209,
-          "value_cell": "C22"
+          "district_id": "dist-jalaun",
+          "source_label": "Jalaun",
+          "value": 76.32600258732212,
+          "value_cell": "C46"
         },
         {
-          "district_id": "dist-agra",
-          "source_label": "Agra",
-          "value": 68.02959501557632,
-          "value_cell": "C9"
+          "district_id": "dist-etawah",
+          "source_label": "Etawah",
+          "value": 75.87574355584931,
+          "value_cell": "C33"
         }
       ],
       "source_label": "UDISE+ 2025-26",
@@ -37521,303 +37521,303 @@
       "up_value_cell": "C8",
       "district_values": {
         "dist-agra": {
-          "value": 68.02959501557632,
+          "value": 31.970404984423677,
           "value_cell": "C9"
         },
         "dist-aligarh": {
-          "value": 36.74242424242424,
+          "value": 63.25757575757576,
           "value_cell": "C10"
         },
         "dist-ambedkar-nagar": {
-          "value": 38.89230769230769,
+          "value": 61.10769230769231,
           "value_cell": "C11"
         },
         "dist-amethi": {
-          "value": 67.38594327990135,
+          "value": 32.614056720098645,
           "value_cell": "C12"
         },
         "dist-amroha": {
-          "value": 38.72209391839877,
+          "value": 61.27790608160123,
           "value_cell": "C13"
         },
         "dist-auraiya": {
-          "value": 27.76911076443058,
+          "value": 72.23088923556942,
           "value_cell": "C14"
         },
         "dist-ayodhya": {
-          "value": 39.54248366013072,
+          "value": 60.45751633986928,
           "value_cell": "C15"
         },
         "dist-azamgarh": {
-          "value": 87.0253164556962,
+          "value": 12.974683544303797,
           "value_cell": "C16"
         },
         "dist-baghpat": {
-          "value": 35.12544802867384,
+          "value": 64.87455197132617,
           "value_cell": "C17"
         },
         "dist-bahraich": {
-          "value": 34.316078162495714,
+          "value": 65.68392183750429,
           "value_cell": "C18"
         },
         "dist-ballia": {
-          "value": 22.0795892169448,
+          "value": 77.9204107830552,
           "value_cell": "C19"
         },
         "dist-balrampur": {
-          "value": 29.395900755124057,
+          "value": 70.60409924487594,
           "value_cell": "C20"
         },
         "dist-banda": {
-          "value": 41.611111111111114,
+          "value": 58.388888888888886,
           "value_cell": "C21"
         },
         "dist-bara-banki": {
-          "value": 68.73134328358209,
+          "value": 31.26865671641791,
           "value_cell": "C22"
         },
         "dist-bareilly": {
-          "value": 43.09477756286267,
+          "value": 56.90522243713733,
           "value_cell": "C23"
         },
         "dist-basti": {
-          "value": 30.75829383886256,
+          "value": 69.24170616113744,
           "value_cell": "C24"
         },
         "dist-bhadohi": {
-          "value": 44.705882352941174,
+          "value": 55.294117647058826,
           "value_cell": "C25"
         },
         "dist-bijnor": {
-          "value": 32.170720513997246,
+          "value": 67.82927948600275,
           "value_cell": "C26"
         },
         "dist-budaun": {
-          "value": 98.91696750902527,
+          "value": 1.0830324909747293,
           "value_cell": "C27"
         },
         "dist-bulandshahr": {
-          "value": 60.35015447991761,
+          "value": 39.64984552008239,
           "value_cell": "C28"
         },
         "dist-chandauli": {
-          "value": 30.187144019528073,
+          "value": 69.81285598047192,
           "value_cell": "C29"
         },
         "dist-chitrakoot": {
-          "value": 26,
+          "value": 74,
           "value_cell": "C30"
         },
         "dist-deoria": {
-          "value": 23.212669683257918,
+          "value": 76.78733031674209,
           "value_cell": "C31"
         },
         "dist-etah": {
-          "value": 36.63768115942029,
+          "value": 63.36231884057971,
           "value_cell": "C32"
         },
         "dist-etawah": {
-          "value": 24.124256444150696,
+          "value": 75.87574355584931,
           "value_cell": "C33"
         },
         "dist-farrukhabad": {
-          "value": 76.20841180163214,
+          "value": 23.791588198367858,
           "value_cell": "C34"
         },
         "dist-fatehpur": {
-          "value": 42.73972602739726,
+          "value": 57.26027397260274,
           "value_cell": "C35"
         },
         "dist-firozabad": {
-          "value": 74.52880990845449,
+          "value": 25.471190091545502,
           "value_cell": "C36"
         },
         "dist-gautam-buddha-nagar": {
-          "value": 20.650095602294456,
+          "value": 79.34990439770554,
           "value_cell": "C37"
         },
         "dist-ghaziabad": {
-          "value": 90.38461538461539,
+          "value": 9.615384615384615,
           "value_cell": "C38"
         },
         "dist-ghazipur": {
-          "value": 62.26094347641309,
+          "value": 37.73905652358691,
           "value_cell": "C39"
         },
         "dist-gonda": {
-          "value": 84.17293233082707,
+          "value": 15.827067669172932,
           "value_cell": "C40"
         },
         "dist-gorakhpur": {
-          "value": 21.03622906116089,
+          "value": 78.96377093883912,
           "value_cell": "C41"
         },
         "dist-hamirpur": {
-          "value": 37.117472852912144,
+          "value": 62.882527147087856,
           "value_cell": "C42"
         },
         "dist-hapur": {
-          "value": 26.958105646630237,
+          "value": 73.04189435336977,
           "value_cell": "C43"
         },
         "dist-hardoi": {
-          "value": 98.8970588235294,
+          "value": 1.1029411764705883,
           "value_cell": "C44"
         },
         "dist-hathras": {
-          "value": 31.753554502369667,
+          "value": 68.24644549763033,
           "value_cell": "C45"
         },
         "dist-jalaun": {
-          "value": 23.673997412677878,
+          "value": 76.32600258732212,
           "value_cell": "C46"
         },
         "dist-jaunpur": {
-          "value": 37.574067619379576,
+          "value": 62.425932380620424,
           "value_cell": "C47"
         },
         "dist-jhansi": {
-          "value": 100,
+          "value": 0,
           "value_cell": "C48"
         },
         "dist-kannauj": {
-          "value": 27.590847913862717,
+          "value": 72.40915208613728,
           "value_cell": "C49"
         },
         "dist-kanpur-dehat": {
-          "value": 21.00667693888033,
+          "value": 78.99332306111967,
           "value_cell": "C50"
         },
         "dist-kanpur-nagar": {
-          "value": 35.027027027027025,
+          "value": 64.97297297297297,
           "value_cell": "C51"
         },
         "dist-kasganj": {
-          "value": 50.660450660450664,
+          "value": 49.339549339549336,
           "value_cell": "C52"
         },
         "dist-kaushambi": {
-          "value": 42.53075571177504,
+          "value": 57.46924428822496,
           "value_cell": "C53"
         },
         "dist-kheri": {
-          "value": 42.404268675455114,
+          "value": 57.595731324544886,
           "value_cell": "C54"
         },
         "dist-kushinagar": {
-          "value": 22.81534203242388,
+          "value": 77.18465796757611,
           "value_cell": "C55"
         },
         "dist-lalitpur": {
-          "value": 33.805811481218996,
+          "value": 66.194188518781,
           "value_cell": "C56"
         },
         "dist-lucknow": {
-          "value": 28.588166373755126,
+          "value": 71.41183362624487,
           "value_cell": "C57"
         },
         "dist-mahoba": {
-          "value": 42.355605889014726,
+          "value": 57.644394110985274,
           "value_cell": "C58"
         },
         "dist-mahrajganj": {
-          "value": 26.85810810810811,
+          "value": 73.14189189189189,
           "value_cell": "C59"
         },
         "dist-mainpuri": {
-          "value": 41.07327141382869,
+          "value": 58.92672858617131,
           "value_cell": "C60"
         },
         "dist-mathura": {
-          "value": 24.9375,
+          "value": 75.0625,
           "value_cell": "C61"
         },
         "dist-mau": {
-          "value": 30.48211508553655,
+          "value": 69.51788491446345,
           "value_cell": "C62"
         },
         "dist-meerut": {
-          "value": 37.07964601769911,
+          "value": 62.92035398230089,
           "value_cell": "C63"
         },
         "dist-mirzapur": {
-          "value": 43.19495533368366,
+          "value": 56.80504466631634,
           "value_cell": "C64"
         },
         "dist-moradabad": {
-          "value": 47.58995247793619,
+          "value": 52.41004752206381,
           "value_cell": "C65"
         },
         "dist-muzaffarnagar": {
-          "value": 32.277227722772274,
+          "value": 67.72277227722772,
           "value_cell": "C66"
         },
         "dist-pilibhit": {
-          "value": 31.99481865284974,
+          "value": 68.00518134715026,
           "value_cell": "C67"
         },
         "dist-pratapgarh": {
-          "value": 23.553549446040215,
+          "value": 76.44645055395979,
           "value_cell": "C68"
         },
         "dist-prayagraj": {
-          "value": 37.48294679399727,
+          "value": 62.51705320600273,
           "value_cell": "C69"
         },
         "dist-rae-bareli": {
-          "value": 39.06447534766119,
+          "value": 60.93552465233881,
           "value_cell": "C70"
         },
         "dist-rampur": {
-          "value": 38.59121011438892,
+          "value": 61.40878988561108,
           "value_cell": "C71"
         },
         "dist-saharanpur": {
-          "value": 29.161205766710353,
+          "value": 70.83879423328965,
           "value_cell": "C72"
         },
         "dist-sambhal": {
-          "value": 22.39939255884586,
+          "value": 77.60060744115414,
           "value_cell": "C73"
         },
         "dist-sant-kabir-nagar": {
-          "value": 25,
+          "value": 75,
           "value_cell": "C74"
         },
         "dist-shahjahanpur": {
-          "value": 29.65616045845272,
+          "value": 70.34383954154728,
           "value_cell": "C75"
         },
         "dist-shamli": {
-          "value": 50.48231511254019,
+          "value": 49.51768488745981,
           "value_cell": "C76"
         },
         "dist-shrawasti": {
-          "value": 48.184494602551524,
+          "value": 51.815505397448476,
           "value_cell": "C77"
         },
         "dist-siddharthnagar": {
-          "value": 26.45273200346921,
+          "value": 73.54726799653079,
           "value_cell": "C78"
         },
         "dist-sitapur": {
-          "value": 30.83541493200111,
+          "value": 69.16458506799889,
           "value_cell": "C79"
         },
         "dist-sonbhadra": {
-          "value": 26.16387337057728,
+          "value": 73.83612662942272,
           "value_cell": "C80"
         },
         "dist-sultanpur": {
-          "value": 40.28436018957346,
+          "value": 59.71563981042654,
           "value_cell": "C81"
         },
         "dist-unnao": {
-          "value": 25.89511754068716,
+          "value": 74.10488245931283,
           "value_cell": "C82"
         },
         "dist-varanasi": {
-          "value": 47.996661101836395,
+          "value": 52.003338898163605,
           "value_cell": "C83"
         }
       }
@@ -38961,69 +38961,69 @@
       "parameter": "Digital",
       "title": "Govt secondary/HS schools without internet (%)",
       "worse_when": "Higher",
-      "up_value": 58.245494729683784,
+      "up_value": 41.754505270316216,
       "source_sheet": "R12_Digital",
       "source_row": 116,
       "districts": [
         {
-          "district_id": "dist-jhansi",
-          "source_label": "Jhansi",
-          "value": 100,
-          "value_cell": "G48"
+          "district_id": "dist-auraiya",
+          "source_label": "Auraiya",
+          "value": 81.25,
+          "value_cell": "G14"
         },
         {
-          "district_id": "dist-budaun",
-          "source_label": "Budaun",
-          "value": 97.82608695652173,
-          "value_cell": "G27"
+          "district_id": "dist-bahraich",
+          "source_label": "Bahraich",
+          "value": 77.04918032786885,
+          "value_cell": "G18"
         },
         {
-          "district_id": "dist-bareilly",
-          "source_label": "Bareilly",
-          "value": 91.02564102564102,
-          "value_cell": "G23"
+          "district_id": "dist-kanpur-dehat",
+          "source_label": "Kanpur Dehat",
+          "value": 72.72727272727273,
+          "value_cell": "G50"
         },
         {
-          "district_id": "dist-gautam-buddha-nagar",
-          "source_label": "Gautam Buddha Nagar",
-          "value": 87.5,
-          "value_cell": "G37"
+          "district_id": "dist-kushinagar",
+          "source_label": "Kushinagar",
+          "value": 70.37037037037037,
+          "value_cell": "G55"
         },
         {
-          "district_id": "dist-lucknow",
-          "source_label": "Lucknow",
-          "value": 86.66666666666667,
-          "value_cell": "G57"
+          "district_id": "dist-sant-kabir-nagar",
+          "source_label": "Sant Kabir Nagar",
+          "value": 70.37037037037037,
+          "value_cell": "G74"
         },
         {
-          "district_id": "dist-varanasi",
-          "source_label": "Varanasi",
-          "value": 86.48648648648648,
-          "value_cell": "G83"
+          "district_id": "dist-deoria",
+          "source_label": "Deoria",
+          "value": 69.56521739130434,
+          "value_cell": "G31"
         },
         {
-          "district_id": "dist-azamgarh",
-          "source_label": "Azamgarh",
-          "value": 83.87096774193549,
-          "value_cell": "G16"
+          "district_id": "dist-pratapgarh",
+          "source_label": "Pratapgarh",
+          "value": 68,
+          "value_cell": "G68"
         },
         {
-          "district_id": "dist-firozabad",
-          "source_label": "Firozabad",
-          "value": 83.33333333333333,
-          "value_cell": "G36"
+          "district_id": "dist-jalaun",
+          "source_label": "Jalaun",
+          "value": 67.5,
+          "value_cell": "G46"
         },
         {
-          "district_id": "dist-farrukhabad",
-          "source_label": "Farrukhabad",
-          "value": 81.81818181818181,
-          "value_cell": "G34"
+          "district_id": "dist-mahoba",
+          "source_label": "Mahoba",
+          "value": 65.85365853658537,
+          "value_cell": "G58"
         },
         {
-          "district_id": "dist-gonda",
-          "source_label": "Gonda",
-          "value": 81.57894736842105,
-          "value_cell": "G40"
+          "district_id": "dist-siddharthnagar",
+          "source_label": "Siddharthnagar",
+          "value": 65.625,
+          "value_cell": "G78"
         }
       ],
       "source_label": "UDISE+ 2025-26",
@@ -39033,135 +39033,135 @@
       "up_value_cell": "G8",
       "district_values": {
         "dist-agra": {
-          "value": 80.95238095238095,
+          "value": 19.047619047619047,
           "value_cell": "G9"
         },
         "dist-aligarh": {
-          "value": 60,
+          "value": 40,
           "value_cell": "G10"
         },
         "dist-ambedkar-nagar": {
-          "value": 42.42424242424242,
+          "value": 57.57575757575758,
           "value_cell": "G11"
         },
         "dist-amethi": {
-          "value": 70,
+          "value": 30,
           "value_cell": "G12"
         },
         "dist-amroha": {
-          "value": 56,
+          "value": 44,
           "value_cell": "G13"
         },
         "dist-auraiya": {
-          "value": 18.75,
+          "value": 81.25,
           "value_cell": "G14"
         },
         "dist-ayodhya": {
-          "value": 64.70588235294117,
+          "value": 35.294117647058826,
           "value_cell": "G15"
         },
         "dist-azamgarh": {
-          "value": 83.87096774193549,
+          "value": 16.129032258064516,
           "value_cell": "G16"
         },
         "dist-baghpat": {
-          "value": 60.869565217391305,
+          "value": 39.130434782608695,
           "value_cell": "G17"
         },
         "dist-bahraich": {
-          "value": 22.950819672131146,
+          "value": 77.04918032786885,
           "value_cell": "G18"
         },
         "dist-ballia": {
-          "value": 40,
+          "value": 60,
           "value_cell": "G19"
         },
         "dist-balrampur": {
-          "value": 36,
+          "value": 64,
           "value_cell": "G20"
         },
         "dist-banda": {
-          "value": 64.81481481481481,
+          "value": 35.18518518518518,
           "value_cell": "G21"
         },
         "dist-bara-banki": {
-          "value": 79.59183673469387,
+          "value": 20.408163265306122,
           "value_cell": "G22"
         },
         "dist-bareilly": {
-          "value": 91.02564102564102,
+          "value": 8.974358974358974,
           "value_cell": "G23"
         },
         "dist-basti": {
-          "value": 52,
+          "value": 48,
           "value_cell": "G24"
         },
         "dist-bhadohi": {
-          "value": 54.34782608695652,
+          "value": 45.65217391304348,
           "value_cell": "G25"
         },
         "dist-bijnor": {
-          "value": 60.37735849056604,
+          "value": 39.62264150943396,
           "value_cell": "G26"
         },
         "dist-budaun": {
-          "value": 97.82608695652173,
+          "value": 2.1739130434782608,
           "value_cell": "G27"
         },
         "dist-bulandshahr": {
-          "value": 46.42857142857143,
+          "value": 53.57142857142857,
           "value_cell": "G28"
         },
         "dist-chandauli": {
-          "value": 53.125,
+          "value": 46.875,
           "value_cell": "G29"
         },
         "dist-chitrakoot": {
-          "value": 52.94117647058823,
+          "value": 47.05882352941177,
           "value_cell": "G30"
         },
         "dist-deoria": {
-          "value": 30.434782608695652,
+          "value": 69.56521739130434,
           "value_cell": "G31"
         },
         "dist-etah": {
-          "value": 66.66666666666667,
+          "value": 33.333333333333336,
           "value_cell": "G32"
         },
         "dist-etawah": {
-          "value": 60.869565217391305,
+          "value": 39.130434782608695,
           "value_cell": "G33"
         },
         "dist-farrukhabad": {
-          "value": 81.81818181818181,
+          "value": 18.181818181818183,
           "value_cell": "G34"
         },
         "dist-fatehpur": {
-          "value": 56.86274509803921,
+          "value": 43.13725490196079,
           "value_cell": "G35"
         },
         "dist-firozabad": {
-          "value": 83.33333333333333,
+          "value": 16.666666666666668,
           "value_cell": "G36"
         },
         "dist-gautam-buddha-nagar": {
-          "value": 87.5,
+          "value": 12.5,
           "value_cell": "G37"
         },
         "dist-ghaziabad": {
-          "value": 73.6842105263158,
+          "value": 26.31578947368421,
           "value_cell": "G38"
         },
         "dist-ghazipur": {
-          "value": 79.41176470588235,
+          "value": 20.58823529411765,
           "value_cell": "G39"
         },
         "dist-gonda": {
-          "value": 81.57894736842105,
+          "value": 18.42105263157895,
           "value_cell": "G40"
         },
         "dist-gorakhpur": {
-          "value": 65.71428571428571,
+          "value": 34.285714285714285,
           "value_cell": "G41"
         },
         "dist-hamirpur": {
@@ -39173,7 +39173,7 @@
           "value_cell": "G43"
         },
         "dist-hardoi": {
-          "value": 75,
+          "value": 25,
           "value_cell": "G44"
         },
         "dist-hathras": {
@@ -39181,55 +39181,55 @@
           "value_cell": "G45"
         },
         "dist-jalaun": {
-          "value": 32.5,
+          "value": 67.5,
           "value_cell": "G46"
         },
         "dist-jaunpur": {
-          "value": 43.90243902439025,
+          "value": 56.09756097560975,
           "value_cell": "G47"
         },
         "dist-jhansi": {
-          "value": 100,
+          "value": 0,
           "value_cell": "G48"
         },
         "dist-kannauj": {
-          "value": 66.66666666666667,
+          "value": 33.333333333333336,
           "value_cell": "G49"
         },
         "dist-kanpur-dehat": {
-          "value": 27.272727272727273,
+          "value": 72.72727272727273,
           "value_cell": "G50"
         },
         "dist-kanpur-nagar": {
-          "value": 63.63636363636363,
+          "value": 36.36363636363637,
           "value_cell": "G51"
         },
         "dist-kasganj": {
-          "value": 68.42105263157895,
+          "value": 31.57894736842105,
           "value_cell": "G52"
         },
         "dist-kaushambi": {
-          "value": 35.483870967741936,
+          "value": 64.51612903225806,
           "value_cell": "G53"
         },
         "dist-kheri": {
-          "value": 66.66666666666667,
+          "value": 33.333333333333336,
           "value_cell": "G54"
         },
         "dist-kushinagar": {
-          "value": 29.62962962962963,
+          "value": 70.37037037037037,
           "value_cell": "G55"
         },
         "dist-lalitpur": {
-          "value": 54,
+          "value": 46,
           "value_cell": "G56"
         },
         "dist-lucknow": {
-          "value": 86.66666666666667,
+          "value": 13.333333333333334,
           "value_cell": "G57"
         },
         "dist-mahoba": {
-          "value": 34.146341463414636,
+          "value": 65.85365853658537,
           "value_cell": "G58"
         },
         "dist-mahrajganj": {
@@ -39237,55 +39237,55 @@
           "value_cell": "G59"
         },
         "dist-mainpuri": {
-          "value": 61.53846153846154,
+          "value": 38.46153846153846,
           "value_cell": "G60"
         },
         "dist-mathura": {
-          "value": 79.06976744186046,
+          "value": 20.930232558139537,
           "value_cell": "G61"
         },
         "dist-mau": {
-          "value": 35.294117647058826,
+          "value": 64.70588235294117,
           "value_cell": "G62"
         },
         "dist-meerut": {
-          "value": 43.39622641509434,
+          "value": 56.60377358490566,
           "value_cell": "G63"
         },
         "dist-mirzapur": {
-          "value": 45.588235294117645,
+          "value": 54.411764705882355,
           "value_cell": "G64"
         },
         "dist-moradabad": {
-          "value": 69.81132075471699,
+          "value": 30.18867924528302,
           "value_cell": "G65"
         },
         "dist-muzaffarnagar": {
-          "value": 36,
+          "value": 64,
           "value_cell": "G66"
         },
         "dist-pilibhit": {
-          "value": 58.13953488372093,
+          "value": 41.86046511627907,
           "value_cell": "G67"
         },
         "dist-pratapgarh": {
-          "value": 32,
+          "value": 68,
           "value_cell": "G68"
         },
         "dist-prayagraj": {
-          "value": 60,
+          "value": 40,
           "value_cell": "G69"
         },
         "dist-rae-bareli": {
-          "value": 63.265306122448976,
+          "value": 36.734693877551024,
           "value_cell": "G70"
         },
         "dist-rampur": {
-          "value": 59.64912280701754,
+          "value": 40.35087719298246,
           "value_cell": "G71"
         },
         "dist-saharanpur": {
-          "value": 58.8235294117647,
+          "value": 41.1764705882353,
           "value_cell": "G72"
         },
         "dist-sambhal": {
@@ -39293,43 +39293,43 @@
           "value_cell": "G73"
         },
         "dist-sant-kabir-nagar": {
-          "value": 29.62962962962963,
+          "value": 70.37037037037037,
           "value_cell": "G74"
         },
         "dist-shahjahanpur": {
-          "value": 55,
+          "value": 45,
           "value_cell": "G75"
         },
         "dist-shamli": {
-          "value": 52.38095238095238,
+          "value": 47.61904761904762,
           "value_cell": "G76"
         },
         "dist-shrawasti": {
-          "value": 45.16129032258065,
+          "value": 54.83870967741935,
           "value_cell": "G77"
         },
         "dist-siddharthnagar": {
-          "value": 34.375,
+          "value": 65.625,
           "value_cell": "G78"
         },
         "dist-sitapur": {
-          "value": 51.94805194805195,
+          "value": 48.05194805194805,
           "value_cell": "G79"
         },
         "dist-sonbhadra": {
-          "value": 51.5625,
+          "value": 48.4375,
           "value_cell": "G80"
         },
         "dist-sultanpur": {
-          "value": 45.45454545454545,
+          "value": 54.54545454545455,
           "value_cell": "G81"
         },
         "dist-unnao": {
-          "value": 48.93617021276596,
+          "value": 51.06382978723404,
           "value_cell": "G82"
         },
         "dist-varanasi": {
-          "value": 86.48648648648648,
+          "value": 13.513513513513514,
           "value_cell": "G83"
         }
       }
@@ -42741,69 +42741,69 @@
       "parameter": "Access ECCE Poverty",
       "title": "Govt+aided primary schools per secondary school",
       "worse_when": "Higher",
-      "up_value": 2.032356204588568,
+      "up_value": 13.22048894062864,
       "source_sheet": "R14_Access_ECCE_Poverty",
       "source_row": 126,
       "districts": [
         {
-          "district_id": "dist-rae-bareli",
-          "source_label": "Rae Bareli",
-          "value": 2.60443864229765,
-          "value_cell": "C70"
-        },
-        {
-          "district_id": "dist-sonbhadra",
-          "source_label": "Sonbhadra",
-          "value": 2.556802244039271,
-          "value_cell": "C80"
-        },
-        {
-          "district_id": "dist-amethi",
-          "source_label": "Amethi",
-          "value": 2.522556390977444,
-          "value_cell": "C12"
-        },
-        {
-          "district_id": "dist-mainpuri",
-          "source_label": "Mainpuri",
-          "value": 2.466872110939907,
-          "value_cell": "C60"
-        },
-        {
-          "district_id": "dist-ballia",
-          "source_label": "Ballia",
-          "value": 2.438763376932223,
-          "value_cell": "C19"
-        },
-        {
-          "district_id": "dist-hardoi",
-          "source_label": "Hardoi",
-          "value": 2.396464646464647,
-          "value_cell": "C44"
-        },
-        {
-          "district_id": "dist-unnao",
-          "source_label": "Unnao",
-          "value": 2.38,
-          "value_cell": "C82"
-        },
-        {
-          "district_id": "dist-budaun",
-          "source_label": "Budaun",
-          "value": 2.378768020969856,
-          "value_cell": "C27"
+          "district_id": "dist-balrampur",
+          "source_label": "Balrampur",
+          "value": 31.2,
+          "value_cell": "C20"
         },
         {
           "district_id": "dist-bahraich",
           "source_label": "Bahraich",
-          "value": 2.304469273743017,
+          "value": 23.34905660377358,
           "value_cell": "C18"
         },
         {
-          "district_id": "dist-mirzapur",
-          "source_label": "Mirzapur",
-          "value": 2.301833568406206,
-          "value_cell": "C64"
+          "district_id": "dist-sonbhadra",
+          "source_label": "Sonbhadra",
+          "value": 22.50617283950617,
+          "value_cell": "C80"
+        },
+        {
+          "district_id": "dist-kheri",
+          "source_label": "Kheri",
+          "value": 22.39669421487603,
+          "value_cell": "C54"
+        },
+        {
+          "district_id": "dist-gonda",
+          "source_label": "Gonda",
+          "value": 22.17,
+          "value_cell": "C40"
+        },
+        {
+          "district_id": "dist-shahjahanpur",
+          "source_label": "Shahjahanpur",
+          "value": 20.80909090909091,
+          "value_cell": "C75"
+        },
+        {
+          "district_id": "dist-sitapur",
+          "source_label": "Sitapur",
+          "value": 20.69655172413793,
+          "value_cell": "C79"
+        },
+        {
+          "district_id": "dist-bara-banki",
+          "source_label": "Bara Banki",
+          "value": 20.63809523809524,
+          "value_cell": "C22"
+        },
+        {
+          "district_id": "dist-budaun",
+          "source_label": "Budaun",
+          "value": 20.39325842696629,
+          "value_cell": "C27"
+        },
+        {
+          "district_id": "dist-hardoi",
+          "source_label": "Hardoi",
+          "value": 20.19148936170213,
+          "value_cell": "C44"
         }
       ],
       "source_label": "UDISE+ 2025-26",
@@ -42813,303 +42813,303 @@
       "up_value_cell": "C8",
       "district_values": {
         "dist-agra": {
-          "value": 1.969529085872576,
+          "value": 13.5,
           "value_cell": "C9"
         },
         "dist-aligarh": {
-          "value": 1.915649278579356,
+          "value": 11.82191780821918,
           "value_cell": "C10"
         },
         "dist-ambedkar-nagar": {
-          "value": 1.941595441595442,
+          "value": 11.26446280991735,
           "value_cell": "C11"
         },
         "dist-amethi": {
-          "value": 2.522556390977444,
+          "value": 15.42528735632184,
           "value_cell": "C12"
         },
         "dist-amroha": {
-          "value": 1.962093862815884,
+          "value": 16.984375,
           "value_cell": "C13"
         },
         "dist-auraiya": {
-          "value": 1.861830742659758,
+          "value": 11.97777777777778,
           "value_cell": "C14"
         },
         "dist-ayodhya": {
-          "value": 2.157082748948107,
+          "value": 13.85585585585586,
           "value_cell": "C15"
         },
         "dist-azamgarh": {
-          "value": 1.871610845295056,
+          "value": 14.05389221556886,
           "value_cell": "C16"
         },
         "dist-baghpat": {
-          "value": 1.577049180327869,
+          "value": 4.333333333333333,
           "value_cell": "C17"
         },
         "dist-bahraich": {
-          "value": 2.304469273743017,
+          "value": 23.34905660377358,
           "value_cell": "C18"
         },
         "dist-ballia": {
-          "value": 2.438763376932223,
+          "value": 12.98101265822785,
           "value_cell": "C19"
         },
         "dist-balrampur": {
-          "value": 2.212765957446809,
+          "value": 31.2,
           "value_cell": "C20"
         },
         "dist-banda": {
-          "value": 1.931372549019608,
+          "value": 13.65346534653465,
           "value_cell": "C21"
         },
         "dist-bara-banki": {
-          "value": 2.295550847457627,
+          "value": 20.63809523809524,
           "value_cell": "C22"
         },
         "dist-bareilly": {
-          "value": 2.177754677754678,
+          "value": 12.32352941176471,
           "value_cell": "C23"
         },
         "dist-basti": {
-          "value": 2.162732919254658,
+          "value": 15.4070796460177,
           "value_cell": "C24"
         },
         "dist-bhadohi": {
-          "value": 1.770142180094787,
+          "value": 8.686046511627907,
           "value_cell": "C25"
         },
         "dist-bijnor": {
-          "value": 1.870350690754516,
+          "value": 13.85826771653543,
           "value_cell": "C26"
         },
         "dist-budaun": {
-          "value": 2.378768020969856,
+          "value": 20.39325842696629,
           "value_cell": "C27"
         },
         "dist-bulandshahr": {
-          "value": 1.602766798418972,
+          "value": 7.052173913043478,
           "value_cell": "C28"
         },
         "dist-chandauli": {
-          "value": 1.774021352313167,
+          "value": 12.94805194805195,
           "value_cell": "C29"
         },
         "dist-chitrakoot": {
-          "value": 1.961847389558233,
+          "value": 14.36764705882353,
           "value_cell": "C30"
         },
         "dist-deoria": {
-          "value": 2.039707419017764,
+          "value": 10.96629213483146,
           "value_cell": "C31"
         },
         "dist-etah": {
-          "value": 1.982430453879942,
+          "value": 15.5632183908046,
           "value_cell": "C32"
         },
         "dist-etawah": {
-          "value": 1.916286149162862,
+          "value": 15.54320987654321,
           "value_cell": "C33"
         },
         "dist-farrukhabad": {
-          "value": 1.835243553008596,
+          "value": 15.07058823529412,
           "value_cell": "C34"
         },
         "dist-fatehpur": {
-          "value": 2.086570477247503,
+          "value": 12.36842105263158,
           "value_cell": "C35"
         },
         "dist-firozabad": {
-          "value": 1.984635083226633,
+          "value": 17.03296703296703,
           "value_cell": "C36"
         },
         "dist-gautam-buddha-nagar": {
-          "value": 1.656028368794326,
+          "value": 7.915254237288136,
           "value_cell": "C37"
         },
         "dist-ghaziabad": {
-          "value": 1.452296819787986,
+          "value": 5.407894736842105,
           "value_cell": "C38"
         },
         "dist-ghazipur": {
-          "value": 1.964143426294821,
+          "value": 14.08571428571429,
           "value_cell": "C39"
         },
         "dist-gonda": {
-          "value": 2.1650390625,
+          "value": 22.17,
           "value_cell": "C40"
         },
         "dist-gorakhpur": {
-          "value": 1.957181088314005,
+          "value": 10.91542288557214,
           "value_cell": "C41"
         },
         "dist-hamirpur": {
-          "value": 1.688195991091314,
+          "value": 9.844155844155845,
           "value_cell": "C42"
         },
         "dist-hapur": {
-          "value": 1.506535947712418,
+          "value": 6.681159420289855,
           "value_cell": "C43"
         },
         "dist-hardoi": {
-          "value": 2.396464646464647,
+          "value": 20.19148936170213,
           "value_cell": "C44"
         },
         "dist-hathras": {
-          "value": 1.93235831809872,
+          "value": 12.89024390243902,
           "value_cell": "C45"
         },
         "dist-jalaun": {
-          "value": 1.743440233236152,
+          "value": 11.5,
           "value_cell": "C46"
         },
         "dist-jaunpur": {
-          "value": 2.025041736227045,
+          "value": 10.10833333333333,
           "value_cell": "C47"
         },
         "dist-jhansi": {
-          "value": 1.712369597615499,
+          "value": 11.04807692307692,
           "value_cell": "C48"
         },
         "dist-kannauj": {
-          "value": 2.130511463844797,
+          "value": 14.21176470588235,
           "value_cell": "C49"
         },
         "dist-kanpur-dehat": {
-          "value": 2.089494163424125,
+          "value": 16.60824742268041,
           "value_cell": "C50"
         },
         "dist-kanpur-nagar": {
-          "value": 1.937793427230047,
+          "value": 8.735449735449736,
           "value_cell": "C51"
         },
         "dist-kasganj": {
-          "value": 1.900191938579654,
+          "value": 16.5,
           "value_cell": "C52"
         },
         "dist-kaushambi": {
-          "value": 1.68270944741533,
+          "value": 12.58666666666667,
           "value_cell": "C53"
         },
         "dist-kheri": {
-          "value": 2.190784155214228,
+          "value": 22.39669421487603,
           "value_cell": "C54"
         },
         "dist-kushinagar": {
-          "value": 2.288501026694045,
+          "value": 19.72566371681416,
           "value_cell": "C55"
         },
         "dist-lalitpur": {
-          "value": 1.979087452471483,
+          "value": 17.0655737704918,
           "value_cell": "C56"
         },
         "dist-lucknow": {
-          "value": 2.174242424242424,
+          "value": 7.71505376344086,
           "value_cell": "C57"
         },
         "dist-mahoba": {
-          "value": 1.634271099744246,
+          "value": 11.21052631578947,
           "value_cell": "C58"
         },
         "dist-mahrajganj": {
-          "value": 1.913265306122449,
+          "value": 16.12903225806452,
           "value_cell": "C59"
         },
         "dist-mainpuri": {
-          "value": 2.466872110939907,
+          "value": 19.52439024390244,
           "value_cell": "C60"
         },
         "dist-mathura": {
-          "value": 1.731481481481481,
+          "value": 8.726666666666667,
           "value_cell": "C61"
         },
         "dist-mau": {
-          "value": 1.806138933764136,
+          "value": 12.85057471264368,
           "value_cell": "C62"
         },
         "dist-meerut": {
-          "value": 1.45839636913767,
+          "value": 4.59047619047619,
           "value_cell": "C63"
         },
         "dist-mirzapur": {
-          "value": 2.301833568406206,
+          "value": 12.8503937007874,
           "value_cell": "C64"
         },
         "dist-moradabad": {
-          "value": 1.854961832061069,
+          "value": 9.72,
           "value_cell": "C65"
         },
         "dist-muzaffarnagar": {
-          "value": 1.590654205607477,
+          "value": 6.122302158273381,
           "value_cell": "C66"
         },
         "dist-pilibhit": {
-          "value": 1.910094637223975,
+          "value": 16.36486486486486,
           "value_cell": "C67"
         },
         "dist-pratapgarh": {
-          "value": 2.18426724137931,
+          "value": 14.07638888888889,
           "value_cell": "C68"
         },
         "dist-prayagraj": {
-          "value": 1.925595238095238,
+          "value": 9.992277992277993,
           "value_cell": "C69"
         },
         "dist-rae-bareli": {
-          "value": 2.60443864229765,
+          "value": 17.34782608695652,
           "value_cell": "C70"
         },
         "dist-rampur": {
-          "value": 1.761049723756906,
+          "value": 14.82558139534884,
           "value_cell": "C71"
         },
         "dist-saharanpur": {
-          "value": 1.771739130434783,
+          "value": 8.412903225806451,
           "value_cell": "C72"
         },
         "dist-sambhal": {
-          "value": 1.813793103448276,
+          "value": 16.6984126984127,
           "value_cell": "C73"
         },
         "dist-sant-kabir-nagar": {
-          "value": 1.968283582089552,
+          "value": 15.28985507246377,
           "value_cell": "C74"
         },
         "dist-shahjahanpur": {
-          "value": 2.282153539381854,
+          "value": 20.80909090909091,
           "value_cell": "C75"
         },
         "dist-shamli": {
-          "value": 1.847826086956522,
+          "value": 9.807692307692308,
           "value_cell": "C76"
         },
         "dist-shrawasti": {
-          "value": 2.109785202863962,
+          "value": 18.41666666666667,
           "value_cell": "C77"
         },
         "dist-siddharthnagar": {
-          "value": 2.268551236749117,
+          "value": 19.85567010309278,
           "value_cell": "C78"
         },
         "dist-sitapur": {
-          "value": 2.222962962962963,
+          "value": 20.69655172413793,
           "value_cell": "C79"
         },
         "dist-sonbhadra": {
-          "value": 2.556802244039271,
+          "value": 22.50617283950617,
           "value_cell": "C80"
         },
         "dist-sultanpur": {
-          "value": 2.284015852047556,
+          "value": 17.11881188118812,
           "value_cell": "C81"
         },
         "dist-unnao": {
-          "value": 2.38,
+          "value": 20.00884955752212,
           "value_cell": "C82"
         },
         "dist-varanasi": {
-          "value": 1.842195540308748,
+          "value": 4.904109589041096,
           "value_cell": "C83"
         }
       }
@@ -43119,69 +43119,69 @@
       "parameter": "Access ECCE Poverty",
       "title": "Govt+aided upper-primary schools per secondary school",
       "worse_when": "Higher",
-      "up_value": 13.22048894062864,
+      "up_value": 6.505005820721769,
       "source_sheet": "R14_Access_ECCE_Poverty",
       "source_row": 127,
       "districts": [
         {
           "district_id": "dist-balrampur",
           "source_label": "Balrampur",
-          "value": 31.2,
+          "value": 14.1,
           "value_cell": "D20"
-        },
-        {
-          "district_id": "dist-bahraich",
-          "source_label": "Bahraich",
-          "value": 23.34905660377358,
-          "value_cell": "D18"
-        },
-        {
-          "district_id": "dist-sonbhadra",
-          "source_label": "Sonbhadra",
-          "value": 22.50617283950617,
-          "value_cell": "D80"
-        },
-        {
-          "district_id": "dist-kheri",
-          "source_label": "Kheri",
-          "value": 22.39669421487603,
-          "value_cell": "D54"
         },
         {
           "district_id": "dist-gonda",
           "source_label": "Gonda",
-          "value": 22.17,
+          "value": 10.24,
           "value_cell": "D40"
         },
         {
-          "district_id": "dist-shahjahanpur",
-          "source_label": "Shahjahanpur",
-          "value": 20.80909090909091,
-          "value_cell": "D75"
+          "district_id": "dist-kheri",
+          "source_label": "Kheri",
+          "value": 10.22314049586777,
+          "value_cell": "D54"
+        },
+        {
+          "district_id": "dist-bahraich",
+          "source_label": "Bahraich",
+          "value": 10.13207547169811,
+          "value_cell": "D18"
         },
         {
           "district_id": "dist-sitapur",
           "source_label": "Sitapur",
-          "value": 20.69655172413793,
+          "value": 9.310344827586206,
           "value_cell": "D79"
+        },
+        {
+          "district_id": "dist-sambhal",
+          "source_label": "Sambhal",
+          "value": 9.206349206349206,
+          "value_cell": "D73"
+        },
+        {
+          "district_id": "dist-shahjahanpur",
+          "source_label": "Shahjahanpur",
+          "value": 9.118181818181819,
+          "value_cell": "D75"
         },
         {
           "district_id": "dist-bara-banki",
           "source_label": "Bara Banki",
-          "value": 20.63809523809524,
+          "value": 8.99047619047619,
           "value_cell": "D22"
         },
         {
-          "district_id": "dist-budaun",
-          "source_label": "Budaun",
-          "value": 20.39325842696629,
-          "value_cell": "D27"
+          "district_id": "dist-sonbhadra",
+          "source_label": "Sonbhadra",
+          "value": 8.802469135802468,
+          "value_cell": "D80"
         },
         {
-          "district_id": "dist-hardoi",
-          "source_label": "Hardoi",
-          "value": 20.19148936170213,
-          "value_cell": "D44"
+          "district_id": "dist-siddharthnagar",
+          "source_label": "Siddharthnagar",
+          "value": 8.75257731958763,
+          "value_cell": "D78"
         }
       ],
       "source_label": "UDISE+ 2025-26",
@@ -43191,303 +43191,303 @@
       "up_value_cell": "D8",
       "district_values": {
         "dist-agra": {
-          "value": 13.5,
+          "value": 6.854430379746836,
           "value_cell": "D9"
         },
         "dist-aligarh": {
-          "value": 11.82191780821918,
+          "value": 6.171232876712328,
           "value_cell": "D10"
         },
         "dist-ambedkar-nagar": {
-          "value": 11.26446280991735,
+          "value": 5.801652892561983,
           "value_cell": "D11"
         },
         "dist-amethi": {
-          "value": 15.42528735632184,
+          "value": 6.114942528735632,
           "value_cell": "D12"
         },
         "dist-amroha": {
-          "value": 16.984375,
+          "value": 8.65625,
           "value_cell": "D13"
         },
         "dist-auraiya": {
-          "value": 11.97777777777778,
+          "value": 6.433333333333334,
           "value_cell": "D14"
         },
         "dist-ayodhya": {
-          "value": 13.85585585585586,
+          "value": 6.423423423423423,
           "value_cell": "D15"
         },
         "dist-azamgarh": {
-          "value": 14.05389221556886,
+          "value": 7.508982035928144,
           "value_cell": "D16"
         },
         "dist-baghpat": {
-          "value": 4.333333333333333,
+          "value": 2.747747747747748,
           "value_cell": "D17"
         },
         "dist-bahraich": {
-          "value": 23.34905660377358,
+          "value": 10.13207547169811,
           "value_cell": "D18"
         },
         "dist-ballia": {
-          "value": 12.98101265822785,
+          "value": 5.322784810126582,
           "value_cell": "D19"
         },
         "dist-balrampur": {
-          "value": 31.2,
+          "value": 14.1,
           "value_cell": "D20"
         },
         "dist-banda": {
-          "value": 13.65346534653465,
+          "value": 7.069306930693069,
           "value_cell": "D21"
         },
         "dist-bara-banki": {
-          "value": 20.63809523809524,
+          "value": 8.99047619047619,
           "value_cell": "D22"
         },
         "dist-bareilly": {
-          "value": 12.32352941176471,
+          "value": 5.658823529411765,
           "value_cell": "D23"
         },
         "dist-basti": {
-          "value": 15.4070796460177,
+          "value": 7.123893805309734,
           "value_cell": "D24"
         },
         "dist-bhadohi": {
-          "value": 8.686046511627907,
+          "value": 4.906976744186046,
           "value_cell": "D25"
         },
         "dist-bijnor": {
-          "value": 13.85826771653543,
+          "value": 7.409448818897638,
           "value_cell": "D26"
         },
         "dist-budaun": {
-          "value": 20.39325842696629,
+          "value": 8.573033707865168,
           "value_cell": "D27"
         },
         "dist-bulandshahr": {
-          "value": 7.052173913043478,
+          "value": 4.4,
           "value_cell": "D28"
         },
         "dist-chandauli": {
-          "value": 12.94805194805195,
+          "value": 7.298701298701299,
           "value_cell": "D29"
         },
         "dist-chitrakoot": {
-          "value": 14.36764705882353,
+          "value": 7.323529411764706,
           "value_cell": "D30"
         },
         "dist-deoria": {
-          "value": 10.96629213483146,
+          "value": 5.376404494382022,
           "value_cell": "D31"
         },
         "dist-etah": {
-          "value": 15.5632183908046,
+          "value": 7.850574712643678,
           "value_cell": "D32"
         },
         "dist-etawah": {
-          "value": 15.54320987654321,
+          "value": 8.11111111111111,
           "value_cell": "D33"
         },
         "dist-farrukhabad": {
-          "value": 15.07058823529412,
+          "value": 8.211764705882352,
           "value_cell": "D34"
         },
         "dist-fatehpur": {
-          "value": 12.36842105263158,
+          "value": 5.927631578947368,
           "value_cell": "D35"
         },
         "dist-firozabad": {
-          "value": 17.03296703296703,
+          "value": 8.582417582417582,
           "value_cell": "D36"
         },
         "dist-gautam-buddha-nagar": {
-          "value": 7.915254237288136,
+          "value": 4.779661016949152,
           "value_cell": "D37"
         },
         "dist-ghaziabad": {
-          "value": 5.407894736842105,
+          "value": 3.723684210526316,
           "value_cell": "D38"
         },
         "dist-ghazipur": {
-          "value": 14.08571428571429,
+          "value": 7.171428571428572,
           "value_cell": "D39"
         },
         "dist-gonda": {
-          "value": 22.17,
+          "value": 10.24,
           "value_cell": "D40"
         },
         "dist-gorakhpur": {
-          "value": 10.91542288557214,
+          "value": 5.577114427860696,
           "value_cell": "D41"
         },
         "dist-hamirpur": {
-          "value": 9.844155844155845,
+          "value": 5.831168831168831,
           "value_cell": "D42"
         },
         "dist-hapur": {
-          "value": 6.681159420289855,
+          "value": 4.434782608695652,
           "value_cell": "D43"
         },
         "dist-hardoi": {
-          "value": 20.19148936170213,
+          "value": 8.425531914893616,
           "value_cell": "D44"
         },
         "dist-hathras": {
-          "value": 12.89024390243902,
+          "value": 6.670731707317073,
           "value_cell": "D45"
         },
         "dist-jalaun": {
-          "value": 11.5,
+          "value": 6.596153846153846,
           "value_cell": "D46"
         },
         "dist-jaunpur": {
-          "value": 10.10833333333333,
+          "value": 4.991666666666666,
           "value_cell": "D47"
         },
         "dist-jhansi": {
-          "value": 11.04807692307692,
+          "value": 6.451923076923077,
           "value_cell": "D48"
         },
         "dist-kannauj": {
-          "value": 14.21176470588235,
+          "value": 6.670588235294118,
           "value_cell": "D49"
         },
         "dist-kanpur-dehat": {
-          "value": 16.60824742268041,
+          "value": 7.948453608247423,
           "value_cell": "D50"
         },
         "dist-kanpur-nagar": {
-          "value": 8.735449735449736,
+          "value": 4.507936507936508,
           "value_cell": "D51"
         },
         "dist-kasganj": {
-          "value": 16.5,
+          "value": 8.683333333333334,
           "value_cell": "D52"
         },
         "dist-kaushambi": {
-          "value": 12.58666666666667,
+          "value": 7.48,
           "value_cell": "D53"
         },
         "dist-kheri": {
-          "value": 22.39669421487603,
+          "value": 10.22314049586777,
           "value_cell": "D54"
         },
         "dist-kushinagar": {
-          "value": 19.72566371681416,
+          "value": 8.619469026548673,
           "value_cell": "D55"
         },
         "dist-lalitpur": {
-          "value": 17.0655737704918,
+          "value": 8.62295081967213,
           "value_cell": "D56"
         },
         "dist-lucknow": {
-          "value": 7.71505376344086,
+          "value": 3.548387096774194,
           "value_cell": "D57"
         },
         "dist-mahoba": {
-          "value": 11.21052631578947,
+          "value": 6.859649122807017,
           "value_cell": "D58"
         },
         "dist-mahrajganj": {
-          "value": 16.12903225806452,
+          "value": 8.43010752688172,
           "value_cell": "D59"
         },
         "dist-mainpuri": {
-          "value": 19.52439024390244,
+          "value": 7.914634146341464,
           "value_cell": "D60"
         },
         "dist-mathura": {
-          "value": 8.726666666666667,
+          "value": 5.04,
           "value_cell": "D61"
         },
         "dist-mau": {
-          "value": 12.85057471264368,
+          "value": 7.114942528735632,
           "value_cell": "D62"
         },
         "dist-meerut": {
-          "value": 4.59047619047619,
+          "value": 3.147619047619048,
           "value_cell": "D63"
         },
         "dist-mirzapur": {
-          "value": 12.8503937007874,
+          "value": 5.582677165354331,
           "value_cell": "D64"
         },
         "dist-moradabad": {
-          "value": 9.72,
+          "value": 5.24,
           "value_cell": "D65"
         },
         "dist-muzaffarnagar": {
-          "value": 6.122302158273381,
+          "value": 3.848920863309353,
           "value_cell": "D66"
         },
         "dist-pilibhit": {
-          "value": 16.36486486486486,
+          "value": 8.567567567567568,
           "value_cell": "D67"
         },
         "dist-pratapgarh": {
-          "value": 14.07638888888889,
+          "value": 6.444444444444445,
           "value_cell": "D68"
         },
         "dist-prayagraj": {
-          "value": 9.992277992277993,
+          "value": 5.189189189189189,
           "value_cell": "D69"
         },
         "dist-rae-bareli": {
-          "value": 17.34782608695652,
+          "value": 6.660869565217391,
           "value_cell": "D70"
         },
         "dist-rampur": {
-          "value": 14.82558139534884,
+          "value": 8.418604651162791,
           "value_cell": "D71"
         },
         "dist-saharanpur": {
-          "value": 8.412903225806451,
+          "value": 4.748387096774193,
           "value_cell": "D72"
         },
         "dist-sambhal": {
-          "value": 16.6984126984127,
+          "value": 9.206349206349206,
           "value_cell": "D73"
         },
         "dist-sant-kabir-nagar": {
-          "value": 15.28985507246377,
+          "value": 7.768115942028985,
           "value_cell": "D74"
         },
         "dist-shahjahanpur": {
-          "value": 20.80909090909091,
+          "value": 9.118181818181819,
           "value_cell": "D75"
         },
         "dist-shamli": {
-          "value": 9.807692307692308,
+          "value": 5.307692307692307,
           "value_cell": "D76"
         },
         "dist-shrawasti": {
-          "value": 18.41666666666667,
+          "value": 8.729166666666666,
           "value_cell": "D77"
         },
         "dist-siddharthnagar": {
-          "value": 19.85567010309278,
+          "value": 8.75257731958763,
           "value_cell": "D78"
         },
         "dist-sitapur": {
-          "value": 20.69655172413793,
+          "value": 9.310344827586206,
           "value_cell": "D79"
         },
         "dist-sonbhadra": {
-          "value": 22.50617283950617,
+          "value": 8.802469135802468,
           "value_cell": "D80"
         },
         "dist-sultanpur": {
-          "value": 17.11881188118812,
+          "value": 7.495049504950495,
           "value_cell": "D81"
         },
         "dist-unnao": {
-          "value": 20.00884955752212,
+          "value": 8.4070796460177,
           "value_cell": "D82"
         },
         "dist-varanasi": {
-          "value": 4.904109589041096,
+          "value": 2.662100456621005,
           "value_cell": "D83"
         }
       }
@@ -43497,69 +43497,69 @@
       "parameter": "Access ECCE Poverty",
       "title": "Govt+aided secondary schools per higher-secondary school",
       "worse_when": "Higher",
-      "up_value": 6.505005820721769,
+      "up_value": 1.332196029776675,
       "source_sheet": "R14_Access_ECCE_Poverty",
       "source_row": 128,
       "districts": [
         {
-          "district_id": "dist-balrampur",
-          "source_label": "Balrampur",
-          "value": 14.1,
-          "value_cell": "E20"
-        },
-        {
-          "district_id": "dist-gonda",
-          "source_label": "Gonda",
-          "value": 10.24,
-          "value_cell": "E40"
-        },
-        {
-          "district_id": "dist-kheri",
-          "source_label": "Kheri",
-          "value": 10.22314049586777,
-          "value_cell": "E54"
-        },
-        {
-          "district_id": "dist-bahraich",
-          "source_label": "Bahraich",
-          "value": 10.13207547169811,
-          "value_cell": "E18"
-        },
-        {
-          "district_id": "dist-sitapur",
-          "source_label": "Sitapur",
-          "value": 9.310344827586206,
-          "value_cell": "E79"
-        },
-        {
-          "district_id": "dist-sambhal",
-          "source_label": "Sambhal",
-          "value": 9.206349206349206,
-          "value_cell": "E73"
+          "district_id": "dist-lalitpur",
+          "source_label": "Lalitpur",
+          "value": 2.178571428571428,
+          "value_cell": "E56"
         },
         {
           "district_id": "dist-shahjahanpur",
           "source_label": "Shahjahanpur",
-          "value": 9.118181818181819,
+          "value": 1.929824561403509,
           "value_cell": "E75"
-        },
-        {
-          "district_id": "dist-bara-banki",
-          "source_label": "Bara Banki",
-          "value": 8.99047619047619,
-          "value_cell": "E22"
         },
         {
           "district_id": "dist-sonbhadra",
           "source_label": "Sonbhadra",
-          "value": 8.802469135802468,
+          "value": 1.928571428571429,
           "value_cell": "E80"
         },
         {
-          "district_id": "dist-siddharthnagar",
-          "source_label": "Siddharthnagar",
-          "value": 8.75257731958763,
-          "value_cell": "E78"
+          "district_id": "dist-shrawasti",
+          "source_label": "Shrawasti",
+          "value": 1.92,
+          "value_cell": "E77"
+        },
+        {
+          "district_id": "dist-mirzapur",
+          "source_label": "Mirzapur",
+          "value": 1.814285714285714,
+          "value_cell": "E64"
+        },
+        {
+          "district_id": "dist-bahraich",
+          "source_label": "Bahraich",
+          "value": 1.737704918032787,
+          "value_cell": "E18"
+        },
+        {
+          "district_id": "dist-mahoba",
+          "source_label": "Mahoba",
+          "value": 1.676470588235294,
+          "value_cell": "E58"
+        },
+        {
+          "district_id": "dist-bhadohi",
+          "source_label": "Bhadohi",
+          "value": 1.653846153846154,
+          "value_cell": "E25"
+        },
+        {
+          "district_id": "dist-balrampur",
+          "source_label": "Balrampur",
+          "value": 1.612903225806452,
+          "value_cell": "E20"
+        },
+        {
+          "district_id": "dist-sitapur",
+          "source_label": "Sitapur",
+          "value": 1.576086956521739,
+          "value_cell": "E79"
         }
       ],
       "source_label": "UDISE+ 2025-26",
@@ -43569,303 +43569,303 @@
       "up_value_cell": "E8",
       "district_values": {
         "dist-agra": {
-          "value": 6.854430379746836,
+          "value": 1.385964912280702,
           "value_cell": "E9"
         },
         "dist-aligarh": {
-          "value": 6.171232876712328,
+          "value": 1.258620689655172,
           "value_cell": "E10"
         },
         "dist-ambedkar-nagar": {
-          "value": 5.801652892561983,
+          "value": 1.287234042553191,
           "value_cell": "E11"
         },
         "dist-amethi": {
-          "value": 6.114942528735632,
+          "value": 1.298507462686567,
           "value_cell": "E12"
         },
         "dist-amroha": {
-          "value": 8.65625,
+          "value": 1.254901960784314,
           "value_cell": "E13"
         },
         "dist-auraiya": {
-          "value": 6.433333333333334,
+          "value": 1.428571428571429,
           "value_cell": "E14"
         },
         "dist-ayodhya": {
-          "value": 6.423423423423423,
+          "value": 1.247191011235955,
           "value_cell": "E15"
         },
         "dist-azamgarh": {
-          "value": 7.508982035928144,
+          "value": 1.167832167832168,
           "value_cell": "E16"
         },
         "dist-baghpat": {
-          "value": 2.747747747747748,
+          "value": 1.261363636363636,
           "value_cell": "E17"
         },
         "dist-bahraich": {
-          "value": 10.13207547169811,
+          "value": 1.737704918032787,
           "value_cell": "E18"
         },
         "dist-ballia": {
-          "value": 5.322784810126582,
+          "value": 1.338983050847458,
           "value_cell": "E19"
         },
         "dist-balrampur": {
-          "value": 14.1,
+          "value": 1.612903225806452,
           "value_cell": "E20"
         },
         "dist-banda": {
-          "value": 7.069306930693069,
+          "value": 1.442857142857143,
           "value_cell": "E21"
         },
         "dist-bara-banki": {
-          "value": 8.99047619047619,
+          "value": 1.438356164383562,
           "value_cell": "E22"
         },
         "dist-bareilly": {
-          "value": 5.658823529411765,
+          "value": 1.478260869565217,
           "value_cell": "E23"
         },
         "dist-basti": {
-          "value": 7.123893805309734,
+          "value": 1.345238095238095,
           "value_cell": "E24"
         },
         "dist-bhadohi": {
-          "value": 4.906976744186046,
+          "value": 1.653846153846154,
           "value_cell": "E25"
         },
         "dist-bijnor": {
-          "value": 7.409448818897638,
+          "value": 1.175925925925926,
           "value_cell": "E26"
         },
         "dist-budaun": {
-          "value": 8.573033707865168,
+          "value": 1.369230769230769,
           "value_cell": "E27"
         },
         "dist-bulandshahr": {
-          "value": 4.4,
+          "value": 1.277777777777778,
           "value_cell": "E28"
         },
         "dist-chandauli": {
-          "value": 7.298701298701299,
+          "value": 1.509803921568627,
           "value_cell": "E29"
         },
         "dist-chitrakoot": {
-          "value": 7.323529411764706,
+          "value": 1.446808510638298,
           "value_cell": "E30"
         },
         "dist-deoria": {
-          "value": 5.376404494382022,
+          "value": 1.244755244755245,
           "value_cell": "E31"
         },
         "dist-etah": {
-          "value": 7.850574712643678,
+          "value": 1.242857142857143,
           "value_cell": "E32"
         },
         "dist-etawah": {
-          "value": 8.11111111111111,
+          "value": 1.306451612903226,
           "value_cell": "E33"
         },
         "dist-farrukhabad": {
-          "value": 8.211764705882352,
+          "value": 1.25,
           "value_cell": "E34"
         },
         "dist-fatehpur": {
-          "value": 5.927631578947368,
+          "value": 1.490196078431373,
           "value_cell": "E35"
         },
         "dist-firozabad": {
-          "value": 8.582417582417582,
+          "value": 1.4,
           "value_cell": "E36"
         },
         "dist-gautam-buddha-nagar": {
-          "value": 4.779661016949152,
+          "value": 1.134615384615385,
           "value_cell": "E37"
         },
         "dist-ghaziabad": {
-          "value": 3.723684210526316,
+          "value": 1.206349206349206,
           "value_cell": "E38"
         },
         "dist-ghazipur": {
-          "value": 7.171428571428572,
+          "value": 1.228070175438597,
           "value_cell": "E39"
         },
         "dist-gonda": {
-          "value": 10.24,
+          "value": 1.298701298701299,
           "value_cell": "E40"
         },
         "dist-gorakhpur": {
-          "value": 5.577114427860696,
+          "value": 1.218181818181818,
           "value_cell": "E41"
         },
         "dist-hamirpur": {
-          "value": 5.831168831168831,
+          "value": 1.4,
           "value_cell": "E42"
         },
         "dist-hapur": {
-          "value": 4.434782608695652,
+          "value": 1.169491525423729,
           "value_cell": "E43"
         },
         "dist-hardoi": {
-          "value": 8.425531914893616,
+          "value": 1.532608695652174,
           "value_cell": "E44"
         },
         "dist-hathras": {
-          "value": 6.670731707317073,
+          "value": 1.43859649122807,
           "value_cell": "E45"
         },
         "dist-jalaun": {
-          "value": 6.596153846153846,
+          "value": 1.268292682926829,
           "value_cell": "E46"
         },
         "dist-jaunpur": {
-          "value": 4.991666666666666,
+          "value": 1.206030150753769,
           "value_cell": "E47"
         },
         "dist-jhansi": {
-          "value": 6.451923076923077,
+          "value": 1.350649350649351,
           "value_cell": "E48"
         },
         "dist-kannauj": {
-          "value": 6.670588235294118,
+          "value": 1.287878787878788,
           "value_cell": "E49"
         },
         "dist-kanpur-dehat": {
-          "value": 7.948453608247423,
+          "value": 1.310810810810811,
           "value_cell": "E50"
         },
         "dist-kanpur-nagar": {
-          "value": 4.507936507936508,
+          "value": 1.19620253164557,
           "value_cell": "E51"
         },
         "dist-kasganj": {
-          "value": 8.683333333333334,
+          "value": 1.428571428571429,
           "value_cell": "E52"
         },
         "dist-kaushambi": {
-          "value": 7.48,
+          "value": 1.470588235294118,
           "value_cell": "E53"
         },
         "dist-kheri": {
-          "value": 10.22314049586777,
+          "value": 1.571428571428571,
           "value_cell": "E54"
         },
         "dist-kushinagar": {
-          "value": 8.619469026548673,
+          "value": 1.177083333333333,
           "value_cell": "E55"
         },
         "dist-lalitpur": {
-          "value": 8.62295081967213,
+          "value": 2.178571428571428,
           "value_cell": "E56"
         },
         "dist-lucknow": {
-          "value": 3.548387096774194,
+          "value": 1.291666666666667,
           "value_cell": "E57"
         },
         "dist-mahoba": {
-          "value": 6.859649122807017,
+          "value": 1.676470588235294,
           "value_cell": "E58"
         },
         "dist-mahrajganj": {
-          "value": 8.43010752688172,
+          "value": 1.453125,
           "value_cell": "E59"
         },
         "dist-mainpuri": {
-          "value": 7.914634146341464,
+          "value": 1.223880597014925,
           "value_cell": "E60"
         },
         "dist-mathura": {
-          "value": 5.04,
+          "value": 1.315789473684211,
           "value_cell": "E61"
         },
         "dist-mau": {
-          "value": 7.114942528735632,
+          "value": 1.191780821917808,
           "value_cell": "E62"
         },
         "dist-meerut": {
-          "value": 3.147619047619048,
+          "value": 1.25,
           "value_cell": "E63"
         },
         "dist-mirzapur": {
-          "value": 5.582677165354331,
+          "value": 1.814285714285714,
           "value_cell": "E64"
         },
         "dist-moradabad": {
-          "value": 5.24,
+          "value": 1.329787234042553,
           "value_cell": "E65"
         },
         "dist-muzaffarnagar": {
-          "value": 3.848920863309353,
+          "value": 1.219298245614035,
           "value_cell": "E66"
         },
         "dist-pilibhit": {
-          "value": 8.567567567567568,
+          "value": 1.39622641509434,
           "value_cell": "E67"
         },
         "dist-pratapgarh": {
-          "value": 6.444444444444445,
+          "value": 1.345794392523364,
           "value_cell": "E68"
         },
         "dist-prayagraj": {
-          "value": 5.189189189189189,
+          "value": 1.140969162995595,
           "value_cell": "E69"
         },
         "dist-rae-bareli": {
-          "value": 6.660869565217391,
+          "value": 1.236559139784946,
           "value_cell": "E70"
         },
         "dist-rampur": {
-          "value": 8.418604651162791,
+          "value": 1.146666666666667,
           "value_cell": "E71"
         },
         "dist-saharanpur": {
-          "value": 4.748387096774193,
+          "value": 1.371681415929203,
           "value_cell": "E72"
         },
         "dist-sambhal": {
-          "value": 9.206349206349206,
+          "value": 1.125,
           "value_cell": "E73"
         },
         "dist-sant-kabir-nagar": {
-          "value": 7.768115942028985,
+          "value": 1.408163265306122,
           "value_cell": "E74"
         },
         "dist-shahjahanpur": {
-          "value": 9.118181818181819,
+          "value": 1.929824561403509,
           "value_cell": "E75"
         },
         "dist-shamli": {
-          "value": 5.307692307692307,
+          "value": 1.181818181818182,
           "value_cell": "E76"
         },
         "dist-shrawasti": {
-          "value": 8.729166666666666,
+          "value": 1.92,
           "value_cell": "E77"
         },
         "dist-siddharthnagar": {
-          "value": 8.75257731958763,
+          "value": 1.46969696969697,
           "value_cell": "E78"
         },
         "dist-sitapur": {
-          "value": 9.310344827586206,
+          "value": 1.576086956521739,
           "value_cell": "E79"
         },
         "dist-sonbhadra": {
-          "value": 8.802469135802468,
+          "value": 1.928571428571429,
           "value_cell": "E80"
         },
         "dist-sultanpur": {
-          "value": 7.495049504950495,
+          "value": 1.278481012658228,
           "value_cell": "E81"
         },
         "dist-unnao": {
-          "value": 8.4070796460177,
+          "value": 1.395061728395062,
           "value_cell": "E82"
         },
         "dist-varanasi": {
-          "value": 2.662100456621005,
+          "value": 1.265895953757225,
           "value_cell": "E83"
         }
       }

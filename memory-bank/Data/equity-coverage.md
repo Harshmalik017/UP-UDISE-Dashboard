@@ -87,8 +87,8 @@ verified subset.
 The same source-checked extraction now retains all 75 district values for
 each of the 120 indicators, keyed by canonical district ID with original cell
 addresses. District factsheets consume this 9,000-cell secondary-source
-matrix, not only districts named in bottom-ten lists. The ordered ten-member
-lists are unchanged, and no value is imputed or copied from UP. Every district
+matrix, not only districts named in bottom-ten lists. The published lists
+retain the workbook order, and no value is imputed or copied from UP. Every district
 factsheet displays 15 UI groups over the 13 source parameters and 120 non-ST
 indicators with their own source, direction and UP-reference
 pills, plus an explicit secondary-source and inferred-unit note. This extends
@@ -133,6 +133,12 @@ For display, R14 is partitioned by its source codes: A1-A3 under Access, A4-A6
 under ECCE, and A7 under Poverty Indicators. A7 is still a poverty proxy, not
 a direct poverty measure; the generated snapshot retains the original
 `Access ECCE Poverty` source parameter for all seven rows.
+The revised workbook supplies the corrected A1-A3 series in
+`R14_Access_ECCE_Poverty!C:E`. A8 (primary schools per upper-primary school)
+is reference-only and is not ranked or published. Digital X1 and X5 are
+the shares without internet directly from `R12_Digital!C` and `R12_Digital!G`.
+The revised Bottom 10 lists for those five indicators change membership counts
+for 36 districts. The other 115 indicator records are unchanged.
 The 75-district breakdown shows the union of bottom-ten membership within
 each parameter. The parameter map displays one indicator's cached values at a
 time, not an aggregate of incompatible units; selecting a district shows its

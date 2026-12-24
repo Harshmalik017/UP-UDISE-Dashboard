@@ -465,7 +465,9 @@ The district factsheet and its dialog retain the district's own value, with UP
 and flag-marked INDIA pills inline after it; the same 61 matched national
 benchmarks and 59 explicit unavailable states apply.
 The Parameter/Indicator panel reads
-all 120 non-ST lists from a hash-verified `Bottom10_Lists` snapshot. Its map
+all 120 non-ST lists from the hash-verified 23 Dec `Bottom10_Lists` snapshot.
+District Ranking and District-wise Gaps use its corrected Access ratios,
+shares without internet, and Bottom 10 memberships. Its map
 shades reported district values and its right-hand table ranks up to 15
 districts using the source direction; equal values sort by district name.
 Missing values are excluded from ranking. These are computed rankings of
@@ -624,11 +626,16 @@ requirements and verification guidance remain in this PRD.
 
 ### Source availability
 
-The owner removed the original state and district workbooks from this workspace. Source-verified data generation and the local production build require the original, hash-matching inputs to be restored. The supplied equity-analysis workbook and recommendation note were rechecked outside the workspace: the workbook matches its documented hash, but the Word file does not. The Vercel build verifies the committed publication payload but does not prove source reproducibility, source rights or a successful hosted deployment.
+The owner removed the original state and district workbooks from this workspace. Source-verified data generation and the local production build require the original, hash-matching inputs to be restored. The revised equity-analysis workbook is verified separately against its [documented hash](./Data/source-files.md#additional-equity-analysis-source). The previously supplied Word recommendation note did not match its recorded hash. The Vercel build verifies the committed publication payload but does not prove source reproducibility, source rights or a successful hosted deployment.
 
 ### Verification policy
 
 The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
+
+For the revised equity snapshot, the read-only source check, district equity
+integration tests, lint, type checking, formatting and publication-only build
+passed. Three data tests could not run successfully because the original UDISE+
+workbooks are absent: registry header paths, indicator units and Tab-1 partitions.
 
 
 ## Acceptance criteria

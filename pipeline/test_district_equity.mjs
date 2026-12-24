@@ -131,6 +131,38 @@ const { EquityBenchmarkPills } = await import(
   )
 );
 
+test("publishes the revised Access ratios, shares without internet and Jhansi gap count", () => {
+  const indicators = loadEquityPlanningIndicators();
+  for (const [code, cell, upValue] of [
+    ["A1", "C8", "13.22"],
+    ["A2", "D8", "6.51"],
+    ["A3", "E8", "1.33"],
+    ["X1", "C8", "57.41"],
+    ["X5", "G8", "41.75"],
+  ]) {
+    const source = publication.indicators.find((row) => row.code === code);
+    const indicator = indicators.find((row) => row.code === code);
+    assert.equal(source.up_value_cell, cell, code);
+    assert.equal(indicator.upValue.toFixed(2), upValue, code);
+    if (code.startsWith("X")) {
+      assert.equal(indicator.sourceSheet, "R12_Digital");
+      assert.equal(indicator.districtValues["dist-jhansi"], 0, code);
+      assert.ok(
+        !indicator.districts.some((row) => row.district_id === "dist-jhansi"),
+      );
+    }
+  }
+  assert.ok(!indicators.some(({ code }) => code === "A8"));
+  const counts = getDistrictBottomTenMembershipCounts(
+    indicators,
+    registry.districts,
+  );
+  assert.equal(
+    counts.find(({ district_id }) => district_id === "dist-jhansi").value,
+    9,
+  );
+});
+
 test("all 75 factsheets join all 120 source-coded values, units and provenance", () => {
   for (const district of registry.districts) {
     const indicators = loadDistrictEquityIndicators(district.district_id);

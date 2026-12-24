@@ -16,8 +16,8 @@ else:
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "src" / "data" / "generated" / "equity-bottom-ten.json"
-SOURCE_FILE = "Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_9th_Dec_2026.xlsx"
-SOURCE_HASH = "8BA5F1CC4B0EAEA55FE2B833008AB264CD0FC0FC8EACFA1C1001CA5FCA093A26"
+SOURCE_FILE = "Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_23.12.2026.xlsx"
+SOURCE_HASH = "FB3D1ABCBC0AD96B2AF892840B1A97BAE204C4C89A6BBC2CA0B15932E31F8A08"
 PARAMETERS = [
     "Learning",
     "Learning Gen Loc Mgmt",

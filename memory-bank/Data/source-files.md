@@ -42,14 +42,20 @@ The unchanged NFHS geometry at [up-districts.source.geojson](../../data/boundari
 
 ## Additional equity-analysis source
 
-The separate
+The published equity snapshot uses the revised
+`Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_23.12.2026.xlsx`
+(SHA-256 `FB3D1ABCBC0AD96B2AF892840B1A97BAE204C4C89A6BBC2CA0B15932E31F8A08`).
+The read-only extractor verifies this hash before and after reading the
+workbook outside the repository.
+
+The superseded equity source,
 `Uttar_Pradesh_District_Equity_Analysis_and_PAB_2025-26_2026-27_UNICEF_9th_Dec_2026.xlsx`
-contains 36 worksheets. Its SHA-256 is
+contains 36 worksheets and has SHA-256
 `8BA5F1CC4B0EAEA55FE2B833008AB264CD0FC0FC8EACFA1C1001CA5FCA093A26`.
 On 2026-12-17, the owner supplied its location outside the repository and
 authorised the `Bottom10_Lists` view. Read-only extraction and a subsequent
 `--check` both verified this hash before and after processing.
-The source is neither copied into the project nor offered for download.
+Neither workbook is copied into the project or offered for download.
 The [coverage register](./equity-coverage.md) documents the 120 non-ST
 source-list snapshot, source-matched cached district/UP values and their
 distinction from verified primary observations.

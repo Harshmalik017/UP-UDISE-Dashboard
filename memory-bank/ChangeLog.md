@@ -22,6 +22,14 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Equity workbook corrections (2026-12-24)
+
+- Replace the equity snapshot with the hash-verified 23 Dec revision. Align
+  Access A1-A3 with their correct ratio series and read Digital X1 and X5
+  directly as shares without internet.
+- Use the revised Bottom 10 lists. Counts change for 36 districts, including
+  Jhansi (11 to 9); the other 115 indicator records are unchanged.
+
 ## UDISE+ district selector and map (2026-12-23)
 
 - Use the shared accessible Base UI Select for district lookup, preserving
