@@ -22,6 +22,19 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance activity and progress tables (2026-12-25)
+
+- Consolidate activity and progress into two cards with year-specific table
+  dialogs. Move the 2025-26 spill-over and surrender report into the progress
+  card, label its distinct basis, and remove it from the explorer.
+- Add Equity activity and Progress on earlier works cards above the report
+  explorer, with source-labeled tables and year-specific info dialogs for
+  their retained notes and supplementary figures.
+- Present both equity report years separately and keep the distinct spill-over
+  and progress reporting bases and the equity-linkage explorer report.
+- Finance regressions, lint, type checking, publication verification and the
+  production build passed. Source regeneration requires the absent workbooks.
+
 ## Finance snapshot report dialogs (2026-12-25)
 
 - Remove the in-page quick links and center the snapshot View more buttons,

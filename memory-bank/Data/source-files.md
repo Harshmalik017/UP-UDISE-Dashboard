@@ -83,8 +83,7 @@ from the report explorer.
 The publication retains all source tables and supplementary numeric values,
 all 75 district allocation rows and rank workings, and all 16 equity/PAB
 evidence chains; the page omits only printed-total and check-only diagnostics.
-Compact period controls select 2025-26,
-2026-27 or equity linkage. Report navigation stays visible beside report details
+Compact period controls select 2026-27 or equity linkage. Report navigation stays visible beside report details
 on wide screens and wraps on smaller screens. Changing periods
 keeps the same report when its counterpart exists, otherwise opens the
 period's first available report. Report rows use responsive labeled cards
@@ -126,8 +125,11 @@ change only when the source's prior-year basis matches the displayed amount;
 unavailable values or mismatched bases are shown explicitly.
 The comparison guidance notice is removed; year labels on the education-level
 cards identify their total-fresh basis.
-Equity activity records remain available through the report explorer rather
-than in the comparison section.
+Equity activity tables for both source years and the 2026-27 progress table
+open from year buttons in two cards above the explorer. The 2025-26 button on
+the progress card opens the separately labeled spill-over and surrender table;
+the reports have different bases. Info dialogs retain source notes and
+supplementary values; these reports are omitted from the explorer.
 Printed-total and check-only columns/rows are hidden from the
 page to avoid presenting diagnostics as approved figures. The source values,
 notes, formulas and checks remain unchanged in the publication. Section

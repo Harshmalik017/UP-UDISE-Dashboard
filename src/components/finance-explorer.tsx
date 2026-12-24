@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import {
-  ArrowLeftRight,
   ChevronRight,
   CircleAlert,
   FileSpreadsheet,
-  GraduationCap,
   MapPin,
   Network,
   type LucideIcon,
@@ -20,23 +18,24 @@ import { FinanceNotice } from "@/components/finance-notice";
 import { financeReportForPeriod, type FinanceSheet } from "@/lib/finance";
 
 const reportIcons: Record<string, LucideIcon> = {
-  "Equity activity lines": GraduationCap,
-  "Spill-over and surrender": ArrowLeftRight,
-  "Progress on earlier works": ArrowLeftRight,
   "Key issues and directions": CircleAlert,
   "District allocations and targeting": MapPin,
   "Equity findings and planning": Network,
 };
 
 export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
-  const [selected, setSelected] = useState("PAB26_Spillover_Progress");
+  const [selected, setSelected] = useState("PAB26_Key_Issues");
   const reports = sheets.filter(
     ({ name }) =>
       name !== "PAB_Overview" &&
       name !== "PAB26_Overview" &&
       name !== "PAB_Components" &&
       name !== "PAB26_Components" &&
-      name !== "PAB26_SubComponents",
+      name !== "PAB26_SubComponents" &&
+      name !== "PAB_Equity_Lines" &&
+      name !== "PAB26_Equity_Lines" &&
+      name !== "PAB_Spillover_Key" &&
+      name !== "PAB26_Spillover_Progress",
   );
   const sheet = reports.find(({ name }) => name === selected);
   if (!sheet) throw new Error(`Unknown finance worksheet: ${selected}.`);

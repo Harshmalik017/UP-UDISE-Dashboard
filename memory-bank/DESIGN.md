@@ -38,8 +38,14 @@ education data. Use the existing components and styles in `src/components` and
   Period controls preserve the selected report where its counterpart exists.
   A sticky report list sits beside report details on wide screens and becomes a
   wrapping selector on smaller screens. A separate comparison section appears
-  above the financial report explorer. Financial report rows use responsive
-  cards with labeled values instead of horizontally scrolling tables; long
+  above the financial report explorer. A section after the comparison contains
+  Equity activity and Progress on earlier works cards, each with buttons opening
+  year-specific, horizontally scrollable tables in dialogs. The 2025-26 button
+  on the progress card opens the distinctly labeled spill-over and surrender
+  report; its basis differs from the 2026-27 progress report. Dialog info buttons
+  open supplementary figures and source notes; these reports are omitted from
+  the explorer. Other financial report rows use
+  responsive cards with labeled values; long
   lists use multi-column expandable cards, showing the first 12 and the total
   rows until **Show all records** is chosen. Totals are highlighted, and
   district rank
@@ -69,8 +75,8 @@ education data. Use the existing components and styles in `src/components` and
   components use two tables without the separate Total card. Year labels retain units and
   identify the total-fresh basis where applicable. Recommended components show
   source-reported changes with directional pills; missing
-  values and mismatched comparison bases are explicit. Equity activities remain
-  available in the report explorer rather than in a comparison disclosure.
+  values and mismatched comparison bases are explicit. Equity activities are
+  shown in their dedicated tables, not in a comparison disclosure.
   Spill-over reports remain separate
   where their reporting bases differ.
 - District factsheets and topic views open in dashboard dialogs; standalone

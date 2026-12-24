@@ -1,6 +1,7 @@
 import { Building2, History, IndianRupee, Receipt, Wallet } from "lucide-react";
 import { FinanceComparison } from "@/components/finance-comparison";
 import { FinanceExplorer } from "@/components/finance-explorer";
+import { FinanceHighlightedReports } from "@/components/finance-highlighted-reports";
 import { FinanceNotice } from "@/components/finance-notice";
 import { FinanceSnapshotDialog } from "@/components/finance-snapshot-dialog";
 import {
@@ -199,6 +200,16 @@ export default function FinancePage() {
       <FinanceSourceIssues />
       <FinanceSnapshot current={current} previous={previous} />
       <FinanceComparison sheets={publication.sheets} />
+      <FinanceHighlightedReports
+        sheets={publication.sheets.filter(({ name }) =>
+          [
+            "PAB_Equity_Lines",
+            "PAB26_Equity_Lines",
+            "PAB_Spillover_Key",
+            "PAB26_Spillover_Progress",
+          ].includes(name),
+        )}
+      />
       <FinanceExplorer sheets={publication.sheets} />
     </div>
   );

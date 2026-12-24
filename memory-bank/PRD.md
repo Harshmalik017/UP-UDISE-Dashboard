@@ -220,8 +220,14 @@ sub-card for each year. Recommended-component cards show source-reported
 changes when their comparison bases match; missing or mismatched values are
 explicit. The standalone recommended-component Total card is omitted from the
 comparison; totals remain available in the education-level view and source
-reports. Equity activity records remain accessible through the report
-explorer and are not duplicated in the comparison section. Long lists have a
+reports. Equity activity records are not duplicated in the comparison section.
+One section above the explorer contains Equity activity and Progress on earlier
+works cards with year buttons opening source-labeled tables in dialogs. The
+2025-26 progress-card button opens the distinctly labeled spill-over and
+surrender report, whose basis differs from the 2026-27 progress report.
+Info dialogs retain notes and supplementary figures, and these reports are
+omitted from the explorer. Long tables initially show 12 records and allow
+the remaining rows to be shown. Other long lists have a
 mixed-state-aware expand/collapse switch. District rank workings remain
 separate and expandable.
 Search,

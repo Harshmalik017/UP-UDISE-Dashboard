@@ -500,6 +500,7 @@ function FinanceCards({
   zeroCardHeadings,
   tableView,
   tableCaption,
+  reportTable,
   issueCards,
   componentCards,
 }: {
@@ -516,6 +517,7 @@ function FinanceCards({
   zeroCardHeadings?: string[];
   tableView?: boolean;
   tableCaption?: string;
+  reportTable?: boolean;
   issueCards?: boolean;
   componentCards?: boolean;
 }) {
@@ -615,7 +617,9 @@ function FinanceCards({
   );
   const cards = tableView ? (
     <div
-      className="finance-subcomponents-table"
+      className={
+        reportTable ? "finance-report-table" : "finance-subcomponents-table"
+      }
       role="region"
       aria-label={label}
       tabIndex={0}
@@ -828,10 +832,12 @@ export function FinanceSourceTable({
   sheet,
   header,
   rows,
+  tableView = false,
 }: {
   sheet: FinanceSheet;
   header: FinanceRow;
   rows: FinanceRow[];
+  tableView?: boolean;
 }) {
   const columns = [
     ...new Set(
@@ -930,12 +936,15 @@ export function FinanceSourceTable({
         identityColumn={identityColumn}
         amountGroups={amountGroups}
         zeroCardHeadings={zeroCardHeadings}
-        tableView={subcomponentTable}
+        tableView={subcomponentTable || tableView}
         tableCaption={
           subcomponentTable
             ? `${sheet.group} sub-component amounts (Rs lakh)`
-            : undefined
+            : tableView
+              ? label
+              : undefined
         }
+        reportTable={tableView && !subcomponentTable}
         issueCards={sheet.name === "PAB26_Key_Issues"}
         componentCards={
           sheet.name === "PAB_Components" || sheet.name === "PAB26_Components"
@@ -958,7 +967,13 @@ export function FinanceSourceTable({
   );
 }
 
-export function FinanceSheetContent({ sheet }: { sheet: FinanceSheet }) {
+export function FinanceSheetContent({
+  sheet,
+  tableView = false,
+}: {
+  sheet: FinanceSheet;
+  tableView?: boolean;
+}) {
   return sheet.rows
     .filter(({ number }) => number > 2)
     .map((row) => {
@@ -969,6 +984,7 @@ export function FinanceSheetContent({ sheet }: { sheet: FinanceSheet }) {
             key={row.number}
             sheet={sheet}
             header={row}
+            tableView={tableView}
             rows={sheet.rows.filter(
               ({ number }) => number > table.header && number <= table.end,
             )}
