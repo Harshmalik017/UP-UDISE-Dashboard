@@ -60,6 +60,83 @@ The [coverage register](./equity-coverage.md) documents the 120 non-ST
 source-list snapshot, source-matched cached district/UP values and their
 distinction from verified primary observations.
 
+### PAB finance publication
+
+The owner's 24 December request authorises read-only extraction of all 11
+`PAB_*` / `PAB26_*` worksheets and `Equity_PAB_Linkage` from the revised
+23 December source above. [The extractor](../../pipeline/build_finance.py)
+uses the existing source-integrity wrapper before and after reading. It
+publishes [finance.json](../../src/data/generated/finance.json) separately;
+it does not modify the source or regenerate the UDISE+ observations.
+
+The publication retains all 6,791 populated cells across 486 nonempty rows:
+raw values, source coordinates, number formats and original formulas with
+cached results. Empty formula caches (including empty-string results) stay
+unavailable, never zero. No new indicator or district IDs are created.
+The [Finance page](../../src/app/finance/page.tsx) pairs the twelve original
+summary figures in five metric cards, with expenditure and utilisation sharing
+one card. It keeps both reporting periods and
+spill-over bases explicit rather than calculating misleading year-on-year changes.
+It retains
+all source tables and supplementary numeric values, all 75 district allocation rows and rank workings,
+and all 16 equity/PAB evidence chains. Compact period controls select 2025-26,
+2026-27 or equity linkage. Report navigation stays visible beside the tables
+on wide screens and scrolls horizontally on smaller screens. Changing periods
+keeps the same report when its counterpart exists, otherwise opens the
+period's first available report. District rank workings are in a separate expandable table;
+the main allocation table retains physical quantities and need indicators.
+There is no search field or row/column-count text. The workbook provenance
+and report source/definition accordions are removed at the owner's request;
+their original contents remain in the publication and these source notes.
+Standalone Note/Reading commentary boxes are removed from the page at the
+owner's request, including the overview discrepancy note. Their raw text is
+unchanged in the publication. Section headings and derived numeric rows remain
+visible without note boxes, and numeric raw-value tooltips remain available.
+The header period is a pill and its separate amount-unit subtitle is removed;
+amount cards and table headings retain their units.
+Monetary values, physical quantities,
+rupees per unit, percentages, percentage points and ratios keep their source
+headings and formats. Source colour descriptions refer to Excel, not the UI.
+The owner's presentation cleanup removes the separate introductory caveat
+panel, technical worksheet names, column letters, source row numbers and
+cell-address/formula tooltips. Embedded worksheet references use readable
+report labels; numeric raw-value tooltips remain. Original coordinates,
+formulas and names are preserved in the publication, not displayed on the page.
+The refreshed navy header, responsive budget cards, alternating table rows,
+highlighted totals and sticky headings/first column use existing palette tokens.
+Calculated-value status is retained in numeric tooltips instead of extra
+asterisks and explanatory paragraphs.
+
+Reproduce or check with Python 3.11/openpyxl and the unchanged source outside
+the repository; replace the placeholder with its authorised local location:
+
+```powershell
+py -3.11 pipeline\build_finance.py --source "<source-workbook-path>"
+py -3.11 pipeline\build_finance.py --source "<source-workbook-path>" --check
+py -3.11 -B -m unittest pipeline.test_finance
+node --test pipeline\test_finance.mjs
+```
+
+These are secondary-source transcriptions and workbook-author calculations
+and recommendations, not new verified UDISE+ observations or government
+approvals. No primary PAB minutes have been independently reconciled. Preserve:
+
+- The 2025-26 Rs 0.99 lakh printed-grand-total discrepancy and Rs 11 lakh
+  difference between Section II and Annexure II spill-over.
+- The 2026-27 financing rounding difference; distinguish spill-over before
+  cancellations from actual spill-over afterwards.
+- Different expenditure reporting dates and approval bases (fresh versus
+  including spill-over), component rounding checks, and district allocation
+  quantity reconciliation notes.
+- Workbook inconsistencies between narrative claims and detailed tables.
+  Notes, checks and cached formulas are shown as supplied, not silently repaired.
+
+District allocations are aggregate physical quantities, not district funding
+amounts; no school names or UDISE school codes are published. Workbook-author
+linkage recommendations are explicitly distinguished from approved activities.
+Public redistribution and primary-source acceptance remain open under
+[OQ-013](../PRD.md#oq-013-equity-attachment-revision-evidence-and-release-clearance).
+
 ## Workbook file-level caveats
 
 - Formula cells: 27 cached formula cells in WB-IN (14 in `Tab-45a`, 13 in `Tab-45c`). WB-UP has no formula cells. See [data-validation.md](data-validation.md) (RISK-013).

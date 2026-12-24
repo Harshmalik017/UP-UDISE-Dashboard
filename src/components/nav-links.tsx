@@ -2,7 +2,12 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { ChartColumnBig, ListFilter, MapPinned } from "lucide-react";
+import {
+  ChartColumnBig,
+  IndianRupee,
+  ListFilter,
+  MapPinned,
+} from "lucide-react";
 
 export const primaryLinks = [
   {
@@ -11,6 +16,7 @@ export const primaryLinks = [
     Icon: MapPinned,
   },
   { href: "/district-ranking", label: "District Ranking", Icon: ListFilter },
+  { href: "/finance", label: "Finance", Icon: IndianRupee },
   { href: "/udise-plus", label: "UDISE+", Icon: ChartColumnBig },
 ];
 

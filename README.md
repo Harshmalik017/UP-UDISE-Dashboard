@@ -19,6 +19,11 @@ The local application includes:
 - Supabase email/password sign-in for existing accounts and sign-out; dashboard
   routes require a verified session.
 - District-wise Gaps and District Ranking pages, plus a separate UDISE+ dashboard with state reports.
+- Finance (`/finance`) covers all 11 PAB worksheets and `Equity_PAB_Linkage`
+  from the supplied 23 December equity workbook: both budget years, expenditure,
+  components, activity lines, spill-over, district quantities, issues and all
+  16 linkage chains. These are labelled secondary-source figures and analysis,
+  not independently reconciled primary PAB records.
 - Direct map-link discovery and factsheets for all 75 canonical districts, with categorical PGI records in indicator dialogs and matching UP references in equity cards.
 - District factsheets with inline source-aware topic reports, sortable tables and chart/table tabs.
 - UTF-8 CSV downloads with full provenance; PDF downloads temporarily disabled and dictionary downloads retired.

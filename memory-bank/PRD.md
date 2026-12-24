@@ -160,6 +160,42 @@ The full risk, issue and question registers are consolidated under [Open gates](
 
 ### Current implementation
 
+Finance is available separately at `/finance`, linked above UDISE+ in the sidebar.
+It covers the financial tables and derived values from all 11 PAB sheets and `Equity_PAB_Linkage`
+in the hash-verified 23 December workbook: both years' overviews, component
+and sub-component tables, equity activities, spill-over/progress, key issues,
+75 district allocation rows with rank workings, and all 16 linkage chains.
+The page provides source-bound summaries and compact period/report navigation, preserves
+raw markers, cached formulas, formats and conflicting totals,
+and labels quantities separately from currency. All narrative recommendations
+remain workbook-author analysis, not new government approvals.
+The separate introductory caveat panel is removed at the owner's request.
+Worksheet names, source row/column addresses and formula text are not displayed;
+embedded references use readable report labels. Their original provenance
+remains in the underlying publication, while financial figures and tables remain.
+The UI uses a compact navy header and five paired metric cards retaining all
+twelve original summary figures and their periods/bases. Expenditure and
+utilisation share one card. All five cards occupy one row from 1200px,
+with three, two and one columns at narrower breakpoints. The hero background
+uses a panel-qualified selector so the shared panel fill cannot hide its text.
+The PAB reporting period appears in a pill and the separate unit subtitle is
+removed; amounts and table headings retain units. Standalone Note/Reading
+commentary boxes are removed, while section headings and supplementary numeric
+rows remain visible without boxes. Omitted commentary remains in the unchanged
+source publication.
+Report navigation
+stays beside the tables on wide screens and scrolls horizontally on smaller
+screens. Period changes retain a matching report where available. Tables use
+alternating rows and highlighted totals, with district rank workings in a
+separate expandable table rather than the primary allocation view. Search,
+row/column counts and the repeated explanatory paragraphs are removed.
+The workbook provenance and source/definition accordions are also removed at
+the owner's request; original source metadata remains in the publication
+and project documentation, not the page.
+This owner-requested secondary-source display does not close primary PAB
+reconciliation, redistribution or manual UI acceptance gates. Existing UDISE+
+Finance reports are unchanged. See [source contract](./Data/source-files.md#pab-finance-publication).
+
 The application is implemented locally with partial data acceptance: the
 default route sends unauthenticated visitors to sign in and authenticated
 visitors to the UDISE+ dashboard at `/udise-plus`. District-wise Gaps is at
@@ -631,6 +667,42 @@ The owner removed the original state and district workbooks from this workspace.
 ### Verification policy
 
 The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
+
+For Finance (2026-12-24), the full 12-sheet publication exactly reproduces
+the hash-verified workbook. Financial values, notes, totals and working columns
+remain rendered; the later presentation cleanup hides technical coordinates
+and worksheet names without changing the publication. All 26 focused Node
+tests and four Finance extraction tests passed, as did lint, type checking,
+formatting of changed source files, publication integrity and the production
+build. The full pipeline suite passes 81 of 84 tests; the same three tests
+require missing original UDISE+ workbooks. Repository-wide formatting flags
+the unchanged equity-planning stylesheet; it was not modified for Finance.
+Owner manual UI review and independent primary PAB reconciliation remain open.
+The Finance presentation cleanup separately passed all six Finance regressions,
+lint, type checking, changed-source formatting, publication integrity and a
+production build; figures remain visible without technical worksheet labels
+or cell/column addresses.
+The subsequent layout refresh also passed six Finance regressions covering
+all report groups and retained financial values, seven focused
+extraction/contrast tests, lint, type checking, changed-source formatting,
+publication integrity and a production build. Search and repeated guidance
+are removed; owner manual UI review remains open.
+The paired-snapshot/report refinement and removal of the provenance/source
+accordions passed eight Finance regressions, three contrast tests, lint,
+type checking, changed-source formatting, publication integrity and a
+production build. All twelve summary values remain represented, and the
+district allocation table retains its rank workings in an expandable table.
+The subsequent hero-visibility and five-card-row fix passed nine Finance
+regressions (including the panel cascade, responsive column counts and all
+twelve retained snapshot values), three contrast tests, lint, type checking,
+changed-source formatting, publication integrity and the production build.
+Owner manual visual and responsive acceptance remains open.
+The navigation/pill/note cleanup passed eleven Finance/navigation regressions,
+three contrast tests, lint, type checking, changed-source formatting,
+publication integrity and the production build. The regressions verify the
+requested menu order and header pill, removal of standalone commentary boxes,
+and retention of table values, derived figures and missing markers. The
+publication is unchanged; owner manual UI review remains open.
 
 For the revised equity snapshot, the read-only source check, district equity
 integration tests, lint, type checking, formatting and publication-only build
@@ -1173,6 +1245,14 @@ The preview preserves the literal categorical label without an invented numeric 
 - **Why it matters:** The workbook and note are not source-of-record UDISE+ observations. The supplied workbook matches its documented hash; the note does not. The note revision still needs confirmation, and PAB figures require primary-source checks.
 - **Resolution owner:** Developer (confirm the authoritative note revision and intended use); AI Agent (verify claims against primary sources and record provenance); External (rights holder, if permission is needed).
 - **Status:** Open. Do not add or revise attachment-derived claims until the authoritative revision, primary-source reconciliation and display/release clearance are recorded. Show no Funding gaps section unless at least one past gap is verified and cleared. Recommendations and targets remain out of scope.
+- **Local Finance exception (2026-12-24):** The owner explicitly requested all
+  PAB sheets and `Equity_PAB_Linkage` from the registered 23 December workbook.
+  `/finance` displays their complete cached contents, figures and author
+  recommendations as labelled secondary-source analysis, retaining source
+  discrepancies and cell provenance. It does not assert primary PAB
+  verification, endorse targets or create government approvals. The source
+  workbook remains unchanged and is not offered for download; primary-source
+  reconciliation, public release and owner manual UI review remain open.
 - **Local source-list exception (2026-12-17):** The owner explicitly requested
   all 120 non-ST `Bottom10_Lists` rows. The supplied original workbook matched
   its registered hash before/after extraction; source codes, indicator titles,

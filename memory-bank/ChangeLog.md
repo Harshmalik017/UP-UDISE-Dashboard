@@ -22,6 +22,97 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance navigation, period pill and note cleanup (2026-12-24)
+
+- Move Finance above UDISE+ in the shared desktop/mobile navigation.
+- Remove the header's amount-unit subtitle and present its PAB reporting
+  period as a rounded pill. Retain units on individual amounts and tables.
+- Remove standalone Note/Reading commentary boxes, including the selected
+  overview discrepancy note. Retain all tables, section headings and
+  supplementary numeric rows without note boxes; leave the complete source
+  publication unchanged.
+- Eleven Finance/navigation regressions, three contrast tests, lint, type
+  checking, changed-source formatting, publication integrity and the production
+  build passed. Owner manual UI review remains open.
+
+## Finance heading visibility and five-card row (2026-12-24)
+
+- Fix the header's white-on-white text by qualifying the Finance hero panel
+  style so the later shared panel background cannot override its navy fill.
+  Check Finance's remaining headings, table fills and navigation styles for
+  the same cascade conflict.
+- Place five snapshot cards in one row from 1200px. Combine expenditure and
+  utilisation in one card while retaining all twelve figures and their
+  reporting bases. Use three, two and one columns at narrower breakpoints.
+  Keep amounts on one line, put currency units below them and prevent the
+  header icon from shrinking.
+- Nine Finance regressions, three contrast tests, lint, type checking,
+  changed-source formatting, publication integrity and the production build
+  passed. Owner manual UI review remains open.
+
+## Finance snapshot and report refinement (2026-12-24)
+
+- Pair the twelve original summary figures in six compact metric cards.
+  Preserve each date/reporting basis, including before/after-cancellation
+  spill-over, without inventing comparison deltas.
+- Keep report navigation beside the tables on wide screens and horizontal on
+  smaller screens. Preserve matching reports when changing periods. Separate
+  district rank workings from the main allocation table without dropping cells,
+  and give multi-part report sections clearer headings.
+- Remove the selected workbook-provenance and source/definition accordions.
+  Keep the source publication and financial values unchanged; original
+  provenance remains in the publication and documentation.
+- Eight Finance regressions, three contrast tests, lint, type checking,
+  changed-source formatting, publication integrity and the production build
+  passed. Owner manual UI review remains open.
+
+## Finance page layout refinement (2026-12-24)
+
+- Remove the attached row/column counts, explanatory paragraphs and search
+  controls from `/finance`, including the unused search logic.
+- Replace the tall worksheet index with compact period controls and a horizontal
+  report selector. Refresh the navy header, responsive budget cards, alternating
+  table rows, highlighted totals and expandable linkage cards using existing
+  design tokens. Keep source citations/definitions in collapsed report details.
+- Preserve all financial values, tables, missing markers and the underlying
+  publication. Owner manual UI review remains open.
+- All six Finance regressions, seven focused extraction/contrast tests, lint,
+  type checking, changed-source formatting, publication integrity and the
+  production build passed.
+
+## Finance presentation cleanup (2026-12-24)
+
+- Remove the selected introductory financial-context aside from `/finance`.
+- Remove technical worksheet names, column letters, source row numbers and
+  cell/formula addresses from summaries, navigation, tables, notes and tooltips.
+  Embedded source references use readable report labels. Keep financial
+  figures, table content and numeric raw-value tooltips; retain original
+  provenance and cached formulas in the unchanged publication.
+- All six Finance regressions, lint, type checking, changed-source formatting,
+  publication integrity and the production build passed. Owner manual UI
+  review remains open.
+
+## Complete PAB Finance page (2026-12-24)
+
+- Add `/finance` and its sidebar entry without replacing the existing UDISE+
+  state Finance reports. Show both year summaries and every PAB worksheet:
+  components, sub-components, activity lines, spill-over/progress, issues,
+  district allocations/targeting and all 16 equity/PAB linkage chains.
+- Publish all 6,791 populated cells in 486 nonempty rows from the 11 PAB sheets
+  plus linkage, using a deterministic read-only extractor with pre/post
+  verification of the registered workbook SHA-256. Preserve cached formulas,
+  raw markers, source coordinates, formats, all 75 district rows and rank workings.
+- Retain all source notes and discrepancies, distinguish physical quantities
+  from amounts, and label workbook-author recommendations and calculations as
+  secondary-source analysis. This is the owner's local-display exception under
+  OQ-013, not primary-source or public-release acceptance.
+- Verification: exact source reproducibility with pre/post hashes, 26 focused
+  Node regressions, four Finance extraction tests, lint, type checking,
+  changed-source formatting, publication integrity and the production build
+  passed. The full data suite passes 81 of 84 tests; three require the absent
+  original UDISE+ workbooks. Full-source formatting still flags the unchanged
+  equity-planning stylesheet. Owner manual UI review remains open.
+
 ## Equity workbook corrections (2026-12-24)
 
 - Replace the equity snapshot with the hash-verified 23 Dec revision. Align

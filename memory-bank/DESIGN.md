@@ -22,6 +22,25 @@ education data. Use the existing components and styles in `src/components` and
 - District-wise Gaps (`/district-wise-gaps`): district-frequency map and evidence.
 - Indicator-Wise (`/indicator-wise`): indicator selector and Bottom 15 ranking.
 - UDISE+ (`/udise-plus`): district map, state summaries and charts.
+- Finance (`/finance`): compact navy header and five responsive metric cards
+  pairing both years' original summary figures with explicit dates and bases.
+  Expenditure and utilisation share one card without dropping either figure.
+  The snapshot uses one five-card row from 1200px, three columns below that,
+  two below 768px and one below 480px. The hero's panel-qualified style keeps
+  its navy background from being overridden by the shared white panel style.
+  Its PAB period is a pill; the separate amount-unit subtitle is removed,
+  while individual amounts and table headings retain units.
+  Period controls preserve the selected report where its counterpart exists.
+  A sticky report list sits beside tables on wide screens and becomes a
+  horizontal selector on smaller screens. Tables use alternating rows,
+  highlighted totals and sticky headings/first columns; district rank workings
+  sit in a separate expandable table. Search, technical worksheet/cell labels,
+  row/column counts, guidance paragraphs, workbook provenance and
+  source/definition accordions are not shown. Standalone Note/Reading
+  commentary boxes are removed; section headings and supplementary numeric
+  rows remain unboxed. Source metadata and omitted commentary remain in the
+  publication and documentation. Financial tables, derived figures and
+  explicit missing values remain available.
 - District factsheets and topic views open in dashboard dialogs; standalone
   district routes are removed.
 - See the [Equity Planning module](./Modules/equity-planning.md).
@@ -770,7 +789,8 @@ PDF reports use a fixed A4 landscape grid ([report-layouts.md](#report-layouts))
 ## Navigation design
 
 **Status:** Implemented locally; owner manual review pending. The left
-navigation contains Equity Planning, UDISE+ and sign-out, with a mobile drawer.
+navigation lists District-wise Gaps, District Ranking, Finance and UDISE+ in
+that order, with a mobile drawer. Sign-out is in the header.
 The older destination table below is historical; see
 [routing architecture](./Architecture/routing-architecture.md) for active routes.
 
@@ -815,7 +835,7 @@ Digital facilities and inclusion are retained separate topics under the shared t
 
 ### Responsive navigation
 
-- Desktop: District-wise Gaps, Indicator-Wise and UDISE+ links in a compact sidebar; sign-out is in the header.
+- Desktop: District-wise Gaps, District Ranking, Finance and UDISE+ links in that order in a compact sidebar; sign-out is in the header.
 - Narrow viewports: Menu opens a Base UI drawer with the same links. Sign-out stays in the header. Labelled close controls and focus return are retained.
 - Ten analytics links wrap in Home's first section, not in either menu.
 

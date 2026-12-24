@@ -10,8 +10,10 @@ factsheets retain their inline topic reports; standalone Indicators category
 pages and their main navigation link are removed.
 
 ## Purpose
-Defines a compact sidebar for District-wise Gaps, District Ranking,
-and UDISE+. Sign-out is in the top bar; the disclaimer footer is rendered by
+Defines a compact sidebar ordered District-wise Gaps, District Ranking,
+Finance (`/finance`) and UDISE+. Finance exposes the PAB workbook sheets and
+equity linkage; the existing UDISE+ state Finance reports remain unchanged.
+Sign-out is in the top bar; the disclaimer footer is rendered by
 the login page (sticky to the viewport bottom), not authenticated pages.
 Manual sign-out requires confirmation; inactivity sign-out remains automatic.
 Page transitions and sign-in/sign-out show a centered circular loading
