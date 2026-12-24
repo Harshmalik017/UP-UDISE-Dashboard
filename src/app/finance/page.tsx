@@ -1,17 +1,12 @@
-import {
-  ArrowDown,
-  Building2,
-  History,
-  IndianRupee,
-  Receipt,
-  Wallet,
-} from "lucide-react";
+import { Building2, History, IndianRupee, Receipt, Wallet } from "lucide-react";
 import { FinanceComparison } from "@/components/finance-comparison";
 import { FinanceExplorer } from "@/components/finance-explorer";
 import { FinanceNotice } from "@/components/finance-notice";
+import { FinanceSnapshotDialog } from "@/components/finance-snapshot-dialog";
 import {
   financeCell,
   formatFinanceCell,
+  financeTableSection,
   type FinanceSheet,
 } from "@/lib/finance";
 import { loadFinance } from "@/lib/finance-data";
@@ -31,6 +26,7 @@ function FinanceSnapshot({
       description: "Total approved budget, including spill-over.",
       Icon: IndianRupee,
       unit: "Rs lakh",
+      section: 0,
       current: ["F9", "2026-27 · including spill-over"],
       previous: ["F8", "2025-26 · sum of scheme rows"],
     },
@@ -39,6 +35,7 @@ function FinanceSnapshot({
       description: "Newly approved budget, excluding spill-over.",
       Icon: Wallet,
       unit: "Rs lakh",
+      section: 0,
       current: ["E9", "2026-27"],
       previous: ["E8", "2025-26"],
     },
@@ -47,6 +44,7 @@ function FinanceSnapshot({
       description: "Funds on hand at the start of the financial year.",
       Icon: Building2,
       unit: "Rs lakh",
+      section: 1,
       current: ["B15", "1 April 2026"],
       previous: ["B14", "1 April 2025"],
     },
@@ -55,6 +53,7 @@ function FinanceSnapshot({
       description: "Amount spent and reported utilisation rate.",
       Icon: Receipt,
       unit: "Rs lakh",
+      section: 2,
       current: ["G27", "2025-26 · PRABANDH till date"],
       previous: ["C23", "2024-25 · PAB till date"],
       utilisation: {
@@ -67,6 +66,7 @@ function FinanceSnapshot({
       description: "Budget carried forward for work approved earlier.",
       Icon: History,
       unit: "Rs lakh",
+      section: 3,
       current: ["G37", "2026-27 · after cancellations"],
       previous: ["B8", "2025-26 · Section II"],
     },
@@ -83,6 +83,7 @@ function FinanceSnapshot({
             description,
             Icon,
             unit,
+            section,
             utilisation,
             current: [currentAddress, currentLabel],
             previous: [previousAddress, previousLabel],
@@ -141,6 +142,13 @@ function FinanceSnapshot({
                   )}
                 </div>
               </dl>
+              <FinanceSnapshotDialog
+                title={title}
+                details={[
+                  { sheet: financeTableSection(previous, section) },
+                  { sheet: financeTableSection(current, section) },
+                ]}
+              />
             </section>
           ),
         )}
@@ -188,29 +196,6 @@ export default function FinancePage() {
         </div>
         <span className="finance-hero-period">PAB 2025-26 &amp; 2026-27</span>
       </header>
-      <nav className="finance-section-links" aria-label="On this page">
-        <a href="#finance-snapshot-heading">
-          <span>
-            <strong>Financial snapshot</strong>
-            <small>Top figures with latest and earlier values</small>
-          </span>
-          <ArrowDown size={15} aria-hidden="true" />
-        </a>
-        <a href="#finance-comparison-heading">
-          <span>
-            <strong>Compare years</strong>
-            <small>Side-by-side view where comparison is valid</small>
-          </span>
-          <ArrowDown size={15} aria-hidden="true" />
-        </a>
-        <a href="#finance-details-heading">
-          <span>
-            <strong>Financial reports</strong>
-            <small>Detailed source sheets grouped by period</small>
-          </span>
-          <ArrowDown size={15} aria-hidden="true" />
-        </a>
-      </nav>
       <FinanceSourceIssues />
       <FinanceSnapshot current={current} previous={previous} />
       <FinanceComparison sheets={publication.sheets} />

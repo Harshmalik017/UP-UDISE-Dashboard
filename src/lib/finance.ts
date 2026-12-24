@@ -80,3 +80,39 @@ export function financeReportForPeriod(
     available.find((sheet) => sheet.label === current.label) ?? available[0]
   );
 }
+
+export function financeTableSection(
+  sheet: FinanceSheet,
+  tableIndex: number,
+): FinanceSheet {
+  const table = sheet.tables[tableIndex];
+  if (!table)
+    throw new Error(`Missing finance table ${tableIndex + 1}: ${sheet.name}.`);
+
+  const nextTable = sheet.tables[tableIndex + 1];
+  const sectionHeading = (row: FinanceRow) =>
+    row.cells.length === 1 &&
+    typeof row.cells[0].value === "string" &&
+    /^[A-Z]\.\s/.test(row.cells[0].value);
+  const precedingHeading = sheet.rows.find(
+    (row) => row.number === table.header - 1 && sectionHeading(row),
+  );
+  const followingHeading = sheet.rows.find(
+    (row) =>
+      row.number > table.end &&
+      (!nextTable || row.number < nextTable.header) &&
+      sectionHeading(row),
+  );
+  const start = precedingHeading?.number ?? table.header;
+  const end = followingHeading
+    ? followingHeading.number - 1
+    : nextTable
+      ? nextTable.header - 1
+      : (sheet.rows.at(-1)?.number ?? table.end);
+
+  return {
+    ...sheet,
+    rows: sheet.rows.filter(({ number }) => number >= start && number <= end),
+    tables: [table],
+  };
+}

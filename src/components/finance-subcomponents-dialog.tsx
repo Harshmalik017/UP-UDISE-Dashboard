@@ -20,10 +20,6 @@ export function FinanceSubcomponentsDialog({ sheet }: { sheet: FinanceSheet }) {
             <Dialog.Title className="text-panel-heading">
               Sub-components
             </Dialog.Title>
-            <Dialog.Description>
-              Full source report, not filtered by major component. Reporting
-              bases differ between the two sections.
-            </Dialog.Description>
           </div>
           <DialogCloseButton />
         </header>

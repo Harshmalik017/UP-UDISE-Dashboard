@@ -22,8 +22,30 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance snapshot report dialogs (2026-12-25)
+
+- Remove the in-page quick links and center the snapshot View more buttons,
+  styling them as prominent pill-shaped actions with an arrow.
+- Add a View more dialog to each of the five snapshot cards, with separate
+  2025-26 and 2026-27 controls that show only the corresponding source section.
+- Remove Budget overview from the report explorer now that those sections are
+  available from the snapshot cards.
+- Keep each overview section's final source note in its snapshot dialog.
+- Preserve source periods, values and reporting bases.
+- Finance regressions, lint, type checking, publication verification and the
+  production build passed. Full formatting reports the existing
+  `equity-planning.css` warning; three data tests require the absent workbooks.
+
 ## Finance page copy cleanup (2026-12-25)
 
+- Remove the duplicate equity-activities disclosure from the comparison area;
+  activity records remain available through the report explorer.
+- Remove the standalone recommended-component Total card from the comparison;
+  retain education-level totals and the source reports.
+- Render both sub-component sections as tables, showing the 2025-26 approved,
+  expenditure and unspent totals and the 2026-27 proposed and recommended totals.
+- Remove the redundant sub-components dialog description and hide source page
+  references from its two section headings.
 - Remove the selected orientation, introductory and report-context text, plus
   the recommended totals and spill-over comparison notices. Retain the other
   source notices, financial values and report content.
@@ -49,6 +71,11 @@ records current requirements and [open gates](./PRD.md#open-gates).
 - Split each component measure into its own table card, retaining the requested
   order and screen-reader column headings.
 - Use unavailable styling for percentage pills when reporting bases differ.
+- Show only approved total, expenditure total and unspent in a 2025-26
+  sub-component table; keep the 2026-27 section in its source-defined format.
+- Highlight sub-component cards red when all displayed approval/expenditure
+  totals (2025-26) or proposal/recommendation totals (2026-27) are numeric zero.
+- Remove the 2025-26 card expansion switch in the tabular sub-component view.
 
 ## Finance page usability polish (2026-12-25)
 

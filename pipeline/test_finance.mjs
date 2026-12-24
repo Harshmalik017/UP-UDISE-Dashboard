@@ -45,6 +45,7 @@ const {
   financeCell,
   financeDisplayText,
   financeReportForPeriod,
+  financeTableSection,
   formatFinanceCell,
 } = await import(financeUrl);
 const tablesUrl = moduleUrl(
@@ -79,6 +80,55 @@ const subcomponentsDialogUrl = moduleUrl(
    export function FinanceSubcomponentsDialog({ sheet }) {
      globalThis.financeSubcomponentsCapture = sheet;
      return React.createElement("button", null, "View sub-components");
+   }`,
+);
+const dialogPrimitivesUrl = moduleUrl(
+  `import React from ${JSON.stringify(reactUrl.href)};
+   export const Dialog = {
+     Root: ({ children }) => React.createElement(React.Fragment, null, children),
+     Trigger: ({ render, children, ...props }) => React.cloneElement(render, props, children),
+     Title: ({ children, ...props }) => React.createElement("h2", props, children),
+   };`,
+);
+const dialogPopupUrl = moduleUrl(
+  `import React from ${JSON.stringify(reactUrl.href)};
+   export function AppDialogPopup({ children, ...props }) {
+     return React.createElement("div", props, children);
+   }`,
+);
+const dialogCloseUrl = moduleUrl(
+  `import React from ${JSON.stringify(reactUrl.href)};
+   export function DialogCloseButton() {
+     return React.createElement("button", null, "Close");
+   }`,
+);
+const snapshotDialogUrl = moduleUrl(
+  `import React from ${JSON.stringify(reactUrl.href)};\n` +
+    read("src/components/finance-snapshot-dialog.tsx")
+      .replace('"react"', JSON.stringify(reactUrl.href))
+      .replace('"@base-ui/react/dialog"', JSON.stringify(dialogPrimitivesUrl))
+      .replace('"lucide-react"', JSON.stringify(lucideUrl))
+      .replace('"@/components/app-dialog"', JSON.stringify(dialogPopupUrl))
+      .replace(
+        '"@/components/dialog-close-button"',
+        JSON.stringify(dialogCloseUrl),
+      )
+      .replace(
+        'import { Button } from "@/components/ui/button";',
+        'const Button = ({ variant, size, ...props }) => <button {...props} />;',
+      )
+      .replace(
+        '"@/components/finance-source-table"',
+        JSON.stringify(tablesUrl),
+      )
+      .replace('"@/lib/finance"', JSON.stringify(financeUrl)),
+  "test.tsx",
+);
+const snapshotDialogMockUrl = moduleUrl(
+  `import React from ${JSON.stringify(reactUrl.href)};
+   export function FinanceSnapshotDialog(props) {
+     globalThis.financeSnapshotCaptures?.push(props);
+     return React.createElement("button", { "aria-label": \`View more: \${props.title}\` }, "View more");
    }`,
 );
 const comparisonUrl = moduleUrl(
@@ -138,6 +188,11 @@ test("Finance hero colours survive the panel cascade and the snapshot has five d
     grid.nodes.find(({ prop }) => prop === "grid-template-columns").value,
     "repeat(5, minmax(0, 1fr))",
   );
+  const action = stylesheet.nodes.find(
+    (node) => node.selector === ".finance-metric > .finance-snapshot-action",
+  );
+  assert.equal(action.nodes.find(({ prop }) => prop === "align-self").value, "center");
+  assert.equal(action.nodes.find(({ prop }) => prop === "margin-top").value, "auto");
   for (const [breakpoint, columns] of [
     ["1199px", "repeat(3, minmax(0, 1fr))"],
     ["767px", "repeat(2, minmax(0, 1fr))"],
@@ -218,8 +273,12 @@ test("finance cards retain source values, hide printed checks and highlight note
     const markup = renderToStaticMarkup(
       React.createElement(FinanceSheetContent, { sheet }),
     );
-    assert.doesNotMatch(markup, /<table\b|table-scroll finance-table-scroll/);
-    assert.ok(markup.includes("finance-record-grid"));
+    if (sheet.name === "PAB26_SubComponents") {
+      assert.equal((markup.match(/<table\b/g) ?? []).length, 2);
+    } else {
+      assert.doesNotMatch(markup, /<table\b|table-scroll finance-table-scroll/);
+      assert.ok(markup.includes("finance-record-grid"));
+    }
     assert.doesNotMatch(
       markup,
       /\bPAB(?:26)?_|Equity_PAB_Linkage|\bR\d{2}_[A-Za-z_]+/,
@@ -274,19 +333,43 @@ test("finance cards retain source values, hide printed checks and highlight note
           sheet.name === "PAB26_Overview" &&
           [16, 17].includes(row.number) &&
           entry.column === "D";
-        if (diagnosticRow || diagnosticColumn || hiddenPrintedCroreNote)
+        const visibleSubcomponentColumns =
+          sheet.name === "PAB26_SubComponents" &&
+          table?.header === sheet.tables[0].header
+            ? ["B", "E", "H", "J"]
+            : sheet.name === "PAB26_SubComponents" &&
+                table?.header === sheet.tables[1].header
+              ? ["B", "E", "H"]
+              : undefined;
+        const hiddenSubcomponentField =
+          Boolean(visibleSubcomponentColumns) &&
+          !visibleSubcomponentColumns.includes(entry.column);
+        if (
+          diagnosticRow ||
+          diagnosticColumn ||
+          hiddenPrintedCroreNote ||
+          hiddenSubcomponentField
+        )
           continue;
+        const sourceText =
+          typeof entry.value === "string"
+            ? formatFinanceCell(entry)
+                .trimStart()
+                .replace(/^(?:Note|Reading):\s*/i, "")
+            : formatFinanceCell(entry);
+        const renderedText =
+          sheet.name === "PAB26_SubComponents" &&
+          entry.column === "A" &&
+          [4, 55].includes(row.number)
+            ? sourceText.replace(/\s+\(Annexure III, pp\.[^)]*\)$/, "")
+            : sourceText;
         const value = renderToStaticMarkup(
           React.createElement(
             React.Fragment,
             null,
             typeof entry.value === "string"
-              ? financeDisplayText(
-                  formatFinanceCell(entry)
-                    .trimStart()
-                    .replace(/^(?:Note|Reading):\s*/i, ""),
-                )
-              : formatFinanceCell(entry),
+              ? financeDisplayText(renderedText)
+              : renderedText,
           ),
         );
         assert.ok(
@@ -493,7 +576,7 @@ test("incomplete performance headings remain ungrouped without inventing fields"
   assert.doesNotMatch(markup, /finance-record-amount-group|Utilisation %/);
 });
 
-test("sub-component card headings omit the repeated prefix without changing other headings", () => {
+test("sub-component table headings omit the repeated prefix without changing other headings", () => {
   const subComponents = publication.sheets.find(
     ({ name }) => name === "PAB26_SubComponents",
   );
@@ -502,7 +585,7 @@ test("sub-component card headings omit the repeated prefix without changing othe
   );
   assert.doesNotMatch(markup, /Sub-component: /i);
   assert.match(markup, /Academic support through BRC\/URC\/CRC/);
-  assert.match(markup, /finance-record-card--total/);
+  assert.match(markup, /finance-subcomponents-table__row--total/);
 
   const districts = publication.sheets.find(
     ({ name }) => name === "PAB26_District_Alloc",
@@ -511,6 +594,162 @@ test("sub-component card headings omit the repeated prefix without changing othe
     React.createElement(FinanceSheetContent, { sheet: districts }),
   );
   assert.match(districtMarkup, /District: Agra/);
+});
+
+test("2025-26 sub-component table shows only approved total, expenditure total and unspent", () => {
+  const sheet = structuredClone(
+    publication.sheets.find(({ name }) => name === "PAB26_SubComponents"),
+  );
+  const original = structuredClone(sheet);
+  const markup = renderToStaticMarkup(
+    React.createElement(FinanceSheetContent, { sheet }),
+  );
+  assert.deepEqual(sheet, original);
+  const nextSection = markup.indexOf("B. 2026-27: proposed");
+  assert.notEqual(nextSection, -1);
+  const firstSection = markup.slice(0, nextSection);
+  assert.match(
+    firstSection,
+    /class="finance-section-heading">A\. 2025-26: approval \(incl\. spill-over\) and expenditure till date<\/h4>/,
+  );
+  const expected = [
+    "Sub-component",
+    "Approved total",
+    "Expenditure total",
+    "Unspent (approved − expenditure)",
+  ];
+  assert.deepEqual(
+    [
+      ...new Set(
+        [...firstSection.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(
+          (match) => match[1],
+        ),
+      ),
+    ],
+    expected,
+  );
+  assert.doesNotMatch(firstSection, /finance-record-card|finance-record-switch/);
+  const firstRow = firstSection.match(
+    /<tr[^>]*>[\s\S]*?<th scope="row">Academic support through BRC\/URC\/CRC<\/th>[\s\S]*?<\/tr>/,
+  )?.[0];
+  assert.ok(firstRow);
+  for (const address of ["E6", "H6", "J6"])
+    assert.ok(firstRow.includes(formatFinanceCell(financeCell(sheet, address))));
+  const next = markup.slice(nextSection);
+  assert.match(
+    next,
+    /<th scope="col">Sub-component<\/th><th scope="col">Proposed total<\/th><th scope="col">Recommended total<\/th>/,
+  );
+  assert.doesNotMatch(next, /<th scope="col">Proposed R<\/th>/);
+  assert.doesNotMatch(next, /finance-record-switch/);
+
+  sheet.rows.find(({ number }) => number === 6).cells.find(
+    ({ column }) => column === "E",
+  ).value = null;
+  const missing = renderToStaticMarkup(
+    React.createElement(FinanceSheetContent, { sheet }),
+  );
+  assert.match(
+    missing,
+    /<td[^>]*>Not available<\/td>/,
+  );
+
+  sheet.rows.find(({ number }) => number === 5).cells.find(
+    ({ column }) => column === "E",
+  ).value = "Unexpected heading";
+  assert.throws(
+    () => renderToStaticMarkup(React.createElement(FinanceSheetContent, { sheet })),
+    /Missing sub-component heading: Approved total/,
+  );
+});
+
+test("2026-27 sub-components use a table with source total headings", () => {
+  const sheet = publication.sheets.find(
+    ({ name }) => name === "PAB26_SubComponents",
+  );
+  const markup = renderToStaticMarkup(
+    React.createElement(FinanceSheetContent, { sheet }),
+  );
+  const secondSection = markup.slice(markup.indexOf("B. 2026-27: proposed"));
+  assert.match(
+    secondSection,
+    /B\. 2026-27: proposed by State and recommended by DoSEL<\/h4>/,
+  );
+  assert.match(secondSection, /2026-27 sub-component amounts \(Rs lakh\)/);
+  assert.match(
+    secondSection,
+    /<th scope="col">Sub-component<\/th><th scope="col">Proposed total<\/th><th scope="col">Recommended total<\/th>/,
+  );
+  assert.doesNotMatch(secondSection, /finance-record-card/);
+  assert.doesNotMatch(
+    secondSection,
+    /<th scope="col">Approved total<\/th>|<th scope="col">Expenditure total<\/th>/,
+  );
+});
+
+test("sub-component table rows with all-zero totals are highlighted without treating missing values as zero", () => {
+  const source = publication.sheets.find(
+    ({ name }) => name === "PAB26_SubComponents",
+  );
+  for (const { headerNumber, rowNumber, headings, title } of [
+    {
+      headerNumber: 5,
+      rowNumber: 6,
+      headings: [
+        "Approved total",
+        "Expenditure total",
+        "Unspent (approved − expenditure)",
+      ],
+      title: "Academic support through BRC/URC/CRC",
+    },
+    {
+      headerNumber: 56,
+      rowNumber: 57,
+      headings: ["Proposed total", "Recommended total"],
+      title: "Academic support through BRC/URC/CRC",
+    },
+  ]) {
+    const sheet = structuredClone(source);
+    const header = sheet.rows.find(({ number }) => number === headerNumber);
+    const row = sheet.rows.find(({ number }) => number === rowNumber);
+    assert.ok(header);
+    assert.ok(row);
+    for (const heading of headings) {
+      const column = header.cells.find(
+        (cell) => cell.value === heading,
+      )?.column;
+      assert.ok(column);
+      row.cells.find((cell) => cell.column === column).value = 0;
+    }
+    let markup = renderToStaticMarkup(
+      React.createElement(FinanceSheetContent, { sheet }),
+    );
+    const record = markup
+      .match(/<tr class="[^"]*finance-subcomponents-table__row--zero[^"]*"[\s\S]*?<\/tr>/g)
+      ?.find((candidate) => candidate.includes(title));
+    assert.ok(record);
+    assert.match(record, /finance-subcomponents-table__row--zero/);
+
+    const missingHeading = headings[0];
+    const missingColumn = header.cells.find(
+      (cell) => cell.value === missingHeading,
+    )?.column;
+    row.cells.find((cell) => cell.column === missingColumn).value = null;
+    markup = renderToStaticMarkup(
+      React.createElement(FinanceSheetContent, { sheet }),
+    );
+    const section = markup.slice(
+      markup.indexOf(headerNumber === 5 ? "A. 2025-26:" : "B. 2026-27:"),
+    );
+    const missingRecord = section
+      .match(/<tr(?: class="[^"]*")?[^>]*>[\s\S]*?<\/tr>/g)
+      ?.find((candidate) => candidate.includes(title));
+    assert.ok(missingRecord);
+    assert.doesNotMatch(
+      missingRecord,
+      /finance-subcomponents-table__row--zero/,
+    );
+  }
 });
 
 test("major component cards group complete R, NR and total headings without inventing missing fields", () => {
@@ -719,7 +958,7 @@ test("component view actions retain both periods and source markers", () => {
     const markup = renderToStaticMarkup(
       React.createElement(FinanceComparison, { sheets }),
     );
-    assert.equal((markup.match(/aria-label="View .*? details"/g) ?? []).length, 12);
+    assert.equal((markup.match(/aria-label="View .*? details"/g) ?? []).length, 11);
     assert.equal((markup.match(/<th scope="col">Action<\/th>/g) ?? []).length, 2);
     const access = globalThis.financeDialogCaptures.find(
       ({ name }) => name === "Access & Retention",
@@ -739,7 +978,9 @@ test("component view actions retain both periods and source markers", () => {
       ({ value }) => value === formatFinanceCell(financeCell(current, "Q5")),
     ));
     assert.ok(access.details.every(({ notes }) => notes.length > 0));
-    assert.ok(globalThis.financeDialogCaptures.some(({ name }) => name === "Total"));
+    assert.ok(
+      globalThis.financeDialogCaptures.every(({ name }) => name !== "Total"),
+    );
   } finally {
     delete globalThis.financeDialogCaptures;
   }
@@ -758,11 +999,11 @@ test("component report picker excludes component and sub-component reports", asy
         'import { Button } from "@/components/ui/button";',
         'const Button = ({ variant, ...props }) => React.createElement("button", props);',
       );
-  for (const name of ["PAB_Overview", "PAB26_Overview"]) {
+  for (const name of ["PAB_Spillover_Key", "PAB26_Spillover_Progress"]) {
     const { FinanceExplorer } = await import(
       moduleUrl(
         explorerSource.replace(
-          'useState("PAB26_Overview")',
+          'useState("PAB26_Spillover_Progress")',
           `useState(${JSON.stringify(name)})`,
         ),
         "test.tsx",
@@ -773,11 +1014,98 @@ test("component report picker excludes component and sub-component reports", asy
     );
     assert.doesNotMatch(markup, /<span>Major components<\/span>/);
     assert.doesNotMatch(markup, /<span>Sub-components<\/span>/);
+    assert.doesNotMatch(markup, /Budget overview/);
     assert.match(markup, /<span>Equity activity lines<\/span>/);
   }
 });
 
-test("comparison opens the complete sub-component report without a major-component filter", async () => {
+test("snapshot worksheet slices retain only their category section and source period", () => {
+  const expected = [
+    ["PAB_Overview", 0, "A. Approved outlay 2025-26"],
+    ["PAB_Overview", 1, "B. Funds position 2025-26"],
+    ["PAB_Overview", 2, "C. 2024-25 performance by scheme"],
+    ["PAB_Overview", 3, "D. Spill-over sheet 2024-25"],
+    ["PAB26_Overview", 0, "A. Approved outlay 2026-27"],
+    ["PAB26_Overview", 1, "B. Financing of the 2026-27 approval"],
+    ["PAB26_Overview", 2, "C. 2025-26 performance by scheme"],
+    ["PAB26_Overview", 3, "D. Spill-over into 2026-27: dashboard"],
+  ];
+  for (const [name, tableIndex, heading] of expected) {
+    const sheet = publication.sheets.find((entry) => entry.name === name);
+    const section = financeTableSection(sheet, tableIndex);
+    assert.equal(section.tables.length, 1);
+    assert.equal(section.tables[0].header, sheet.tables[tableIndex].header);
+    assert.ok(
+      section.rows.some((row) =>
+        String(row.cells[0]?.value ?? "").startsWith(heading),
+      ),
+    );
+    assert.ok(
+      section.rows.every(
+        ({ number }) =>
+          number <=
+          (sheet.tables[tableIndex + 1]
+            ? sheet.tables[tableIndex + 1].header - 1
+            : sheet.rows.at(-1).number),
+      ),
+    );
+    if (tableIndex === 3) {
+      assert.ok(
+        section.rows.some((row) => row.number === sheet.rows.at(-1).number),
+        `Missing final source note for ${name}`,
+      );
+    }
+    assert.ok(
+      section.rows.every(
+        (row) =>
+          !sheet.tables.some(
+            (table, index) =>
+              index !== tableIndex &&
+              row.number >= table.header &&
+              row.number <= table.end,
+          ),
+      ),
+    );
+  }
+  assert.throws(
+    () =>
+      financeTableSection(
+        publication.sheets.find((entry) => entry.name === "PAB_Overview"),
+        99,
+      ),
+    /Missing finance table/,
+  );
+});
+
+test("snapshot detail dialogs show two report periods and only the selected source section", async () => {
+  const { FinanceSnapshotDialog } = await import(snapshotDialogUrl);
+  const previous = publication.sheets.find(
+    ({ name }) => name === "PAB_Overview",
+  );
+  const current = publication.sheets.find(
+    ({ name }) => name === "PAB26_Overview",
+  );
+  const markup = renderToStaticMarkup(
+    React.createElement(FinanceSnapshotDialog, {
+      title: "Opening balance",
+      details: [
+        { sheet: financeTableSection(previous, 1) },
+        { sheet: financeTableSection(current, 1) },
+      ],
+    }),
+  );
+  assert.ok(markup.includes('aria-label="View more: Opening balance"'));
+  assert.match(markup, /class="finance-snapshot-action"[^>]*aria-label="View more: Opening balance"/);
+  assert.match(markup, /View more<svg[^>]*lucide-arrow-right/);
+  assert.ok(markup.includes('aria-label="Opening balance periods"'));
+  assert.match(markup, /aria-pressed="false"[^>]*>2025-26/);
+  assert.match(markup, /aria-pressed="true"[^>]*>2026-27/);
+  assert.ok(markup.includes('class="stack finance-report-body"'));
+  assert.ok(markup.includes("B. Financing of the 2026-27 approval"));
+  assert.doesNotMatch(markup, /2024-25 performance by scheme/);
+});
+
+test("comparison opens both sub-component sections without a major-component filter", async () => {
   const sheet = publication.sheets.find(
     ({ name }) => name === "PAB26_SubComponents",
   );
@@ -824,7 +1152,11 @@ test("comparison opens the complete sub-component report without a major-compone
   const report = renderToStaticMarkup(
     React.createElement(FinanceSheetContent, { sheet }),
   );
-  assert.match(markup, /not filtered by major component/);
+  assert.doesNotMatch(
+    markup,
+    /Not filtered by major component|Reporting bases differ/i,
+  );
+  assert.doesNotMatch(markup, /Annexure III, pp\./);
   assert.ok(markup.includes(report));
   assert.match(markup, /2025-26: approval/);
   assert.match(markup, /2026-27: proposed/);
@@ -927,98 +1259,26 @@ test("component dialog groups measures and preserves standalone values and sourc
   }
 });
 
-test("equity activities occupy separate rows with only exact unambiguous matches", () => {
-  const stylesheet = postcss.parse(read("src/app/styles/components.css"));
-  const layout = stylesheet.nodes.find(
-    (node) => node.selector === ".finance-equity-cards",
-  );
-  assert.equal(
-    layout.nodes.find(({ prop }) => prop === "grid-template-columns").value,
-    "minmax(0, 1fr)",
-  );
-  const values = stylesheet.nodes.find(
-    (node) => node.selector === ".finance-equity-year dl",
-  );
-  assert.equal(
-    values.nodes.find(({ prop }) => prop === "grid-template-columns").value,
-    "repeat(3, minmax(0, 1fr))",
-  );
-  assert.ok(stylesheet.nodes.find(
-    (node) => node.selector === ".finance-equity-year dl > div",
-  ));
-  const sheets = ["PAB_Equity_Lines", "PAB26_Equity_Lines"].map((name) =>
-    publication.sheets.find((sheet) => sheet.name === name),
-  );
+test("comparison omits equity activities while source reports retain them", () => {
   const markup = renderToStaticMarkup(
     React.createElement(FinanceComparison, { sheets: publication.sheets }),
   );
-  const equity = markup.slice(markup.indexOf('aria-label="Equity activities for both years"'));
-  const cards = [...equity.matchAll(/<article class="finance-comparison-item">([\s\S]*?)<\/article>/g)]
-    .map(([, card]) => card);
-  const sourceRows = sheets.map((sheet) =>
-    sheet.rows.filter((row) => row.number > sheet.tables[0].header && row.number <= sheet.tables[0].end),
+  assert.doesNotMatch(
+    markup,
+    /View equity activities for both years|Equity activity lists|Equity area:/,
   );
-  const key = (row) => JSON.stringify(["A", "B", "C"].map(
-    (column) => row.cells.find((cell) => cell.column === column)?.value,
-  ));
-  const keys = new Set(sourceRows.flat().map(key));
-  assert.equal(cards.length, keys.size);
-  const escape = (text) => renderToStaticMarkup(React.createElement("span", null, text)).slice(6, -7);
-  for (const activityKey of keys) {
-    const [area, , activity] = JSON.parse(activityKey);
-    const matching = cards.filter((card) =>
-      card.includes(`${escape(activity)}</h4>`) &&
-      card.includes(`Equity area: ${escape(area)}</p>`),
-    );
-    const rows = sourceRows.map((year) => year.filter((row) => key(row) === activityKey));
-    assert.ok(rows.every((year) => year.length <= 1));
-    const expectedCard = matching.find((card) => {
-      const panels = [...card.matchAll(/<section class="finance-equity-year"[^>]*>([\s\S]*?)<\/section>/g)]
-        .map(([, panel]) => panel);
-      if (panels.length !== 2) return false;
-      return rows.every((year, index) => {
-        if (!panels[index].includes(`<h5>${sheets[index].group}</h5>`)) return false;
-        if (!year.length) return panels[index].includes("No unambiguous exact match in this report.");
-        const row = year[0];
-        const value = (column) => formatFinanceCell(row.cells.find((cell) => cell.column === column));
-        const entry = renderToStaticMarkup(
-          React.createElement("dl", null,
-            ...[["Level", "B"], ["Recommended units", "F"], ["Recommended amount (Rs lakh)", "G"]].map(([label, column]) =>
-              React.createElement("div", { key: column },
-                React.createElement("dt", null, label),
-                React.createElement("dd", null, value(column)),
-              ),
-            ),
-          ),
-        );
-        return panels[index].includes(entry);
-      });
-    });
-    assert.ok(expectedCard, `Missing correctly separated activity: ${activityKey}`);
-  }
-  assert.equal((equity.match(/<dl>/g) ?? []).length, sourceRows.flat().length);
-
-  const duplicateSheets = structuredClone(publication.sheets);
-  const previous = duplicateSheets.find(({ name }) => name === "PAB_Equity_Lines");
-  const source = previous.rows.find((row) => key(row) === [...keys].find((item) =>
-    sourceRows.every((year) => year.some((row) => key(row) === item)),
-  ));
-  const replacement = previous.rows.find((row) =>
-    row.number > previous.tables[0].header && row.number <= previous.tables[0].end && row.number !== source.number,
+  const sheet = publication.sheets.find(
+    ({ name }) => name === "PAB26_Equity_Lines",
   );
-  replacement.cells = structuredClone(source.cells);
-  const duplicateMarkup = renderToStaticMarkup(
-    React.createElement(FinanceComparison, { sheets: duplicateSheets }),
+  const firstActivity = sheet.rows.find(
+    ({ number }) => number > sheet.tables[0].header && number <= sheet.tables[0].end,
   );
-  const title = formatFinanceCell(source.cells.find(({ column }) => column === "C"));
-  const duplicateCards = [...duplicateMarkup.matchAll(/<article class="finance-comparison-item">([\s\S]*?)<\/article>/g)]
-    .map(([, card]) => card)
-    .filter((card) => card.includes(`${escape(title)}</h4>`));
-  assert.equal(duplicateCards.length, 3);
-  for (const card of duplicateCards) {
-    assert.equal((card.match(/<dl>/g) ?? []).length, 1);
-    assert.match(card, /No unambiguous exact match in this report/);
-  }
+  const report = renderToStaticMarkup(
+    React.createElement(FinanceSheetContent, { sheet }),
+  );
+  assert.ok(
+    report.includes(formatFinanceCell(firstActivity.cells.find(({ column }) => column === "C"))),
+  );
 });
 
 test("comparison heading omits the guidance notice while retaining the fresh budget basis", () => {
@@ -1028,7 +1288,7 @@ test("comparison heading omits the guidance notice while retaining the fresh bud
   assert.match(markup, /Budget by education level<\/h3>/);
   assert.doesNotMatch(markup, /Fresh budget by education level<\/h3>/);
   assert.doesNotMatch(markup, /aria-label="Note: How to compare"/);
-  assert.match(markup, /aria-label="Note: Equity activity lists"/);
+  assert.doesNotMatch(markup, /aria-label="Note: Equity activity lists"/);
   assert.match(markup, /<dt>2025-26 total fresh \(Rs lakh\)<\/dt>/);
   assert.match(markup, /<dt>2026-27 total fresh \(Rs lakh\)<\/dt>/);
 });
@@ -1041,26 +1301,33 @@ test("year comparisons align common categories and preserve differing source bas
   assert.ok(markup.includes("Recommended budget by major component"));
   assert.ok(markup.includes("2025-26 (Rs lakh)"));
   assert.ok(markup.includes("2026-27 (Rs lakh)"));
+  const recommendedStart = markup.indexOf(
+    'aria-label="Recommended budget by major component',
+  );
+  assert.notEqual(recommendedStart, -1);
+  assert.doesNotMatch(
+    markup.slice(recommendedStart),
+    /finance-comparison-item--total/,
+  );
   assert.doesNotMatch(
     markup,
     /<dt>202[56]-2[67] (?:fresh approval|recommended)/,
   );
   assert.doesNotMatch(markup, /aria-label="Note: Fresh approval"/);
-  assert.ok(markup.includes("differ between years"));
-  assert.ok(markup.includes("View equity activities for both years"));
+  assert.doesNotMatch(markup, /View equity activities for both years/);
   assert.doesNotMatch(
     markup,
     /finance-comparison-intro|finance-comparison-card-copy|aria-label="Note: (?:Recommended totals|Spill-over)"/,
   );
   assert.doesNotMatch(markup, /aria-label="Note: How to compare"/);
-  assert.match(markup, /aria-label="Note: Equity activity lists"/);
+  assert.doesNotMatch(markup, /aria-label="Note: Equity activity lists"/);
   assert.equal((markup.match(/<table\b/g) ?? []).length, 2);
   const yearCards = [
     ...markup.matchAll(
       /<dl class="finance-comparison-years">([\s\S]*?)<\/dl>/g,
     ),
   ];
-  assert.equal(yearCards.length, 5);
+  assert.equal(yearCards.length, 4);
   for (const [, card] of yearCards) {
     assert.equal(
       (card.match(/class="finance-comparison-year"/g) ?? []).length,
@@ -1110,7 +1377,6 @@ test("year comparisons align common categories and preserve differing source bas
   assert.ok(
     markup.includes(formatFinanceCell(financeCell(currentComponents, "Q5"))),
   );
-  assert.ok(markup.includes("Not available"));
 });
 
 test("recommended comparison pills show source changes and handle unavailable or mismatched bases", () => {
@@ -1168,7 +1434,7 @@ test("recommended comparison pills show source changes and handle unavailable or
   );
 });
 
-test("Finance links to its main sections and keeps period and report choices explicit", async () => {
+test("Finance keeps its main sections and period and report choices explicit", async () => {
   const explorerSource =
     `import React from ${JSON.stringify(reactUrl.href)};\n` +
     read("src/components/finance-explorer.tsx")
@@ -1197,6 +1463,10 @@ test("Finance links to its main sections and keeps period and report choices exp
           JSON.stringify(comparisonUrl),
         )
         .replace('"@/components/finance-explorer"', JSON.stringify(explorerUrl))
+        .replace(
+          '"@/components/finance-snapshot-dialog"',
+          JSON.stringify(snapshotDialogMockUrl),
+        )
         .replace('"@/components/finance-notice"', JSON.stringify(noticeUrl))
         .replace(
           '"lucide-react"',
@@ -1213,7 +1483,10 @@ test("Finance links to its main sections and keeps period and report choices exp
     "test.tsx",
   );
   const { default: FinancePage } = await import(pageUrl);
+  globalThis.financeSnapshotCaptures = [];
   const markup = renderToStaticMarkup(React.createElement(FinancePage));
+  const snapshotDetails = [...globalThis.financeSnapshotCaptures];
+  delete globalThis.financeSnapshotCaptures;
   assert.doesNotMatch(
     markup,
     /finance-orientation|finance-snapshot-intro|finance-explorer-intro|finance-report-context/,
@@ -1248,23 +1521,19 @@ test("Finance links to its main sections and keeps period and report choices exp
       '<span class="finance-hero-period">PAB 2025-26 &amp; 2026-27</span>',
     ),
   );
-  assert.equal((markup.match(/aria-pressed=/g) ?? []).length, 8);
-  assert.equal((markup.match(/aria-pressed="true"/g) ?? []).length, 2);
+  assert.equal((markup.match(/aria-pressed=/g) ?? []).length, 9);
+  assert.equal((markup.match(/aria-pressed="true"/g) ?? []).length, 3);
   assert.equal(
     (markup.match(/finance-comparison-item--total/g) ?? []).length,
-    2,
+    1,
   );
   assert.doesNotMatch(markup, /finance-view-tabs/);
-  const sectionLinks = markup.match(
-    /<nav[^>]*aria-label="On this page">(.+?)<\/nav>/,
-  )?.[1];
-  assert.ok(sectionLinks);
+  assert.doesNotMatch(markup, /finance-section-links|aria-label="On this page"/);
   for (const id of [
     "finance-snapshot-heading",
     "finance-comparison-heading",
     "finance-details-heading",
   ]) {
-    assert.ok(sectionLinks.includes(`href="#${id}"`));
     assert.match(markup, new RegExp(`<h2 id="${id}"[^>]*tabindex="-1"`));
   }
   assert.ok(
@@ -1278,11 +1547,15 @@ test("Finance links to its main sections and keeps period and report choices exp
     /1\. Choose a period or equity linkage.*?aria-label="Financial periods".*?2\. Choose a report.*?class="finance-report-button"/,
   );
   assert.match(markup, /class="finance-report-heading" aria-live="polite"/);
-  assert.match(markup, /id="finance-sheet-heading"><svg[^>]*lucide-chart/);
+  assert.match(
+    markup,
+    /id="finance-sheet-heading"><svg[^>]*lucide-arrow-left-right/,
+  );
   assert.ok(markup.includes("lucide-layers"));
   assert.ok(markup.includes("lucide-map-pin"));
   assert.ok(markup.includes("District allocations and targeting"));
   assert.equal((markup.match(/class="panel finance-metric"/g) ?? []).length, 5);
+  assert.equal((markup.match(/aria-label="View more:/g) ?? []).length, 5);
   assert.equal(
     (markup.match(/class="finance-metric-current"/g) ?? []).length,
     5,
@@ -1298,6 +1571,20 @@ test("Finance links to its main sections and keeps period and report choices exp
   assert.ok(snapshot.includes('aria-label="Expenditure &amp; utilisation"'));
   assert.match(snapshot, /Newly approved budget, excluding spill-over\./);
   assert.match(snapshot, /Budget carried forward for work approved earlier\./);
+  assert.equal(snapshotDetails.length, 5);
+  assert.deepEqual(
+    snapshotDetails.map(({ title, details }) => [
+      title,
+      ...details.map(({ sheet }) => sheet.tables[0].header),
+    ]),
+    [
+      ["Approved outlay", 4, 5],
+      ["Fresh approval", 4, 5],
+      ["Opening balance", 11, 14],
+      ["Expenditure & utilisation", 19, 23],
+      ["Spill-over", 26, 33],
+    ],
+  );
   for (const [sheetName, addresses] of [
     ["PAB26_Overview", ["F9", "E9", "B15", "G27", "J27", "G37"]],
     ["PAB_Overview", ["F8", "E8", "B14", "C23", "D23", "B8"]],
@@ -1319,15 +1606,16 @@ test("Finance links to its main sections and keeps period and report choices exp
   assert.ok(markup.includes("71.7%"));
   assert.ok(markup.includes("12,10,454.13"));
   assert.ok(markup.includes("12,74,632.00"));
+  assert.doesNotMatch(markup, /Budget overview/);
   for (const [name, group, count] of [
-    ["PAB_Overview", "2025-26", 6],
-    ["PAB26_District_Alloc", "2026-27", 8],
+    ["PAB_Spillover_Key", "2025-26", 5],
+    ["PAB26_District_Alloc", "2026-27", 7],
     ["Equity_PAB_Linkage", "Equity linkage", 4],
   ]) {
     const { FinanceExplorer } = await import(
       moduleUrl(
         explorerSource.replace(
-          'useState("PAB26_Overview")',
+          'useState("PAB26_Spillover_Progress")',
           `useState(${JSON.stringify(name)})`,
         ),
         "test.tsx",

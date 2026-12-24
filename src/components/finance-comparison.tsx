@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowUp,
   ChartNoAxesCombined,
-  HeartHandshake,
   Layers,
   Wallet,
 } from "lucide-react";
@@ -14,7 +13,6 @@ import {
   type FinanceRow,
   type FinanceSheet,
 } from "@/lib/finance";
-import { FinanceNotice } from "@/components/finance-notice";
 import { financeCardIcon } from "@/components/finance-card-icon";
 import {
   FinanceComponentDialog,
@@ -204,7 +202,6 @@ function ComparisonCards({
   componentAction?: React.ReactNode;
 }) {
   const regularRows = asideTotal ? rows.filter((row) => !row.isTotal) : rows;
-  const totalRows = asideTotal ? rows.filter((row) => row.isTotal) : [];
 
   const renderCard = ({
     id,
@@ -259,7 +256,7 @@ function ComparisonCards({
 
   return (
     <div
-      className={`finance-comparison-cards${asideTotal ? " finance-comparison-cards--aside-total" : ""}`}
+      className={asideTotal ? undefined : "finance-comparison-cards"}
       role="region"
       aria-label={label}
     >
@@ -331,104 +328,10 @@ function ComparisonCards({
               );
             })}
           </div>
-          <div className="finance-comparison-total-rail">
-            {totalRows.map(renderCard)}
-          </div>
         </>
       ) : (
         rows.map(renderCard)
       )}
-    </div>
-  );
-}
-
-function EquityActivityCards({ sheets }: { sheets: FinanceSheet[] }) {
-  const activities = new Map<
-    string,
-    { area: string; activity: string; years: Map<string, FinanceRow[]> }
-  >();
-  for (const sheet of sheets) {
-    for (const row of tableRows(sheet)) {
-      const area = comparisonText(row, "A", sheet.name);
-      const level = comparisonText(row, "B", sheet.name);
-      const activity = comparisonText(row, "C", sheet.name);
-      const key = JSON.stringify([area, level, activity]);
-      const entry = activities.get(key) ?? {
-        area: financeDisplayText(area),
-        activity: financeDisplayText(activity),
-        years: new Map<string, FinanceRow[]>(),
-      };
-      const rows = entry.years.get(sheet.group) ?? [];
-      rows.push(row);
-      entry.years.set(sheet.group, rows);
-      activities.set(key, entry);
-    }
-  }
-
-  const activityRows = [...activities].flatMap(([key, entry]) => {
-    if ([...entry.years.values()].every((rows) => rows.length === 1)) {
-      return [{ key, ...entry }];
-    }
-    return [...entry.years].flatMap(([group, rows]) =>
-      rows.map((row) => ({
-        key: `${key}-${group}-${row.number}`,
-        area: entry.area,
-        activity: entry.activity,
-        years: new Map([[group, [row]]]),
-      })),
-    );
-  });
-
-  return (
-    <div
-      className="finance-comparison-cards finance-equity-cards"
-      role="region"
-      aria-label="Equity activities for both years"
-    >
-      {activityRows.map(({ key, area, activity, years }) => {
-        const CardIcon = financeCardIcon(area);
-        return (
-          <article className="finance-comparison-item" key={key}>
-            <h4>
-              <CardIcon size={16} aria-hidden="true" />
-              {activity}
-            </h4>
-            <p className="finance-equity-area">Equity area: {area}</p>
-            <div className="finance-equity-years">
-              {sheets.map(({ group }) => {
-                const row = years.get(group)?.[0];
-                return (
-                  <section
-                    className="finance-equity-year"
-                    aria-label={`${activity}, ${group}`}
-                    key={group}
-                  >
-                    <h5>{group}</h5>
-                    {row ? (
-                      <dl>
-                        <div>
-                          <dt>Level</dt>
-                          <dd>{displayCell(row, "B")}</dd>
-                        </div>
-                        <div>
-                          <dt>Recommended units</dt>
-                          <dd>{displayCell(row, "F")}</dd>
-                        </div>
-                        <div>
-                          <dt>Recommended amount (Rs lakh)</dt>
-                          <dd>{displayCell(row, "G")}</dd>
-                        </div>
-                      </dl>
-                    ) : (
-                      <p>No unambiguous exact match in this report.</p>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
-          </article>
-        );
-      })}
     </div>
   );
 }
@@ -519,8 +422,6 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
     };
   });
 
-  const previousEquity = sheetNamed(sheets, "PAB_Equity_Lines");
-  const currentEquity = sheetNamed(sheets, "PAB26_Equity_Lines");
   return (
     <section
       className="panel stack finance-comparison"
@@ -572,19 +473,6 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
           />
         </section>
       </div>
-      <details className="finance-comparison-details">
-        <summary>
-          <HeartHandshake size={18} aria-hidden="true" />
-          View equity activities for both years
-        </summary>
-        <FinanceNotice variant="note" title="Equity activity lists">
-          Only exact activity, equity area and level labels share a row. Lines
-          may differ between years or in scope, so no year-to-year change is
-          calculated. “Not available” means the source has no value for that
-          entry.
-        </FinanceNotice>
-        <EquityActivityCards sheets={[previousEquity, currentEquity]} />
-      </details>
     </section>
   );
 }

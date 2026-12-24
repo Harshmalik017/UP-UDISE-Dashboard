@@ -77,6 +77,9 @@ The [Finance page](../../src/app/finance/page.tsx) pairs the twelve original
 summary figures in five metric cards, with expenditure and utilisation sharing
 one card. It keeps both reporting periods and
 spill-over bases explicit rather than calculating misleading year-on-year changes.
+Each card opens its source-matched overview section in a dialog with separate
+2025-26 and 2026-27 controls. The duplicate Budget overview choice is omitted
+from the report explorer.
 The publication retains all source tables and supplementary numeric values,
 all 75 district allocation rows and rank workings, and all 16 equity/PAB
 evidence chains; the page omits only printed-total and check-only diagnostics.
@@ -110,16 +113,21 @@ denominators are organized in cards; the unlabeled source figure remains
 unlabeled. Comparison cards appear in a separate section above the explorer
 and preserve both years and differing reporting bases. Fresh and recommended
 groups use distinct tints and icons. Fresh-budget cards show year sub-cards;
-recommended components use two tables and a Total card with units.
+recommended components use two tables without a separate Total card.
 The sub-components report is accessed from the comparison area as a whole,
-not filtered by major component, and retains both source sections.
+not filtered by major component, and retains both source sections. Its 2025-26
+table shows only approved total, expenditure total and unspent; other fields
+remain in the publication. Its 2026-27 table shows only the source's proposed
+total and recommended total; other fields remain in the publication.
+Sub-component rows with zero values across all three 2025-26 totals or both
+2026-27 totals are highlighted in red; unavailable values do not count as zero.
 Recommended components show the source's 2025-26 to 2026-27 percentage
 change only when the source's prior-year basis matches the displayed amount;
 unavailable values or mismatched bases are shown explicitly.
 The comparison guidance notice is removed; year labels on the education-level
 cards identify their total-fresh basis.
-Equity activity rows pair only unambiguous exact activity, area and level
-labels; differing or missing year entries are explicitly identified.
+Equity activity records remain available through the report explorer rather
+than in the comparison section.
 Printed-total and check-only columns/rows are hidden from the
 page to avoid presenting diagnostics as approved figures. The source values,
 notes, formulas and checks remain unchanged in the publication. Section

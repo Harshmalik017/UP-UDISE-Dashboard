@@ -59,6 +59,10 @@ function displayValue(cell?: FinanceCell) {
   return financeDisplayText(formatFinanceCell(cell));
 }
 
+function displaySectionHeading(cell: FinanceCell) {
+  return displayValue(cell).replace(/\s+\(Annexure III, pp\.[^)]*\)$/, "");
+}
+
 function identityColumnFor(header: FinanceRow, columns: string[]) {
   const priorities = [
     /^activity\b/i,
@@ -493,6 +497,9 @@ function FinanceCards({
   columns,
   identityColumn,
   amountGroups,
+  zeroCardHeadings,
+  tableView,
+  tableCaption,
   issueCards,
   componentCards,
 }: {
@@ -506,12 +513,15 @@ function FinanceCards({
     spillover: string;
     approvedTotal: string;
   };
+  zeroCardHeadings?: string[];
+  tableView?: boolean;
+  tableCaption?: string;
   issueCards?: boolean;
   componentCards?: boolean;
 }) {
   const [showAll, setShowAll] = useState(false);
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
-  const expandableRows = rows.length > 6 && columns.length > 3;
+  const expandableRows = !tableView && rows.length > 6 && columns.length > 3;
   const gridClass =
     !expandableRows && amountGroups
       ? "finance-record-grid finance-record-grid--wide"
@@ -536,10 +546,22 @@ function FinanceCards({
     expanded,
   );
   const sectionHeading = header.cells.find((cell) => cell.column === "A");
+  const zeroCardColumns = zeroCardHeadings?.map((heading) => {
+    const column = header.cells.find((cell) => cell.value === heading)?.column;
+    if (!column)
+      throw new Error(`Missing finance zero-card heading: ${heading}.`);
+    return column;
+  });
+  const hasZeroAmounts = (row: FinanceRow) =>
+    Boolean(zeroCardColumns?.length) &&
+    (zeroCardColumns ?? []).every((column) => {
+      const value = row.cells.find((cell) => cell.column === column)?.value;
+      return typeof value === "number" && value === 0;
+    });
   const sectionTitle =
     typeof sectionHeading?.value === "string" &&
     /^[A-Z]\.\s/.test(sectionHeading.value)
-      ? displayValue(sectionHeading)
+      ? displaySectionHeading(sectionHeading)
       : undefined;
   const identityHeading = header.cells.find(
     (cell) => cell.column === identityColumn,
@@ -591,12 +613,80 @@ function FinanceCards({
       )}
     </div>
   );
-  const cards = (
+  const cards = tableView ? (
+    <div
+      className="finance-subcomponents-table"
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+    >
+      {sectionTitle && (
+        <h4 className="finance-record-section-title">{sectionTitle}</h4>
+      )}
+      <table>
+        <caption className="sr-only">{tableCaption}</caption>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th scope="col" key={column}>
+                {displayValue(
+                  header.cells.find((cell) => cell.column === column),
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const title = displayValue(
+              row.cells.find((cell) => cell.column === identityColumn),
+            );
+            const total = isTotalRow(row);
+            const rowClass = [
+              total && "finance-subcomponents-table__row--total",
+              hasZeroAmounts(row) && "finance-subcomponents-table__row--zero",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            return (
+              <tr
+                className={rowClass || undefined}
+                key={row.number}
+                hidden={collapsed.has(row.number)}
+              >
+                {columns.map((column) => {
+                  const cell = row.cells.find(
+                    (entry) => entry.column === column,
+                  );
+                  return column === identityColumn ? (
+                    <th scope="row" key={column}>
+                      {title}
+                    </th>
+                  ) : (
+                    <td
+                      className={
+                        typeof cell?.value === "number" ? "numeric" : undefined
+                      }
+                      key={column}
+                      title={rawValue(cell)}
+                    >
+                      {displayValue(cell)}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  ) : (
     <div className={gridClass} role="region" aria-label={label}>
       {sectionTitle && (
         <h4 className="finance-record-section-title">{sectionTitle}</h4>
       )}
       {rows.map((row) => {
+        const allZeroAmounts = hasZeroAmounts(row);
         const title = displayValue(
           row.cells.find((cell) => cell.column === identityColumn),
         );
@@ -611,6 +701,7 @@ function FinanceCards({
         const cardClass = [
           "finance-record-card",
           total && "finance-record-card--total",
+          allZeroAmounts && "finance-record-card--zero",
           issueCards && "finance-record-card--issue",
           !issueCards &&
             !total &&
@@ -747,9 +838,48 @@ export function FinanceSourceTable({
       [header, ...rows].flatMap((row) => row.cells.map(({ column }) => column)),
     ),
   ].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const subcomponentApproval =
+    sheet.name === "PAB26_SubComponents" &&
+    header.number === sheet.tables[0]?.header;
+  const subcomponentProposal =
+    sheet.name === "PAB26_SubComponents" &&
+    header.number === sheet.tables[1]?.header;
+  const approvalHeadings = [
+    "Sub-component",
+    "Approved total",
+    "Expenditure total",
+    "Unspent (approved − expenditure)",
+  ];
+  const proposalHeadings = [
+    "Sub-component",
+    "Proposed total",
+    "Recommended total",
+  ];
+  const subcomponentTableHeadings = subcomponentApproval
+    ? approvalHeadings
+    : subcomponentProposal
+      ? proposalHeadings
+      : undefined;
+  const subcomponentTable = Boolean(subcomponentTableHeadings);
+  const zeroCardHeadings = subcomponentApproval
+    ? approvalHeadings.slice(1)
+    : subcomponentProposal
+      ? ["Proposed total", "Recommended total"]
+      : undefined;
+  if (subcomponentTableHeadings) {
+    for (const heading of subcomponentTableHeadings) {
+      if (!header.cells.some((cell) => cell.value === heading))
+        throw new Error(`Missing sub-component heading: ${heading}.`);
+    }
+  }
   const visibleColumns = columns.filter((column) => {
     const heading = header.cells.find((cell) => cell.column === column)?.value;
-    return !diagnosticColumn(heading);
+    return (
+      !diagnosticColumn(heading) &&
+      (!subcomponentTableHeadings ||
+        (typeof heading === "string" &&
+          subcomponentTableHeadings.includes(heading)))
+    );
   });
   const workingColumns = columns.filter((column) => {
     const heading = header.cells.find((cell) => cell.column === column)?.value;
@@ -799,6 +929,13 @@ export function FinanceSourceTable({
         columns={primaryColumns}
         identityColumn={identityColumn}
         amountGroups={amountGroups}
+        zeroCardHeadings={zeroCardHeadings}
+        tableView={subcomponentTable}
+        tableCaption={
+          subcomponentTable
+            ? `${sheet.group} sub-component amounts (Rs lakh)`
+            : undefined
+        }
         issueCards={sheet.name === "PAB26_Key_Issues"}
         componentCards={
           sheet.name === "PAB_Components" || sheet.name === "PAB26_Components"
@@ -860,7 +997,7 @@ export function FinanceSheetContent({ sheet }: { sheet: FinanceSheet }) {
         }
         return (
           <h4 className="finance-section-heading" key={row.number}>
-            {displayValue(row.cells[0])}
+            {displaySectionHeading(row.cells[0])}
           </h4>
         );
       }

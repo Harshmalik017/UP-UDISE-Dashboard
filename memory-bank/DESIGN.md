@@ -30,9 +30,11 @@ education data. Use the existing components and styles in `src/components` and
   its navy background from being overridden by the shared white panel style.
   Its PAB period is a pill; the separate amount-unit subtitle is removed,
   while individual amounts and table headings retain units.
-  In-page links jump to the snapshot, year comparison and financial reports.
-  Snapshot cards define budget terms alongside their original figures, and
-  the report explorer labels period and report selection as two steps.
+  The former in-page quick links are removed. Snapshot cards define budget
+  terms alongside their original figures, with centered View more buttons, and
+  the report explorer labels period and report selection as two steps. Each
+  snapshot card opens its relevant overview section in a dialog with separate
+  2025-26 and 2026-27 controls; Budget overview is omitted from the explorer.
   Period controls preserve the selected report where its counterpart exists.
   A sticky report list sits beside report details on wide screens and becomes a
   wrapping selector on smaller screens. A separate comparison section appears
@@ -64,12 +66,12 @@ education data. Use the existing components and styles in `src/components` and
   approvals by education level and recommended totals by major component for
   2025-26 and 2026-27. The two comparison groups use distinct tints and contextual
   heading icons. Education-level cards use nested year panels; recommended
-  components use two tables and a Total card. Year labels retain units and
+  components use two tables without the separate Total card. Year labels retain units and
   identify the total-fresh basis where applicable. Recommended components show
   source-reported changes with directional pills; missing
-  values and mismatched comparison bases are explicit. Equity activities have
-  individual rows with year panels; only exact activity, area and level labels
-  share a row, and ambiguous or differing entries remain separate. Spill-over reports remain separate
+  values and mismatched comparison bases are explicit. Equity activities remain
+  available in the report explorer rather than in a comparison disclosure.
+  Spill-over reports remain separate
   where their reporting bases differ.
 - District factsheets and topic views open in dashboard dialogs; standalone
   district routes are removed.

@@ -167,8 +167,16 @@ and sub-component tables, equity activities, spill-over/progress, key issues,
 75 district allocation rows with rank workings, and all 16 linkage chains.
 Major component and total details for both reporting periods are available from
 the comparison's View buttons rather than the financial report picker.
-The comparison also opens the full sub-components report in a separate dialog,
-without implying a mapping to individual major components.
+The comparison also opens the sub-components report in a separate dialog,
+without implying a mapping to individual major components. Its 2025-26
+table shows only approved total, expenditure total and unspent; omitted
+fields remain in the publication. Its 2026-27 table shows only the source's
+Proposed total and Recommended total; omitted fields remain in the publication.
+Rows whose displayed total fields are all numeric zero are highlighted red in
+both tables; unavailable values are not treated as zero.
+The sub-components dialog omits redundant explanatory copy and hides source
+annexure page references from its section headings; the source data remains
+unchanged in the publication.
 The detail dialog presents Recommended, Proposed, Approved, Expenditure and
 Utilisation Percentage in separate cards, grouping recurring, non-recurring and
 total figures by source report. Standalone measures remain separate with
@@ -198,19 +206,24 @@ separately. Printed-total and check-only fields are hidden from the display;
 all source values, notes, formulas and diagnostics remain unchanged in the
 publication. Section headings and supplementary numeric rows remain visible.
 Report navigation stays beside the cards on wide screens and wraps on smaller
-screens. In-page links lead to the snapshot, comparison and reports. Snapshot
-cards explain their budget terms, and the explorer labels period and report
-selection as two steps. Period changes retain a matching report where
-available. Comparison cards appear above the report explorer; major-component
-cards group matching recurring, non-recurring and total figures, and
+screens. The in-page quick links are removed. Snapshot cards explain their
+budget terms, with centered View more buttons, and the explorer labels period
+and report selection as two steps. Each snapshot card opens its relevant overview section
+in a dialog with separate 2025-26 and 2026-27 controls; the Budget overview
+entry is therefore omitted from the report explorer. Period changes retain a
+matching report where available. Comparison cards appear above the report
+explorer; major-component cards group matching recurring, non-recurring and total figures, and
 supplementary cards preserve
 source descriptions and denominators. Fresh and recommended comparison cards
 use different tints and contextual icons, with a separate, unit-labeled
 sub-card for each year. Recommended-component cards show source-reported
 changes when their comparison bases match; missing or mismatched values are
-explicit. Equity activities have individual rows with year panels; only
-unambiguous exact activity, area and level labels share a row. Long lists have a mixed-state-aware
-expand/collapse switch. District rank workings remain separate and expandable.
+explicit. The standalone recommended-component Total card is omitted from the
+comparison; totals remain available in the education-level view and source
+reports. Equity activity records remain accessible through the report
+explorer and are not duplicated in the comparison section. Long lists have a
+mixed-state-aware expand/collapse switch. District rank workings remain
+separate and expandable.
 Search,
 row/column counts and the repeated explanatory paragraphs are removed.
 The workbook provenance and source/definition accordions are also removed at

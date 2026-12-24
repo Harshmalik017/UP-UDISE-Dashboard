@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   ArrowLeftRight,
-  BarChart3,
   ChevronRight,
   CircleAlert,
   FileSpreadsheet,
@@ -21,7 +20,6 @@ import { FinanceNotice } from "@/components/finance-notice";
 import { financeReportForPeriod, type FinanceSheet } from "@/lib/finance";
 
 const reportIcons: Record<string, LucideIcon> = {
-  "Budget overview": BarChart3,
   "Equity activity lines": GraduationCap,
   "Spill-over and surrender": ArrowLeftRight,
   "Progress on earlier works": ArrowLeftRight,
@@ -31,9 +29,11 @@ const reportIcons: Record<string, LucideIcon> = {
 };
 
 export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
-  const [selected, setSelected] = useState("PAB26_Overview");
+  const [selected, setSelected] = useState("PAB26_Spillover_Progress");
   const reports = sheets.filter(
     ({ name }) =>
+      name !== "PAB_Overview" &&
+      name !== "PAB26_Overview" &&
       name !== "PAB_Components" &&
       name !== "PAB26_Components" &&
       name !== "PAB26_SubComponents",
