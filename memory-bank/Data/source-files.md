@@ -82,7 +82,7 @@ all 75 district allocation rows and rank workings, and all 16 equity/PAB
 evidence chains; the page omits only printed-total and check-only diagnostics.
 Compact period controls select 2025-26,
 2026-27 or equity linkage. Report navigation stays visible beside report details
-on wide screens and scrolls horizontally on smaller screens. Changing periods
+on wide screens and wraps on smaller screens. Changing periods
 keeps the same report when its counterpart exists, otherwise opens the
 period's first available report. Report rows use responsive labeled cards
 instead of horizontally scrolling tables; long lists use expandable cards with
@@ -91,13 +91,31 @@ district allocation cards retain physical quantities and need indicators.
 There is no search field or row/column-count text. The workbook provenance
 and report source/definition accordions are removed at the owner's request;
 their original contents remain in the publication and these source notes.
-Source notes appear as yellow warning pills; discrepancies and reconciliation
-notes use red warning-triangle alerts. The 2025-26 overview's Rs 0.99 lakh
+Source notes appear as yellow warning pills; standalone "Printed as Rs ...
+crore" notes are omitted where the amounts are already shown in lakh.
+Discrepancies and reconciliation notes use red warning-triangle alerts.
+The 2025-26 overview's Rs 0.99 lakh
 scheme-total discrepancy and Rs 11 lakh spill-over mismatch are called out near
 the top of the page, and the 2026-27 key-issues report is highlighted in red.
 Fresh non-recurring, fresh recurring and total fresh amounts are grouped
 together; spill-over and the approved total including spill-over appear in
-separate groups. Printed-total and check-only columns/rows are hidden from the
+separate groups. Both overview periods group related performance and
+spill-over fields inside cards without calculating new values. Contextual
+icons and consistent education-level tints aid navigation, while source
+notices use a full-width inline layout. Major-component cards group complete
+recurring, non-recurring and total sets by source heading and show remaining
+figures separately. The expansion switch includes hidden records and indicates
+mixed states without selecting either action. Supplementary figures and their
+denominators are organized in cards; the unlabeled source figure remains
+unlabeled. Comparison cards appear in a separate section above the explorer
+and preserve both years and differing reporting bases. Fresh and recommended
+groups use distinct tints, icons and separate year sub-cards with their units.
+Recommended component cards show the source's 2025-26 to 2026-27 percentage
+change only when the source's prior-year basis matches the displayed amount;
+unavailable values or mismatched bases are shown explicitly.
+The comparison guidance retains the differing spill-over reporting-basis
+caveat without a separate fresh-approval notice.
+Printed-total and check-only columns/rows are hidden from the
 page to avoid presenting diagnostics as approved figures. The source values,
 notes, formulas and checks remain unchanged in the publication. Section
 headings, derived numeric rows and numeric raw-value tooltips remain available.

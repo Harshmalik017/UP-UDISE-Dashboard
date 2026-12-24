@@ -180,7 +180,8 @@ with three, two and one columns at narrower breakpoints. The hero background
 uses a panel-qualified selector so the shared panel fill cannot hide its text.
 The PAB reporting period appears in a pill and the separate unit subtitle is
 removed; amounts and table headings retain units. Source notes appear as
-yellow warning pills, and discrepancy/reconciliation notes use red
+yellow warning pills, except redundant standalone printed-crore notes where
+the corresponding amounts are already shown in lakh. Discrepancy/reconciliation notes use red
 warning-triangle alerts. The 2025-26 scheme-total and spill-over discrepancies
 are called out near the top of the page; the 2026-27 key-issues report has red
 issue styling. Fresh non-recurring, fresh recurring and total fresh amounts
@@ -188,11 +189,20 @@ are grouped, with spill-over and the approved total including spill-over shown
 separately. Printed-total and check-only fields are hidden from the display;
 all source values, notes, formulas and diagnostics remain unchanged in the
 publication. Section headings and supplementary numeric rows remain visible.
-Report navigation
-stays beside the tables on wide screens and scrolls horizontally on smaller
-screens. Period changes retain a matching report where available. Tables use
-alternating rows and highlighted totals, with district rank workings in a
-separate expandable table rather than the primary allocation view. Search,
+Report navigation stays beside the cards on wide screens and wraps on smaller
+screens. In-page links lead to the snapshot, comparison and reports. Snapshot
+cards explain their budget terms, and the explorer labels period and report
+selection as two steps. Period changes retain a matching report where
+available. Comparison cards appear above the report explorer; major-component
+cards group matching recurring, non-recurring and total figures, and
+supplementary cards preserve
+source descriptions and denominators. Fresh and recommended comparison cards
+use different tints and contextual icons, with a separate, unit-labeled
+sub-card for each year. Recommended-component cards show source-reported
+changes when their comparison bases match; missing or mismatched values are
+explicit. Long lists have a mixed-state-aware
+expand/collapse switch. District rank workings remain separate and expandable.
+Search,
 row/column counts and the repeated explanatory paragraphs are removed.
 The workbook provenance and source/definition accordions are also removed at
 the owner's request; original source metadata remains in the publication
@@ -673,6 +683,11 @@ The owner removed the original state and district workbooks from this workspace.
 
 The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
 
+The Finance navigation and budget explanation update passed 18 focused Node
+tests, three contrast tests, targeted lint and formatting, type checking and
+the publication-only production build. The local browser redirected to
+sign-in; owner visual review remains open.
+
 For Finance (2026-12-24), the full 12-sheet publication exactly reproduces
 the hash-verified workbook. Financial values, notes, totals and working columns
 remain in the publication; display-only cleanup hides technical coordinates,
@@ -684,6 +699,24 @@ build. The full pipeline suite passes 81 of 84 tests; the same three tests
 require missing original UDISE+ workbooks. Repository-wide formatting flags
 the unchanged equity-planning stylesheet; it was not modified for Finance.
 Owner manual UI review and independent primary PAB reconciliation remain open.
+The finance report clarity refresh adds contextual icons, education-level
+tints, full-width inline notices, and source-field groupings for both overview
+periods without changing the publication. Finance rendering regressions,
+contrast tests, lint, type checking, publication verification and the
+publication-only production build passed. Owner manual UI review remains open.
+The comparison and component-card refresh passed sixteen Finance regressions,
+three contrast tests, lint, type checking, changed-file formatting, publication
+verification and a publication-only production build. The local browser
+redirected to sign-in; owner manual UI review remains open.
+The comparison card refinement passed the same focused Finance, contrast,
+lint, type-checking, formatting, publication and production-build checks;
+owner visual review remains open.
+The subsequent notice cleanup passed seventeen Finance regressions, lint,
+type checking, changed-file formatting, publication verification and a
+publication-only production build. Owner UI review remains open.
+The source-reported component change pills passed eighteen Finance regressions
+and three contrast tests. Lint and build are deferred during the owner's UI
+iteration; manual UI review remains open.
 The Finance presentation cleanup separately passed all six Finance regressions,
 lint, type checking, changed-source formatting, publication integrity and a
 production build; figures remain visible without technical worksheet labels

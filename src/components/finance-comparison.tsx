@@ -1,16 +1,58 @@
 import React from "react";
 import {
+  ChartNoAxesCombined,
+  ArrowDown,
+  ArrowUp,
+  HeartHandshake,
+  Layers,
+  Wallet,
+} from "lucide-react";
+import {
   formatFinanceCell,
+  type FinanceCell,
   type FinanceRow,
   type FinanceSheet,
 } from "@/lib/finance";
 import { FinanceNotice } from "@/components/finance-notice";
+import { financeCardIcon } from "@/components/finance-card-icon";
 
 type ComparisonRow = {
   id: string;
   cells: string[];
   isTotal?: boolean;
+  change?: { cell?: FinanceCell; basisMatches: boolean };
 };
+
+function FinanceChange({
+  change,
+}: {
+  change: NonNullable<ComparisonRow["change"]>;
+}) {
+  const { cell, basisMatches } = change;
+  const value = cell?.value;
+  const direction =
+    basisMatches && typeof value === "number"
+      ? value > 0
+        ? "increase"
+        : value < 0
+          ? "decrease"
+          : "unchanged"
+      : "unavailable";
+  const Icon = direction === "increase" ? ArrowUp : ArrowDown;
+  return (
+    <span
+      className={`finance-comparison-change finance-comparison-change--${direction}`}
+      title={typeof value === "number" ? `Raw value: ${value}` : undefined}
+    >
+      {(direction === "increase" || direction === "decrease") && (
+        <Icon size={14} aria-hidden="true" />
+      )}
+      {!basisMatches
+        ? "Change unavailable: comparison basis differs"
+        : `${direction === "increase" ? "Increase" : direction === "decrease" ? "Decrease" : direction === "unchanged" ? "No change" : "Change"} ${formatFinanceCell(cell)}`}
+    </span>
+  );
+}
 
 function comparisonCell(row: FinanceRow, column: string) {
   return row.cells.find((cell) => cell.column === column);
@@ -80,54 +122,52 @@ function rowsByComponent(sheet: FinanceSheet) {
   return rows;
 }
 
-function ComparisonTable({
+function ComparisonCards({
   label,
   headers,
   rows,
-  numericColumns,
+  titleColumn = 0,
+  yearly = false,
 }: {
   label: string;
   headers: string[];
   rows: ComparisonRow[];
-  numericColumns: number[];
+  titleColumn?: number;
+  yearly?: boolean;
 }) {
   return (
-    <div
-      className="table-scroll finance-table-scroll finance-comparison-scroll"
-      role="region"
-      aria-label={label}
-      tabIndex={0}
-    >
-      <table className="finance-table">
-        <caption className="sr-only">{label}</caption>
-        <thead>
-          <tr>
-            {headers.map((header) => (
-              <th scope="col" key={header}>
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ id, cells, isTotal }) => (
-            <tr key={id} className={isTotal ? "finance-total-row" : undefined}>
-              {cells.map((cell, index) => (
-                <td
-                  key={`${id}-${index}`}
-                  className={
-                    numericColumns.includes(index)
-                      ? "numeric"
-                      : "finance-text-cell"
-                  }
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="finance-comparison-cards" role="region" aria-label={label}>
+      {rows.map(({ id, cells, isTotal, change }) => {
+        const CardIcon = financeCardIcon(
+          titleColumn === 3 ? cells[1] : cells[titleColumn],
+          isTotal,
+        );
+        return (
+          <article
+            key={id}
+            className={`finance-comparison-item${isTotal ? " finance-comparison-item--total" : ""}`}
+          >
+            <h4>
+              <CardIcon size={16} aria-hidden="true" />
+              {cells[titleColumn]}
+            </h4>
+            <dl className={yearly ? "finance-comparison-years" : undefined}>
+              {cells.map((cell, index) =>
+                index === titleColumn ? null : (
+                  <div
+                    className={yearly ? "finance-comparison-year" : undefined}
+                    key={headers[index]}
+                  >
+                    <dt>{headers[index]}</dt>
+                    <dd>{cell}</dd>
+                  </div>
+                ),
+              )}
+            </dl>
+            {change && <FinanceChange change={change} />}
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -180,10 +220,19 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
     const current = currentComponentRows.get(label);
     if (!current)
       throw new Error(`Missing current finance component: ${label}.`);
+    const previousValue = comparisonCell(previous, "P")?.value;
+    const sourceBasis = comparisonCell(current, "T")?.value;
     return {
       id: label,
       cells: [label, displayCell(previous, "P"), displayCell(current, "Q")],
       isTotal: label === "Total",
+      change: {
+        cell: comparisonCell(current, "U"),
+        basisMatches:
+          typeof previousValue === "number" &&
+          typeof sourceBasis === "number" &&
+          previousValue === sourceBasis,
+      },
     };
   });
 
@@ -220,61 +269,80 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
       aria-labelledby="finance-comparison-heading"
     >
       <header className="stack finance-comparison-heading">
-        <h2 id="finance-comparison-heading">Compare available years</h2>
+        <h2 id="finance-comparison-heading" tabIndex={-1}>
+          <ChartNoAxesCombined size={19} aria-hidden="true" />
+          Compare available years
+        </h2>
+        <p className="finance-comparison-intro">
+          These cards compare only the fields that share a valid source basis
+          across years. Where the source basis differs, values remain visible
+          but direct change calculations are intentionally not shown.
+        </p>
         <FinanceNotice variant="note" title="How to compare">
-          Compare fresh approvals and recommended component budgets side by
-          side. Equity activities are listed for both years, but are not matched
-          line by line because the activity lists differ.
+          Use the side-by-side cards for fresh approvals and recommended
+          component budgets. Read equity activities by year because the activity
+          lists differ. Total approved amounts include spill-over and are not
+          compared because their reporting bases differ.
         </FinanceNotice>
       </header>
       <div className="finance-comparison-grid">
-        <section className="stack finance-comparison-card">
-          <div>
-            <h3>Fresh budget by education level</h3>
-            <FinanceNotice variant="note" title="Fresh approval">
-              Fresh approvals only. Total approved amounts include spill-over
-              and are not compared here because their reporting bases differ.
-            </FinanceNotice>
-          </div>
-          <ComparisonTable
+        <section className="stack finance-comparison-card finance-comparison-card--fresh">
+          <h3>
+            <Wallet size={18} aria-hidden="true" />
+            Fresh budget by education level
+          </h3>
+          <p className="finance-comparison-card-copy">
+            Compare fresh approvals only, without spill-over.
+          </p>
+          <ComparisonCards
             label="Fresh budget by education level, 2025-26 and 2026-27"
             headers={[
               "Education level",
-              "2025-26 fresh approval (Rs lakh)",
-              "2026-27 fresh approval (Rs lakh)",
+              "2025-26 (Rs lakh)",
+              "2026-27 (Rs lakh)",
             ]}
             rows={budgetRows}
-            numericColumns={[1, 2]}
+            yearly
           />
         </section>
-        <section className="stack finance-comparison-card">
+        <section className="stack finance-comparison-card finance-comparison-card--recommended">
           <div>
-            <h3>Recommended budget by major component</h3>
+            <h3>
+              <Layers size={18} aria-hidden="true" />
+              Recommended budget by major component
+            </h3>
+            <p className="finance-comparison-card-copy">
+              Source-reported recommended totals and source-reported percentage
+              change.
+            </p>
             <FinanceNotice variant="note" title="Recommended totals">
-              Source-reported recommended totals, shown side by side without
-              calculating a new increase or decrease.
+              Changes are source-reported percentages for 2026-27 compared with
+              2025-26, shown with their source rounding.
             </FinanceNotice>
           </div>
-          <ComparisonTable
+          <ComparisonCards
             label="Recommended budget by major component, 2025-26 and 2026-27"
             headers={[
               "Major component",
-              "2025-26 recommended (Rs lakh)",
-              "2026-27 recommended (Rs lakh)",
+              "2025-26 (Rs lakh)",
+              "2026-27 (Rs lakh)",
             ]}
             rows={componentRows}
-            numericColumns={[1, 2]}
+            yearly
           />
         </section>
       </div>
       <details className="finance-comparison-details">
-        <summary>View equity activities for both years</summary>
+        <summary>
+          <HeartHandshake size={18} aria-hidden="true" />
+          View equity activities for both years
+        </summary>
         <FinanceNotice variant="note" title="Equity activity lists">
           These are the source-listed activities and recommendations. Some lines
-          differ between years, so the table does not calculate year-to-year
+          differ between years, so the cards do not calculate year-to-year
           changes. “Not available” means the source has no value for that entry.
         </FinanceNotice>
-        <ComparisonTable
+        <ComparisonCards
           label="Equity activities for both years"
           headers={[
             "Year",
@@ -285,13 +353,13 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
             "Recommended amount (Rs lakh)",
           ]}
           rows={equityRows}
-          numericColumns={[4, 5]}
+          titleColumn={3}
         />
       </details>
       <FinanceNotice variant="note" title="Spill-over">
         The spill-over reports cover different earlier works and use different
-        measures, so they remain in their original reports below rather than
-        being shown as a year-to-year change.
+        measures, so they remain in their original reports under Financial
+        reports rather than being shown as a year-to-year change.
       </FinanceNotice>
     </section>
   );

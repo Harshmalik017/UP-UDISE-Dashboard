@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   financeDisplayText,
   formatFinanceCell,
@@ -6,7 +8,8 @@ import {
   type FinanceSheet,
 } from "@/lib/finance";
 import { FinanceNotice } from "@/components/finance-notice";
-import { TriangleAlert } from "lucide-react";
+import { financeCardIcon } from "@/components/finance-card-icon";
+import { Calculator, CircleDollarSign, Clock3, Wallet } from "lucide-react";
 
 function rawValue(cell?: FinanceCell) {
   return typeof cell?.value === "number"
@@ -39,6 +42,17 @@ function noteVariant(text: string) {
 
 function noticeContent(value: string) {
   return value.trimStart().replace(/^(?:Note|Reading):\s*/i, "");
+}
+
+function printedCroreNote(heading?: FinanceCell, cell?: FinanceCell) {
+  return (
+    typeof heading?.value === "string" &&
+    /^Note\b/i.test(heading.value.trim()) &&
+    typeof cell?.value === "string" &&
+    /^(?:Note:\s*)?Printed as Rs\.?\s+[\d,.]+\s+crore\.?$/i.test(
+      cell.value.trim(),
+    )
+  );
 }
 
 function displayValue(cell?: FinanceCell) {
@@ -82,6 +96,49 @@ function isTotalRow(row: FinanceRow) {
   );
 }
 
+const VISIBLE_CARDS = 12;
+
+export function financeExpansionSelection(
+  ids: number[],
+  expanded: Set<number>,
+) {
+  return {
+    allExpanded: ids.length > 0 && ids.every((id) => expanded.has(id)),
+    allCollapsed: ids.every((id) => !expanded.has(id)),
+  };
+}
+
+export function financeToggleExpanded(
+  previous: Set<number>,
+  id: number,
+  open: boolean,
+) {
+  if (previous.has(id) === open) return previous;
+  const next = new Set(previous);
+  if (open) next.add(id);
+  else next.delete(id);
+  return next;
+}
+
+// Headline figures shown on a collapsed card, in order of preference.
+const previewPatterns = [
+  /^level$/i,
+  /^sub.?component$|^activity\b|^PAB 2026-27 figure$|^State Govt schools/i,
+  /recommended(?: 20\d\d-\d\d)? total$|^recommended Rs|^approved total$|^approved Rs|^grand total/i,
+  /^utilisation(?: total)? %|^% of amount|^spill-over|^balance|^recommended units$|^earlier figure/i,
+];
+
+function previewColumnsFor(header: FinanceRow, columns: string[]) {
+  const preferred = previewPatterns.flatMap((pattern) => {
+    const match = columns.find((column) => {
+      const value = header.cells.find((cell) => cell.column === column)?.value;
+      return typeof value === "string" && pattern.test(value);
+    });
+    return match ? [match] : [];
+  });
+  return [...new Set([...preferred, ...columns])].slice(0, 3);
+}
+
 function FinanceValueFields({
   row,
   header,
@@ -96,6 +153,7 @@ function FinanceValueFields({
       {columns.map((column) => {
         const heading = header.cells.find((cell) => cell.column === column);
         const cell = row.cells.find((entry) => entry.column === column);
+        if (printedCroreNote(heading, cell)) return null;
         const headingText =
           typeof heading?.value === "string" ? heading.value : "";
         const valueText = typeof cell?.value === "string" ? cell.value : "";
@@ -107,8 +165,13 @@ function FinanceValueFields({
             /^(?:Note:|Reading:)/i.test(valueText.trim()));
         const variant = noteVariant(`${headingText} ${valueText}`);
         return (
-          <div key={column}>
-            <dt>{heading ? displayValue(heading) : "Additional detail"}</dt>
+          <div
+            className={hasNote ? "finance-record-note" : undefined}
+            key={column}
+          >
+            <dt className={hasNote ? "sr-only" : undefined}>
+              {heading ? displayValue(heading) : "Additional detail"}
+            </dt>
             <dd
               className={
                 typeof cell?.value === "number" ? "numeric" : undefined
@@ -145,11 +208,13 @@ function FinanceCardFields({
   columns,
   identityColumn,
   amountGroups,
+  componentCards,
 }: {
   row: FinanceRow;
   header: FinanceRow;
   columns: string[];
   identityColumn: string;
+  componentCards?: boolean;
   amountGroups?: {
     fresh: string[];
     spillover: string;
@@ -157,9 +222,219 @@ function FinanceCardFields({
   };
 }) {
   const fields = columns.filter((column) => column !== identityColumn);
+  if (componentCards) {
+    const groups = new Map<string, { column: string; part: string }[]>();
+    for (const column of fields) {
+      const heading = header.cells.find(
+        (cell) => cell.column === column,
+      )?.value;
+      const match =
+        typeof heading === "string"
+          ? heading.match(/^(.*?)\s+(R|NR|total)(\s*%)?$/i)
+          : null;
+      if (match) {
+        const label = `${match[1]}${match[3] ?? ""}`;
+        const group = groups.get(label) ?? [];
+        group.push({ column, part: match[2].toLowerCase() });
+        groups.set(label, group);
+      }
+    }
+    const completeGroups = [...groups].filter(([, group]) =>
+      ["r", "nr", "total"].every((part) =>
+        group.some((entry) => entry.part === part),
+      ),
+    );
+    const grouped = new Set(
+      completeGroups.flatMap(([, group]) => group.map(({ column }) => column)),
+    );
+    return (
+      <div className="finance-record-amount-groups">
+        {completeGroups.map(([label, group]) => (
+          <section className="finance-record-amount-group" key={label}>
+            <h5>
+              <Wallet size={15} aria-hidden="true" />
+              {label}
+            </h5>
+            <FinanceValueFields
+              row={row}
+              header={header}
+              columns={group.map(({ column }) => column)}
+            />
+          </section>
+        ))}
+        {fields
+          .filter((column) => !grouped.has(column))
+          .map((column) => (
+            <section
+              className="finance-record-amount-group finance-record-amount-group--single"
+              key={column}
+            >
+              <FinanceValueFields
+                row={row}
+                header={header}
+                columns={[column]}
+              />
+            </section>
+          ))}
+      </div>
+    );
+  }
+  const columnFor = (label: string) =>
+    fields.find(
+      (column) =>
+        header.cells.find((cell) => cell.column === column)?.value === label,
+    );
+  const performance = [
+    "Approved 2024-25",
+    "Expenditure till date (PAB)",
+    "Utilisation %",
+    "Anticipated exp. to 31 Mar 2025",
+    "Anticipated utilisation %",
+  ].map(columnFor);
+  const spilloverFields = [
+    "Total approval (cumulative NR)",
+    "Expenditure",
+    "Surrender",
+    "Spill-over",
+    "Unspent share (surrender+spill-over)",
+  ].map(columnFor);
+  const currentPerformance = [
+    "Approved R",
+    "Approved NR",
+    "Approved total",
+    "Expenditure R",
+    "Expenditure NR",
+    "Expenditure total",
+    "Utilisation R %",
+    "Utilisation NR %",
+    "Utilisation total %",
+  ].map(columnFor);
+  const currentSpillover = [
+    "Total approved (NR)",
+    "Financially completed",
+    "Ministry surrender",
+    "Balance remaining",
+    "Cancelled",
+    "Actual spill-over",
+    "Unspent share (balance ÷ approved)",
+  ].map(columnFor);
+  const relationship = performance.every(Boolean)
+    ? {
+        groups: [
+          {
+            title: "Approved",
+            description: "Basis for utilisation.",
+            columns: performance.slice(0, 1),
+          },
+          {
+            title: "Reported expenditure",
+            description: "Expenditure and utilisation to date.",
+            columns: performance.slice(1, 3),
+          },
+          {
+            title: "Anticipated expenditure",
+            description: "Expected expenditure and utilisation by 31 March.",
+            columns: performance.slice(3),
+          },
+        ],
+      }
+    : spilloverFields.every(Boolean)
+      ? {
+          groups: [
+            {
+              title: "Cumulative approval",
+              description: "Non-recurring approval basis.",
+              columns: spilloverFields.slice(0, 1),
+            },
+            {
+              title: "Expenditure",
+              description: "Amount spent.",
+              columns: spilloverFields.slice(1, 2),
+            },
+            {
+              title: "Unspent",
+              description:
+                "Surrender and spill-over make up the unspent share.",
+              columns: spilloverFields.slice(2),
+            },
+          ],
+        }
+      : currentPerformance.every(Boolean)
+        ? {
+            groups: [
+              {
+                title: "Approved",
+                description: "Recurring and non-recurring approvals.",
+                columns: currentPerformance.slice(0, 3),
+              },
+              {
+                title: "Expenditure and utilisation",
+                description: "Reported spending and its share of approval.",
+                columns: currentPerformance.slice(3),
+              },
+            ],
+          }
+        : currentSpillover.every(Boolean)
+          ? {
+              groups: [
+                {
+                  title: "Approved and completed",
+                  description:
+                    "Non-recurring approval and financially completed works.",
+                  columns: currentSpillover.slice(0, 2),
+                },
+                {
+                  title: "Surrender and balance",
+                  description: "Ministry surrender and balance remaining.",
+                  columns: currentSpillover.slice(2, 4),
+                },
+                {
+                  title: "Balance and spill-over",
+                  description:
+                    "Cancellations, actual spill-over and the unspent share of approval.",
+                  columns: currentSpillover.slice(4),
+                },
+              ],
+            }
+          : undefined;
+  if (relationship) {
+    const groups = relationship.groups.map((group) => ({
+      ...group,
+      columns: group.columns.filter((column): column is string =>
+        Boolean(column),
+      ),
+    }));
+    const grouped = new Set(groups.flatMap((group) => group.columns));
+    const remaining = fields.filter((column) => !grouped.has(column));
+    return (
+      <div className="finance-record-amount-groups">
+        {groups.map((group) => (
+          <section className="finance-record-amount-group" key={group.title}>
+            <h5>
+              {group.title.includes("Anticipated") ? (
+                <Clock3 size={15} aria-hidden="true" />
+              ) : (
+                <Wallet size={15} aria-hidden="true" />
+              )}
+              {group.title}
+            </h5>
+            <p>{group.description}</p>
+            <FinanceValueFields
+              row={row}
+              header={header}
+              columns={group.columns}
+            />
+          </section>
+        ))}
+        {remaining.length > 0 && (
+          <FinanceValueFields row={row} header={header} columns={remaining} />
+        )}
+      </div>
+    );
+  }
+
   if (!amountGroups)
     return <FinanceValueFields row={row} header={header} columns={fields} />;
-
   const groupedColumns = new Set([
     ...amountGroups.fresh,
     amountGroups.spillover,
@@ -169,7 +444,10 @@ function FinanceCardFields({
   return (
     <div className="finance-record-amount-groups">
       <section className="finance-record-amount-group finance-record-amount-group--fresh">
-        <h5>Fresh approval</h5>
+        <h5>
+          <CircleDollarSign size={15} aria-hidden="true" />
+          Fresh approval
+        </h5>
         <p>Fresh non-recurring + fresh recurring = total fresh.</p>
         <FinanceValueFields
           row={row}
@@ -178,7 +456,10 @@ function FinanceCardFields({
         />
       </section>
       <section className="finance-record-amount-group">
-        <h5>Earlier spill-over</h5>
+        <h5>
+          <Clock3 size={15} aria-hidden="true" />
+          Earlier spill-over
+        </h5>
         <p>Funds carried forward from earlier approvals.</p>
         <FinanceValueFields
           row={row}
@@ -187,7 +468,11 @@ function FinanceCardFields({
         />
       </section>
       <section className="finance-record-amount-group">
-        <h5>Approved total, including spill-over</h5>
+        <h5>
+          <Calculator size={15} aria-hidden="true" />
+          Approved total, including spill-over
+        </h5>
+        <p>Total fresh + earlier spill-over.</p>
         <FinanceValueFields
           row={row}
           header={header}
@@ -209,6 +494,7 @@ function FinanceCards({
   identityColumn,
   amountGroups,
   issueCards,
+  componentCards,
 }: {
   label: string;
   header: FinanceRow;
@@ -221,12 +507,34 @@ function FinanceCards({
     approvedTotal: string;
   };
   issueCards?: boolean;
+  componentCards?: boolean;
 }) {
-  const expandableRows = rows.length > 25;
+  const [showAll, setShowAll] = useState(false);
+  const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
+  const expandableRows = rows.length > 6 && columns.length > 3;
   const gridClass =
-    !expandableRows && columns.length > 6
+    !expandableRows && amountGroups
       ? "finance-record-grid finance-record-grid--wide"
       : "finance-record-grid";
+  const records = rows.filter((row) => !isTotalRow(row));
+  const longList = records.length > VISIBLE_CARDS;
+  const collapsed = new Set(
+    showAll ? [] : records.slice(VISIBLE_CARDS).map(({ number }) => number),
+  );
+  const expandableIds = records
+    .filter((row) => {
+      const title = row.cells.find(
+        (cell) => cell.column === identityColumn,
+      )?.value;
+      return (
+        typeof title !== "string" || !/^(?:Note\b|Reading:)/i.test(title.trim())
+      );
+    })
+    .map(({ number }) => number);
+  const { allExpanded, allCollapsed } = financeExpansionSelection(
+    expandableIds,
+    expanded,
+  );
   const sectionHeading = header.cells.find((cell) => cell.column === "A");
   const sectionTitle =
     typeof sectionHeading?.value === "string" &&
@@ -241,10 +549,49 @@ function FinanceCards({
     !/^[A-Z]\.\s/.test(identityHeading.value)
       ? displayValue(identityHeading)
       : undefined;
-  const summaryColumns = columns
-    .filter((column) => column !== identityColumn)
-    .slice(0, 2);
-  return (
+  const summaryColumns = previewColumnsFor(
+    header,
+    columns.filter((column) => column !== identityColumn),
+  );
+  const toolbar = (longList || expandableRows) && (
+    <div className="finance-record-toolbar">
+      {longList && (
+        <Button
+          variant="outline"
+          size="sm"
+          aria-expanded={showAll}
+          onClick={() => setShowAll(!showAll)}
+        >
+          {showAll ? "Show fewer" : "Show all records"}
+        </Button>
+      )}
+      {expandableRows && (
+        <div
+          className="finance-record-switch"
+          role="group"
+          aria-label="Record expansion"
+        >
+          <Button
+            variant={allExpanded ? "default" : "ghost"}
+            size="sm"
+            aria-pressed={allExpanded}
+            onClick={() => setExpanded(new Set(expandableIds))}
+          >
+            Expand all
+          </Button>
+          <Button
+            variant={allCollapsed ? "default" : "ghost"}
+            size="sm"
+            aria-pressed={allCollapsed}
+            onClick={() => setExpanded(new Set())}
+          >
+            Collapse all
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+  const cards = (
     <div className={gridClass} role="region" aria-label={label}>
       {sectionTitle && (
         <h4 className="finance-record-section-title">{sectionTitle}</h4>
@@ -253,14 +600,28 @@ function FinanceCards({
         const title = displayValue(
           row.cells.find((cell) => cell.column === identityColumn),
         );
-        const labeledTitle = identityLabel
-          ? `${identityLabel}: ${title}`
-          : title;
+        const labeledTitle =
+          identityLabel && !componentCards
+            ? `${identityLabel}: ${title}`
+            : title;
         const total = isTotalRow(row);
+        const hidden = collapsed.has(row.number);
         const cardClass = [
           "finance-record-card",
           total && "finance-record-card--total",
           issueCards && "finance-record-card--issue",
+          !issueCards &&
+            !total &&
+            /teacher/i.test(title) &&
+            "finance-record-card--teacher",
+          !issueCards &&
+            !total &&
+            /secondary/i.test(title) &&
+            "finance-record-card--secondary",
+          !issueCards &&
+            !total &&
+            /elementary|primary/i.test(title) &&
+            "finance-record-card--elementary",
         ]
           .filter(Boolean)
           .join(" ");
@@ -271,6 +632,7 @@ function FinanceCards({
             columns={columns}
             identityColumn={identityColumn}
             amountGroups={amountGroups}
+            componentCards={componentCards}
           />
         );
         const noteCell = row.cells.find(
@@ -280,7 +642,7 @@ function FinanceCards({
           typeof noteCell?.value === "string" ? noteCell.value.trim() : "";
         if (/^(?:Note\b|Reading:)/i.test(noteText))
           return (
-            <article className={cardClass} key={row.number}>
+            <article className={cardClass} key={row.number} hidden={hidden}>
               <FinanceNotice
                 variant={noteVariant(noteText)}
                 title={
@@ -294,13 +656,23 @@ function FinanceCards({
               {fields}
             </article>
           );
-        const titleIcon = issueCards ? (
-          <TriangleAlert size={17} aria-hidden="true" />
-        ) : null;
+        const CardIcon = financeCardIcon(title, total, issueCards);
+        const titleIcon = <CardIcon size={17} aria-hidden="true" />;
 
         if (expandableRows && !total)
           return (
-            <details className={cardClass} key={row.number}>
+            <details
+              className={cardClass}
+              key={row.number}
+              hidden={hidden}
+              open={expanded.has(row.number)}
+              onToggle={(event) => {
+                const open = event.currentTarget.open;
+                setExpanded((previous) =>
+                  financeToggleExpanded(previous, row.number, open),
+                );
+              }}
+            >
               <summary>
                 <span
                   className={`finance-record-title${issueCards ? " finance-record-title--issue" : ""}`}
@@ -316,6 +688,7 @@ function FinanceCards({
                     const cell = row.cells.find(
                       (entry) => entry.column === column,
                     );
+                    if (printedCroreNote(heading, cell)) return null;
                     return (
                       <span
                         className="finance-record-preview-item"
@@ -337,7 +710,7 @@ function FinanceCards({
           );
 
         return (
-          <article className={cardClass} key={row.number}>
+          <article className={cardClass} key={row.number} hidden={hidden}>
             <h4
               className={`finance-record-title${issueCards ? " finance-record-title--issue" : ""}`}
             >
@@ -348,6 +721,12 @@ function FinanceCards({
           </article>
         );
       })}
+    </div>
+  );
+  return (
+    <div className="finance-record-block">
+      {toolbar}
+      {cards}
     </div>
   );
 }
@@ -419,6 +798,9 @@ export function FinanceSourceTable({
         identityColumn={identityColumn}
         amountGroups={amountGroups}
         issueCards={sheet.name === "PAB26_Key_Issues"}
+        componentCards={
+          sheet.name === "PAB_Components" || sheet.name === "PAB26_Components"
+        }
       />
       {workingColumns.length > 0 && (
         <details className="finance-table-details">
@@ -480,14 +862,42 @@ export function FinanceSheetContent({ sheet }: { sheet: FinanceSheet }) {
           </h4>
         );
       }
+      const titleCell = row.cells.find(
+        (cell) =>
+          typeof cell.value === "string" &&
+          !/^(?:Denominator:)/i.test(cell.value),
+      );
       return (
-        <div className="finance-supplementary-values" key={row.number}>
-          {row.cells.map((cell) => (
-            <p key={cell.column} title={rawValue(cell)}>
-              {displayValue(cell)}
-            </p>
-          ))}
-        </div>
+        <article className="finance-supplementary-values" key={row.number}>
+          <h4>{titleCell ? displayValue(titleCell) : "Source figure"}</h4>
+          <div className="finance-supplementary-content">
+            {row.cells
+              .filter((cell) => cell !== titleCell)
+              .map((cell) => {
+                const label =
+                  sheet.name === "PAB_Spillover_Key" && row.number === 37
+                    ? cell.column === "G"
+                      ? "% of total surrender"
+                      : cell.column === "H"
+                        ? "% of total spill-over"
+                        : undefined
+                    : undefined;
+                return (
+                  <div
+                    className={
+                      typeof cell.value === "number"
+                        ? "finance-supplementary-number"
+                        : undefined
+                    }
+                    key={cell.column}
+                  >
+                    {label && <span>{label}</span>}
+                    <p title={rawValue(cell)}>{displayValue(cell)}</p>
+                  </div>
+                );
+              })}
+          </div>
+        </article>
       );
     });
 }

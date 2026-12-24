@@ -30,23 +30,43 @@ education data. Use the existing components and styles in `src/components` and
   its navy background from being overridden by the shared white panel style.
   Its PAB period is a pill; the separate amount-unit subtitle is removed,
   while individual amounts and table headings retain units.
+  In-page links jump to the snapshot, year comparison and financial reports.
+  Snapshot cards define budget terms alongside their original figures, and
+  the report explorer labels period and report selection as two steps.
   Period controls preserve the selected report where its counterpart exists.
   A sticky report list sits beside report details on wide screens and becomes a
-  horizontal selector on smaller screens. Financial report rows use responsive
+  wrapping selector on smaller screens. A separate comparison section appears
+  above the financial report explorer. Financial report rows use responsive
   cards with labeled values instead of horizontally scrolling tables; long
-  lists use expandable cards, totals are highlighted, and district rank
+  lists use multi-column expandable cards, showing the first 12 and the total
+  rows until **Show all records** is chosen. Totals are highlighted, and
+  district rank
   workings remain separate and expandable. Search, technical worksheet/cell labels,
   row/column counts, guidance paragraphs, workbook provenance and
   source/definition accordions are not shown. Source discrepancies use red
   warning-triangle alerts, while ordinary notes use yellow warning pills.
+  Standalone printed-crore notes are hidden when the figure is already shown
+  in lakh; substantive notes and discrepancies remain visible.
   Printed-total and check-only fields are omitted from the page but preserved
   in the publication. Fresh non-recurring, fresh recurring and total fresh
   amounts are grouped together, with spill-over and the inclusive approved
-  total shown separately. Section headings and supplementary numeric rows
+  total shown separately. Report navigation and card headings use contextual
+  icons, and education-level cards use consistent palette tints. Performance
+  and spill-over cards group related source fields with brief descriptions;
+  source notices span the available width with an inline label. Major-component
+  cards group matching recurring, non-recurring and total figures; standalone
+  figures and supplementary rows have their own labeled cards. The expansion
+  switch reflects all records, including hidden records, and has no selected
+  state when cards are mixed. Section headings and supplementary numeric rows
   remain visible. Financial tables, derived figures and explicit missing
-  values remain available. A comparison section pairs fresh
+  values remain available. Comparison cards pair fresh
   approvals by education level and recommended totals by major component for
-  2025-26 and 2026-27. It lists both years' equity activities without treating
+  2025-26 and 2026-27. The two comparison groups use distinct tints, contextual
+  heading icons and one nested year card per figure. Year labels retain units
+  while the surrounding section identifies the budget basis. Recommended
+  component cards show source-reported changes with directional pills; missing
+  values and mismatched comparison bases are explicit. It lists both
+  years' equity activities without treating
   changed activity lines as direct matches; spill-over reports remain separate
   where their reporting bases differ.
 - District factsheets and topic views open in dashboard dialogs; standalone

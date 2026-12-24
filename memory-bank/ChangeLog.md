@@ -22,6 +22,81 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance page usability polish (2026-12-25)
+
+- Refresh all `/finance` sections for easier scanning without changing figures:
+  clearer hero/context copy, descriptive quick links, a short "how to use"
+  orientation banner, improved snapshot card guidance, richer comparison
+  section context, and clearer two-step report explorer status text.
+- Keep all source values, units, periods, markers and report structures
+  unchanged; this is presentation-only UI refinement.
+- Finance regressions (`node pipeline/test_finance.mjs`), lint, type checking,
+  publication verification and publication-only production build passed. Global
+  `npm run format:check` still reports the pre-existing
+  `src/app/styles/equity-planning.css` formatting warning.
+
+## Finance navigation and budget explanations (2026-12-25)
+
+- Add keyboard-accessible jumps to the snapshot, comparison and reports.
+  Define budget terms on the snapshot cards, clarify comparison guidance,
+  and label period and report selection as two steps.
+- Keep the published figures, units, reporting bases and calculations
+  unchanged. Finance regressions, contrast tests, targeted lint and formatting,
+  type checking and the publication-only production build passed.
+  The local browser redirected to sign-in; owner visual review remains open.
+
+## Finance component change indicators (2026-12-25)
+
+- Show source-reported recommended-component percentage changes as directional
+  pills, preserving missing markers and flagging mismatched prior-year bases.
+- Eighteen Finance regressions and three contrast tests passed. Lint and the
+  production build are deferred at the owner's request; UI review is open.
+
+## Finance notice cleanup (2026-12-25)
+
+- Hide standalone printed-crore notes when the figures are already displayed
+  in lakh, and remove the fresh-approval comparison pill while retaining its
+  reporting-basis caveat in the comparison guidance.
+- Seventeen Finance regressions, lint, type checking, changed-file formatting,
+  publication verification and a publication-only production build passed.
+  Owner UI review remains open.
+
+## Finance comparison card refinements (2026-12-25)
+
+- Add contextual icons to comparison headings, distinguish fresh and
+  recommended groups by colour, and show each year's amount in a nested card
+  with concise period and unit labels.
+- Sixteen Finance regressions, three contrast tests, lint, type checking,
+  changed-file formatting, publication verification and a publication-only
+  production build passed. Owner UI review remains open.
+
+## Finance comparisons and component cards (2026-12-25)
+
+- Place comparison cards above the report explorer and remove the view switch;
+  preserve both years, source values and differing comparison bases.
+- Group major-component R, NR and total fields, emphasize individual figures,
+  add contextual icons and organize supplementary figures and source notes.
+- Make the record expansion pill reflect individual and hidden cards, including
+  mixed states. Sixteen Finance regressions, three contrast tests, lint, type
+  checking, changed-file formatting, publication verification and a
+  publication-only production build passed. Owner UI review remains open.
+
+## Finance report clarity (2026-12-25)
+
+- Add contextual report and card icons, coordinated education-level tints,
+  and full-width inline source notices.
+- Group related performance and spill-over fields for both overview periods
+  without altering source figures or implying cross-period comparisons.
+
+## Finance compact layout (2026-12-24)
+
+- Tighten the header, snapshot and notices, and switch between **Financial
+  reports** (default) and **Compare years** instead of stacking both.
+- Long reports use collapsed multi-column cards with up to three headline
+  figures, showing the first 12 plus total rows until **Show all records** is
+  chosen. **Expand all** and **Collapse all** act on the cards. Search and
+  record counts stay removed; publication values are unchanged.
+
 ## Finance alerts and grouped amounts (2026-12-24)
 
 - Show source discrepancies with red warning-triangle alerts and ordinary
