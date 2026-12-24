@@ -26,6 +26,7 @@ PAIR_REQUIREMENTS = (
     ("text-on-navy", "navy-deep", 4.5),
     ("text-on-action", "action-primary", 4.5),
     ("text-on-action", "action-primary-hover", 4.5),
+    ("text-on-action", "status-error", 4.5),
     ("text-on-action", "accent-orange", 4.5),
     ("action-primary", "canvas", 4.5),
     ("action-primary", "surface", 4.5),

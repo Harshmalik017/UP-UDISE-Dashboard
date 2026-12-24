@@ -601,7 +601,9 @@ function FinanceCards({
           row.cells.find((cell) => cell.column === identityColumn),
         );
         const labeledTitle =
-          identityLabel && !componentCards
+          identityLabel &&
+          !componentCards &&
+          !/^sub.?component$/i.test(identityLabel.trim())
             ? `${identityLabel}: ${title}`
             : title;
         const total = isTotalRow(row);

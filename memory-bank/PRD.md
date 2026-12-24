@@ -165,6 +165,14 @@ It covers the financial tables and derived values from all 11 PAB sheets and `Eq
 in the hash-verified 23 December workbook: both years' overviews, component
 and sub-component tables, equity activities, spill-over/progress, key issues,
 75 district allocation rows with rank workings, and all 16 linkage chains.
+Major component and total details for both reporting periods are available from
+the comparison's View buttons rather than the financial report picker.
+The comparison also opens the full sub-components report in a separate dialog,
+without implying a mapping to individual major components.
+The detail dialog presents Recommended, Proposed, Approved, Expenditure and
+Utilisation Percentage in separate cards, grouping recurring, non-recurring and
+total figures by source report. Standalone measures remain separate with
+omissions identified; table column headers are available to screen readers.
 The page provides source-bound summaries and compact period/report navigation, preserves
 raw markers, cached formulas, formats and conflicting totals,
 and labels quantities separately from currency. All narrative recommendations
@@ -200,7 +208,8 @@ source descriptions and denominators. Fresh and recommended comparison cards
 use different tints and contextual icons, with a separate, unit-labeled
 sub-card for each year. Recommended-component cards show source-reported
 changes when their comparison bases match; missing or mismatched values are
-explicit. Long lists have a mixed-state-aware
+explicit. Equity activities have individual rows with year panels; only
+unambiguous exact activity, area and level labels share a row. Long lists have a mixed-state-aware
 expand/collapse switch. District rank workings remain separate and expandable.
 Search,
 row/column counts and the repeated explanatory paragraphs are removed.

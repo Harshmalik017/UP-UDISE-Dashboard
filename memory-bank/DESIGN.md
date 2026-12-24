@@ -54,20 +54,22 @@ education data. Use the existing components and styles in `src/components` and
   icons, and education-level cards use consistent palette tints. Performance
   and spill-over cards group related source fields with brief descriptions;
   source notices span the available width with an inline label. Major-component
-  cards group matching recurring, non-recurring and total figures; standalone
-  figures and supplementary rows have their own labeled cards. The expansion
+  detail dialogs group matching recurring, non-recurring and total figures in
+  separate measure tables; standalone figures have their own labeled cards.
+  Supplementary report rows also have labeled cards. The expansion
   switch reflects all records, including hidden records, and has no selected
   state when cards are mixed. Section headings and supplementary numeric rows
   remain visible. Financial tables, derived figures and explicit missing
   values remain available. Comparison cards pair fresh
   approvals by education level and recommended totals by major component for
-  2025-26 and 2026-27. The two comparison groups use distinct tints, contextual
-  heading icons and one nested year card per figure. Year labels retain units
-  while the surrounding section identifies the budget basis. Recommended
-  component cards show source-reported changes with directional pills; missing
-  values and mismatched comparison bases are explicit. It lists both
-  years' equity activities without treating
-  changed activity lines as direct matches; spill-over reports remain separate
+  2025-26 and 2026-27. The two comparison groups use distinct tints and contextual
+  heading icons. Education-level cards use nested year panels; recommended
+  components use two tables and a Total card. Year labels retain units and
+  identify the total-fresh basis where applicable. Recommended components show
+  source-reported changes with directional pills; missing
+  values and mismatched comparison bases are explicit. Equity activities have
+  individual rows with year panels; only exact activity, area and level labels
+  share a row, and ambiguous or differing entries remain separate. Spill-over reports remain separate
   where their reporting bases differ.
 - District factsheets and topic views open in dashboard dialogs; standalone
   district routes are removed.

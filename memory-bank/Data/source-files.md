@@ -102,19 +102,24 @@ together; spill-over and the approved total including spill-over appear in
 separate groups. Both overview periods group related performance and
 spill-over fields inside cards without calculating new values. Contextual
 icons and consistent education-level tints aid navigation, while source
-notices use a full-width inline layout. Major-component cards group complete
-recurring, non-recurring and total sets by source heading and show remaining
+notices use a full-width inline layout. Major-component dialogs group recurring,
+non-recurring and total sets in separate measure tables and show remaining
 figures separately. The expansion switch includes hidden records and indicates
 mixed states without selecting either action. Supplementary figures and their
 denominators are organized in cards; the unlabeled source figure remains
 unlabeled. Comparison cards appear in a separate section above the explorer
 and preserve both years and differing reporting bases. Fresh and recommended
-groups use distinct tints, icons and separate year sub-cards with their units.
-Recommended component cards show the source's 2025-26 to 2026-27 percentage
+groups use distinct tints and icons. Fresh-budget cards show year sub-cards;
+recommended components use two tables and a Total card with units.
+The sub-components report is accessed from the comparison area as a whole,
+not filtered by major component, and retains both source sections.
+Recommended components show the source's 2025-26 to 2026-27 percentage
 change only when the source's prior-year basis matches the displayed amount;
 unavailable values or mismatched bases are shown explicitly.
-The comparison guidance retains the differing spill-over reporting-basis
-caveat without a separate fresh-approval notice.
+The comparison guidance notice is removed; year labels on the education-level
+cards identify their total-fresh basis.
+Equity activity rows pair only unambiguous exact activity, area and level
+labels; differing or missing year entries are explicitly identified.
 Printed-total and check-only columns/rows are hidden from the
 page to avoid presenting diagnostics as approved figures. The source values,
 notes, formulas and checks remain unchanged in the publication. Section

@@ -22,6 +22,34 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance page copy cleanup (2026-12-25)
+
+- Remove the selected orientation, introductory and report-context text, plus
+  the recommended totals and spill-over comparison notices. Retain the other
+  source notices, financial values and report content.
+- Remove the selected finance hero description paragraph.
+- Show small bordered percentage pills inline after 2026-27 values in both fresh-budget and recommended-component comparison cards.
+- Show upward and downward arrows inside the inline finance percentage pills.
+- Arrange recommended components in two refined table cards with a full-height highlighted Total card in the right column.
+- Improve recommended table heading contrast and place percentage changes in a separate column.
+- Add component and total detail dialogs with both years' source fields and notes; remove Major Components from the report picker.
+- Present component details in a side-by-side source-report table with the original field labels and notes.
+- Remove the repeated Sub-component prefix from sub-component card headings.
+- Group component dialog measures into recurring, non-recurring and total columns, with standalone measures in separate cards.
+- Give the component dialog's Close button a red background and white text.
+- Display standalone dialog measures inline without empty report entries, while identifying omitted reports.
+- Remove the comparison guidance notice and shorten the budget heading; retain the total-fresh basis in year labels.
+- Group equity activities by source equity area, with separate year panels and explicit empty years.
+- Place each equity activity's level, units and amount in three compact side-by-side cards.
+- Show individual equity activities row-wise; pair only unambiguous exact source labels across years.
+- Move the complete sub-components report to a comparison-area dialog; its
+  button is report-wide because the source does not map rows to major components.
+- Split component details into a Recommended card and a second card for
+  Proposed, Approved, Expenditure and Utilisation Percentage, without visible column headers.
+- Split each component measure into its own table card, retaining the requested
+  order and screen-reader column headings.
+- Use unavailable styling for percentage pills when reporting bases differ.
+
 ## Finance page usability polish (2026-12-25)
 
 - Refresh all `/finance` sections for easier scanning without changing figures:

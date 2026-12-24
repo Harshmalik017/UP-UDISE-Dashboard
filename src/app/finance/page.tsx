@@ -76,10 +76,6 @@ function FinanceSnapshot({
       <h2 id="finance-snapshot-heading" className="section-title" tabIndex={-1}>
         Financial snapshot
       </h2>
-      <p className="finance-snapshot-intro">
-        Each card shows the latest available figure first, followed by the
-        earlier comparable figure from the source.
-      </p>
       <div className="finance-snapshot-grid">
         {metrics.map(
           ({
@@ -191,10 +187,6 @@ export default function FinancePage() {
           </div>
         </div>
         <span className="finance-hero-period">PAB 2025-26 &amp; 2026-27</span>
-        <p className="finance-hero-description">
-          Source-published planning and expenditure figures. Amounts remain in
-          the original reporting units and periods from the PAB documents.
-        </p>
       </header>
       <nav className="finance-section-links" aria-label="On this page">
         <a href="#finance-snapshot-heading">
@@ -219,15 +211,6 @@ export default function FinancePage() {
           <ArrowDown size={15} aria-hidden="true" />
         </a>
       </nav>
-      <section
-        className="finance-orientation"
-        aria-label="How to use this page"
-      >
-        <p>
-          Start with the snapshot, then compare years, and finally open the
-          detailed report cards for section-level values and notes.
-        </p>
-      </section>
       <FinanceSourceIssues />
       <FinanceSnapshot current={current} previous={previous} />
       <FinanceComparison sheets={publication.sheets} />

@@ -1,13 +1,14 @@
 import React from "react";
 import {
-  ChartNoAxesCombined,
   ArrowDown,
   ArrowUp,
+  ChartNoAxesCombined,
   HeartHandshake,
   Layers,
   Wallet,
 } from "lucide-react";
 import {
+  financeDisplayText,
   formatFinanceCell,
   type FinanceCell,
   type FinanceRow,
@@ -15,43 +16,56 @@ import {
 } from "@/lib/finance";
 import { FinanceNotice } from "@/components/finance-notice";
 import { financeCardIcon } from "@/components/finance-card-icon";
+import {
+  FinanceComponentDialog,
+  type FinanceComponentDetails,
+} from "@/components/finance-component-dialog";
+import { FinanceSubcomponentsDialog } from "@/components/finance-subcomponents-dialog";
 
 type ComparisonRow = {
   id: string;
   cells: string[];
   isTotal?: boolean;
   change?: { cell?: FinanceCell; basisMatches: boolean };
+  details?: FinanceComponentDetails[];
 };
 
-function FinanceChange({
+function financeChangeDirection(change: NonNullable<ComparisonRow["change"]>) {
+  const { cell, basisMatches } = change;
+  const value = cell?.value;
+  return basisMatches && typeof value === "number"
+    ? value > 0
+      ? "increase"
+      : value < 0
+        ? "decrease"
+        : "unchanged"
+    : "unavailable";
+}
+
+function FinanceChangeText({
   change,
 }: {
   change: NonNullable<ComparisonRow["change"]>;
 }) {
   const { cell, basisMatches } = change;
-  const value = cell?.value;
-  const direction =
-    basisMatches && typeof value === "number"
-      ? value > 0
-        ? "increase"
-        : value < 0
-          ? "decrease"
-          : "unchanged"
-      : "unavailable";
-  const Icon = direction === "increase" ? ArrowUp : ArrowDown;
-  return (
-    <span
-      className={`finance-comparison-change finance-comparison-change--${direction}`}
-      title={typeof value === "number" ? `Raw value: ${value}` : undefined}
-    >
-      {(direction === "increase" || direction === "decrease") && (
-        <Icon size={14} aria-hidden="true" />
-      )}
-      {!basisMatches
-        ? "Change unavailable: comparison basis differs"
-        : `${direction === "increase" ? "Increase" : direction === "decrease" ? "Decrease" : direction === "unchanged" ? "No change" : "Change"} ${formatFinanceCell(cell)}`}
-    </span>
-  );
+  const direction = financeChangeDirection(change);
+  if (!basisMatches) return "Comparison basis differs";
+  if (direction === "increase")
+    return (
+      <>
+        <ArrowUp size={11} aria-hidden="true" />
+        {formatFinanceCell(cell)}
+      </>
+    );
+  if (direction === "decrease")
+    return (
+      <>
+        <ArrowDown size={11} aria-hidden="true" />
+        {formatFinanceCell(cell)}
+      </>
+    );
+  if (direction === "unchanged") return "No change";
+  return "Change unavailable";
 }
 
 function comparisonCell(row: FinanceRow, column: string) {
@@ -122,49 +136,296 @@ function rowsByComponent(sheet: FinanceSheet) {
   return rows;
 }
 
+function componentDetails(
+  sheet: FinanceSheet,
+  row: FinanceRow,
+): FinanceComponentDetails {
+  const table = sheet.tables[0];
+  const header = sheet.rows.find(({ number }) => number === table?.header);
+  if (!table || !header)
+    throw new Error(`Missing finance component header: ${sheet.name}.`);
+  const columns = [
+    ...new Set(
+      [header, row].flatMap((entry) => entry.cells.map(({ column }) => column)),
+    ),
+  ].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const fields = columns
+    .filter((column) => column !== "A")
+    .flatMap((column) => {
+      const heading = comparisonCell(header, column);
+      if (
+        typeof heading?.value === "string" &&
+        /^(?:Printed\b|Check\b|Formula check\b)/i.test(heading.value.trim())
+      )
+        return [];
+      const cell = comparisonCell(row, column);
+      return [
+        {
+          label: heading ? formatFinanceCell(heading) : "Additional detail",
+          value: formatFinanceCell(cell),
+          title:
+            typeof cell?.value === "number"
+              ? `Raw value: ${cell.value}${cell.formula ? "\nWorkbook-calculated cached result" : ""}`
+              : undefined,
+        },
+      ];
+    });
+  const notes = sheet.rows
+    .filter(({ number, cells }) => number > table.end && cells.length === 1)
+    .flatMap(({ cells }) => {
+      const value = cells[0].value;
+      return typeof value === "string" &&
+        /^(?:Note\b|Reading:)/i.test(value.trimStart())
+        ? [
+            financeDisplayText(
+              value.trimStart().replace(/^(?:Note|Reading):\s*/i, ""),
+            ),
+          ]
+        : [];
+    });
+  return { period: sheet.group, fields, notes };
+}
+
 function ComparisonCards({
   label,
   headers,
   rows,
   titleColumn = 0,
   yearly = false,
+  asideTotal = false,
+  componentAction,
 }: {
   label: string;
   headers: string[];
   rows: ComparisonRow[];
   titleColumn?: number;
   yearly?: boolean;
+  asideTotal?: boolean;
+  componentAction?: React.ReactNode;
 }) {
+  const regularRows = asideTotal ? rows.filter((row) => !row.isTotal) : rows;
+  const totalRows = asideTotal ? rows.filter((row) => row.isTotal) : [];
+
+  const renderCard = ({
+    id,
+    cells,
+    isTotal,
+    change,
+    details,
+  }: ComparisonRow) => {
+    const CardIcon = financeCardIcon(cells[titleColumn], isTotal);
+    return (
+      <article
+        key={id}
+        className={`finance-comparison-item${isTotal ? " finance-comparison-item--total" : ""}`}
+      >
+        <h4>
+          <CardIcon size={16} aria-hidden="true" />
+          {cells[titleColumn]}
+        </h4>
+        <dl className={yearly ? "finance-comparison-years" : undefined}>
+          {cells.map((cell, index) =>
+            index === titleColumn ? null : (
+              <div
+                className={yearly ? "finance-comparison-year" : undefined}
+                key={headers[index]}
+              >
+                <dt>{headers[index]}</dt>
+                <dd>
+                  {cell}
+                  {yearly && index === 2 && change && (
+                    <span
+                      className={`finance-comparison-change-text finance-comparison-change-text--${financeChangeDirection(change)}`}
+                      title={
+                        typeof change.cell?.value === "number"
+                          ? `Raw value: ${change.cell.value}`
+                          : undefined
+                      }
+                    >
+                      <FinanceChangeText change={change} />
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ),
+          )}
+        </dl>
+        {details && (
+          <FinanceComponentDialog name={cells[titleColumn]} details={details} />
+        )}
+      </article>
+    );
+  };
+
   return (
-    <div className="finance-comparison-cards" role="region" aria-label={label}>
-      {rows.map(({ id, cells, isTotal, change }) => {
-        const CardIcon = financeCardIcon(
-          titleColumn === 3 ? cells[1] : cells[titleColumn],
-          isTotal,
-        );
+    <div
+      className={`finance-comparison-cards${asideTotal ? " finance-comparison-cards--aside-total" : ""}`}
+      role="region"
+      aria-label={label}
+    >
+      {asideTotal ? (
+        <>
+          <div className="finance-comparison-component-grid">
+            {componentAction && (
+              <div className="finance-subcomponents-action">
+                {componentAction}
+              </div>
+            )}
+            {[0, 1].map((tableIndex) => {
+              const splitIndex = Math.ceil(regularRows.length / 2);
+              const tableRows = regularRows.slice(
+                tableIndex * splitIndex,
+                (tableIndex + 1) * splitIndex,
+              );
+              return (
+                <div
+                  className="finance-comparison-table-card"
+                  key={`component-table-${tableIndex}`}
+                  role="region"
+                  aria-label={`${label}, table ${tableIndex + 1}`}
+                  tabIndex={0}
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{headers[0]}</th>
+                        <th scope="col">{headers[1]}</th>
+                        <th scope="col">{headers[2]}</th>
+                        <th scope="col">Change</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tableRows.map(({ id, cells, change, details }) => (
+                        <tr key={id}>
+                          <th scope="row">{cells[titleColumn]}</th>
+                          <td>{cells[1]}</td>
+                          <td>{cells[2]}</td>
+                          <td>
+                            {change && (
+                              <span
+                                className={`finance-comparison-change-text finance-comparison-change-text--${financeChangeDirection(change)}`}
+                                title={
+                                  typeof change.cell?.value === "number"
+                                    ? `Raw value: ${change.cell.value}`
+                                    : undefined
+                                }
+                              >
+                                <FinanceChangeText change={change} />
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            {details && (
+                              <FinanceComponentDialog
+                                name={cells[titleColumn]}
+                                details={details}
+                              />
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })}
+          </div>
+          <div className="finance-comparison-total-rail">
+            {totalRows.map(renderCard)}
+          </div>
+        </>
+      ) : (
+        rows.map(renderCard)
+      )}
+    </div>
+  );
+}
+
+function EquityActivityCards({ sheets }: { sheets: FinanceSheet[] }) {
+  const activities = new Map<
+    string,
+    { area: string; activity: string; years: Map<string, FinanceRow[]> }
+  >();
+  for (const sheet of sheets) {
+    for (const row of tableRows(sheet)) {
+      const area = comparisonText(row, "A", sheet.name);
+      const level = comparisonText(row, "B", sheet.name);
+      const activity = comparisonText(row, "C", sheet.name);
+      const key = JSON.stringify([area, level, activity]);
+      const entry = activities.get(key) ?? {
+        area: financeDisplayText(area),
+        activity: financeDisplayText(activity),
+        years: new Map<string, FinanceRow[]>(),
+      };
+      const rows = entry.years.get(sheet.group) ?? [];
+      rows.push(row);
+      entry.years.set(sheet.group, rows);
+      activities.set(key, entry);
+    }
+  }
+
+  const activityRows = [...activities].flatMap(([key, entry]) => {
+    if ([...entry.years.values()].every((rows) => rows.length === 1)) {
+      return [{ key, ...entry }];
+    }
+    return [...entry.years].flatMap(([group, rows]) =>
+      rows.map((row) => ({
+        key: `${key}-${group}-${row.number}`,
+        area: entry.area,
+        activity: entry.activity,
+        years: new Map([[group, [row]]]),
+      })),
+    );
+  });
+
+  return (
+    <div
+      className="finance-comparison-cards finance-equity-cards"
+      role="region"
+      aria-label="Equity activities for both years"
+    >
+      {activityRows.map(({ key, area, activity, years }) => {
+        const CardIcon = financeCardIcon(area);
         return (
-          <article
-            key={id}
-            className={`finance-comparison-item${isTotal ? " finance-comparison-item--total" : ""}`}
-          >
+          <article className="finance-comparison-item" key={key}>
             <h4>
               <CardIcon size={16} aria-hidden="true" />
-              {cells[titleColumn]}
+              {activity}
             </h4>
-            <dl className={yearly ? "finance-comparison-years" : undefined}>
-              {cells.map((cell, index) =>
-                index === titleColumn ? null : (
-                  <div
-                    className={yearly ? "finance-comparison-year" : undefined}
-                    key={headers[index]}
+            <p className="finance-equity-area">Equity area: {area}</p>
+            <div className="finance-equity-years">
+              {sheets.map(({ group }) => {
+                const row = years.get(group)?.[0];
+                return (
+                  <section
+                    className="finance-equity-year"
+                    aria-label={`${activity}, ${group}`}
+                    key={group}
                   >
-                    <dt>{headers[index]}</dt>
-                    <dd>{cell}</dd>
-                  </div>
-                ),
-              )}
-            </dl>
-            {change && <FinanceChange change={change} />}
+                    <h5>{group}</h5>
+                    {row ? (
+                      <dl>
+                        <div>
+                          <dt>Level</dt>
+                          <dd>{displayCell(row, "B")}</dd>
+                        </div>
+                        <div>
+                          <dt>Recommended units</dt>
+                          <dd>{displayCell(row, "F")}</dd>
+                        </div>
+                        <div>
+                          <dt>Recommended amount (Rs lakh)</dt>
+                          <dd>{displayCell(row, "G")}</dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <p>No unambiguous exact match in this report.</p>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
           </article>
         );
       })}
@@ -193,6 +454,8 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
     const current = currentSchemes.get(key);
     if (!current)
       throw new Error(`Missing current finance scheme: ${schemeLabels[key]}.`);
+    const previousValue = comparisonCell(previous, "E")?.value;
+    const currentValue = comparisonCell(current, "E")?.value;
     return {
       id: key,
       cells: [
@@ -201,6 +464,22 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
         displayCell(current, "E"),
       ],
       isTotal: key === "total",
+      change:
+        typeof previousValue === "number" && typeof currentValue === "number"
+          ? {
+              cell: {
+                column: "CHANGE",
+                value:
+                  previousValue === 0 ? null : currentValue / previousValue - 1,
+                format: "0.0%",
+                formula: null,
+              },
+              basisMatches: previousValue !== 0,
+            }
+          : {
+              cell: undefined,
+              basisMatches: false,
+            },
     };
   });
 
@@ -226,6 +505,10 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
       id: label,
       cells: [label, displayCell(previous, "P"), displayCell(current, "Q")],
       isTotal: label === "Total",
+      details: [
+        componentDetails(previousComponents, previous),
+        componentDetails(currentComponents, current),
+      ],
       change: {
         cell: comparisonCell(current, "U"),
         basisMatches:
@@ -238,31 +521,6 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
 
   const previousEquity = sheetNamed(sheets, "PAB_Equity_Lines");
   const currentEquity = sheetNamed(sheets, "PAB26_Equity_Lines");
-  const equityRows = [
-    ...tableRows(previousEquity).map((row) => ({
-      id: `2025-26-${row.number}`,
-      cells: [
-        "2025-26",
-        displayCell(row, "A"),
-        displayCell(row, "B"),
-        displayCell(row, "C"),
-        displayCell(row, "F"),
-        displayCell(row, "G"),
-      ],
-    })),
-    ...tableRows(currentEquity).map((row) => ({
-      id: `2026-27-${row.number}`,
-      cells: [
-        "2026-27",
-        displayCell(row, "A"),
-        displayCell(row, "B"),
-        displayCell(row, "C"),
-        displayCell(row, "F"),
-        displayCell(row, "G"),
-      ],
-    })),
-  ];
-
   return (
     <section
       className="panel stack finance-comparison"
@@ -273,53 +531,29 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
           <ChartNoAxesCombined size={19} aria-hidden="true" />
           Compare available years
         </h2>
-        <p className="finance-comparison-intro">
-          These cards compare only the fields that share a valid source basis
-          across years. Where the source basis differs, values remain visible
-          but direct change calculations are intentionally not shown.
-        </p>
-        <FinanceNotice variant="note" title="How to compare">
-          Use the side-by-side cards for fresh approvals and recommended
-          component budgets. Read equity activities by year because the activity
-          lists differ. Total approved amounts include spill-over and are not
-          compared because their reporting bases differ.
-        </FinanceNotice>
       </header>
       <div className="finance-comparison-grid">
         <section className="stack finance-comparison-card finance-comparison-card--fresh">
           <h3>
             <Wallet size={18} aria-hidden="true" />
-            Fresh budget by education level
+            Budget by education level
           </h3>
-          <p className="finance-comparison-card-copy">
-            Compare fresh approvals only, without spill-over.
-          </p>
           <ComparisonCards
             label="Fresh budget by education level, 2025-26 and 2026-27"
             headers={[
               "Education level",
-              "2025-26 (Rs lakh)",
-              "2026-27 (Rs lakh)",
+              "2025-26 total fresh (Rs lakh)",
+              "2026-27 total fresh (Rs lakh)",
             ]}
             rows={budgetRows}
             yearly
           />
         </section>
         <section className="stack finance-comparison-card finance-comparison-card--recommended">
-          <div>
-            <h3>
-              <Layers size={18} aria-hidden="true" />
-              Recommended budget by major component
-            </h3>
-            <p className="finance-comparison-card-copy">
-              Source-reported recommended totals and source-reported percentage
-              change.
-            </p>
-            <FinanceNotice variant="note" title="Recommended totals">
-              Changes are source-reported percentages for 2026-27 compared with
-              2025-26, shown with their source rounding.
-            </FinanceNotice>
-          </div>
+          <h3>
+            <Layers size={18} aria-hidden="true" />
+            Recommended budget by major component
+          </h3>
           <ComparisonCards
             label="Recommended budget by major component, 2025-26 and 2026-27"
             headers={[
@@ -329,6 +563,12 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
             ]}
             rows={componentRows}
             yearly
+            asideTotal
+            componentAction={
+              <FinanceSubcomponentsDialog
+                sheet={sheetNamed(sheets, "PAB26_SubComponents")}
+              />
+            }
           />
         </section>
       </div>
@@ -338,29 +578,13 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
           View equity activities for both years
         </summary>
         <FinanceNotice variant="note" title="Equity activity lists">
-          These are the source-listed activities and recommendations. Some lines
-          differ between years, so the cards do not calculate year-to-year
-          changes. “Not available” means the source has no value for that entry.
+          Only exact activity, equity area and level labels share a row. Lines
+          may differ between years or in scope, so no year-to-year change is
+          calculated. “Not available” means the source has no value for that
+          entry.
         </FinanceNotice>
-        <ComparisonCards
-          label="Equity activities for both years"
-          headers={[
-            "Year",
-            "Equity area",
-            "Level",
-            "Activity",
-            "Recommended units",
-            "Recommended amount (Rs lakh)",
-          ]}
-          rows={equityRows}
-          titleColumn={3}
-        />
+        <EquityActivityCards sheets={[previousEquity, currentEquity]} />
       </details>
-      <FinanceNotice variant="note" title="Spill-over">
-        The spill-over reports cover different earlier works and use different
-        measures, so they remain in their original reports under Financial
-        reports rather than being shown as a year-to-year change.
-      </FinanceNotice>
     </section>
   );
 }

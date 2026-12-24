@@ -6,10 +6,8 @@ import {
   BarChart3,
   ChevronRight,
   CircleAlert,
-  ClipboardList,
   FileSpreadsheet,
   GraduationCap,
-  Layers,
   MapPin,
   Network,
   type LucideIcon,
@@ -24,8 +22,6 @@ import { financeReportForPeriod, type FinanceSheet } from "@/lib/finance";
 
 const reportIcons: Record<string, LucideIcon> = {
   "Budget overview": BarChart3,
-  "Major components": Layers,
-  "Sub-components": ClipboardList,
   "Equity activity lines": GraduationCap,
   "Spill-over and surrender": ArrowLeftRight,
   "Progress on earlier works": ArrowLeftRight,
@@ -36,14 +32,20 @@ const reportIcons: Record<string, LucideIcon> = {
 
 export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
   const [selected, setSelected] = useState("PAB26_Overview");
-  const sheet = sheets.find(({ name }) => name === selected);
+  const reports = sheets.filter(
+    ({ name }) =>
+      name !== "PAB_Components" &&
+      name !== "PAB26_Components" &&
+      name !== "PAB26_SubComponents",
+  );
+  const sheet = reports.find(({ name }) => name === selected);
   if (!sheet) throw new Error(`Unknown finance worksheet: ${selected}.`);
   const SheetIcon = reportIcons[sheet.label] ?? FileSpreadsheet;
-  const groups = sheets.filter(
+  const groups = reports.filter(
     (entry, index) =>
-      sheets.findIndex(({ group }) => group === entry.group) === index,
+      reports.findIndex(({ group }) => group === entry.group) === index,
   );
-  const reportsInGroup = sheets.filter((entry) => entry.group === sheet.group);
+  const reportsInGroup = reports.filter((entry) => entry.group === sheet.group);
   return (
     <section
       className="panel stack finance-explorer"
@@ -52,10 +54,6 @@ export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
       <h2 id="finance-details-heading" tabIndex={-1}>
         Financial reports
       </h2>
-      <p className="finance-explorer-intro">
-        Use the two-step picker to open source report cards. All values and
-        notes are shown as published in the selected period.
-      </p>
       <div className="finance-period-picker">
         <p className="finance-picker-label">
           1. Choose a period or equity linkage
@@ -68,7 +66,7 @@ export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
               aria-pressed={sheet.group === group}
               aria-controls="finance-worksheet"
               onClick={() =>
-                setSelected(financeReportForPeriod(sheets, sheet, group).name)
+                setSelected(financeReportForPeriod(reports, sheet, group).name)
               }
             >
               {group}
@@ -120,11 +118,6 @@ export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
             </h3>
             <span className="finance-period-badge">{sheet.group}</span>
           </header>
-          <p className="finance-report-context">
-            Showing <strong>{sheet.label}</strong> from{" "}
-            <strong>{sheet.group}</strong> ({reportsInGroup.length} reports in
-            this group).
-          </p>
           {sheet.name === "PAB26_District_Alloc" && (
             <FinanceNotice variant="note" title="District allocations">
               District figures are approved quantities, such as classrooms or
