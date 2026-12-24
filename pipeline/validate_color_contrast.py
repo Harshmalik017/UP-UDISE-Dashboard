@@ -42,6 +42,7 @@ PAIR_REQUIREMENTS = (
     ("status-success", "surface", 4.5),
     ("status-warning", "canvas", 4.5),
     ("status-warning", "surface", 4.5),
+    ("status-warning", "amber-tint", 4.5),
     ("status-error", "canvas", 4.5),
     ("status-error", "surface", 4.5),
     ("state-no-data", "canvas", 4.5),

@@ -7,6 +7,7 @@ import {
   FinanceLinkage,
   FinanceSheetContent,
 } from "@/components/finance-source-table";
+import { FinanceNotice } from "@/components/finance-notice";
 import { financeReportForPeriod, type FinanceSheet } from "@/lib/finance";
 
 export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
@@ -75,8 +76,18 @@ export function FinanceExplorer({ sheets }: { sheets: FinanceSheet[] }) {
             <h3 id="finance-sheet-heading">{sheet.label}</h3>
             <span className="finance-period-badge">{sheet.group}</span>
           </header>
+          {sheet.name === "PAB26_District_Alloc" && (
+            <FinanceNotice variant="note" title="District allocations">
+              District figures are approved quantities, such as classrooms or
+              toilets, not funding amounts assigned to each district.
+            </FinanceNotice>
+          )}
           {sheet.name === "Equity_PAB_Linkage" ? (
             <>
+              <FinanceNotice variant="note" title="Planning linkages">
+                Equity findings and proposed planning implications are
+                recommendations, not approved activities.
+              </FinanceNotice>
               <FinanceLinkage key={sheet.name} sheet={sheet} />
               <details className="finance-table-details">
                 <summary>Full linkage table</summary>

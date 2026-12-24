@@ -179,10 +179,15 @@ utilisation share one card. All five cards occupy one row from 1200px,
 with three, two and one columns at narrower breakpoints. The hero background
 uses a panel-qualified selector so the shared panel fill cannot hide its text.
 The PAB reporting period appears in a pill and the separate unit subtitle is
-removed; amounts and table headings retain units. Standalone Note/Reading
-commentary boxes are removed, while section headings and supplementary numeric
-rows remain visible without boxes. Omitted commentary remains in the unchanged
-source publication.
+removed; amounts and table headings retain units. Source notes appear as
+yellow warning pills, and discrepancy/reconciliation notes use red
+warning-triangle alerts. The 2025-26 scheme-total and spill-over discrepancies
+are called out near the top of the page; the 2026-27 key-issues report has red
+issue styling. Fresh non-recurring, fresh recurring and total fresh amounts
+are grouped, with spill-over and the approved total including spill-over shown
+separately. Printed-total and check-only fields are hidden from the display;
+all source values, notes, formulas and diagnostics remain unchanged in the
+publication. Section headings and supplementary numeric rows remain visible.
 Report navigation
 stays beside the tables on wide screens and scrolls horizontally on smaller
 screens. Period changes retain a matching report where available. Tables use
@@ -670,8 +675,9 @@ The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `np
 
 For Finance (2026-12-24), the full 12-sheet publication exactly reproduces
 the hash-verified workbook. Financial values, notes, totals and working columns
-remain rendered; the later presentation cleanup hides technical coordinates
-and worksheet names without changing the publication. All 26 focused Node
+remain in the publication; display-only cleanup hides technical coordinates,
+worksheet names and printed/check diagnostics without changing that source.
+All 26 focused Node
 tests and four Finance extraction tests passed, as did lint, type checking,
 formatting of changed source files, publication integrity and the production
 build. The full pipeline suite passes 81 of 84 tests; the same three tests
@@ -703,6 +709,29 @@ publication integrity and the production build. The regressions verify the
 requested menu order and header pill, removal of standalone commentary boxes,
 and retention of table values, derived figures and missing markers. The
 publication is unchanged; owner manual UI review remains open.
+The Finance comparison refresh adds side-by-side fresh approvals by education
+level and recommended component totals, plus an expandable year-labelled equity
+activity list. It does not calculate new year-on-year changes or combine
+spill-over reports with different bases. Twelve Finance Node tests and four
+Finance extraction tests passed, as did focused lint, type checking, formatting,
+publication integrity and the production build. Owner manual UI review remains
+open.
+The Finance report-card refresh replaces horizontally scrolling worksheet
+tables with responsive cards, preserving labeled values, raw-value tooltips,
+totals and separate district-ranking details. Long record lists use expandable
+cards with previews. Twelve Finance Node tests and three color-contrast tests
+passed, along with focused lint, type checking, formatting, publication
+integrity and the production build. Owner manual UI review remains open.
+The Finance alert and amount-group refinement adds red discrepancy notices,
+yellow note pills, red key-issue cards, and separate fresh/spill-over/approved
+total groups. Printed-total and check-only diagnostics remain in the source
+publication but are omitted from the page. Twelve Finance Node tests, four
+Finance extraction tests and all 57 color-contrast pairs passed. Lint,
+typechecking, changed-file formatting, publication verification and the
+publication-only production build passed. `npm run data:test` reports 81 of 84
+tests passing; its three failures require the absent original UDISE+ workbooks.
+Repository-wide formatting still flags only the unchanged Equity Planning CSS.
+Owner manual UI review and independent primary PAB reconciliation remain open.
 
 For the revised equity snapshot, the read-only source check, district equity
 integration tests, lint, type checking, formatting and publication-only build
@@ -1247,12 +1276,14 @@ The preview preserves the literal categorical label without an invented numeric 
 - **Status:** Open. Do not add or revise attachment-derived claims until the authoritative revision, primary-source reconciliation and display/release clearance are recorded. Show no Funding gaps section unless at least one past gap is verified and cleared. Recommendations and targets remain out of scope.
 - **Local Finance exception (2026-12-24):** The owner explicitly requested all
   PAB sheets and `Equity_PAB_Linkage` from the registered 23 December workbook.
-  `/finance` displays their complete cached contents, figures and author
-  recommendations as labelled secondary-source analysis, retaining source
-  discrepancies and cell provenance. It does not assert primary PAB
-  verification, endorse targets or create government approvals. The source
-  workbook remains unchanged and is not offered for download; primary-source
-  reconciliation, public release and owner manual UI review remain open.
+  `/finance` presents the published figures and author recommendations as
+  labelled secondary-source analysis. The source publication retains every
+  cached value, formula and coordinate; printed-total and check-only diagnostics
+  are omitted from the page, while source discrepancies are called out. It does
+  not assert primary PAB verification, endorse targets or create government
+  approvals. The source workbook remains unchanged and is not offered for
+  download; primary-source reconciliation, public release and owner manual UI
+  review remain open.
 - **Local source-list exception (2026-12-17):** The owner explicitly requested
   all 120 non-ST `Bottom10_Lists` rows. The supplied original workbook matched
   its registered hash before/after extraction; source codes, indicator titles,

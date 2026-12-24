@@ -1,5 +1,7 @@
 import { Building2, History, IndianRupee, Receipt, Wallet } from "lucide-react";
+import { FinanceComparison } from "@/components/finance-comparison";
 import { FinanceExplorer } from "@/components/finance-explorer";
+import { FinanceNotice } from "@/components/finance-notice";
 import {
   financeCell,
   formatFinanceCell,
@@ -131,6 +133,21 @@ function FinanceSnapshot({
   );
 }
 
+function FinanceSourceIssues() {
+  return (
+    <section
+      className="finance-source-issues"
+      aria-label="Important source discrepancies"
+    >
+      <FinanceNotice variant="issue" title="Differences in the 2025-26 source">
+        The overview&apos;s scheme rows differ from its stated total by Rs 0.99
+        lakh. The two source sections also differ in spill-over totals by Rs 11
+        lakh.
+      </FinanceNotice>
+    </section>
+  );
+}
+
 export default function FinancePage() {
   const publication = loadFinance();
   const previous = publication.sheets.find(
@@ -155,7 +172,9 @@ export default function FinancePage() {
         </div>
         <span className="finance-hero-period">PAB 2025-26 &amp; 2026-27</span>
       </header>
+      <FinanceSourceIssues />
       <FinanceSnapshot current={current} previous={previous} />
+      <FinanceComparison sheets={publication.sheets} />
       <FinanceExplorer sheets={publication.sheets} />
     </div>
   );

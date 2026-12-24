@@ -31,16 +31,24 @@ education data. Use the existing components and styles in `src/components` and
   Its PAB period is a pill; the separate amount-unit subtitle is removed,
   while individual amounts and table headings retain units.
   Period controls preserve the selected report where its counterpart exists.
-  A sticky report list sits beside tables on wide screens and becomes a
-  horizontal selector on smaller screens. Tables use alternating rows,
-  highlighted totals and sticky headings/first columns; district rank workings
-  sit in a separate expandable table. Search, technical worksheet/cell labels,
+  A sticky report list sits beside report details on wide screens and becomes a
+  horizontal selector on smaller screens. Financial report rows use responsive
+  cards with labeled values instead of horizontally scrolling tables; long
+  lists use expandable cards, totals are highlighted, and district rank
+  workings remain separate and expandable. Search, technical worksheet/cell labels,
   row/column counts, guidance paragraphs, workbook provenance and
-  source/definition accordions are not shown. Standalone Note/Reading
-  commentary boxes are removed; section headings and supplementary numeric
-  rows remain unboxed. Source metadata and omitted commentary remain in the
-  publication and documentation. Financial tables, derived figures and
-  explicit missing values remain available.
+  source/definition accordions are not shown. Source discrepancies use red
+  warning-triangle alerts, while ordinary notes use yellow warning pills.
+  Printed-total and check-only fields are omitted from the page but preserved
+  in the publication. Fresh non-recurring, fresh recurring and total fresh
+  amounts are grouped together, with spill-over and the inclusive approved
+  total shown separately. Section headings and supplementary numeric rows
+  remain visible. Financial tables, derived figures and explicit missing
+  values remain available. A comparison section pairs fresh
+  approvals by education level and recommended totals by major component for
+  2025-26 and 2026-27. It lists both years' equity activities without treating
+  changed activity lines as direct matches; spill-over reports remain separate
+  where their reporting bases differ.
 - District factsheets and topic views open in dashboard dialogs; standalone
   district routes are removed.
 - See the [Equity Planning module](./Modules/equity-planning.md).

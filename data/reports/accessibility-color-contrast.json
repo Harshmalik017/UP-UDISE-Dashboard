@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-22T21:18:00.864216+00:00",
+  "generated_at": "2026-12-24T18:12:20.513064+00:00",
   "source": "src/app/styles/tokens.css",
   "standard": "WCAG 2.2 AA contrast minimums",
   "checks": [
@@ -225,6 +225,13 @@
       "foreground": "status-warning",
       "background": "surface",
       "ratio": 7.09,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "status-warning",
+      "background": "amber-tint",
+      "ratio": 6.32,
       "minimum": 4.5,
       "passed": true
     },

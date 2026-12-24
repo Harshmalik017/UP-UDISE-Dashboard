@@ -22,6 +22,32 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance alerts and grouped amounts (2026-12-24)
+
+- Show source discrepancies with red warning-triangle alerts and ordinary
+  source notes as yellow warning pills. Highlight the key-issues report in red.
+- Group fresh recurring, fresh non-recurring and total fresh amounts together;
+  show spill-over and the inclusive approved total separately.
+- Hide printed-total and check-only fields from the page while keeping every
+  source value unchanged in the publication.
+
+## Finance report cards (2026-12-24)
+
+- Replace horizontally scrolling report tables with responsive record cards
+  that label each value. Long lists use expandable cards with a short preview;
+  totals, missing values and raw-value tooltips remain available.
+- Keep district rank workings separate and expandable. The comparison tables
+  and original source publication remain unchanged.
+
+## Finance year comparisons (2026-12-24)
+
+- Add side-by-side comparisons of fresh approvals by education level and
+  source-recommended totals by major component for 2025-26 and 2026-27.
+- Add an expandable period-labelled list of equity activity lines. Do not
+  calculate changes for activities that differ between years or compare
+  spill-over totals with different reporting bases.
+- Keep all original report data available below the comparison section.
+
 ## Finance navigation, period pill and note cleanup (2026-12-24)
 
 - Move Finance above UDISE+ in the shared desktop/mobile navigation.

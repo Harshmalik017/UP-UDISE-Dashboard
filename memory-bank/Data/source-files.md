@@ -77,23 +77,32 @@ The [Finance page](../../src/app/finance/page.tsx) pairs the twelve original
 summary figures in five metric cards, with expenditure and utilisation sharing
 one card. It keeps both reporting periods and
 spill-over bases explicit rather than calculating misleading year-on-year changes.
-It retains
-all source tables and supplementary numeric values, all 75 district allocation rows and rank workings,
-and all 16 equity/PAB evidence chains. Compact period controls select 2025-26,
-2026-27 or equity linkage. Report navigation stays visible beside the tables
+The publication retains all source tables and supplementary numeric values,
+all 75 district allocation rows and rank workings, and all 16 equity/PAB
+evidence chains; the page omits only printed-total and check-only diagnostics.
+Compact period controls select 2025-26,
+2026-27 or equity linkage. Report navigation stays visible beside report details
 on wide screens and scrolls horizontally on smaller screens. Changing periods
 keeps the same report when its counterpart exists, otherwise opens the
-period's first available report. District rank workings are in a separate expandable table;
-the main allocation table retains physical quantities and need indicators.
+period's first available report. Report rows use responsive labeled cards
+instead of horizontally scrolling tables; long lists use expandable cards with
+a short preview. District rank workings are separate and expandable; the
+district allocation cards retain physical quantities and need indicators.
 There is no search field or row/column-count text. The workbook provenance
 and report source/definition accordions are removed at the owner's request;
 their original contents remain in the publication and these source notes.
-Standalone Note/Reading commentary boxes are removed from the page at the
-owner's request, including the overview discrepancy note. Their raw text is
-unchanged in the publication. Section headings and derived numeric rows remain
-visible without note boxes, and numeric raw-value tooltips remain available.
+Source notes appear as yellow warning pills; discrepancies and reconciliation
+notes use red warning-triangle alerts. The 2025-26 overview's Rs 0.99 lakh
+scheme-total discrepancy and Rs 11 lakh spill-over mismatch are called out near
+the top of the page, and the 2026-27 key-issues report is highlighted in red.
+Fresh non-recurring, fresh recurring and total fresh amounts are grouped
+together; spill-over and the approved total including spill-over appear in
+separate groups. Printed-total and check-only columns/rows are hidden from the
+page to avoid presenting diagnostics as approved figures. The source values,
+notes, formulas and checks remain unchanged in the publication. Section
+headings, derived numeric rows and numeric raw-value tooltips remain available.
 The header period is a pill and its separate amount-unit subtitle is removed;
-amount cards and table headings retain their units.
+amount cards and report value labels retain their units.
 Monetary values, physical quantities,
 rupees per unit, percentages, percentage points and ratios keep their source
 headings and formats. Source colour descriptions refer to Excel, not the UI.
@@ -102,8 +111,8 @@ panel, technical worksheet names, column letters, source row numbers and
 cell-address/formula tooltips. Embedded worksheet references use readable
 report labels; numeric raw-value tooltips remain. Original coordinates,
 formulas and names are preserved in the publication, not displayed on the page.
-The refreshed navy header, responsive budget cards, alternating table rows,
-highlighted totals and sticky headings/first column use existing palette tokens.
+The refreshed navy header, responsive budget and report cards, highlighted
+totals and labeled report values use existing palette tokens.
 Calculated-value status is retained in numeric tooltips instead of extra
 asterisks and explanatory paragraphs.
 
@@ -129,7 +138,9 @@ approvals. No primary PAB minutes have been independently reconciled. Preserve:
   including spill-over), component rounding checks, and district allocation
   quantity reconciliation notes.
 - Workbook inconsistencies between narrative claims and detailed tables.
-  Notes, checks and cached formulas are shown as supplied, not silently repaired.
+  Notes are shown as supplied; checks and cached formulas stay in the
+  publication, while display-only printed/check diagnostics are omitted from
+  the page rather than silently reconciled.
 
 District allocations are aggregate physical quantities, not district funding
 amounts; no school names or UDISE school codes are published. Workbook-author
