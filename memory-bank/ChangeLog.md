@@ -22,6 +22,18 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Finance highlighted reports and snapshot cards (2026-12-25)
+
+- Add the 2026-27 Key issues and directions table dialog in a red highlighted
+  card, alongside the activity and progress cards, and remove it from the
+  explorer. Preserve supplementary-info dialogs only where source details exist.
+- Give snapshot figures separate year/date-pill cards and tinted headings,
+  retaining source qualifiers, and equalize the education comparison year
+  panels while stating their fresh-approval basis outside the cards.
+- Finance regressions, lint, type checking, contrast, publication verification
+  and the production build passed. Full formatting reports an existing warning
+  in an unrelated stylesheet; three data tests require absent source workbooks.
+
 ## Finance activity and progress tables (2026-12-25)
 
 - Consolidate activity and progress into two cards with year-specific table

@@ -28,8 +28,8 @@ function FinanceSnapshot({
       Icon: IndianRupee,
       unit: "Rs lakh",
       section: 0,
-      current: ["F9", "2026-27 · including spill-over"],
-      previous: ["F8", "2025-26 · sum of scheme rows"],
+      current: ["F9", "2026-27", "including spill-over"],
+      previous: ["F8", "2025-26", "sum of scheme rows"],
     },
     {
       title: "Fresh approval",
@@ -55,8 +55,8 @@ function FinanceSnapshot({
       Icon: Receipt,
       unit: "Rs lakh",
       section: 2,
-      current: ["G27", "2025-26 · PRABANDH till date"],
-      previous: ["C23", "2024-25 · PAB till date"],
+      current: ["G27", "2025-26", "PRABANDH till date"],
+      previous: ["C23", "2024-25", "PAB till date"],
       utilisation: {
         current: ["J27", "2025-26 · utilisation including spill-over"],
         previous: ["D23", "2024-25 · reported utilisation"],
@@ -68,8 +68,8 @@ function FinanceSnapshot({
       Icon: History,
       unit: "Rs lakh",
       section: 3,
-      current: ["G37", "2026-27 · after cancellations"],
-      previous: ["B8", "2025-26 · Section II"],
+      current: ["G37", "2026-27", "after cancellations"],
+      previous: ["B8", "2025-26", "Section II"],
     },
   ];
   return (
@@ -86,25 +86,27 @@ function FinanceSnapshot({
             unit,
             section,
             utilisation,
-            current: [currentAddress, currentLabel],
-            previous: [previousAddress, previousLabel],
+            current: [currentAddress, currentPeriod, currentQualifier],
+            previous: [previousAddress, previousPeriod, previousQualifier],
           }) => (
             <section
               className="panel finance-metric"
               key={title}
               aria-label={title}
             >
-              <header className="finance-metric-heading">
-                <span className="finance-metric-icon">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <h3>{title}</h3>
+              <header className="finance-metric-header">
+                <div className="finance-metric-heading">
+                  <span className="finance-metric-icon">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                </div>
+                <p className="finance-metric-description">{description}</p>
               </header>
-              <p className="finance-metric-description">{description}</p>
               <dl>
                 <div className="finance-metric-current">
-                  <dt className="finance-metric-era">Latest</dt>
-                  <dt>{currentLabel}</dt>
+                  <dt className="finance-metric-period">{currentPeriod}</dt>
+                  {currentQualifier && <dt>{currentQualifier}</dt>}
                   <dd>
                     {formatFinanceCell(financeCell(current, currentAddress))}
                     {unit && <small>{unit}</small>}
@@ -123,8 +125,8 @@ function FinanceSnapshot({
                   )}
                 </div>
                 <div className="finance-metric-previous">
-                  <dt className="finance-metric-era">Earlier</dt>
-                  <dt>{previousLabel}</dt>
+                  <dt className="finance-metric-period">{previousPeriod}</dt>
+                  {previousQualifier && <dt>{previousQualifier}</dt>}
                   <dd>
                     {formatFinanceCell(financeCell(previous, previousAddress))}
                     {unit && <small>{unit}</small>}
@@ -207,6 +209,7 @@ export default function FinancePage() {
             "PAB26_Equity_Lines",
             "PAB_Spillover_Key",
             "PAB26_Spillover_Progress",
+            "PAB26_Key_Issues",
           ].includes(name),
         )}
       />

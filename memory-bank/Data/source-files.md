@@ -123,13 +123,16 @@ Sub-component rows with zero values across all three 2025-26 totals or both
 Recommended components show the source's 2025-26 to 2026-27 percentage
 change only when the source's prior-year basis matches the displayed amount;
 unavailable values or mismatched bases are shown explicitly.
-The comparison guidance notice is removed; year labels on the education-level
-cards identify their total-fresh basis.
+The comparison guidance notice is removed; the education-level group identifies
+its fresh-approval basis outside the year cards.
 Equity activity tables for both source years and the 2026-27 progress table
 open from year buttons in two cards above the explorer. The 2025-26 button on
 the progress card opens the separately labeled spill-over and surrender table;
-the reports have different bases. Info dialogs retain source notes and
-supplementary values; these reports are omitted from the explorer.
+the reports have different bases. A third, red card opens the 2026-27
+key-issues table; no earlier-year report is implied. Info dialogs retain source
+notes and supplementary values where available; these reports are omitted from
+the explorer. Snapshot figures use separate period/date pills and retain source
+qualifiers.
 Printed-total and check-only columns/rows are hidden from the
 page to avoid presenting diagnostics as approved figures. The source values,
 notes, formulas and checks remain unchanged in the publication. Section

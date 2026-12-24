@@ -439,12 +439,13 @@ export function FinanceComparison({ sheets }: { sheets: FinanceSheet[] }) {
             <Wallet size={18} aria-hidden="true" />
             Budget by education level
           </h3>
+          <p>Fresh approval excluding spill-over.</p>
           <ComparisonCards
             label="Fresh budget by education level, 2025-26 and 2026-27"
             headers={[
               "Education level",
-              "2025-26 total fresh (Rs lakh)",
-              "2026-27 total fresh (Rs lakh)",
+              "2025-26 (Rs lakh)",
+              "2026-27 (Rs lakh)",
             ]}
             rows={budgetRows}
             yearly

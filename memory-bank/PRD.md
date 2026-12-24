@@ -207,7 +207,8 @@ all source values, notes, formulas and diagnostics remain unchanged in the
 publication. Section headings and supplementary numeric rows remain visible.
 Report navigation stays beside the cards on wide screens and wraps on smaller
 screens. The in-page quick links are removed. Snapshot cards explain their
-budget terms, with centered View more buttons, and the explorer labels period
+budget terms in tinted headers and show separate period/date-pill figures with
+their source qualifiers and centered View more buttons; the explorer labels period
 and report selection as two steps. Each snapshot card opens its relevant overview section
 in a dialog with separate 2025-26 and 2026-27 controls; the Budget overview
 entry is therefore omitted from the report explorer. Period changes retain a
@@ -221,11 +222,12 @@ changes when their comparison bases match; missing or mismatched values are
 explicit. The standalone recommended-component Total card is omitted from the
 comparison; totals remain available in the education-level view and source
 reports. Equity activity records are not duplicated in the comparison section.
-One section above the explorer contains Equity activity and Progress on earlier
-works cards with year buttons opening source-labeled tables in dialogs. The
+One section above the explorer contains Equity activity, Progress on earlier
+works and red Key issues and directions cards opening source-labeled tables in
+dialogs. Key issues has a 2026-27 button only. The
 2025-26 progress-card button opens the distinctly labeled spill-over and
 surrender report, whose basis differs from the 2026-27 progress report.
-Info dialogs retain notes and supplementary figures, and these reports are
+Info dialogs retain notes and supplementary figures where available, and these reports are
 omitted from the explorer. Long tables initially show 12 records and allow
 the remaining rows to be shown. Other long lists have a
 mixed-state-aware expand/collapse switch. District rank workings remain

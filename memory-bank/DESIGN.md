@@ -31,7 +31,8 @@ education data. Use the existing components and styles in `src/components` and
   Its PAB period is a pill; the separate amount-unit subtitle is removed,
   while individual amounts and table headings retain units.
   The former in-page quick links are removed. Snapshot cards define budget
-  terms alongside their original figures, with centered View more buttons, and
+  terms in light-tinted headers, with separate year/date-pill cards for the
+  original figures and centered View more buttons, and
   the report explorer labels period and report selection as two steps. Each
   snapshot card opens its relevant overview section in a dialog with separate
   2025-26 and 2026-27 controls; Budget overview is omitted from the explorer.
@@ -39,11 +40,12 @@ education data. Use the existing components and styles in `src/components` and
   A sticky report list sits beside report details on wide screens and becomes a
   wrapping selector on smaller screens. A separate comparison section appears
   above the financial report explorer. A section after the comparison contains
-  Equity activity and Progress on earlier works cards, each with buttons opening
-  year-specific, horizontally scrollable tables in dialogs. The 2025-26 button
+  Equity activity, Progress on earlier works and a red Key issues and directions
+  card, with buttons opening horizontally scrollable tables in dialogs. The
+  key-issues card has only the 2026-27 report. The 2025-26 button
   on the progress card opens the distinctly labeled spill-over and surrender
   report; its basis differs from the 2026-27 progress report. Dialog info buttons
-  open supplementary figures and source notes; these reports are omitted from
+  open supplementary figures and source notes where available; these reports are omitted from
   the explorer. Other financial report rows use
   responsive cards with labeled values; long
   lists use multi-column expandable cards, showing the first 12 and the total
@@ -68,7 +70,8 @@ education data. Use the existing components and styles in `src/components` and
   switch reflects all records, including hidden records, and has no selected
   state when cards are mixed. Section headings and supplementary numeric rows
   remain visible. Financial tables, derived figures and explicit missing
-  values remain available. Comparison cards pair fresh
+  values remain available. Education-level comparison cards identify the
+  fresh-approval basis outside the equally sized year panels. Comparison cards pair fresh
   approvals by education level and recommended totals by major component for
   2025-26 and 2026-27. The two comparison groups use distinct tints and contextual
   heading icons. Education-level cards use nested year panels; recommended

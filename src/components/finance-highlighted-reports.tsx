@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { Info } from "lucide-react";
+import { CircleAlert, Info } from "lucide-react";
 import { AppDialogPopup } from "@/components/app-dialog";
 import { DialogCloseButton } from "@/components/dialog-close-button";
 import { FinanceSheetContent } from "@/components/finance-source-table";
@@ -65,10 +65,19 @@ function FinanceReportTable({ sheet }: { sheet: FinanceSheet }) {
 }
 
 function FinanceReportDialog({ sheet }: { sheet: FinanceSheet }) {
+  const table = sheet.tables[0];
+  if (!table || sheet.tables.length !== 1)
+    throw new Error(`Expected one finance table: ${sheet.name}.`);
   return (
     <Dialog.Root>
       <Dialog.Trigger
-        render={<Button variant="outline" size="sm" />}
+        render={
+          <Button
+            className="finance-highlighted-button"
+            variant="outline"
+            size="sm"
+          />
+        }
         aria-label={`View ${sheet.label}, ${sheet.group}`}
       >
         {sheet.group}
@@ -79,7 +88,9 @@ function FinanceReportDialog({ sheet }: { sheet: FinanceSheet }) {
             <Dialog.Title className="text-panel-heading">
               {sheet.label} &middot; {sheet.group}
             </Dialog.Title>
-            <FinanceReportInfo sheet={sheet} title={sheet.label} />
+            {sheet.rows.some(({ number }) => number > table.end) && (
+              <FinanceReportInfo sheet={sheet} title={sheet.label} />
+            )}
           </div>
           <DialogCloseButton />
         </header>
@@ -109,16 +120,19 @@ export function FinanceHighlightedReports({
     sheetNamed("PAB_Spillover_Key"),
     sheetNamed("PAB26_Spillover_Progress"),
   ];
+  const issues = sheetNamed("PAB26_Key_Issues");
 
   return (
     <section
       className="panel stack finance-highlighted-report"
       aria-labelledby="finance-highlighted-heading"
     >
-      <h2 id="finance-highlighted-heading">Activity and earlier works</h2>
-      <div className="finance-comparison-grid">
+      <h2 id="finance-highlighted-heading">
+        Activity, progress and key issues
+      </h2>
+      <div className="finance-highlighted-grid">
         <section
-          className="stack finance-comparison-card finance-comparison-card--fresh"
+          className="stack finance-comparison-card finance-comparison-card--fresh finance-highlighted-card"
           aria-labelledby="finance-equity-activities-heading"
         >
           <h3 id="finance-equity-activities-heading">Equity activity</h3>
@@ -129,7 +143,7 @@ export function FinanceHighlightedReports({
           </div>
         </section>
         <section
-          className="stack finance-comparison-card finance-comparison-card--recommended"
+          className="stack finance-comparison-card finance-comparison-card--recommended finance-highlighted-card"
           aria-labelledby="finance-progress-heading"
         >
           <h3 id="finance-progress-heading">Progress on earlier works</h3>
@@ -141,6 +155,18 @@ export function FinanceHighlightedReports({
             {progress.map((sheet) => (
               <FinanceReportDialog key={sheet.name} sheet={sheet} />
             ))}
+          </div>
+        </section>
+        <section
+          className="stack finance-comparison-card finance-highlighted-card finance-highlighted-card--issue"
+          aria-labelledby="finance-key-issues-heading"
+        >
+          <h3 id="finance-key-issues-heading">
+            <CircleAlert size={18} aria-hidden="true" />
+            Key issues and directions
+          </h3>
+          <div className="finance-highlighted-actions">
+            <FinanceReportDialog sheet={issues} />
           </div>
         </section>
       </div>
