@@ -22,6 +22,17 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Cloudflare Workers Builds default command (2027-01-01)
+
+- Make `npm run build` automatically produce an OpenNext Worker when Cloudflare
+  sets `WORKERS_CI=1`. Keep standard Next.js output elsewhere and keep
+  `npx wrangler deploy` unchanged. The adapter calls `npm run build:next`
+  directly so its inner build still verifies the publication without recursing.
+- Both build paths and the OpenNext no-upload deployment preflight passed.
+  All 14 deployment and local Worker tests, type checking, and touched-code
+  lint and formatting passed. The bundle and static assets fit Workers Free
+  size limits. No live deployment was performed.
+
 ## Cloudflare deployment build-order correction (2027-01-01)
 
 - Correct the Cloudflare Build command to `npm run build:cloudflare`; keep

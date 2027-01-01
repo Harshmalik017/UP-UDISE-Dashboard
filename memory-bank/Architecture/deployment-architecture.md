@@ -20,11 +20,12 @@ secondary target for portable runs; hosted operation remains unverified.
 
 ## Output mode
 
-- The standard build produces Next.js output. Cloudflare's build command must
-  run `npm run build:cloudflare` to generate the OpenNext Worker, private
-  compressed data modules and a read-only static-assets cache before deployment,
-  without paid storage bindings. Wrangler delegates to OpenNext before custom
-  builds run, so the configuration does not use a custom build.
+- `npm run build` produces standard Next.js output outside Workers Builds. On
+  Workers Builds, `WORKERS_CI=1` selects `npm run build:cloudflare`, which builds
+  the OpenNext Worker, private compressed data modules and read-only static-assets
+  cache before deployment, without paid storage bindings. Wrangler delegates to
+  OpenNext before custom builds run, so the configuration does not use a custom
+  build.
 - The planned Docker image requires standalone output.
 - Static export (`output: export`) is not implied by static data (plan section 7). The choice is recorded in the TRD.
 

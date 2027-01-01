@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -32,6 +33,26 @@ function fixture(t) {
   fs.writeFileSync(path.join(directory, "manifest.json"), manifestBytes);
   return directory;
 }
+
+test("the default build packages a Worker only on Cloudflare Workers Builds", (t) => {
+  const npm = path.join(fixture(t), "npm-cli.cjs");
+  fs.writeFileSync(npm, "console.log(process.argv.slice(2).join(' '));");
+  const build = fileURLToPath(new URL("./build.mjs", import.meta.url));
+  const env = { ...process.env, CI: "true", npm_execpath: npm };
+  delete env.WORKERS_CI;
+
+  assert.equal(
+    execFileSync(process.execPath, [build], { env, encoding: "utf8" }).trim(),
+    "run build:next",
+  );
+  assert.equal(
+    execFileSync(process.execPath, [build], {
+      env: { ...env, WORKERS_CI: "1" },
+      encoding: "utf8",
+    }).trim(),
+    "run build:cloudflare",
+  );
+});
 
 test("committed publication verifies without Python, workbooks or staging", () => {
   assert.equal(

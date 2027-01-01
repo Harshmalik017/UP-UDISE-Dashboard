@@ -707,7 +707,7 @@ requirements and verification guidance remain in this PRD.
 
 ### Source availability
 
-The owner removed the original state and district workbooks from this workspace. Source-verified data generation and `npm run build:source` require the original, hash-matching inputs to be restored. The revised equity-analysis workbook is verified separately against its [documented hash](./Data/source-files.md#additional-equity-analysis-source). The previously supplied Word recommendation note did not match its recorded hash. The platform-independent `npm run build` verifies the committed publication payload but does not prove source reproducibility, source rights or a successful hosted deployment. Cloudflare Workers integration is configured with OpenNext and private compressed data modules; hosted operation and live free-plan CPU/memory capacity remain unverified.
+The owner removed the original state and district workbooks from this workspace. Source-verified data generation and `npm run build:source` require the original, hash-matching inputs to be restored. The revised equity-analysis workbook is verified separately against its [documented hash](./Data/source-files.md#additional-equity-analysis-source). The previously supplied Word recommendation note did not match its recorded hash. `npm run build` verifies the committed publication payload in both the standard Next.js and Cloudflare Workers builds, but does not prove source reproducibility, source rights or a successful hosted deployment. Cloudflare Workers integration is configured with OpenNext and private compressed data modules; hosted operation and live free-plan CPU/memory capacity remain unverified.
 
 ### Verification policy
 
@@ -732,14 +732,12 @@ production build passed. Full formatting retains the unrelated stylesheet
 warning; the Python suite ran 84 tests, with 81 passing and three errors caused
 only by the absent original UDISE+ workbooks.
 
-The first GitHub-connected Cloudflare Next.js build passed, but its deployment
-failed because OpenNext's compiled configuration had not been built. The
-Cloudflare Build command is now documented as `npm run build:cloudflare`, with
-`npx wrangler deploy` unchanged; Wrangler's custom build was removed because
-OpenNext delegation happens first. The corrected Worker build, adapter
-deployment preflight, all 13 deployment/Worker regressions, lint, type checking
-and touched-code formatting passed locally. The dashboard setting must be
-updated and deployment retried; hosted success remains unverified.
+The first GitHub-connected deployment failed because `npm run build` compiled
+Next.js but did not build the OpenNext Worker. The same Build command now selects
+the Worker build when Workers Builds sets `WORKERS_CI=1`; the Deploy command
+remains `npx wrangler deploy`. Both default build paths, the adapter deployment
+preflight, all 14 deployment/Worker tests, touched-code lint and formatting,
+and type checking passed locally. Hosted deployment still needs to be retried.
 
 The Finance navigation and budget explanation update passed 18 focused Node
 tests, three contrast tests, targeted lint and formatting, type checking and
@@ -1152,7 +1150,7 @@ Related: [OPEN_QUESTIONS](./PRD.md#open-gates), [DECISIONS](./ChangeLog.md#decis
 #### RISK-012: Hosting account/access not verified
 
 - **Description:** Cloudflare account access and live free-plan startup, CPU and memory capacity are not verified. Production deployment cannot be claimed; OpenNext reports experimental Node.js proxy support and incomplete Cache Components support.
-- **Evidence:** The first GitHub-connected Cloudflare Next.js build passed, but deployment failed before upload because the compiled OpenNext configuration was missing. The corrected Build command is `npm run build:cloudflare`; adapter deployment preflight and 13 deployment/Worker regressions pass locally. The bundle and static assets fit documented size limits. The dashboard setting and hosted retry, real-service authentication and live metrics remain unverified. npm installation also reports dependency advisories requiring review before public release.
+- **Evidence:** The first GitHub-connected Cloudflare Next.js build passed, but deployment failed before upload because the compiled OpenNext configuration was missing. With `WORKERS_CI=1`, `npm run build` now produces that configuration before deployment. Both build paths, adapter deployment preflight and 14 deployment/Worker tests passed locally. The bundle and static assets fit documented size limits. Hosted retry, real-service authentication and live metrics remain unverified. npm installation also reports dependency advisories requiring review before public release.
 - **Impact:** Medium (deployment tasks cannot be verified).
 - **Likelihood:** Medium (assessed).
 - **Mitigation:** Preserve the local mock-authentication Worker checks, then verify a hosted deployment, real-service authentication and startup/CPU/memory metrics against the free plan. Never store credentials in documents or the repository (NFR-013).

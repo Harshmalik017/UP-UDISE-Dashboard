@@ -87,7 +87,7 @@ Auth requests time out after 10 seconds; sign-in reports service failures and
 allows retrying. If sign-in remains pending longer, a reload link appears.
 Real-project sign-in and hosted operation have not yet been verified.
 
-`prebuild` verifies the committed dashboard publication without Python.
+`npm run build:next` verifies the committed dashboard publication without Python.
 Use `npm run build:source` to additionally check source integrity and byte-for-byte
 data reproducibility with the original workbooks and staging data present.
 Regenerate data before building when catalogues or extraction logic change.
@@ -97,19 +97,20 @@ applies only to that recorded run.
 
 ### Deployment builds
 
-Use `npm run build` for the platform-independent production build.
-This Node-only command verifies all 104 committed dashboard partitions, factsheets
-and dictionary against their manifest hashes before running `next build`.
-It does not require Python, source workbooks or raw staging, and it
-fails if a published file is missing, changed or inconsistent with the manifest.
-For Cloudflare Workers Builds, set the build command to `npm run build:cloudflare`.
-The deploy command is `npx wrangler deploy`.
-The Cloudflare build verifies the publication and compiles Next.js, then produces
+For a Git-connected Cloudflare Worker, use `npm run build` as the build command
+and `npx wrangler deploy` as the deploy command. Workers Builds sets
+`WORKERS_CI=1`, so `npm run build` automatically invokes `npm run build:cloudflare`.
+Outside Workers Builds, `npm run build` produces standard Next.js output;
+run `npm run build:cloudflare` explicitly to produce a Worker locally.
+
+Both builds verify all 104 committed dashboard partitions, factsheets and the
+dictionary against their manifest hashes through `npm run build:next`.
+They fail if publication data is missing or inconsistent and do not require
+Python, source workbooks or raw staging. The Cloudflare build also produces
 the OpenNext Worker, prepares its static cache and packages the verified runtime
-data as private compressed modules. A plain `npm run build` does not produce
-these Worker files. Wrangler hands deployment to OpenNext before custom builds
-run, so a custom build in [wrangler.jsonc](wrangler.jsonc) cannot replace this
-build step. No R2, KV or paid bindings are required by this configuration.
+data as private compressed modules. These steps must finish before deployment:
+Wrangler hands deployment to OpenNext before custom builds run. No R2, KV or paid
+bindings are required by this configuration.
 The Cloudflare Worker name must match `up-udise-dashboard` in the configuration.
 Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the Worker's runtime
 Variables and Secrets; local environment files are not included in Git.

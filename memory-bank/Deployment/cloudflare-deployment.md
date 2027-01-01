@@ -15,7 +15,7 @@ Related: [deployment architecture](../Architecture/deployment-architecture.md),
 | Root directory | Project root |
 | Dependency installation | `npm ci` |
 | Node.js | 24 |
-| Build command | `npm run build:cloudflare` |
+| Build command | `npm run build` (`npm run build:cloudflare` also works explicitly) |
 | Deploy command | `npx wrangler deploy` |
 | Worker name | `up-udise-dashboard`, matching [wrangler.jsonc](../../wrangler.jsonc) |
 | Runtime Variables and Secrets | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
@@ -26,24 +26,24 @@ Runtime values belong in the Worker's **Settings > Variables and Secrets**,
 not only its build environment. `keep_vars` preserves dashboard-managed text
 variables on deploy; only the internal data-module path is committed in `vars`.
 
-The standard build uses Node to verify all 104 content-addressed dashboard
-partitions, factsheets and dictionary before compiling Next.js. Missing or
-changed publication files stop the build. Python, original workbooks and raw
-staging are not needed.
+Cloudflare [sets `WORKERS_CI=1`](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+automatically. With it, `npm run build` selects the Cloudflare build. The
+explicit `npm run build:cloudflare` works with or without the flag:
 
-The Cloudflare build command must be `npm run build:cloudflare`, which:
-
-1. Verifies the publication, builds the app and adapts it with OpenNext.
+1. Invokes OpenNext, which calls `npm run build:next` to verify the committed
+   publication and compile Next.js without re-entering the default build.
 2. Populates the read-only static-assets incremental cache locally.
 3. Packages the 107 publication files and three map inputs as 110 compressed
    private Worker modules.
 
-`npm run build` alone creates Next.js output, not the compiled OpenNext
-configuration or Worker. A real `wrangler deploy` delegates to OpenNext before
-Wrangler custom builds run, so a custom build cannot supply missing OpenNext
-output. The configuration therefore has no custom build: build the Worker
-explicitly before deployment, including after any local changes. No R2, KV
-or Durable Objects are required.
+Outside Workers Builds, `npm run build` creates standard Next.js output, not a
+Worker. Both build paths verify all 104 content-addressed dashboard partitions,
+factsheets and the dictionary without Python, original workbooks or raw staging.
+Missing or changed publication files stop either build. A real `wrangler deploy`
+delegates to OpenNext before Wrangler custom builds run, so the OpenNext output
+must already exist. After local changes, rebuild explicitly
+with `npm run build:cloudflare` before deploying directly. No R2, KV or Durable
+Objects are required.
 The source-verified Windows command remains `npm run build:source`; restore
 the original hash-matching inputs before using it.
 
@@ -101,19 +101,18 @@ The combined focused Node regression run passed all 76 tests. Lint and type
 checking passed. Touched files pass formatting; the full formatting command
 still reports the pre-existing unrelated `equity-planning.css` warning.
 
-After the hosted build-order failure, the corrected Worker build and adapter
-deployment preflight passed. All 13 deployment and Worker regressions, lint,
-type checking and touched-code formatting were rerun successfully. The
-Cloudflare dashboard's Build command still needs to match the setting above;
-these local checks do not confirm a successful hosted deployment.
+The default build passed both normally and with `WORKERS_CI=1`, and the
+Cloudflare path passed the adapter deployment preflight. All 14 deployment
+and local Worker tests, touched-code lint and formatting, and type checking
+passed. The Git-connected deployment remains unverified on Cloudflare.
 
-The no-upload check reported 13,187.78 KiB of Worker modules. The 110 data
+The no-upload check reported 13,188.21 KiB of Worker modules. The 110 data
 modules occupy 2,024,561 bytes. There were 55 static asset files, with the largest
 4,453,076 bytes. These fit the currently documented 64 MiB uncompressed Worker
 limit, 20,000 free-plan static assets and 25 MiB individual-asset limit.
 See [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/).
 
-Wrangler's offline startup profile measured 475.1 ms active time locally.
+Wrangler's offline startup profile measured 594.6 ms active time locally.
 This is not Cloudflare's deployment-time measurement or a hosted acceptance
 claim; the CPUs and runtime conditions differ.
 

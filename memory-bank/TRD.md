@@ -214,15 +214,16 @@ acceptance. See [project status](./PRD.md#implementation-status-and-verification
 
 ## Deployment
 
-Use `npm ci` and `npm run build`. The build's `prebuild` hook verifies the committed manifest and payload
-hashes with [verify_dashboard_publication.mjs](../pipeline/verify_dashboard_publication.mjs)
-before running the Next.js build. The standard build requires neither Python nor the private
-workbooks, but cannot prove source reproducibility or redistribution rights.
+Use `npm ci` and `npm run build`. Both deployment paths call `npm run build:next`,
+which verifies the committed manifest and payload hashes with
+[verify_dashboard_publication.mjs](../pipeline/verify_dashboard_publication.mjs)
+before compiling Next.js. Neither path requires Python or the private workbooks,
+but neither proves source reproducibility or redistribution rights.
 
-Cloudflare Workers is the owner-selected hosting target. The configured
-`npx wrangler deploy` command runs a custom OpenNext build, prepares a read-only
-static-assets cache and packages the verified data as private compressed Worker
-modules. Normal Node.js runs retain filesystem reads; the Worker reads and
+Cloudflare Workers is the owner-selected hosting target. With `WORKERS_CI=1`,
+the build invokes OpenNext, prepares a read-only static-assets cache and packages
+the verified data as private compressed Worker modules before `npx wrangler deploy`.
+Normal Node.js runs retain filesystem reads; the Worker reads and
 decompresses modules through the same synchronous data-loading interface.
 Integrity checks and memoisation remain unchanged. No paid storage bindings
 are required. The Next.js patch update satisfies the adapter's supported peer
