@@ -207,20 +207,29 @@ detailed contract.
 
 The owner handles manual UI review. Engineering checks include `npm run lint`,
 `npm run typecheck`, `npm run format:check`, data and pipeline integrity checks,
-and an appropriate production build. `npm run build` runs the source-verified
-`prebuild` and requires both original workbooks and the necessary staging data.
+and an appropriate production build. `npm run build:source` runs the original
+Python source checks and requires both original workbooks and the necessary staging data.
 Do not treat a successful build as source-semantic, accessibility or UI
 acceptance. See [project status](./PRD.md#implementation-status-and-verification).
 
 ## Deployment
 
-[vercel.json](../vercel.json) configures `npm ci` and
-`npm run build:vercel`. The latter verifies the committed manifest and payload
+Use `npm ci` and `npm run build`. The build's `prebuild` hook verifies the committed manifest and payload
 hashes with [verify_dashboard_publication.mjs](../pipeline/verify_dashboard_publication.mjs)
-before running the Next.js build. It requires neither Python nor the private
+before running the Next.js build. The standard build requires neither Python nor the private
 workbooks, but cannot prove source reproducibility or redistribution rights.
 
-Vercel account access and a successful hosted smoke test have not been
-confirmed. Public-release rights and boundary acceptance remain open. Docker
+Cloudflare Workers is the owner-selected hosting target. The configured
+`npx wrangler deploy` command runs a custom OpenNext build, prepares a read-only
+static-assets cache and packages the verified data as private compressed Worker
+modules. Normal Node.js runs retain filesystem reads; the Worker reads and
+decompresses modules through the same synchronous data-loading interface.
+Integrity checks and memoisation remain unchanged. No paid storage bindings
+are required. The Next.js patch update satisfies the adapter's supported peer
+range; no peer checks are suppressed.
+Account access, live free-plan CPU/memory capacity and a successful hosted
+smoke test have not been confirmed. OpenNext marks Node.js proxy and Cache
+Components support experimental/incomplete. Public-release rights and boundary
+acceptance remain open. Docker
 is unavailable in the documented environment; do not claim a container build
 or deployment without verifying it. See [deployment details](./Deployment/).

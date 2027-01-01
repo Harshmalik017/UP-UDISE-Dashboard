@@ -264,7 +264,7 @@ Historical record. For current behavior and open gates, start at the [index](../
 
 - Recorded the approved Equity Planning journey, the local About the data disclosure, and the narrowly scoped same-measure UP-versus-India benchmark exception in the [PRD](../PRD.md). The exception does not permit an India dashboard, map, general comparison or district-value fallback.
 - Completed the display inventory in IMPLEMENTATION_PLAN.md (since removed): analytics histories are the change target; PGI remains categorical; finance/CMS and the existing explorer are snapshots; Comparison remains same-period; factsheet CSV, navigation and disabled/unavailable PDF behavior are preserved.
-- Baseline `npm run build:vercel` passed: 124,755 observations across 104 partitions; 84 routes generated. Six production route requests returned 200. Browser spot checks verified the mobile navigation dialog and district Table/Chart tabs.
+- The then-current deployment build passed: 124,755 observations across 104 partitions; 84 routes generated. Six production route requests returned 200. Browser spot checks verified the mobile navigation dialog and district Table/Chart tabs.
 - The two equity attachments and both original UDISE+ workbooks are absent. A prior audit recorded that the workbook hash matched but the Word fingerprint did not. Added OQ-013; attachment-derived changes remain gated on an authoritative revision, primary-source checks and release clearance. This entry does not claim data, UI or public-release acceptance.
 - No dependencies or source/generated data were changed.
 
@@ -314,7 +314,7 @@ Historical record. For current behavior and open gates, start at the [index](../
 **Status:** Automated verification passed; owner manual UI acceptance remains open.
 
 - The nine focused history-series tests, lint, typecheck and Prettier check passed.
-- `npm run build:vercel` passed its publication check for 124,755 committed observations across 104 partitions and built all 84 routes.
+- The then-current deployment build passed its publication check for 124,755 committed observations across 104 partitions and built all 84 routes.
 - Production browser checks returned HTTP 200 for `/udise-plus` and a district factsheet. Finance showed five separate eligible histories (T37; T39/T40 amounts and inferred shares), with visible axes and unit status. At 320 px each chart remained within its card width. Bahraich showed four categorical PGI periods as text.
 - No source workbooks, generated observations or dependencies were changed. Manual visual, responsive, keyboard and accessibility acceptance remains with the owner.
 
@@ -362,7 +362,7 @@ the full plan, owner UI acceptance and release gates remain open.
   to the supporting route segments, preserving their loading message while
   making Home's static anchors, initial table and disclosure readable.
 - Verification: lint, typecheck, formatting, five new comparison tests and
-  four publication/deployment tests pass. `npm run build:vercel` verifies
+  four publication/deployment tests pass. The then-current deployment build verifies
   124,755 observations across 104 partitions and builds 84 routes. Seven
   production route requests pass. Browser checks cover shared selection,
   named/unnamed districts, search/empty state, all 19 indicator choices,
@@ -1051,7 +1051,7 @@ remains open.
   panel scroll its table content beneath a sticky heading. Narrow layouts
   stack the panel below the map and cap its table scroll area. Updated the PRD,
   TRD, design reference and Equity Planning module.
-- Verification: lint, formatting, typecheck and `npm run build:vercel` passed.
+- Verification: lint, formatting, typecheck and the then-current deployment build passed.
   Browser checks confirmed the count matched displayed rows (Hardoi: 23 of
   120), no source-rank labels, the colored header/border and panel scrolling
   below its sticky heading. At 1440px the map and panel both measured 922px;
@@ -1080,7 +1080,7 @@ remains open.
   The factsheet button had no `href`, opened its dialog without changing the
   page URL, and Escape closed the dialog and restored focus.
 - Lint, typecheck, formatting, 10 focused equity tests, `git diff --check`
-  and `npm run build:vercel` passed. The build checked 124,755 observations
+  and the then-current deployment build passed. The build checked 124,755 observations
   across 104 partitions and generated 159 routes. No source workbooks,
   generated datasets or dependencies were changed.
 

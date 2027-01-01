@@ -1,7 +1,7 @@
-import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { memoizeByKey, once } from "./memo";
+import { readProjectData } from "./project-data";
 import districtRegistry from "@/data/generated/district-registry.json";
 import type {
   Binding,
@@ -12,7 +12,7 @@ import type {
 } from "./dashboard-types";
 import { dimensionLabel } from "./catalogue";
 
-const root = path.join(process.cwd(), "data", "generated", "dashboard");
+const root = path.join("generated", "dashboard");
 export const districts = districtRegistry.districts;
 export const areaNames: Record<string, string> = Object.fromEntries([
   ["up", "Uttar Pradesh"],
@@ -23,9 +23,7 @@ export const areaNames: Record<string, string> = Object.fromEntries([
 ]);
 
 export const loadManifest = once((): Manifest => {
-  const manifest: Manifest = JSON.parse(
-    fs.readFileSync(path.join(root, "manifest.json"), "utf8"),
-  );
+  const manifest: Manifest = JSON.parse(readProjectData(root, "manifest.json"));
   if (manifest.schema_version !== 1 || manifest.tables.length !== 104) {
     throw new Error(
       "Generated data manifest is invalid. Run npm run data:build.",
@@ -50,7 +48,7 @@ export const loadPartition = memoizeByKey((tableId: string): Partition => {
       "The requested data partition is not in the approved manifest.",
     );
   }
-  const contents = fs.readFileSync(path.join(root, info.file), "utf8");
+  const contents = readProjectData(root, info.file);
   if (
     createHash("sha256").update(contents, "utf8").digest("hex") !== info.sha256
   ) {
@@ -87,10 +85,7 @@ export const loadHighlights = once(
       !/^[a-f0-9]{64}$/.test(manifest.factsheets_sha256)
     )
       throw new Error("Invalid factsheet manifest entry.");
-    const contents = fs.readFileSync(
-      path.join(root, manifest.factsheets_file),
-      "utf8",
-    );
+    const contents = readProjectData(root, manifest.factsheets_file);
     if (
       createHash("sha256").update(contents, "utf8").digest("hex") !==
       manifest.factsheets_sha256
@@ -111,10 +106,7 @@ export const loadDictionary = once((): Binding[] => {
     !/^[a-f0-9]{64}$/.test(manifest.dictionary_sha256)
   )
     throw new Error("Invalid dictionary manifest entry.");
-  const contents = fs.readFileSync(
-    path.join(root, manifest.dictionary_file),
-    "utf8",
-  );
+  const contents = readProjectData(root, manifest.dictionary_file);
   if (
     createHash("sha256").update(contents, "utf8").digest("hex") !==
     manifest.dictionary_sha256

@@ -2,7 +2,7 @@
 
 **Status: Supabase authentication variables required at runtime.**
 
-Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-deployment.md), [security-architecture](../Architecture/security-architecture.md), [production-checklist](production-checklist.md).
+Related: [cloudflare-deployment](cloudflare-deployment.md), [docker-deployment](docker-deployment.md), [security-architecture](../Architecture/security-architecture.md), [production-checklist](production-checklist.md).
 
 ## Runtime variables
 
@@ -12,10 +12,16 @@ Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-d
 | `SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase publishable key, read on the server | Required locally and when hosted |
 | `SUPABASE_SECRET_KEY` | No | Privileged key | Not used by the application; keep private |
 | `SUPABASE_JWKS_URL` | No | Project key endpoint | Not used; user verification uses Supabase Auth |
+| `DASHBOARD_DATA_BUNDLE` | Cloudflare only | Private compressed data-module directory | Set by `wrangler.jsonc`; leave unset for normal Node.js runs |
 
 Source workbooks, derived JSON and boundary files are read from the project
 tree at build time. Store local runtime values in the ignored `.env.local`;
 do not record their values in documentation.
+
+On Cloudflare, configure Supabase values in the Worker's runtime Variables and
+Secrets. The Wrangler configuration preserves dashboard-managed text variables.
+Local Worker preview can use the ignored `.dev.vars` file; the HTTP smoke tests
+instead inject a local mock service and never use a real Supabase account.
 
 ## Rules
 

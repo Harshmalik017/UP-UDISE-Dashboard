@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "py -3.11 pipeline\\build_dashboard_data.py --check",
+    "prebuild": "node pipeline/verify_dashboard_publication.mjs",
     "build": "next build",
-    "build:vercel": "node pipeline/verify_dashboard_publication.mjs && next build",
+    "build:source": "py -3.11 pipeline\\build_dashboard_data.py --check && npm run build",
+    "build:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && node pipeline/prepare_worker_data.mjs",
+    "preview:cloudflare": "wrangler dev",
+    "test:cloudflare": "node --test pipeline/test_cloudflare.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -16,6 +19,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@opennextjs/cloudflare": "1.21.2",
     "@react-pdf/renderer": "^4.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
@@ -23,7 +27,7 @@
     "clsx": "^2.1.1",
     "html-to-image": "^1.11.13",
     "lucide-react": "1.87.0",
-    "next": "16.5.0",
+    "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.11.3",
@@ -38,9 +42,10 @@
     "@types/react-dom": "^19",
     "ajv": "^6.15.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.5.2",
     "prettier": "^3.6.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.177.0"
   }
 }

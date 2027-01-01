@@ -1,7 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import { createHash } from "node:crypto";
 import { once } from "./memo";
+import { readProjectData } from "./project-data";
 import { districts } from "./dashboard-data";
 import type { MapDistrict } from "./dashboard-types";
 
@@ -20,19 +19,13 @@ const candidateHash =
   "95B1A375392C7E013598DC22676CDBB3E42647F353C6CCC597CE89976D81DC33";
 
 export const loadApprovedDistrictMap = once((): MapDistrict[] | null => {
-  const root = process.cwd();
   const approval: {
     schema_version: number;
     candidate_sha256: string;
     decision_reference: string | null;
     usage_scope: string;
     approvals: Record<(typeof gates)[number], boolean>;
-  } = JSON.parse(
-    fs.readFileSync(
-      path.join(root, "data", "boundaries", "approval.json"),
-      "utf8",
-    ),
-  );
+  } = JSON.parse(readProjectData("boundaries", "approval.json"));
   if (
     approval.schema_version !== 1 ||
     approval.candidate_sha256 !== candidateHash ||
@@ -65,12 +58,7 @@ export const loadApprovedDistrictMap = once((): MapDistrict[] | null => {
       longitude_latitude_range: boolean;
     }[];
     joins: { source_label: string; district_id: string | null }[];
-  } = JSON.parse(
-    fs.readFileSync(
-      path.join(root, "data", "reports", "boundary-readiness.json"),
-      "utf8",
-    ),
-  );
+  } = JSON.parse(readProjectData("reports", "boundary-readiness.json"));
   if (
     report.candidate_sha256 !== candidateHash ||
     report.feature_count !== 75 ||
@@ -89,10 +77,7 @@ export const loadApprovedDistrictMap = once((): MapDistrict[] | null => {
   ) {
     throw new Error("Boundary diagnostics do not permit map rendering.");
   }
-  const contents = fs.readFileSync(
-    path.join(root, "data", "boundaries", "up-districts.source.geojson"),
-    "utf8",
-  );
+  const contents = readProjectData("boundaries", "up-districts.source.geojson");
   if (
     createHash("sha256")
       .update(contents, "utf8")

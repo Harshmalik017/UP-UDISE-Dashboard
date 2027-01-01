@@ -1,48 +1,55 @@
 # Deployment architecture
 
-**Status: Vercel build configured; hosted success unverified.** DEC-033 records
-the owner's failed Vercel build and authorised repair. Hosting access and
-production smoke checks remain unverified (RISK-012); Docker remains unavailable
-in the recorded environment (RISK-009).
+**Status: Cloudflare OpenNext integration configured and packaged locally;
+hosted success unverified.** The standard build verifies committed publication
+data without Python. Hosting access and live free-plan CPU/memory acceptance
+remain unverified (RISK-012); Docker remains unavailable in the recorded
+environment (RISK-009).
 
-Related: [vercel-deployment](../Deployment/vercel-deployment.md), [docker-deployment](../Deployment/docker-deployment.md), [environment-variables](../Deployment/environment-variables.md), [production-checklist](../Deployment/production-checklist.md), [TRD](../TRD.md).
+Related: [cloudflare-deployment](../Deployment/cloudflare-deployment.md), [docker-deployment](../Deployment/docker-deployment.md), [environment-variables](../Deployment/environment-variables.md), [production-checklist](../Deployment/production-checklist.md), [TRD](../TRD.md).
 
 ## Targets
 
 | Target | Role | Requirement | Status |
 |---|---|---|---|
-| Vercel | Primary hosting; normal Next.js deployment | DEC-013, NFR-011 | Build configuration implemented; hosted success unverified (RISK-012) |
+| Cloudflare Workers | Owner-selected primary hosting | NFR-011 | OpenNext build and no-upload packaging pass; hosted success unverified (RISK-012) |
 | Docker | Standalone Next.js output in a multi-stage, non-root image | DEC-013, NFR-010 | Planned; Docker unavailable (RISK-009) |
 
-Vercel is primary. The Docker image is a secondary target for portable runs and must not diverge from the Vercel build output.
+Cloudflare Workers is the current hosting target. Docker remains a planned
+secondary target for portable runs; hosted operation remains unverified.
 
 ## Output mode
 
-- The app uses the standard Next.js deployment on Vercel.
-- The Docker image uses standalone output.
+- The standard build produces Next.js output. Wrangler's custom build uses
+  OpenNext to generate the Worker, private compressed data modules and a
+  read-only static-assets cache, without paid storage bindings.
+- The planned Docker image requires standalone output.
 - Static export (`output: export`) is not implied by static data (plan section 7). The choice is recorded in the TRD.
 
 ## Data at deploy time
 
 - Data is static JSON (DEC-008). The application runtime does not need the source XLSX files.
-- Vercel consumes committed generated JSON (DEC-033). `npm run build:vercel`
+- Deployment builds consume committed generated JSON (DEC-033). `npm run build`
   verifies all content-addressed publication files using Node before compiling
   Next.js; Python, private workbooks and raw staging are not required.
-- Local `npm run build` retains the full Python source-integrity and
-  reproducibility prebuild gate. Data changes must pass that gate before the
+- Local `npm run build:source` retains the full Python source-integrity and
+  reproducibility gate. Data changes must pass that gate before the
   regenerated publication is committed. Hosted hash checks are not a replacement
   for source validation.
 - The source workbooks are not part of any runtime image or public path.
+- Worker data modules preserve the published bytes after decompression;
+  existing runtime integrity checks and process-local memoisation remain.
 
 ## Environments
 
 | Environment | Purpose | Status |
 |---|---|---|
 | Local development | Build and test on Windows with `py -3.11` for Python steps | Planned |
-| Preview | Per-change review build | Planned; depends on Vercel account |
+| Preview | Local Workers runtime and mock-authentication HTTP tests | Configured; hosted previews still require account access |
 | Production | Public UP dashboard | Blocked until checklist passes |
 
-No environment-specific variables are currently identified (see [environment-variables](../Deployment/environment-variables.md)).
+Supabase runtime variables are required; the Worker additionally configures
+its private data-module path (see [environment variables](../Deployment/environment-variables.md)).
 
 ## Release gates
 

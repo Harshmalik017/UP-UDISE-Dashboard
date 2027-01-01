@@ -22,6 +22,60 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Cloudflare Workers adapter and private runtime data (2027-01-01)
+
+- Add the approved OpenNext and Wrangler dependencies and patch Next.js with its
+  ESLint configuration to the adapter-supported 16.5.2 release.
+- Preserve `npm run build` and `npx wrangler deploy` as the owner's Cloudflare
+  settings. Wrangler builds a fresh Worker, prepares a read-only static cache
+  and packages 110 runtime data files as private compressed modules. No paid
+  storage bindings, account changes, source regeneration or hosted deploy occur.
+- Keep synchronous, memoised data loading under Node.js and Workers with the
+  same decompressed bytes and existing integrity checks. Ignore generated
+  Worker output and local runtime files in Git, lint and TypeScript scanning.
+- Add focused packaging regressions and local HTTP smoke tests with mock
+  Supabase authentication. Record account and live CPU/memory verification as
+  open; OpenNext's experimental proxy/cache support is not concealed.
+- Verification: the Worker build and Wrangler no-upload deployment check pass;
+  76 focused Node tests include seven passing Worker HTTP checks and form-action
+  sign-in. Lint, type checking and touched-file formatting pass. Full formatting
+  retains the pre-existing unrelated stylesheet warning. npm installation
+  reports dependency advisories; these checks do not constitute a security audit.
+- Measured 13,187.78 KiB of Worker modules and 55 static assets within published
+  free-plan size limits; the offline startup profile measured 475.1 ms active
+  time locally. None of these measurements certifies hosted CPU/memory quotas.
+- Before publication, reran lint, type checking, formatting, data tests and the
+  standard production build. Lint, types and build passed; formatting retains
+  the unrelated stylesheet warning. Of 84 Python tests, 81 passed and three
+  errored only because the original UDISE+ workbooks are absent.
+
+## Hosting cleanup and default build compatibility (2027-01-01)
+
+- Remove the former hosting configuration, ignore entry and provider-specific
+  documentation references. Historical evidence is retained with provider-neutral
+  descriptions; current hosting notes target Cloudflare Workers.
+- Make `npm run build` verify the committed publication with Node before
+  compiling Next.js. Move the original Python source-hash and reproducibility
+  gate to `npm run build:source`; no source validation is silently skipped.
+- Remove the temporary `build:deploy` alias in favour of the owner's standard
+  build command. Preserve the data-integrity regressions and publication files.
+- The owner's `npx wrangler deploy` setting is still blocked on a compatible
+  Workers adapter, Wrangler configuration and free-plan validation. No dependency
+  installation, source-data changes or hosted deployment are included.
+- Verification: `npm run build` verified 124,755 observations across 104
+  partitions and compiled successfully; all four deployment integrity
+  regressions and the repository-wide former-provider reference check passed.
+
+## Platform-independent deployment build name (2027-01-01)
+
+- Rename the Node-only deployment command to `npm run build:deploy` and update
+  the existing hosting configuration and current documentation. This temporary
+  alias was superseded by the default-build change above.
+- Preserve publication integrity checks and the separate source-verified local
+  build. This naming change does not add or verify Cloudflare Workers support.
+- Verification: `npm run build:deploy` and all four deployment integrity
+  regressions passed.
+
 ## Finance highlighted reports and snapshot cards (2026-12-25)
 
 - Add the 2026-27 Key issues and directions table dialog in a red highlighted

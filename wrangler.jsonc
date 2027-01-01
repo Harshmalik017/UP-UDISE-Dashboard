@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "up-udise-dashboard",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "build": {
+    "command": "npm run build:cloudflare",
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "base_dir": ".open-next",
+  "find_additional_modules": true,
+  "rules": [
+    {
+      "type": "Data",
+      "globs": ["worker-data/**/*.gz"],
+      "fallthrough": true,
+    },
+  ],
+  "vars": {
+    "DASHBOARD_DATA_BUNDLE": "/bundle/worker-data/data",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

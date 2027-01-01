@@ -2,7 +2,7 @@
 
 **Status: Planned.** No Dockerfile exists. Docker is not available on PATH in the current environment (RISK-009), so no image has been built or run.
 
-Related: [deployment-architecture](../Architecture/deployment-architecture.md), [vercel-deployment](vercel-deployment.md), [environment-variables](environment-variables.md), [production-checklist](production-checklist.md).
+Related: [deployment-architecture](../Architecture/deployment-architecture.md), [cloudflare-deployment](cloudflare-deployment.md), [environment-variables](environment-variables.md), [production-checklist](production-checklist.md).
 
 ## Requirements
 

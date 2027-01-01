@@ -2,7 +2,7 @@
 
 **Status: Not started.** No item below is complete. Every checkbox is open. Passing this checklist is a precondition for any production deployment.
 
-Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-deployment.md), [environment-variables](environment-variables.md), [deployment-architecture](../Architecture/deployment-architecture.md), [security-architecture](../Architecture/security-architecture.md).
+Related: [cloudflare-deployment](cloudflare-deployment.md), [docker-deployment](docker-deployment.md), [environment-variables](environment-variables.md), [deployment-architecture](../Architecture/deployment-architecture.md), [security-architecture](../Architecture/security-architecture.md).
 
 ## 1. Source integrity (NFR-012, AC-007)
 
@@ -71,8 +71,9 @@ Related: [vercel-deployment](vercel-deployment.md), [docker-deployment](docker-d
 
 ## 9. Deployment
 
-- [ ] Vercel account and project access verified (RISK-012).
-- [ ] Build command and Python-pipeline approach recorded in the TRD (see [vercel-deployment](vercel-deployment.md)).
+- [ ] Cloudflare account and project access verified (RISK-012).
+- [ ] Workers adapter, Wrangler configuration, runtime compatibility and free-plan bundle limits verified (RISK-012).
+- [ ] Build command and Python-pipeline approach recorded in the TRD (see [cloudflare-deployment](cloudflare-deployment.md)).
 - [ ] Docker installed and available on PATH (RISK-009).
 - [ ] Multi-stage, non-root image builds and runs (NFR-010).
 - [ ] No secrets in the repository (NFR-013); [environment-variables](environment-variables.md) reflects reality.

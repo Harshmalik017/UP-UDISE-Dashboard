@@ -30,7 +30,7 @@ Total: 106 worksheets (two `Table Index` sheets) and 104 data tables (57 India/s
 | 4 | Presentation | Scrolling Home, analytics, individual district factsheets and comparison; legacy landing/context/download routes redirect | [frontend-architecture](frontend-architecture.md), [routing-architecture](routing-architecture.md), [component-architecture](component-architecture.md) |
 | 5 | Map | Native SVG enabled for illustrative local use under DEC-024 with hash/approval/diagnostic guards | [map-architecture](map-architecture.md) |
 | 6 | Export | Client-only PDF and UTF-8 CSV | [export-architecture](export-architecture.md) |
-| 7 | Hosting | Vercel primary; standalone Docker image | [deployment-architecture](deployment-architecture.md) |
+| 7 | Hosting | Cloudflare Workers configured locally; hosted operation unverified; Docker planned | [deployment-architecture](deployment-architecture.md) |
 | 8 | Security boundary | Static data, source integrity, privacy and licence limits | [security-architecture](security-architecture.md) |
 
 ## Data flow

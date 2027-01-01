@@ -35,7 +35,7 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 
 ## Source data
 
-- The owner removed the state and district UDISE+ workbooks from this workspace. Their expected paths and hashes are in [source-files](memory-bank/Data/source-files.md); restore unmodified originals before source-verified data generation or a local production build. Inventory: [workbook-inventory](memory-bank/Data/workbook-inventory.md).
+- The owner removed the state and district UDISE+ workbooks from this workspace. Their expected paths and hashes are in [source-files](memory-bank/Data/source-files.md); restore unmodified originals before source-verified data generation or `npm run build:source`. Inventory: [workbook-inventory](memory-bank/Data/workbook-inventory.md).
 - Catalogues: [memory-bank/Data/table-inventory.csv](memory-bank/Data/table-inventory.csv) (104 tables), [memory-bank/Data/indicator-registry.csv](memory-bank/Data/indicator-registry.csv) (3,847 bindings), [memory-bank/Data/district-aliases.csv](memory-bank/Data/district-aliases.csv) (75 canonical districts plus six PARAKH spelling variants).
 - Official source: the UDISE+ (Unified District Information System for Education Plus) portal, [udiseplus.gov.in](https://udiseplus.gov.in/). The URL is taken from the Phase Two plan (A3); it has not been re-verified against the live site.
 
@@ -51,7 +51,9 @@ School profiles mean **aggregate school statistics**, not individual-school reco
 
 ## Running the project
 
-Requirements: Node.js/npm and Python 3.11 with openpyxl. Keep the two original workbooks directly in `memory-bank` at their documented local paths; never re-save them.
+Requirements: Node.js 24/npm. Source-data generation additionally requires
+Python 3.11 with openpyxl and the two original workbooks at their documented
+local paths in `memory-bank`; never re-save them.
 
 The Git repository excludes source workbooks, raw staging, dependencies, build outputs and machine-local handoff records. Obtain the original workbooks separately through an authorised channel before running the source-verified production build; repository publication does not grant source or map redistribution rights.
 
@@ -85,22 +87,55 @@ Auth requests time out after 10 seconds; sign-in reports service failures and
 allows retrying. If sign-in remains pending longer, a reload link appears.
 Real-project sign-in and hosted operation have not yet been verified.
 
-`prebuild` checks source integrity and byte-for-byte data reproducibility. Regenerate data before building when catalogues or extraction logic change. The latest local handoff, when available, is recorded in [local-handoff.json](data/reports/local-handoff.json); its process identity applies only to that recorded run.
+`prebuild` verifies the committed dashboard publication without Python.
+Use `npm run build:source` to additionally check source integrity and byte-for-byte
+data reproducibility with the original workbooks and staging data present.
+Regenerate data before building when catalogues or extraction logic change.
+The latest local handoff, when available, is recorded in
+[local-handoff.json](data/reports/local-handoff.json); its process identity
+applies only to that recorded run.
 
-### Vercel builds
+### Deployment builds
 
-[vercel.json](vercel.json) uses `npm ci` and `npm run build:vercel`.
+Use `npm run build` for the platform-independent production build.
 This Node-only command verifies all 104 committed dashboard partitions, factsheets
 and dictionary against their manifest hashes before running `next build`.
-It does not require Python, source workbooks or raw staging on Vercel, and it
+It does not require Python, source workbooks or raw staging, and it
 fails if a published file is missing, changed or inconsistent with the manifest.
-Keep Vercel's output directory at the Next.js default.
+For Cloudflare Workers Builds, the build command is `npm run build`.
+The deploy command is `npx wrangler deploy`.
+[wrangler.jsonc](wrangler.jsonc) automatically runs `npm run build:cloudflare`
+to produce a fresh OpenNext Worker, prepare its static cache and package the
+verified runtime data as private compressed modules. This repeats the Next.js
+build rather than risk deploying stale output. No R2, KV or paid bindings are
+required by this configuration.
+The Cloudflare Worker name must match `up-udise-dashboard` in the configuration.
+Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the Worker's runtime
+Variables and Secrets; local environment files are not included in Git.
+Runtime variables entered in the dashboard are preserved by `keep_vars`.
+Do not upload `.next` as a static site: authentication, server actions and API
+routes require server-side execution.
 
-The normal local `npm run build` still runs the full source-hash and reproducibility
+For a local Worker preview or no-upload deployment check:
+
+```powershell
+npm run preview:cloudflare
+# Alternatively, build and run the local HTTP smoke tests with mock sign-in:
+npm run build:cloudflare
+npm run test:cloudflare
+npx wrangler deploy --dry-run --outdir .wrangler\dry-run
+```
+
+OpenNext reports experimental Node.js proxy and Cache Components support, and
+partial Windows support. Hosted sign-in, startup time and live free-plan CPU
+and memory behavior remain unverified; a successful local check is not a
+production-release claim.
+
+The local `npm run build:source` runs the full source-hash and reproducibility
 checks. After changing sources, catalogues or extraction code, regenerate and
 validate locally, then commit the generated publication with the change.
 Deployment hash checks do not replace source validation or certify redistribution
-rights. See [Vercel deployment](memory-bank/Deployment/vercel-deployment.md).
+rights. See [Cloudflare deployment](memory-bank/Deployment/cloudflare-deployment.md).
 Run the deployment integrity regressions with
 `node --test pipeline/test_dashboard_deployment.mjs`.
 

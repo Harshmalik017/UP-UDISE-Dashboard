@@ -16,6 +16,9 @@
 # next.js
 /.next/
 /out/
+/.open-next/
+/.wrangler/
+.dev.vars*
 
 # production
 /build
@@ -40,9 +43,6 @@ playwright-report/
 data/staging/
 data/reports/local-handoff.json
 *.xlsx
-
-# vercel
-.vercel
 
 # typescript
 *.tsbuildinfo

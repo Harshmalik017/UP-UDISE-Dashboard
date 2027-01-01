@@ -651,7 +651,7 @@ Historical record. For current behavior and open gates, start at the [index](../
 - Targeted production HTTP/server-rendered checks passed for Home's exact title/three-card count, absent district panels, Lalitpur's omission notice, management tables/source percentages/CSV enablement, categorical PGI/source-year selection and blocking duplicate/excess/invalid-period comparisons. All sampled Home/district/analytics/comparison PDF buttons were disabled. No browser automation or application test tooling was added.
 - Initialized Git for the owner's requested main-branch publication; source workbooks, raw staging, dependencies, build outputs and machine-local handoff records are excluded. Git attributes prevent line-ending conversion of byte-verified generated data and boundary GeoJSON. No deployment or source-workbook publication is included.
 
-## Entry 53: Repair Vercel's Windows-only prebuild failure
+## Entry 53: Repair the former host's Windows-only prebuild failure
 
 **Task_IDs:** DEPLOY-002.1, FOUND-003, DOC-006.
 
@@ -659,7 +659,7 @@ Historical record. For current behavior and open gates, start at the [index](../
 Hosted deployment, prerequisite acceptance and public-release rights remain
 unverified; DEPLOY-002.1 remains In Review.
 
-- Added Vercel configuration for `npm ci` and `npm run build:vercel`. The hosted
+- Added the former host's configuration for `npm ci` and a Node-only deployment build. The hosted
   build verifies committed publication files with Node before Next.js compilation,
   rather than invoking Windows `py` or requiring excluded workbooks/raw staging.
 - The deployment gate checks all 104 unique table entries, content-addressed
@@ -676,7 +676,7 @@ unverified; DEPLOY-002.1 remains In Review.
 - Passed lint, TypeScript, application formatting, four deployment-integrity
   regressions, six source-integrity/loader regressions and 12 task-renderer tests.
   Regenerated task views and passed their consistency check.
-- Passed a clean `npm ci` and `npm run build:vercel` using only tracked files,
+- Passed a clean `npm ci` and the then-current deployment build using only tracked files,
   without source workbooks or raw staging: 124,755 observations verified and all
   92 route entries generated. The unchanged local `npm run build` also passed,
   including original source hashes and two byte-identical extraction runs with

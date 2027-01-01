@@ -139,7 +139,7 @@ Interaction and export rules:
 | NFR-008 | A4-landscape exports | Each PDF page is A4 landscape (842 × 595 pt) with attribution, active filters and "Page X of Y". | NFR-008.1 |
 | NFR-009 | Performance method | No threshold is stated or enforced until metrics, device and network profiles and per-route payload sizes are documented and approved. | NFR-009.1 |
 | NFR-010 | Docker image (future) | Dockerfile uses at least two stages and runs as a non-root user; verifiable only when Docker is available (RISK-009). | NFR-010.1 |
-| NFR-011 | Vercel deployment (future) | A smoke test passes on the deployed URL once hosting access is verified (RISK-012). | NFR-011.1 |
+| NFR-011 | Cloudflare Workers deployment (future) | A smoke test passes on the deployed URL once Workers compatibility and hosting access are verified (RISK-012). | NFR-011.1 |
 | NFR-012 | Workbook immutability | Both workbook SHA-256 values match the recorded values before and after each generation run; a mismatch fails the run. | NFR-012.1, AC-007 |
 | NFR-013 | No secrets | A secret scan finds no credentials, tokens or keys; environment files are excluded from version control. | NFR-013.1 |
 | NFR-014 | English first | All UI, export and documentation text is English; no Hindi content or language switcher in scope (DEC-002). | NFR-014.1 |
@@ -707,11 +707,30 @@ requirements and verification guidance remain in this PRD.
 
 ### Source availability
 
-The owner removed the original state and district workbooks from this workspace. Source-verified data generation and the local production build require the original, hash-matching inputs to be restored. The revised equity-analysis workbook is verified separately against its [documented hash](./Data/source-files.md#additional-equity-analysis-source). The previously supplied Word recommendation note did not match its recorded hash. The Vercel build verifies the committed publication payload but does not prove source reproducibility, source rights or a successful hosted deployment.
+The owner removed the original state and district workbooks from this workspace. Source-verified data generation and `npm run build:source` require the original, hash-matching inputs to be restored. The revised equity-analysis workbook is verified separately against its [documented hash](./Data/source-files.md#additional-equity-analysis-source). The previously supplied Word recommendation note did not match its recorded hash. The platform-independent `npm run build` verifies the committed publication payload but does not prove source reproducibility, source rights or a successful hosted deployment. Cloudflare Workers integration is configured with OpenNext and private compressed data modules; hosted operation and live free-plan CPU/memory capacity remain unverified.
 
 ### Verification policy
 
-The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build` also requires the original workbooks and staging data; do not treat a publication-only build as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
+The owner handles manual UI review. Use `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test`, and the relevant pipeline integrity checks. The source-verified local `npm run build:source` also requires the original workbooks and staging data; do not treat the default publication-only `npm run build` as source validation. Preserve pipeline source-integrity checks. Engineering checks do not imply visual, accessibility, semantic-data, or release acceptance.
+
+The hosting cleanup's default `npm run build` and all four deployment integrity
+regressions passed. These checks do not verify Cloudflare Workers compatibility
+or a hosted deployment.
+
+The subsequent OpenNext Worker build and Wrangler no-upload check passed.
+All 76 focused Node regressions passed, including seven local Worker HTTP
+checks covering form-action sign-in, session protection, rendered dashboards,
+CSV export, private data paths, authentication outages and static assets.
+Lint, type checking and touched-file formatting passed; full formatting still
+reports the pre-existing unrelated stylesheet warning. Worker and static asset
+sizes fit documented free limits, but hosted startup, CPU and memory acceptance
+remain open. Dependency installation reports npm advisories, not resolved by
+these checks.
+
+The pre-publication gates were rerun: lint, type checking and the standard
+production build passed. Full formatting retains the unrelated stylesheet
+warning; the Python suite ran 84 tests, with 81 passing and three errors caused
+only by the absent original UDISE+ workbooks.
 
 The Finance navigation and budget explanation update passed 18 focused Node
 tests, three contrast tests, targeted lint and formatting, type checking and
@@ -1123,11 +1142,11 @@ Related: [OPEN_QUESTIONS](./PRD.md#open-gates), [DECISIONS](./ChangeLog.md#decis
 
 #### RISK-012: Hosting account/access not verified
 
-- **Description:** Access to the Vercel account and its environment is not verified. Production deployment cannot be claimed.
-- **Evidence:** No hosting access has been confirmed in the project record.
+- **Description:** Cloudflare account access and live free-plan startup, CPU and memory capacity are not verified. Production deployment cannot be claimed; OpenNext reports experimental Node.js proxy support and incomplete Cache Components support.
+- **Evidence:** OpenNext and Wrangler are configured for the owner's build/deploy commands. The no-upload bundle and static assets fit documented size limits; seven local Worker checks pass with mock authentication. No hosted smoke test has been confirmed. npm installation also reports dependency advisories requiring review before public release.
 - **Impact:** Medium (deployment tasks cannot be verified).
 - **Likelihood:** Medium (assessed).
-- **Mitigation:** Record external access and smoke-test tasks. Never store credentials in documents or the repository (NFR-013).
+- **Mitigation:** Preserve the local mock-authentication Worker checks, then verify a hosted deployment, real-service authentication and startup/CPU/memory metrics against the free plan. Never store credentials in documents or the repository (NFR-013).
 - **Owner:** External.
 - **Task area:** DEPLOY.
 

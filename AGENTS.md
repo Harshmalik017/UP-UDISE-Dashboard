@@ -58,7 +58,7 @@ by default. Use the current route to confirm behavior if older notes disagree.
 
 - The application is implemented. Dependency installs, scaffolding, workbook changes and data regeneration still need explicit user authorisation; UI fixes and refactors within the existing design do not.
 - If a request is ambiguous, ask before implementing.
-- The owner reviews UI manually and prefers batched UI edits. Do not run tests after each change. Before commit and push to `main`, run once: `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test` and `npm run build` (or `node pipeline/verify_dashboard_publication.mjs` then `npx next build` when the source workbooks are absent; `data:test` and `prebuild` then fail only on missing-workbook errors).
+- The owner reviews UI manually and prefers batched UI edits. Do not run tests after each change. Before commit and push to `main`, run once: `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run data:test` and `npm run build:source` (or `npm run build` when the source workbooks are absent; `data:test` and `build:source` then fail only on missing-workbook errors). The default build verifies committed publication integrity, not source reproducibility.
 
 ## 10. UI, structure and performance conventions
 

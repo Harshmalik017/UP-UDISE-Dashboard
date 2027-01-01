@@ -37,7 +37,7 @@ This historical register preserves the decision IDs, approval states, alternativ
 ### DEC-005: Client-only exports initially (no runtime browser or server service)
 
 - **Decision:** CSV and PDF exports run in the browser at first. There is no runtime browser-automation or export server.
-- **Alternatives considered:** A server-side PDF service or headless-browser rendering. Deferred because it would diverge the Vercel and Docker runtimes and adds a service.
+- **Alternatives considered:** A server-side PDF service or headless-browser rendering. Deferred because it would diverge the hosted and Docker runtimes and adds a service.
 - **Consequences:** Export size and performance limits must be measured in the spike. If the spike fails, an alternative must be recorded as an approved ADR, not a print-dialog fallback (plan §7).
 - **Status:** Proposed.
 
@@ -50,7 +50,7 @@ This historical register preserves the decision IDs, approval states, alternativ
 
 ### DEC-007: Stack direction
 
-- **Decision:** Next.js App Router, React, TypeScript, Tailwind, shadcn/ui, Lucide, Recharts, Python/openpyxl for build-time extraction, static JSON, GeoJSON, Vercel and Docker.
+- **Decision:** Next.js App Router, React, TypeScript, Tailwind, shadcn/ui, Lucide, Recharts, Python/openpyxl for build-time extraction, static JSON, GeoJSON, managed hosting and Docker.
 - **Alternatives considered:** Other frameworks were not analysed in the Phase One record. The direction was confirmed by the user (plan §2).
 - **Consequences:** The Next.js/React application and Python/openpyxl Tab-1 pipeline are implemented in a limited scope. Other stack components and the map/PDF library choices remain open as tracked separately (OQ-004, DEC-004).
 - **Status:** Accepted direction; current partial implementation is recorded in [PROJECT_STATUS](../PRD.md#implementation-status-and-verification).
@@ -107,9 +107,9 @@ This historical register preserves the decision IDs, approval states, alternativ
 - **Consequences:** Value fields are `number | string | null`, with a value-status reason (see [TRD](../TRD.md)). Only numeric cells are measures (see [DATA_DICTIONARY](../DATA_DICTIONARY.md)).
 - **Status:** Accepted for Phase One.
 
-### DEC-013: Vercel primary hosting; standalone Next.js output in Docker
+### DEC-013: Original managed hosting direction; standalone Next.js output in Docker
 
-- **Decision:** Vercel is the primary host. Docker uses a standalone Next.js output in a multi-stage, non-root image.
+- **Decision:** The original primary target was managed Next.js hosting. Docker uses a standalone Next.js output in a multi-stage, non-root image. The hosting target was superseded by Cloudflare Workers on 2027-01-01; see [current deployment architecture](../Architecture/deployment-architecture.md).
 - **Alternatives considered:** `output: export` static hosting. The plan states this does not follow from static data.
 - **Consequences:** Hosting access is unverified (RISK-012). Docker is unavailable in the current environment (RISK-009). Deployment is documented as planned.
 - **Status:** Proposed.
@@ -162,7 +162,7 @@ This historical register preserves the decision IDs, approval states, alternativ
 - **Boundary input:** The owner then explicitly requested fetching the UP map from the local NFHS project. The staged candidate and remaining evidence checks are in [boundary-source.md](../Data/boundary-source.md). The owner has not granted third-party rights or certified boundary vintage by pointing to a folder.
 - **Decision:** On the next implementation instruction, execute the entire local runbook, update task evidence/status after verified subtasks, continue to the next ready task without routine approval prompts, and pass all local acceptance gates. Use four districts maximum plus optional UP reference. The PDF spike execution and pass criteria in plan section 11 are approved; feasibility must still be demonstrated.
 - **Final action:** Start and verify the production localhost app on a free loopback port, run the final route/interaction/download checks, leave that tracked server running, report URL/process/stop instructions, then stop the agent. Persistent execution uses the tool's supported mechanism and required permission.
-- **Exclusions:** No Docker/Vercel/deployment, Git operations, raw-workbook publication, credentials collection or unrelated features. A genuine unresolved external blocker requires an honest specific request after independent work; it does not permit a false full-completion claim.
+- **Exclusions:** No Docker or hosted deployment, Git operations, raw-workbook publication, credentials collection or unrelated features. A genuine unresolved external blocker requires an honest specific request after independent work; it does not permit a false full-completion claim.
 - **Alternatives considered:** Stop after each small task; show only the Tab-1 demo; shut down the final server; continue into deployment. Rejected by the owner-confirmed endpoint.
 - **Consequences:** FOUND-000 references this approval after documentation prerequisites pass; do not ask the owner the same scope/pace/default questions again. This documentation/acquisition run does not implement the approved application work.
 - **Status:** Approved execution direction for the next implementation run; all implementation tasks retain their evidence-based statuses.
@@ -281,13 +281,13 @@ This historical register preserves the decision IDs, approval states, alternativ
 - **Publication:** The owner explicitly requested committing and pushing to main at the supplied GitHub repository. Initialize the previously unversioned workspace, keep source workbooks/raw staging/machine-local handoff records excluded, and preserve byte-verified generated data/GeoJSON through Git attributes (no line-ending conversion). Do not imply deployment, source redistribution rights or closure of inherited acceptance gates.
 - **Verification:** Lint, types, formatting, source-verified build, task-register checks and targeted server-rendered assertions; no new application test tooling or browser automation. Owner manual UI/keyboard/responsive acceptance remains open.
 
-### DEC-033: Verify committed publication on Vercel without Python inputs
+### DEC-033: Verify committed publication on the host without Python inputs
 
 - **Date / owner:** 2026-12-04; project owner.
 - **Related tasks:** DEPLOY-002.1, FOUND-003, DOC-006.
-- **Approval:** The owner supplied Vercel's failed build log and requested fixing deployment issues, then committing and pushing to main.
-- **Decision:** Configure Vercel to install with `npm ci` and run `npm run build:vercel`. A Node-only check verifies all 104 committed content-addressed partitions, factsheets and dictionary before Next.js compilation. The normal local build keeps its full Python source-hash and two-run reproducibility checks.
-- **Alternatives:** Replacing `py` with `python3` alone cannot work because the source workbooks and raw staging are excluded from Git. Uploading private inputs, installing Python on Vercel, or silently skipping all validation is unnecessary and rejected.
+- **Approval:** The owner supplied the former host's failed build log and requested fixing deployment issues, then committing and pushing to main.
+- **Decision:** Configure the host to install with `npm ci` and run a Node-only deployment build. A Node-only check verifies all 104 committed content-addressed partitions, factsheets and dictionary before Next.js compilation. The normal local build kept its full Python source-hash and two-run reproducibility checks at the time; these now live in `npm run build:source`.
+- **Alternatives:** Replacing `py` with `python3` alone cannot work because the source workbooks and raw staging are excluded from Git. Uploading private inputs, installing Python on the host, or silently skipping all validation is unnecessary and rejected.
 - **Dependencies:** Use ESLint 9.x, the common supported peer range of the installed Next.js plugins, rather than suppressing ESLint 10 conflicts with install flags. Its upstream support notice is a separate tooling lifecycle limitation.
 - **Boundary:** Commit regenerated outputs only after local source validation. Hosted payload integrity is not full source/semantic acceptance. No source inputs are published and no redistribution rights, account access or successful hosted deployment are implied.
 
