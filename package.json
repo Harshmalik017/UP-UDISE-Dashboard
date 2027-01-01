@@ -8,7 +8,7 @@
     "build": "next build",
     "build:source": "py -3.11 pipeline\\build_dashboard_data.py --check && npm run build",
     "build:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && node pipeline/prepare_worker_data.mjs",
-    "preview:cloudflare": "wrangler dev",
+    "preview:cloudflare": "npm run build:cloudflare && wrangler dev",
     "test:cloudflare": "node --test pipeline/test_cloudflare.mjs",
     "start": "next start",
     "lint": "eslint",

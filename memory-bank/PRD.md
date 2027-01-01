@@ -732,6 +732,15 @@ production build passed. Full formatting retains the unrelated stylesheet
 warning; the Python suite ran 84 tests, with 81 passing and three errors caused
 only by the absent original UDISE+ workbooks.
 
+The first GitHub-connected Cloudflare Next.js build passed, but its deployment
+failed because OpenNext's compiled configuration had not been built. The
+Cloudflare Build command is now documented as `npm run build:cloudflare`, with
+`npx wrangler deploy` unchanged; Wrangler's custom build was removed because
+OpenNext delegation happens first. The corrected Worker build, adapter
+deployment preflight, all 13 deployment/Worker regressions, lint, type checking
+and touched-code formatting passed locally. The dashboard setting must be
+updated and deployment retried; hosted success remains unverified.
+
 The Finance navigation and budget explanation update passed 18 focused Node
 tests, three contrast tests, targeted lint and formatting, type checking and
 the publication-only production build. The local browser redirected to
@@ -1143,7 +1152,7 @@ Related: [OPEN_QUESTIONS](./PRD.md#open-gates), [DECISIONS](./ChangeLog.md#decis
 #### RISK-012: Hosting account/access not verified
 
 - **Description:** Cloudflare account access and live free-plan startup, CPU and memory capacity are not verified. Production deployment cannot be claimed; OpenNext reports experimental Node.js proxy support and incomplete Cache Components support.
-- **Evidence:** OpenNext and Wrangler are configured for the owner's build/deploy commands. The no-upload bundle and static assets fit documented size limits; seven local Worker checks pass with mock authentication. No hosted smoke test has been confirmed. npm installation also reports dependency advisories requiring review before public release.
+- **Evidence:** The first GitHub-connected Cloudflare Next.js build passed, but deployment failed before upload because the compiled OpenNext configuration was missing. The corrected Build command is `npm run build:cloudflare`; adapter deployment preflight and 13 deployment/Worker regressions pass locally. The bundle and static assets fit documented size limits. The dashboard setting and hosted retry, real-service authentication and live metrics remain unverified. npm installation also reports dependency advisories requiring review before public release.
 - **Impact:** Medium (deployment tasks cannot be verified).
 - **Likelihood:** Medium (assessed).
 - **Mitigation:** Preserve the local mock-authentication Worker checks, then verify a hosted deployment, real-service authentication and startup/CPU/memory metrics against the free plan. Never store credentials in documents or the repository (NFR-013).

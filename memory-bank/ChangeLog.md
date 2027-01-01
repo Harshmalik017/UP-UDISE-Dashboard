@@ -22,6 +22,22 @@ records current requirements and [open gates](./PRD.md#open-gates).
 
 [Read DEC-042](./History/decisions.md#dec-042-analytics-category-dropdown-and-navigation-cleanup).
 
+## Cloudflare deployment build-order correction (2027-01-01)
+
+- Correct the Cloudflare Build command to `npm run build:cloudflare`; keep
+  `npx wrangler deploy` as the Deploy command. The first hosted Next.js build
+  passed, but deployment failed because the OpenNext output did not exist.
+- Remove Wrangler's custom build. Real deploys delegate to OpenNext before
+  custom builds run, whereas plain Wrangler dry-runs skip that delegation.
+  The earlier no-upload check therefore did not cover this failure.
+- Make local preview build explicitly, remove the now-unneeded test override
+  and document the adapter's own deployment preflight command. Source inputs,
+  publication files and dependency versions are unchanged.
+- Verification: the Worker build and `opennextjs-cloudflare deploy --dry-run`
+  passed, including compiled-config retrieval and static-cache preparation.
+  All 13 deployment and local Worker regressions, lint, type checking and
+  touched-code formatting passed. No account deployment was performed.
+
 ## Cloudflare Workers adapter and private runtime data (2027-01-01)
 
 - Add the approved OpenNext and Wrangler dependencies and patch Next.js with its
@@ -30,6 +46,8 @@ records current requirements and [open gates](./PRD.md#open-gates).
   settings. Wrangler builds a fresh Worker, prepares a read-only static cache
   and packages 110 runtime data files as private compressed modules. No paid
   storage bindings, account changes, source regeneration or hosted deploy occur.
+  The build setting and custom-build approach are superseded by the correction
+  above after the first hosted deployment attempt.
 - Keep synchronous, memoised data loading under Node.js and Workers with the
   same decompressed bytes and existing integrity checks. Ignore generated
   Worker output and local runtime files in Git, lint and TypeScript scanning.

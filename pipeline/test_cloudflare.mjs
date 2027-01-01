@@ -66,7 +66,6 @@ before(async () => {
       SUPABASE_URL: { type: "plain_text", value: supabaseUrl },
       SUPABASE_PUBLISHABLE_KEY: { type: "plain_text", value: "fixture-key" },
     },
-    build: { custom: { command: "" } },
     dev: {
       remote: false,
       persist: false,

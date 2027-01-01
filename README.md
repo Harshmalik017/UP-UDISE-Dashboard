@@ -102,13 +102,14 @@ This Node-only command verifies all 104 committed dashboard partitions, factshee
 and dictionary against their manifest hashes before running `next build`.
 It does not require Python, source workbooks or raw staging, and it
 fails if a published file is missing, changed or inconsistent with the manifest.
-For Cloudflare Workers Builds, the build command is `npm run build`.
+For Cloudflare Workers Builds, set the build command to `npm run build:cloudflare`.
 The deploy command is `npx wrangler deploy`.
-[wrangler.jsonc](wrangler.jsonc) automatically runs `npm run build:cloudflare`
-to produce a fresh OpenNext Worker, prepare its static cache and package the
-verified runtime data as private compressed modules. This repeats the Next.js
-build rather than risk deploying stale output. No R2, KV or paid bindings are
-required by this configuration.
+The Cloudflare build verifies the publication and compiles Next.js, then produces
+the OpenNext Worker, prepares its static cache and packages the verified runtime
+data as private compressed modules. A plain `npm run build` does not produce
+these Worker files. Wrangler hands deployment to OpenNext before custom builds
+run, so a custom build in [wrangler.jsonc](wrangler.jsonc) cannot replace this
+build step. No R2, KV or paid bindings are required by this configuration.
 The Cloudflare Worker name must match `up-udise-dashboard` in the configuration.
 Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the Worker's runtime
 Variables and Secrets; local environment files are not included in Git.
@@ -123,8 +124,12 @@ npm run preview:cloudflare
 # Alternatively, build and run the local HTTP smoke tests with mock sign-in:
 npm run build:cloudflare
 npm run test:cloudflare
-npx wrangler deploy --dry-run --outdir .wrangler\dry-run
+npx opennextjs-cloudflare deploy --dry-run
 ```
+
+The no-upload check goes through OpenNext's deployment preflight. A plain
+`wrangler deploy --dry-run` bypasses Wrangler's OpenNext handoff and cannot
+verify that preflight. Build again after changes before deploying directly.
 
 OpenNext reports experimental Node.js proxy and Cache Components support, and
 partial Windows support. Hosted sign-in, startup time and live free-plan CPU

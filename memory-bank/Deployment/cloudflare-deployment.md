@@ -15,7 +15,7 @@ Related: [deployment architecture](../Architecture/deployment-architecture.md),
 | Root directory | Project root |
 | Dependency installation | `npm ci` |
 | Node.js | 24 |
-| Build command | `npm run build` |
+| Build command | `npm run build:cloudflare` |
 | Deploy command | `npx wrangler deploy` |
 | Worker name | `up-udise-dashboard`, matching [wrangler.jsonc](../../wrangler.jsonc) |
 | Runtime Variables and Secrets | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
@@ -31,15 +31,19 @@ partitions, factsheets and dictionary before compiling Next.js. Missing or
 changed publication files stop the build. Python, original workbooks and raw
 staging are not needed.
 
-Wrangler's custom build runs `npm run build:cloudflare`, which:
+The Cloudflare build command must be `npm run build:cloudflare`, which:
 
-1. Rebuilds the app and adapts it with OpenNext.
+1. Verifies the publication, builds the app and adapts it with OpenNext.
 2. Populates the read-only static-assets incremental cache locally.
 3. Packages the 107 publication files and three map inputs as 110 compressed
    private Worker modules.
 
-The repeat build is intentional: direct deploys cannot accidentally use stale
-Next.js output. No R2, KV or Durable Objects are required.
+`npm run build` alone creates Next.js output, not the compiled OpenNext
+configuration or Worker. A real `wrangler deploy` delegates to OpenNext before
+Wrangler custom builds run, so a custom build cannot supply missing OpenNext
+output. The configuration therefore has no custom build: build the Worker
+explicitly before deployment, including after any local changes. No R2, KV
+or Durable Objects are required.
 The source-verified Windows command remains `npm run build:source`; restore
 the original hash-matching inputs before using it.
 
@@ -79,8 +83,12 @@ The hashed `_next/static` assets use immutable cache headers.
 ```powershell
 npm run build:cloudflare
 npm run test:cloudflare
-npx wrangler deploy --dry-run --outdir .wrangler\dry-run
+npx opennextjs-cloudflare deploy --dry-run
 ```
+
+Use the adapter's no-upload command to exercise its compiled-configuration
+preflight and packaging. Plain `wrangler deploy --dry-run` skips the OpenNext
+delegation that real deployments perform and is not sufficient for this check.
 
 `npm run preview:cloudflare` rebuilds and serves a local Worker. The smoke tests
 start and stop their own local runtime and mock Supabase service; they do not
@@ -92,6 +100,12 @@ dashboard rendering, CSV output, authentication outages and static assets.
 The combined focused Node regression run passed all 76 tests. Lint and type
 checking passed. Touched files pass formatting; the full formatting command
 still reports the pre-existing unrelated `equity-planning.css` warning.
+
+After the hosted build-order failure, the corrected Worker build and adapter
+deployment preflight passed. All 13 deployment and Worker regressions, lint,
+type checking and touched-code formatting were rerun successfully. The
+Cloudflare dashboard's Build command still needs to match the setting above;
+these local checks do not confirm a successful hosted deployment.
 
 The no-upload check reported 13,187.78 KiB of Worker modules. The 110 data
 modules occupy 2,024,561 bytes. There were 55 static asset files, with the largest
